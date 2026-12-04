@@ -233,6 +233,120 @@ overscroll-behavior: none;
   }
 }
 
+[data-sidebar-layout]:has([data-registry-detail] [data-slot="component-preview"]) {
+  position: relative;
+}
+
+[data-preview-sidebar] {
+  position: absolute;
+  z-index: 40;
+  inset: 1.75rem auto auto 1.75rem;
+  height: auto;
+  max-height: calc(100dvh - 3.5rem);
+  border-radius: 0.75rem;
+}
+
+[data-preview-sidebar][aria-label="Collapsed sidebar"] {
+  width: auto;
+  height: 2.5rem;
+
+  > div {
+    position: static;
+    flex-direction: row;
+    gap: 0.375rem;
+    width: auto;
+    padding: 0;
+  }
+
+  button {
+    margin: 0;
+    background: var(--muted);
+
+    &:hover {
+      background: color-mix(in srgb, var(--sidebar-foreground) 20%, transparent);
+    }
+  }
+}
+
+details[data-preview-sidebar] {
+  left: 4.625rem;
+  max-width: calc(100% - 6.375rem);
+
+  &:not([open]) {
+    background: transparent;
+    box-shadow: none;
+
+    > summary {
+      border-radius: var(--radius-md);
+      background: var(--muted);
+
+      &:hover {
+        background: color-mix(in srgb, var(--sidebar-foreground) 20%, transparent);
+      }
+    }
+  }
+
+  > summary {
+    width: 2.5rem;
+    height: 2.5rem;
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+@media (width >= 48rem) {
+  [data-preview-sidebar="expanded"] {
+    inset: calc(1rem + 1px) auto auto calc(1rem + 1px);
+    height: calc(100dvh - 2rem - 2px);
+    max-height: none;
+    border: 0;
+    border-right: 1px solid var(--border);
+    border-radius: calc(1.5rem - 1px) 0 0 calc(1.5rem - 1px);
+    background: var(--surface-color, var(--card));
+    box-shadow: none;
+  }
+}
+
+[data-registry-detail] > article:has(> [data-slot="component-preview"]) {
+  padding-top: calc(100dvh + 1rem);
+
+  [data-preview-actions] {
+    position: absolute;
+    z-index: 30;
+    inset: 1.75rem 1.75rem auto auto;
+    max-width: calc(100% - 9rem);
+
+    > div {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+  }
+
+  > :nth-child(1 of [data-slot="component-preview"]) {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    inset: 0 0 auto;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+    background: var(--background);
+
+    > [data-preview-surface] {
+      height: 100%;
+      min-height: 0;
+      border-radius: 1.5rem;
+    }
+  }
+
+  .docs-page-toc {
+    position: absolute !important;
+    top: calc(100dvh + 4.5rem);
+  }
+}
+
 @keyframes page-entrance {
   from {
     opacity: 0.6;

@@ -1,6 +1,6 @@
-import Footer from "@/components/layout/Footer";
 import Container from "@/components/layout/Container";
 import Catalog from "@/components/registry/catalog";
+import PrimaryNavbar from "@/components/layout/PrimaryNavbar";
 import { pageMetadata } from "@/lib/seo";
 import type { ResolvingMetadata } from "next";
 
@@ -17,7 +17,8 @@ export default function Page() {
   return (
     <div className="page-entrance isolate flex min-h-dvh w-full min-w-0 flex-col">
       <div className="relative z-10 min-h-dvh w-full flex-1 bg-background">
-        <Container className="p-4">
+        <PrimaryNavbar activeHref="/components" />
+        <Container className="max-w-7xl p-4">
           <h1 className={"typography-page-title"}>Components</h1>
           <p className={`mt-5 typography-body`}>
             Reusable interface pieces with previews, installation instructions, and source code.
@@ -25,7 +26,6 @@ export default function Page() {
           <Catalog category="components" />
         </Container>
       </div>
-      <Footer />
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import {
   cloneElement,
   isValidElement,
+  memo,
   useEffect,
   useId,
   useState,
@@ -35,7 +36,7 @@ const positions = {
   left: "right-full top-1/2 -translate-y-1/2 pr-[var(--tooltip-offset)]",
 };
 
-export function Tooltip({
+export const Tooltip = memo(function Tooltip({
   children = (
     <button
       type="button"
@@ -134,14 +135,14 @@ export function Tooltip({
                     {icon && (
                       <span
                         aria-hidden="true"
-                        className="flex size-8 shrink-0 items-center justify-center border border-primary/20 bg-primary/10 text-secondary dark:text-primary"
+                        className="flex size-8 shrink-0 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-secondary dark:text-primary"
                       >
                         {icon}
                       </span>
                     )}
                     <div className="min-w-0 text-left">
                       {title && (
-                        <p className="text-base font-semibold leading-snug text-foreground">
+                        <p className="text-base font-medium leading-6 text-foreground">
                           {title}
                         </p>
                       )}
@@ -149,12 +150,16 @@ export function Tooltip({
                         <p className={cn("typography-caption", title && "mt-1.5")}>{description}</p>
                       )}
                       {content && (
-                        <div className={cn((title || description) && "mt-2")}>{content}</div>
+                        <div className={cn("text-base leading-6", (title || description) && "mt-2")}>
+                          {content}
+                        </div>
                       )}
                       {!title &&
                         !description &&
                         !content &&
-                        "A little extra context, right when you need it."}
+                        <span className="text-base leading-6">
+                          A little extra context, right when you need it.
+                        </span>}
                     </div>
                   </div>
                 </Card>
@@ -165,4 +170,4 @@ export function Tooltip({
       </div>
     </LazyMotion>
   );
-}
+});

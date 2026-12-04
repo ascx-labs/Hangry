@@ -6,11 +6,17 @@ import Link from "next/link";
 import SharedPreviewLayout from "@/components/registry/shared-preview-layout";
 import { TabsContent, TabsList, TabsTrigger } from "@/hangry/components/tabs";
 import { Suspense } from "react";
-import { CatalogTabs } from "./catalog-tabs";
+import { CatalogSearchControl, CatalogTabs } from "./catalog-tabs";
 import sidebarData from "@/data/sidebar.json";
 
 export default function Catalog({ category }: Readonly<{ category: RegistryCategory }>) {
   const items = getRegistryItems(category).filter((item) => !item.meta?.documentationPage);
+  const searchItems = items.map((item) => ({
+    id: getRegistryItemHref(item),
+    label: item.title,
+    group: category === "shader" ? "Shaders" : category === "blocks" ? "Blocks" : "Components",
+    keywords: [item.name],
+  }));
   const componentItems = new Map(items.map((item) => [item.name, item]));
   const sidebarCategory = sidebarData.categories[category as keyof typeof sidebarData.categories];
   const groups = sidebarCategory
@@ -85,14 +91,20 @@ export default function Catalog({ category }: Readonly<{ category: RegistryCateg
   return (
     <Suspense>
       <CatalogTabs filters={filters.map((group) => group.title)}>
-        <div className="w-fit max-w-full overflow-x-auto">
-          <TabsList aria-label={`Filter ${category} by category`}>
-            {filters.map((group) => (
-              <TabsTrigger key={group.title} value={group.title}>
-                {group.title}
-              </TabsTrigger>
-            ))}
-          </TabsList>
+        <div className="flex w-full min-w-0 items-center gap-2">
+          <div className="max-w-4xl shrink-0 overflow-x-auto rounded-lg bg-muted scrollbar-none dark:bg-[#131313] [&::-webkit-scrollbar]:hidden">
+            <TabsList
+              aria-label={`Filter ${category} by category`}
+              className="bg-transparent dark:bg-transparent"
+            >
+              {filters.map((group) => (
+                <TabsTrigger key={group.title} value={group.title}>
+                  {group.title}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </div>
+          <CatalogSearchControl items={searchItems} />
         </div>
         {filters.map((group) => (
           <TabsContent key={group.title} value={group.title}>

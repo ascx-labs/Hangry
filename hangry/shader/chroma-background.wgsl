@@ -33,15 +33,18 @@ struct Config {
   let phase = flow * 1.7 + bands * 1.2 + cfg.settings.x;
   let spectrum = 0.5 + 0.5 * cos(vec3f(0.0, 2.094, 4.188) + phase);
   let ribbons = smoothstep(0.18, 0.82, bands);
-  let glow = 0.08 + ribbons * 0.82 + influence * 0.16;
+  let glow = 0.12 + ribbons * 0.88 + influence * 0.16;
   let vignette = 1.0 - smoothstep(0.35, 1.25, length(p)) * 0.5;
   let grain = fract(sin(dot(floor(uv * cfg.metrics.xy), vec2f(12.9898, 78.233))) * 43758.5453) - 0.5;
+  // Keep only the strong channel so rose, cyan, and violet stay separate instead of averaging to gray.
+  let weights = max(spectrum - vec3f(0.42), vec3f(0.0));
+  let weightSum = max(weights.r + weights.g + weights.b, 0.001);
   if (theme.mode.x > 0.5) {
-    let dye = (lightRose() * spectrum.r + lightCyan() * spectrum.g + lightViolet() * spectrum.b) / max(spectrum.r + spectrum.g + spectrum.b, 0.001);
-    let pigment = mix(lightPaper(), dye, glow * vignette * 0.78 * cfg.metrics.w);
+    let dye = (lightRose() * weights.r + lightCyan() * weights.g + lightViolet() * weights.b) / weightSum;
+    let pigment = mix(lightPaper(), dye, glow * vignette * 0.92 * cfg.metrics.w);
     return vec4f(pigment + vec3f(grain * cfg.settings.y * 0.3), 1.0);
   }
-  var color = vec3f(0.008, 0.006, 0.02) + pow(max(spectrum, vec3f(0.0)), vec3f(1.25)) * glow * vignette * cfg.metrics.w;
+  var color = vec3f(0.02, 0.012, 0.04) + pow(max(spectrum, vec3f(0.0)), vec3f(0.8)) * glow * vignette * cfg.metrics.w;
   color += vec3f(grain * cfg.settings.y);
   return vec4f(clamp(color, vec3f(0), vec3f(1)), 1.0);
 }

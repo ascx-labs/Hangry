@@ -16,35 +16,39 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
 <DocsHeader name="lightbox" />
 
 <ComponentPreview className="h-full w-full">
-  <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
-    <div className="flex items-center justify-center">
-      <Lightbox
-        src="/1.webp"
-        alt="Two luminous butterflies on a dark background"
-        caption="Butterflies"
-      />
-    </div>
-    <div className="flex items-center justify-center">
-      <Lightbox
-        src="/2.webp"
-        alt="Abstract white light swirling around a central star"
-        caption="Abstract light"
-      />
-    </div>
-    <div className="flex items-center justify-center">
-      <Lightbox
-        src="/3.webp"
-        alt="A monochrome star field and glowing nebula"
-        caption="Stars and nebula"
-      />
-    </div>
-    <div className="flex items-center justify-center">
-      <Lightbox
-        src="/4.png"
-        alt="An arrangement of hands rendered in white dots"
-        caption="Hands in white dots"
-      />
-    </div>
+  <div className="mx-auto grid w-full max-w-3xl grid-cols-2 gap-3 sm:gap-4">
+    <Lightbox
+      src="/1.webp"
+      alt="Two luminous butterflies on a dark background"
+      caption="Butterflies"
+      triggerLabel="Butterflies"
+      thumbnailClassName="aspect-[4/3] w-full rounded-md object-cover"
+      className="w-full flex-col items-stretch rounded-lg p-2 text-left"
+    />
+    <Lightbox
+      src="/2.webp"
+      alt="Abstract white light swirling around a central star"
+      caption="Abstract light"
+      triggerLabel="Abstract light"
+      thumbnailClassName="aspect-[4/3] w-full rounded-md object-cover"
+      className="w-full flex-col items-stretch rounded-lg p-2 text-left"
+    />
+    <Lightbox
+      src="/3.webp"
+      alt="A monochrome star field and glowing nebula"
+      caption="Stars and nebula"
+      triggerLabel="Stars and nebula"
+      thumbnailClassName="aspect-[4/3] w-full rounded-md object-cover"
+      className="w-full flex-col items-stretch rounded-lg p-2 text-left"
+    />
+    <Lightbox
+      src="/4.webp"
+      alt="An arrangement of hands rendered in white dots"
+      caption="Hands in white dots"
+      triggerLabel="Hands in white dots"
+      thumbnailClassName="aspect-[4/3] w-full rounded-md object-cover"
+      className="w-full flex-col items-stretch rounded-lg p-2 text-left"
+    />
   </div>
 </ComponentPreview>
 
@@ -126,6 +130,18 @@ Double-click the image to zoom in, then double-click again to reset. Keyboard us
         <code>"View image"</code>
       </TableCell>
       <TableCell>Text shown on the button that opens the viewer.</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>
+        <code>thumbnailClassName</code>
+      </TableCell>
+      <TableCell>
+        <code>string</code>
+      </TableCell>
+      <TableCell>
+        <code>"size-12 rounded-md object-cover"</code>
+      </TableCell>
+      <TableCell>Classes for the preview image inside the trigger.</TableCell>
     </TableRow>
     <TableRow>
       <TableCell>

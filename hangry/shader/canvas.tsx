@@ -83,7 +83,7 @@ export const Canvas = memo(function Canvas({
         className,
       )}
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 dark:hidden" style={{ backgroundImage: lightFallback }} />
         <div className="absolute inset-0 hidden dark:block">
           <div className="absolute inset-0" style={{ backgroundImage: fallback }} />

@@ -2,12 +2,13 @@ const storageKey = "hangry-ui-sidebar-open";
 const changeEvent = "sidebar-state-change";
 let sessionOpen: boolean | undefined;
 
-export function getSidebarOpen() {
+export function getSidebarOpen(defaultOpen = true) {
   if (sessionOpen !== undefined) return sessionOpen;
   try {
-    return window.localStorage.getItem(storageKey) !== "false";
+    const saved = window.localStorage.getItem(storageKey);
+    return saved === null ? defaultOpen : saved !== "false";
   } catch {
-    return true;
+    return defaultOpen;
   }
 }
 

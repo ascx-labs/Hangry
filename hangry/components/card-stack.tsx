@@ -90,7 +90,7 @@ export const CardStack = memo(function CardStack({
                   initial={{ opacity: reducedMotion ? 1 : 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: reducedMotion ? 0 : 0.2 }}
-                  className="p-6 sm:p-10"
+                  className="p-5 sm:p-8"
                 >
                   <div className="mb-6 h-0.5 w-16 bg-primary" />
                   <h3 className={`typography-section-title text-card-foreground!`}>{item.title}</h3>
@@ -108,7 +108,7 @@ export const CardStack = memo(function CardStack({
                         height={320}
                         loading="lazy"
                         decoding="async"
-                        className="mt-8 aspect-[2/1] w-full object-cover"
+                        className="mt-6 aspect-[2/1] w-full object-cover"
                       />
                     ))}
                 </motion.div>

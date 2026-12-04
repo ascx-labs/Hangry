@@ -1,6 +1,7 @@
 "use client";
 
-import { memo } from "react";
+import { memo, useEffect, useRef, type MouseEvent, type PointerEvent } from "react";
+import { easeOut } from "motion";
 import { useReducedMotion, useSpring } from "motion/react";
 import { Canvas } from "@/hangry/shader/canvas";
 import type { ProceduralBackgroundProps } from "@/hangry/shader/procedural-background.shared";
@@ -8,26 +9,49 @@ import shader from "@/hangry/shader/plasma-rift-background.wgsl";
 
 export type PlasmaRiftBackgroundProps = ProceduralBackgroundProps;
 
+function eventPosition(event: MouseEvent<HTMLDivElement>): [number, number] | undefined {
+  const bounds = event.currentTarget.getBoundingClientRect();
+  if (!bounds.width || !bounds.height) return;
+  return [
+    Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width)),
+    Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height)),
+  ];
+}
+
 export const PlasmaRiftBackground = memo(function PlasmaRiftBackground({
   speed = 0.2,
-  intensity = 2,
+  intensity = 0.9,
   interactive = true,
+  onClick,
+  onPointerEnter,
   onPointerMove,
   onPointerLeave,
   onPointerCancel,
   ...props
 }: PlasmaRiftBackgroundProps = {}) {
   const reducedMotion = useReducedMotion();
-  // Smooth the displacement itself, so entry, movement, and exit never snap the vortex.
-  const offsetX = useSpring(0, { stiffness: 65, damping: 24 });
-  const offsetY = useSpring(0, { stiffness: 65, damping: 24 });
+  const pointerX = useSpring(0.5, { stiffness: 180, damping: 24 });
+  const pointerY = useSpring(0.5, { stiffness: 180, damping: 24 });
   const hover = useSpring(0, { stiffness: 180, damping: 24 });
+  const click = useRef<{ position: [number, number]; startedAt: number } | null>(null);
+  const effectsEnabled = interactive && !reducedMotion;
   const rate = Number.isFinite(speed) ? Math.max(0, speed) : 0.2;
   const brightness = Number.isFinite(intensity) ? Math.max(0, Math.min(2, intensity)) : 0.9;
-  const leave = () => {
-    offsetX.set(0);
-    offsetY.set(0);
-    hover.set(0);
+
+  useEffect(() => {
+    return () => {
+      hover.jump(0);
+      click.current = null;
+    };
+  }, [effectsEnabled, hover]);
+
+  const updateHover = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.defaultPrevented || !effectsEnabled || event.pointerType === "touch") return;
+    const position = eventPosition(event);
+    if (!position) return;
+    pointerX.set(position[0]);
+    pointerY.set(position[1]);
+    hover.set(1);
   };
   return (
     <Canvas
@@ -37,42 +61,41 @@ export const PlasmaRiftBackground = memo(function PlasmaRiftBackground({
       lightFallback="radial-gradient(ellipse at center, #eef7f5 22%, #287c91 27%, #a6d9bd 30%, #eef7f5 36%, #eef7f5 60%, #35746e 63%, #eef7f5 67%)"
       fallback="radial-gradient(ellipse at center, #02100d 5%, #000 25%, #376b66 28%, #b9fff2 29%, #000 34%, #000 60%, #35746e 63%, #000 67%)"
       animated={rate > 0 || interactive}
-      uniforms={(time, size) => ({
-        cfg: {
-          metrics: [size[0], size[1], time * rate, brightness],
-          pointer:
-            interactive && !reducedMotion
-              ? [0.5 + offsetX.get(), 0.5 + offsetY.get(), hover.get(), 0]
-              : [0.5, 0.5, 0, 0],
-          settings: [0, 0, 0, 0],
-        },
-      })}
+      uniforms={(time, size) => {
+        const activeClick = effectsEnabled ? click.current : null;
+        const progress = activeClick
+          ? easeOut(Math.min(1, (performance.now() - activeClick.startedAt) / 650))
+          : 1;
+        return {
+          cfg: {
+            metrics: [size[0], size[1], time * rate, brightness],
+            pointer: [pointerX.get(), pointerY.get(), effectsEnabled ? hover.get() : 0, 0],
+            pulse: [...(activeClick?.position ?? [0.5, 0.5]), progress, 0],
+          },
+        };
+      }}
+      onClick={(event) => {
+        onClick?.(event);
+        if (event.defaultPrevented || !effectsEnabled || event.detail === 0) return;
+        const position = eventPosition(event);
+        if (!position) return;
+        click.current = { position, startedAt: performance.now() };
+      }}
+      onPointerEnter={(event) => {
+        onPointerEnter?.(event);
+        updateHover(event);
+      }}
       onPointerMove={(event) => {
         onPointerMove?.(event);
-        if (
-          event.defaultPrevented ||
-          !interactive ||
-          reducedMotion ||
-          event.pointerType === "touch"
-        )
-          return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        if (!bounds.width || !bounds.height) return;
-        offsetX.set(
-          Math.max(-0.5, Math.min(0.5, (event.clientX - bounds.left) / bounds.width - 0.5)),
-        );
-        offsetY.set(
-          Math.max(-0.5, Math.min(0.5, (event.clientY - bounds.top) / bounds.height - 0.5)),
-        );
-        hover.set(1);
+        updateHover(event);
       }}
       onPointerLeave={(event) => {
         onPointerLeave?.(event);
-        leave();
+        hover.set(0);
       }}
       onPointerCancel={(event) => {
         onPointerCancel?.(event);
-        leave();
+        hover.set(0);
       }}
     />
   );

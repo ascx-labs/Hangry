@@ -5,8 +5,8 @@ struct Theme { mode: vec4f };
 
 struct Config {
   metrics: vec4f,   // x: width px, y: height px, z: time s, w: intensity
-  pointer: vec4f,   // xy: pointer in 0..1 (y up), z: pull strength
-  settings: vec4f,  // reserved
+  pointer: vec4f,   // xy: pointer in 0..1 (y down), z: pull strength
+  pulse: vec4f,     // xy: click position (y down), z: progress in 0..1
 };
 @group(0) @binding(0) var<uniform> cfg: Config;
 
@@ -25,8 +25,28 @@ struct VSOut {
 
 @fragment fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
   let aspect = cfg.metrics.x / max(cfg.metrics.y, 1.0);
-  var p = (uv - 0.5) * vec2f(aspect, 1.0) * 2.0;
-  p -= (cfg.pointer.xy - 0.5) * vec2f(aspect, 1.0) * cfg.pointer.z * 0.18;
+  let scale = vec2f(aspect, 1.0);
+  // This vertex writes uv with y up, while the pointer is top-left.
+  let aim = vec2f(cfg.pointer.x, 1.0 - cfg.pointer.y);
+  let hover = clamp(cfg.pointer.z, 0.0, 1.0);
+  let hoverOffset = (uv - aim) * scale;
+  let glow = hover * exp(-dot(hoverOffset, hoverOffset) * 13.0);
+  let p = ((uv - 0.5) * 2.0 - (aim - 0.5) * hover * 0.55) * scale;
+  let click = vec2f(cfg.pulse.x, 1.0 - cfg.pulse.y);
+  let progress = clamp(cfg.pulse.z, 0.0, 1.0);
+  let towardCenter = (0.5 - click) * scale;
+  let distanceToCenter = length(towardCenter);
+  let direction = select(vec2f(0.0, 1.0), towardCenter / max(distanceToCenter, 0.0001), distanceToCenter > 0.0001);
+  let fromClick = (uv - click) * scale;
+  let alongRay = dot(fromClick, direction);
+  let acrossRay = abs(dot(fromClick, vec2f(-direction.y, direction.x)));
+  // Give clicks near the center enough travel for the ray to remain visible.
+  let rayLength = max(distanceToCenter, 0.06);
+  let head = min(rayLength, 0.02) + (rayLength - min(rayLength, 0.02)) * progress;
+  let trail = smoothstep(0.0, 0.015, alongRay) * (1.0 - smoothstep(head, head + 0.008, alongRay));
+  let streak = 1.0 - smoothstep(0.0, min(0.23, rayLength), head - alongRay);
+  let line = 0.8 * exp(-acrossRay * 480.0) + 0.2 * exp(-acrossRay * 135.0);
+  let pulse = line * trail * streak * (1.0 - smoothstep(0.65, 1.0, progress));
   let t = cfg.metrics.z;
   let radius = max(length(p), 0.008);
   let angle = atan2(p.y, p.x);
@@ -44,12 +64,15 @@ struct VSOut {
   let tint = mix(vec3f(0.15, 0.7, 1.0), vec3f(0.6, 1.0, 0.48), colorPhase * 0.5 + 0.5);
   let centerFade = smoothstep(0.015, 0.15, radius);
   let vignette = 1.0 - smoothstep(0.65, 1.5, radius);
-  let energy = (core * 2.7 + halo) * broken * centerFade * vignette * cfg.metrics.w;
+  let visibility = broken * centerFade * vignette * cfg.metrics.w;
+  let energy = (core * 2.7 + halo) * visibility * (1.0 + glow * 0.85);
+  let accent = (glow * 0.13 + pulse * 0.65) * cfg.metrics.w;
   if (theme.mode.x > 0.5) {
-    let ribbon = clamp(energy * 0.65 + core * 0.4, 0.0, 1.0);
+    let ribbon = clamp(energy * 0.65 + core * 0.4 * visibility + accent, 0.0, 1.0);
     let mineral = mix(lightBlue(), lightEmerald(), colorPhase * 0.5 + 0.5);
     return vec4f(mix(lightPaper(), mineral, ribbon), 1.0);
   }
-  let color = tint * energy + vec3f(core * core * 0.8 * broken * centerFade * vignette * cfg.metrics.w);
+  let color = tint * energy + vec3f(core * core * 0.8 * visibility)
+    + vec3f(0.35, 0.95, 1.0) * accent;
   return vec4f(clamp(color, vec3f(0.0), vec3f(1.0)), 1.0);
 }

@@ -140,7 +140,7 @@ export const DitherBackground = memo(function DitherBackground({
         className,
       )}
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div
           className={cn("absolute inset-0", themeAware && "hidden dark:block")}
           style={{ backgroundColor: `rgb(${br * 255} ${bg * 255} ${bb * 255})` }}

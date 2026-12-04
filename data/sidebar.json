@@ -380,12 +380,6 @@
       "title": "Shaders",
       "items": [
         {
-          "label": "Koi Pond",
-          "slug": "koi-pond-background",
-          "description": "Four koi react to the pointer in a green pond with rocks, grass, and click ripples.",
-          "group": "Backgrounds"
-        },
-        {
           "label": "Binary Flower Garden",
           "slug": "binary-flower-garden",
           "description": "Interactive WebGPU WGSL floral field simulation with real-time binary matrix glyph sampling and petal physics.",
@@ -406,13 +400,13 @@
         {
           "label": "Linear Gradient",
           "slug": "linear-gradient-background",
-          "description": "A simple top-to-bottom gradient background.",
+          "description": "A top-to-bottom gradient in shades of royal blue.",
           "group": "Gradient"
         },
         {
           "label": "Gradient Grid",
           "slug": "gradient-grid-background",
-          "description": "A blue top-to-bottom gradient with a tight square grid pattern.",
+          "description": "A royal-blue gradient with a tight square grid.",
           "group": "Gradient"
         },
         {
@@ -482,6 +476,12 @@
           "group": "Backgrounds"
         },
         {
+          "label": "Line Spiral",
+          "slug": "line-spiral-background",
+          "description": "Light-ray strands wound into a spiral, with pulses, pointer steering, and a click surge.",
+          "group": "Backgrounds"
+        },
+        {
           "label": "Chroma",
           "slug": "chroma-background",
           "description": "Flowing chromatic ribbons with subtle grain, adjustable hue, and gentle pointer distortion.",
@@ -503,6 +503,24 @@
           "label": "Heatmap",
           "slug": "heatmap-background",
           "description": "Flowing thermal colors move from cool blue through green and yellow to hot red.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Heatwaves",
+          "slug": "heatwaves-background",
+          "description": "Warm air layers rise from the bottom and bend as they climb.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "ASCII Stream",
+          "slug": "ascii-stream-background",
+          "description": "Characters flow along ribbons of light that pinch through the center.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Terraces",
+          "slug": "terraces-background",
+          "description": "Stepped rows in shades of royal blue breathe in from both edges.",
           "group": "Backgrounds"
         },
         {

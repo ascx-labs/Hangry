@@ -70,15 +70,14 @@ fn tonemap(color: vec3f) -> vec3f {
   let bevel = tanh(sharpness * sin(phase));
   var slope = sharpness * cos(phase) * (1.0 - bevel * bevel) / tanh(sharpness) * across;
 
-  // Pointer ripple. The radial slope has to fade to zero at the cursor itself,
-  // otherwise the surface forms a sharp cone there instead of a smooth dip.
+  // A smooth dent under the pointer. Multiplying by delta keeps the slope at
+  // zero on the cursor, so the highlight stays a dip instead of a torn ring.
   let cursor = (cfg.pointer.xy - 0.5) * vec2f(aspect, 1.0) * cfg.settings.x;
   let delta = origin - cursor;
   let dist = length(delta);
-  let wave = 9.0 * dist - time;
-  let ripple = exp(-dist * dist * 3.0) * (9.0 * cos(wave) - 6.0 * dist * sin(wave));
-  let centerFade = smoothstep(0.0, 0.3, dist);
-  slope += delta / max(dist, 0.001) * ripple * centerFade * cfg.pointer.z * 0.1;
+  let falloff = exp(-dot(delta, delta) * 14.0);
+  let ring = sin(dist * 18.0 - time * 6.0) * exp(-dist * 3.5);
+  slope += delta * falloff * (7.0 + ring * 3.0) * cfg.pointer.z;
 
   // Integrate across the steepest pixel footprint to soften thin reflections.
   let stepX = dpdx(slope);

@@ -133,7 +133,7 @@ export const ShareMenu = memo(function ShareMenu({
     { label: "Open in Grok", icon: GrokDark, href: `https://grok.com/?q=${prompt}` },
   ];
   const row =
-    "flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-popover-foreground hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:outline-none";
+    "flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-card-foreground hover:bg-card-foreground/15 focus-visible:bg-card-foreground/15 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
 
   return (
     <div
@@ -173,7 +173,7 @@ export const ShareMenu = memo(function ShareMenu({
         aria-controls={menuId}
         aria-label="Share"
         title="Share"
-        className="flex size-9 items-center justify-center rounded-md surface-raised [--surface-color:var(--muted)] text-foreground hover:[--surface-bottom:color-mix(in_srgb,var(--secondary)_18%,var(--card))] hover:text-foreground"
+        className="flex size-9 items-center justify-center rounded-md border border-border bg-card text-card-foreground hover:bg-card-foreground/15 focus-visible:outline-2 focus-visible:outline-ring"
       >
         <Share className="size-3.5" aria-hidden="true" />
       </motion.button>
@@ -187,7 +187,7 @@ export const ShareMenu = memo(function ShareMenu({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: reduced ? 0 : -6, scale: reduced ? 1 : 0.97 }}
             transition={{ duration: reduced ? 0 : 0.12 }}
-            className="absolute top-[calc(100%+6px)] z-50 min-w-55 rounded-lg surface-raised [--surface-color:var(--popover)] py-1.5"
+            className="absolute top-[calc(100%+6px)] z-50 min-w-55 rounded-lg border border-border bg-card py-1.5 shadow-lg"
           >
             <button type="button" role="menuitem" onClick={copyLink} className={row}>
               <Copy className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />

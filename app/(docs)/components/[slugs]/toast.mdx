@@ -32,9 +32,13 @@ A compact notification with neutral, info, success, warning, and error variants.
 Import the component and add it to your page.
 
 ```tsx
-import { toast } from "@/components/hangry-ui/components/toast-store";
+import { Toaster, toast } from "@/components/hangry-ui/components/toast";
 
-<toast />;
+// Mount once near your app root.
+<Toaster />;
+
+// Trigger a notification from any client component.
+toast.success("Your changes have been saved.");
 ```
 
 ## Props

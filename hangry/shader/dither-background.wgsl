@@ -19,13 +19,13 @@ struct Config {
   let pixel = uv * cfg.metrics.xy;
   let hover = cfg.pointer.z;
 
-  // Cursor lens. The push grows with distance from the pointer, so a cell can
-  // move away from it but never past it (no mirrored or torn patch).
+  // Cursor lens. The push is capped so cells move away from the pointer
+  // without crossing it or crushing the grid into a hole.
   let cursorDelta = pixel - cfg.pointer.xy * cfg.metrics.xy;
   let cursorDistance = length(cursorDelta);
   let cursorDir = cursorDelta / max(cursorDistance, 1.0);
-  let cursorFalloff = max(0.0, 1.0 - cursorDistance / 120.0);
-  let cursorPush = cursorDistance * 0.8 * cursorFalloff * cursorFalloff * hover;
+  let cursorFalloff = max(0.0, 1.0 - cursorDistance / 96.0);
+  let cursorPush = min(cursorDistance * 0.45, 18.0 * cursorFalloff * cursorFalloff * hover);
 
   // Click ring. The push is capped so the first frames can't fold over the click point.
   let rippleDelta = pixel - cfg.ripple.xy * cfg.metrics.xy;
@@ -58,7 +58,7 @@ struct Config {
   let cellMask = 1.0 - step(0.5 - gap, max(withinCell.x, withinCell.y));
 
   // Clear space around the cursor so the pixels visibly move away from it.
-  let cleared = step(22.0 * hover, cursorDistance);
+  let cleared = step(8.0 * hover, cursorDistance);
   let ink = step(threshold, brightness) * cellMask * cleared;
   if (theme.mode.x > 0.5) {
     return vec4f(mix(lightPaper(), mix(lightInk(), cfg.foreground.rgb, 0.55), ink), 1.0);

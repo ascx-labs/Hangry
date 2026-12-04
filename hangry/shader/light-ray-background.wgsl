@@ -1,18 +1,26 @@
-import { lightCyan, lightPaper } from "./light-palette.shared.wgsl";
+import { lightBlue, lightCyan, lightPaper, lightRose, lightViolet } from "./light-palette.shared.wgsl";
 
 struct Theme { mode: vec4f };
 @group(1) @binding(0) var<uniform> theme: Theme;
 
 struct Config {
   metrics: vec4f,    // x, y: size px · z: pulse clock · w: intensity
-  pointer: vec4f,    // xy: pointer 0..1 (y down) · z: steer strength
+  pointer: vec4f,    // xy: pointer 0..1 (y down) · z: steer strength · w: spiral turns per depth (0 keeps straight rays)
   animation: vec4f,  // drift, reveal threshold, surge depth, surge strength
+  extra: vec4f,      // x: spiral color step · y: outward surge depth · z: 1 when that second surge is on
 };
 @group(0) @binding(0) var<uniform> cfg: Config;
 const TAU = 6.2831853;
 const COUNT = 56.0;
 const FLOW = -1.0;  // 1.0: pulses run into the tunnel, -1.0: out toward the viewer
 fn hash(n: f32) -> f32 { return fract(sin(n * 127.1) * 43758.5453); }
+fn spiral_stop(index: f32) -> vec3f {
+  let k = index - floor(index / 4.0) * 4.0;
+  if (k < 0.5) { return lightCyan(); }
+  if (k < 1.5) { return lightBlue(); }
+  if (k < 2.5) { return lightViolet(); }
+  return lightRose();
+}
 fn bend_at(depth: f32) -> vec2f {
   let reach = 1.0 - exp(-max(depth, 0.0) * 0.55);
   let wobble = vec2f(sin(cfg.animation.x * 0.37 + depth * 0.31), cos(cfg.animation.x * 0.29 + depth * 0.23)) * 0.18;
@@ -31,12 +39,14 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
   }
   let r = length(q);
   let px = r * scale;
+  let twist = cfg.pointer.w;
   let swing = sin(cfg.animation.x * 0.9) * 0.25 / TAU;
-  let s = atan2(q.y, q.x) / TAU - swing - 0.045 * sin(depth * 1.2 + cfg.animation.x * 0.5);
+  let spin = swing + twist * cfg.animation.x * 0.015;
+  let s = atan2(q.y, q.x) / TAU - spin - 0.045 * sin(depth * 1.2 + cfg.animation.x * 0.5) - depth * twist;
   let cell = floor(s * COUNT);
   let spacing = TAU * px / COUNT;
   let near = smoothstep(0.55, 1.25, r);
-  let width = 0.775 * (1.0 + near * 1.2);
+  let width = 0.775 * (1.0 + near * 1.2) * select(1.0, 1.75, twist != 0.0);
   let soft = 0.55 + near * 0.9;
   let tight = 2.4 * (1.0 + near);
   var lines = 0.0;
@@ -62,7 +72,8 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
     let head = exp(-ahead * ahead) * smoothstep(-1.25, -1.0, lead);
     let tail = exp(-max(lead, 0.0) / 0.30912) * (1.0 - smoothstep(0.6875, 1.25, lead));
     let off = (depth - cfg.animation.z) / 0.22;
-    let surge = cfg.animation.w * exp(-off * off);
+    let outward = (depth - cfg.extra.y) / 0.22;
+    let surge = max(exp(-off * off), select(0.0, exp(-outward * outward), cfg.extra.z > 0.5)) * cfg.animation.w;
     let pulse = max(select(tail, head, lead < 0.0) * lit, surge);
     let core = 1.5 * width + 0.35;
     let stroke = 1.0 - smoothstep(core - soft, core + soft, d);
@@ -76,6 +87,13 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
   let rr = r * 0.25;
   let fade = smoothstep(0.0, 0.5, rr) * (1.0 - smoothstep(1.1, 2.0, rr)) * smoothstep(cfg.animation.y - 0.6, cfg.animation.y, depth);
   let light = (lines * 0.12 + glow) * cfg.metrics.w * fade;
+  if (cfg.pointer.w != 0.0) {
+    let along = clamp(depth * 0.28 + fract(s) * 0.2, 0.0, 1.0);
+    let tint = mix(spiral_stop(cfg.extra.x), spiral_stop(cfg.extra.x + 1.0), along);
+    let beam = 1.0 - exp(-light * select(1.4, 1.8, theme.mode.x > 0.5));
+    let paper = select(vec3f(0.0), lightPaper(), theme.mode.x > 0.5);
+    return vec4f(mix(paper, tint, beam), 1.0);
+  }
   if (theme.mode.x > 0.5) {
     let beam = 1.0 - exp(-light * 1.8);
     return vec4f(mix(lightPaper(), lightCyan(), beam), 1.0);

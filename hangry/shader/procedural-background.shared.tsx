@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, type ComponentProps } from "react";
+import { memo, useRef, type ComponentProps } from "react";
 import * as motion from "motion/react-client";
 import { useReducedMotion, useSpring } from "motion/react";
 import { Canvas } from "@/hangry/shader/canvas";
@@ -61,12 +61,15 @@ export const ProceduralBackground = memo(function ProceduralBackground({
   lightFallback?: string;
 }) {
   const reducedMotion = useReducedMotion();
+  const pointerRef = useRef([0.5, 0.5]);
+  const hoverRef = useRef(0);
   const x = useSpring(0.5, { stiffness: 100, damping: 22 });
   const y = useSpring(0.5, { stiffness: 100, damping: 22 });
   const hover = useSpring(0, { stiffness: 180, damping: 24 });
   const rate = Number.isFinite(speed) ? Math.max(0, speed) : 0.2;
   const brightness = Number.isFinite(intensity) ? Math.max(0, Math.min(2, intensity)) : 0.9;
   const leave = () => {
+    hoverRef.current = 0;
     hover.set(0);
     x.set(0.5);
     y.set(0.5);
@@ -110,7 +113,20 @@ export const ProceduralBackground = memo(function ProceduralBackground({
         ...(variant === "heatmap" ? { palette } : {}),
         cfg: {
           metrics: [size[0], size[1], time * rate, brightness],
-          pointer: [x.get(), y.get(), interactive && !reducedMotion ? hover.get() : 0, 0],
+          pointer: [
+            variant === "heatmap" || variant === "liquid-chrome"
+              ? pointerRef.current[0]
+              : x.get(),
+            variant === "heatmap" || variant === "liquid-chrome"
+              ? pointerRef.current[1]
+              : y.get(),
+            interactive && !reducedMotion
+              ? variant === "liquid-chrome"
+                ? hoverRef.current
+                : hover.get()
+              : 0,
+            0,
+          ],
           settings: [settings[0], settings[1], settings[2] ?? 0, settings[3] ?? 0],
         },
       })}
@@ -125,8 +141,13 @@ export const ProceduralBackground = memo(function ProceduralBackground({
           return;
         const bounds = event.currentTarget.getBoundingClientRect();
         if (!bounds.width || !bounds.height) return;
-        x.set(Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width)));
-        y.set(Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height)));
+        const nextX = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+        const nextY = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+        pointerRef.current[0] = nextX;
+        pointerRef.current[1] = nextY;
+        hoverRef.current = 1;
+        x.set(nextX);
+        y.set(nextY);
         hover.set(1);
       }}
       onPointerLeave={(event) => {

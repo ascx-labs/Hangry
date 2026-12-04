@@ -1,0 +1,89 @@
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/hangry/components/table";
+import { CodeBlock } from "@/hangry/components/code-block";
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { AsciiStreamBackground } from "@/hangry/shader/ascii-stream-background";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="ascii-stream-background" />
+
+<ComponentPreview fullBleed>
+  <AsciiStreamBackground className="h-full w-full" />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Characters flow along ribbons of light. The ribbons pinch through the center and open toward both edges, with a bright beam through the middle and a warm flare at the right. Moving the pointer lights a ribbon from the crossing outward, and a click sends a burst down the beam.
+
+ASCII Stream renders a WGSL shader through WebGPU. It stays still when reduced motion is enabled and shows a static gradient when WebGPU is unavailable.
+
+## Installation
+
+<InstallationMenu name="ascii-stream-background" />
+
+## How to use
+
+```tsx
+import { AsciiStreamBackground } from "@/components/hangry-ui/shader/ascii-stream-background";
+
+<AsciiStreamBackground speed={1} className="grid place-items-center p-12">
+  <h2 className="typography-section-title">Streams of light.</h2>
+</AsciiStreamBackground>;
+```
+
+## Props
+
+<Table className="min-w-[40rem]">
+  <TableHeader>
+    <TableRow>
+      <TableHead>Prop</TableHead>
+      <TableHead>Type</TableHead>
+      <TableHead>Default</TableHead>
+      <TableHead>Description</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>
+        <code>{"speed"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"number"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"1"}</code>
+      </TableCell>
+      <TableCell>Nonnegative stream speed. 1 matches the designed pace. Set 0 to freeze the streams.</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>
+        <code>{"children"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"ReactNode"}</code>
+      </TableCell>
+      <TableCell>—</TableCell>
+      <TableCell>Content displayed above the shader.</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>Native div props</TableCell>
+      <TableCell>
+        <code>{"ComponentProps"}</code>
+      </TableCell>
+      <TableCell>—</TableCell>
+      <TableCell>Classes, styles, IDs, and accessibility attributes.</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+
+<DocsDependencies name="ascii-stream-background" />
+
+</DocsReveal>

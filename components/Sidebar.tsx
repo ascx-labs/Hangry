@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronDown, PanelLeft, PanelLeftClose, Search } from "lucide-react";
+import { ChevronDown, PanelLeft, PanelLeftClose } from "lucide-react";
 import {
   lazy,
   Suspense,
@@ -48,12 +48,12 @@ const commandItems = [
 ];
 
 const loadFeatures = () => import("./ui/sidebar-motion-features").then((module) => module.default);
+let mobileSidebarOpen = false;
 
 function Navigation({
   category,
   collapsed = false,
-  onNavigate,
-}: Readonly<{ category: RegistryCategory; collapsed?: boolean; onNavigate?: () => void }>) {
+}: Readonly<{ category: RegistryCategory; collapsed?: boolean }>) {
   const pathname = usePathname();
   const categoryConfig = sidebarData.categories[category as keyof typeof sidebarData.categories];
   const toLinks = (entries: { label: string; slug: string; description?: string }[]) =>
@@ -84,31 +84,16 @@ function Navigation({
             .sort((a, b) => a.label.localeCompare(b.label)),
         },
       ];
-  sections.push({
-    title: "Other",
-    links: browseSection.links
-      .map(({ label, href, description }) => ({ label, href, description }))
-      .sort((a, b) => a.label.localeCompare(b.label)),
-  });
-
   if (collapsed) {
     return (
       <div aria-label="Documentation navigation" className="flex min-h-0 flex-1 flex-col gap-6">
         {sections.map((section) => {
-          const active =
-            section.links.find((link) => pathname === link.href) ??
-            section.links.find(
-              (link) => section.title === "Other" && pathname.startsWith(`${link.href}/`),
-            );
+          const active = section.links.find((link) => pathname === link.href);
           return (
             <div
               key={section.title}
-              className={
-                section.title === "Other"
-                  ? "relative mt-auto shrink-0 border-t border-sidebar-border pt-4"
-                  : "absolute left-0 top-1/2 -translate-y-1/2"
-              }
-              style={{ height: section.links.length * 18 + (section.title === "Other" ? 16 : 0) }}
+              className="absolute left-0 top-1/2 -translate-y-1/2"
+              style={{ height: section.links.length * 18 }}
             >
               <NavLine
                 variant="contained"
@@ -137,30 +122,6 @@ function Navigation({
           label: link.label,
           href: link.href,
         }));
-        if (section.title === "Other") {
-          const active = section.links.some(
-            (link) => pathname === link.href || pathname.startsWith(`${link.href}/`),
-          );
-          return (
-            <details
-              key={section.title}
-              open={active}
-              className="group/other mt-auto shrink-0 border-t border-sidebar-border pt-4"
-            >
-              <summary className="mb-3 flex cursor-pointer list-none items-center justify-between typography-label text-muted-foreground/80 pl-2 [&::-webkit-details-marker]:hidden">
-                Other
-                <ChevronDown size={16} aria-hidden="true" className="group-open/other:rotate-180" />
-              </summary>
-              <Outline
-                title="Other"
-                onNavigate={onNavigate}
-                variant="sidebar"
-                items={links}
-                className="w-full pl-2 [&>h2]:hidden"
-              />
-            </details>
-          );
-        }
         return (
           <div
             key={section.title}
@@ -169,7 +130,6 @@ function Navigation({
             {links.length > 0 && groupTitles.length === 0 && (
               <Outline
                 title={section.title}
-                onNavigate={onNavigate}
                 variant="sidebar"
                 items={links}
                 className="w-full pl-2"
@@ -178,7 +138,6 @@ function Navigation({
             {section.title === categoryConfig?.title && groupTitles.length > 0 && (
               <OutlineTrail
                 title={section.title}
-                onNavigate={onNavigate}
                 items={[
                   ...links,
                   ...groupTitles.flatMap((title) => {
@@ -211,7 +170,15 @@ export default function Sidebar({
   className = "",
 }: Readonly<{ category: RegistryCategory; className?: string }>) {
   const router = useRouter();
+  const pathname = usePathname();
+  const previewRoute = pathname.split("/").filter(Boolean).length > 1;
+  const sidebarCategory = sidebarData.categories[category as keyof typeof sidebarData.categories];
+  const pageLabel = sidebarCategory?.title ?? "Library";
   const mobileSidebar = useRef<HTMLDetailsElement>(null);
+  const attachMobileSidebar = useCallback((sidebar: HTMLDetailsElement | null) => {
+    mobileSidebar.current = sidebar;
+    if (sidebar) sidebar.open = mobileSidebarOpen;
+  }, []);
   const closeMobileSidebar = useCallback(() => {
     const sidebar = mobileSidebar.current;
     if (!sidebar?.open) return;
@@ -246,7 +213,7 @@ export default function Sidebar({
         event.isComposing ||
         event.repeat ||
         !(event.metaKey || event.ctrlKey) ||
-        !['k', 'p'].includes(event.key.toLowerCase())
+        !["k", "p"].includes(event.key.toLowerCase())
       )
         return;
       if (!commandOpen && document.querySelector("dialog:modal")) return;
@@ -268,10 +235,48 @@ export default function Sidebar({
   }, [commandOpen, commandLayoutId]);
   const commandButton = (mobile = false) => (
     <div className="mb-4 flex shrink-0 items-center gap-2">
+      <details
+        className="group/category relative mr-auto min-w-0"
+        onKeyDown={(event) => {
+          if (event.key !== "Escape" || !event.currentTarget.open) return;
+          event.preventDefault();
+          event.currentTarget.open = false;
+          event.currentTarget.querySelector("summary")?.focus();
+        }}
+      >
+        <summary className="flex cursor-pointer list-none items-center gap-1.5 rounded-md bg-sidebar-foreground/20 px-2 py-1 text-sm font-medium hover:bg-sidebar-foreground/25 focus-visible:outline-2 focus-visible:outline-sidebar-ring [&::-webkit-details-marker]:hidden">
+          <span className="truncate">{pageLabel}</span>
+          <ChevronDown
+            size={14}
+            aria-hidden="true"
+            className="shrink-0 group-open/category:rotate-180"
+          />
+        </summary>
+        <nav
+          aria-label="Browse categories"
+          className="absolute top-full left-0 z-10 mt-1 min-w-32 rounded-md border border-sidebar-border bg-card p-1 shadow-lg"
+        >
+          {browseSection.links
+            .filter(({ href }) => href !== `/${category}`)
+            .map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className="block rounded-sm px-2 py-1.5 text-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-sidebar-ring"
+                onClick={(event) => {
+                  const menu = event.currentTarget.closest("details");
+                  if (menu) menu.open = false;
+                }}
+              >
+                {label}
+              </Link>
+            ))}
+        </nav>
+      </details>
       <m.div
         layoutId={!mobile && !reducedMotion ? commandLayoutId : undefined}
         transition={{ layout: { duration: reducedMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] } }}
-        className={`min-w-0 flex-1 ${commandOpen && !mobile ? "invisible!" : ""}`}
+        className={commandOpen && !mobile ? "invisible!" : undefined}
       >
         <Button
           variant="ghost"
@@ -285,10 +290,8 @@ export default function Sidebar({
             setCommandOrigin(mobile ? undefined : commandLayoutId);
             setCommandOpen(true);
           }}
-          className="h-9 min-h-9! w-full min-w-0 justify-start border border-sidebar-border  py-1! font-normal focus:outline-none! focus-visible:outline-none! focus-visible:ring-0"
+          className="h-9 min-h-9! p-1! font-normal"
         >
-          <Search aria-hidden="true" className="size-3.5 shrink-0" />
-          <span className="min-w-0 flex-1 truncate text-left">Search …</span>
           <span aria-hidden="true" className="inline-flex shrink-0 items-center gap-1">
             <Kbd label="⌘" className="min-h-6! px-1.5" />
             <Kbd label="K" className="min-h-6! px-1.5" />
@@ -298,14 +301,22 @@ export default function Sidebar({
       <ThemeToggle />
     </div>
   );
+  const readDesktopOpen = useCallback(() => getSidebarOpen(!previewRoute), [previewRoute]);
   const desktopOpen = useSyncExternalStore(
     subscribeSidebarOpen,
-    getSidebarOpen,
+    readDesktopOpen,
     getServerSidebarOpen,
   );
   const reducedMotion = useReducedMotion();
-  const categoryConfig = sidebarData.categories[category as keyof typeof sidebarData.categories];
-  const currentPage = categoryConfig?.title ?? "Library";
+  const previewLogo = previewRoute && (
+    <Link
+      href="/"
+      aria-label="Hangry UI home"
+      className="pointer-events-auto inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-muted hover:bg-sidebar-foreground/20 focus-visible:outline-2 focus-visible:outline-sidebar-ring"
+    >
+      <Logo variant="logo" className="size-7" />
+    </Link>
+  );
   return (
     <>
       {commandLoaded && (
@@ -326,6 +337,7 @@ export default function Sidebar({
           {desktopOpen ? (
             <m.aside
               key="expanded"
+              data-preview-sidebar={previewRoute ? "expanded" : undefined}
               layout
               layoutRoot
               initial={false}
@@ -340,27 +352,9 @@ export default function Sidebar({
                 transition={{ duration: reducedMotion ? 0 : 0.18 }}
                 className="mb-6 flex shrink-0 items-center gap-2"
               >
-                <nav aria-label="Breadcrumb" className="min-w-0 flex-1 overflow-hidden">
-                  <ol className="flex min-w-0 flex-nowrap items-center gap-1.5 whitespace-nowrap text-xs">
-                    <li className="shrink-0">
-                      <Link href="/" aria-label="Hangry UI home">
-                        <Logo variant="wordmark" className="w-28" />
-                      </Link>
-                    </li>
-                    <li aria-hidden="true" className="shrink-0 text-muted-foreground">
-                      /
-                    </li>
-                    <li className="min-w-0 flex-1 overflow-hidden whitespace-nowrap">
-                      <Link
-                        href={`/${category}`}
-                        aria-label={`Go to ${currentPage}`}
-                        className="block truncate text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-                      >
-                        {currentPage}
-                      </Link>
-                    </li>
-                  </ol>
-                </nav>
+                <Link href="/" aria-label="Hangry UI home" className="mr-auto">
+                  <Logo variant="wordmark" className="w-28" />
+                </Link>
                 <div className="flex shrink-0 items-center gap-1">
                   <m.button
                     type="button"
@@ -380,12 +374,14 @@ export default function Sidebar({
           ) : (
             <m.aside
               key="collapsed"
+              data-preview-sidebar={previewRoute || undefined}
               layout
               layoutRoot
               aria-label="Collapsed sidebar"
               className="sticky top-0 z-40 hidden h-dvh w-16 shrink-0 md:flex"
             >
               <div className="pointer-events-none absolute inset-y-0 left-0 flex w-16 min-h-0 flex-col gap-2 px-0 py-6">
+                {previewLogo}
                 <m.button
                   type="button"
                   whileTap={reducedMotion ? undefined : { scale: 0.96 }}
@@ -394,39 +390,60 @@ export default function Sidebar({
                   title="Open sidebar"
                   className="pointer-events-auto ml-3 group/toggle relative inline-flex size-10 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors duration-200 ease-out hover:bg-sidebar-foreground/10 hover:text-sidebar-foreground focus-visible:outline-2 focus-visible:outline-sidebar-ring motion-reduce:transition-none"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="scale-100 opacity-100 transition-[opacity,transform] duration-200 ease-out group-hover/toggle:scale-90 group-hover/toggle:opacity-0 group-focus-visible/toggle:scale-90 group-focus-visible/toggle:opacity-0 motion-reduce:transform-none motion-reduce:transition-none"
-                  >
-                    <Logo variant="logo" className="size-8" />
-                  </span>
+                  {!previewRoute && (
+                    <span
+                      aria-hidden="true"
+                      className="scale-100 opacity-100 transition-[opacity,transform] duration-200 ease-out group-hover/toggle:scale-90 group-hover/toggle:opacity-0 group-focus-visible/toggle:scale-90 group-focus-visible/toggle:opacity-0 motion-reduce:transform-none motion-reduce:transition-none"
+                    >
+                      <Logo variant="logo" className="size-8" />
+                    </span>
+                  )}
                   <PanelLeft
                     size={20}
                     aria-hidden="true"
-                    className="absolute scale-90 opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover/toggle:scale-100 group-hover/toggle:opacity-100 group-focus-visible/toggle:scale-100 group-focus-visible/toggle:opacity-100 motion-reduce:transform-none motion-reduce:transition-none"
+                    className={
+                      previewRoute
+                        ? undefined
+                        : "absolute scale-90 opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover/toggle:scale-100 group-hover/toggle:opacity-100 group-focus-visible/toggle:scale-100 group-focus-visible/toggle:opacity-100 motion-reduce:transform-none motion-reduce:transition-none"
+                    }
                   />
                 </m.button>
-                <Navigation category={category} collapsed />
+                {!previewRoute && <Navigation category={category} collapsed />}
               </div>
             </m.aside>
           )}
         </AnimatePresence>
+        {previewRoute && (
+          <div data-preview-sidebar className="md:hidden">
+            {previewLogo}
+          </div>
+        )}
         <details
-          ref={mobileSidebar}
+          ref={attachMobileSidebar}
+          onToggle={(event) => {
+            mobileSidebarOpen = event.currentTarget.open;
+          }}
+          data-preview-sidebar={previewRoute || undefined}
           className="group sidebar-surface [--surface-color:var(--muted)] text-sidebar-foreground dark:[--surface-color:#131313] md:hidden"
         >
           <summary className="flex cursor-pointer list-none items-center gap-3 p-4 focus-visible:outline-2 focus-visible:outline-sidebar-ring [&::-webkit-details-marker]:hidden">
             <PanelLeft size={20} aria-hidden="true" />
-            <span className="flex-1 text-sm font-semibold">Library navigation</span>
+            <span className={previewRoute ? "sr-only" : "flex-1 text-sm font-semibold"}>
+              Library navigation
+            </span>
             <ChevronDown
               size={18}
               aria-hidden="true"
-              className="transition-transform group-open:rotate-180 motion-reduce:transition-none"
+              className={
+                previewRoute
+                  ? "hidden"
+                  : "transition-transform group-open:rotate-180 motion-reduce:transition-none"
+              }
             />
           </summary>
           <div className="max-h-[75dvh] overflow-y-auto scrollbar-none [&::-webkit-scrollbar]:hidden px-4 pb-6">
             {commandButton(true)}
-            <Navigation category={category} onNavigate={closeMobileSidebar} />
+            <Navigation category={category} />
           </div>
         </details>
       </LazyMotion>

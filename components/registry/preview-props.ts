@@ -30,17 +30,6 @@ export const previewProps: Record<string, PreviewProp[]> = {
       defaultValue: true,
     },
   ],
-  "koi-pond-background": [
-    { name: "speed", type: "number", required: false, control: "number", defaultValue: 0.2 },
-    { name: "intensity", type: "number", required: false, control: "number", defaultValue: 0.9 },
-    {
-      name: "interactive",
-      type: "boolean",
-      required: false,
-      control: "boolean",
-      defaultValue: true,
-    },
-  ],
   "liquid-surface-background": [
     { name: "speed", type: "number", required: false, control: "number", defaultValue: 0.35 },
     { name: "distortion", type: "number", required: false, control: "number", defaultValue: 0.8 },
@@ -515,6 +504,13 @@ export const previewProps: Record<string, PreviewProp[]> = {
       required: false,
       control: "text",
       defaultValue: "View image",
+    },
+    {
+      name: "thumbnailClassName",
+      type: "string",
+      required: false,
+      control: "text",
+      defaultValue: "size-12 rounded-md object-cover",
     },
     { name: "className", type: "string", required: false, control: "text", defaultValue: "" },
   ],

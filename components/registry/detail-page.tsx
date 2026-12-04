@@ -4,7 +4,6 @@ import { logCatalogDetailRendered } from "@/lib/posthog-logger";
 import JsonLd from "@/components/seo/JsonLd";
 import { registryStructuredData, siteUrl } from "@/lib/seo";
 import DocsPageEntrance from "@/components/registry/docs-page-entrance";
-import Footer from "@/components/layout/Footer";
 import DocsToc from "@/components/registry/docs-toc";
 
 export default async function DetailPage({
@@ -28,7 +27,7 @@ export default async function DetailPage({
     utils: "Utilities",
   }[category];
   return (
-    <div className="isolate flex min-h-dvh w-full min-w-0 flex-col">
+    <div data-registry-detail className="isolate flex min-h-dvh w-full min-w-0 flex-col">
       <DocsPageEntrance
         key={`${category}:${name}`}
         className="relative z-10 min-h-dvh w-full min-w-0 flex-1 bg-background px-6 pt-6 pb-10 sm:px-10 md:px-12 md:pb-14 [&>*:not([data-slot=component-preview])]:mx-auto [&>*:not([data-slot=component-preview])]:w-full [&>*:not([data-slot=component-preview])]:max-w-4xl"
@@ -58,7 +57,6 @@ export default async function DetailPage({
         <DocsToc />
         <Content />
       </DocsPageEntrance>
-      <Footer />
     </div>
   );
 }
