@@ -92,7 +92,7 @@ export default function Catalog({ category }: Readonly<{ category: RegistryCateg
     <Suspense>
       <CatalogTabs filters={filters.map((group) => group.title)}>
         <div className="flex w-full min-w-0 items-center gap-2">
-          <div className="max-w-4xl shrink-0 overflow-x-auto rounded-lg bg-muted scrollbar-none dark:bg-[#131313] [&::-webkit-scrollbar]:hidden">
+          <div className="min-w-0 max-w-4xl overflow-x-auto rounded-lg bg-muted scrollbar-none dark:bg-[#131313] [&::-webkit-scrollbar]:hidden">
             <TabsList
               aria-label={`Filter ${category} by category`}
               className="bg-transparent dark:bg-transparent"

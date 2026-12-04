@@ -1,0 +1,40 @@
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { CallToAction } from "@/hangry/blocks/call-to-action";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="call-to-action" />
+
+<ComponentPreview className="grid-cols-1">
+  <CallToAction
+    title="Build your next interface"
+    description="Explore components and blocks you can adapt to your project."
+    primaryAction={{ href: "/components", label: "Browse components" }}
+    secondaryAction={{ href: "/blocks", label: "Explore blocks" }}
+  />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A responsive call-to-action section with primary and optional secondary links.
+
+## Installation
+
+<InstallationMenu name="call-to-action" />
+
+## How to use
+
+```tsx
+import { CallToAction } from "@/components/hangry-ui/blocks/call-to-action";
+
+<CallToAction
+  title="Ready to get started?"
+  description="Create a workspace for your team."
+  primaryAction={{ href: "/signup", label: "Get started" }}
+/>
+```
+
+<DocsDependencies name="call-to-action" />
+
+</DocsReveal>

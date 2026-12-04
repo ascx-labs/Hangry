@@ -3328,6 +3328,216 @@
       }
     },
     {
+      "name": "empty-state",
+      "title": "Empty State",
+      "description": "An empty project state with an optional link to the next action.",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "hangry/blocks/empty-state.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/empty-state.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "css": {
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        }
+      },
+      "dependencies": [
+        "lucide-react@^1.87.0"
+      ]
+    },
+    {
+      "name": "call-to-action",
+      "title": "Call to Action",
+      "description": "A responsive call-to-action section with primary and optional secondary links.",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "hangry/blocks/call-to-action.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/call-to-action.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "css": {
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "newsletter-signup",
+      "title": "Newsletter Signup",
+      "description": "An email signup form with native validation and a configurable submission action.",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "hangry/blocks/newsletter-signup.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/newsletter-signup.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "css": {
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "feature-grid",
+      "title": "Feature Grid",
+      "description": "A responsive grid of feature cards with optional icons.",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "hangry/blocks/feature-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/feature-grid.tsx"
+        },
+        {
+          "path": "hangry/components/card.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/card.tsx"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "css": {
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility surface-raised": {
+          "border-width": "1px",
+          "border-color": "transparent",
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-subsection-title": {
+          "font-size": "1.25rem",
+          "line-height": "1.75rem",
+          "font-weight": "600"
+        }
+      },
+      "dependencies": [
+        "cn@^0.2.6"
+      ]
+    },
+    {
+      "name": "stats",
+      "title": "Stats",
+      "description": "A responsive section for labeled figures with optional supporting context.",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "hangry/blocks/stats.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/stats.tsx"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "css": {
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        }
+      }
+    },
+    {
+      "name": "testimonial",
+      "title": "Testimonial",
+      "description": "A quote with visible attribution and an optional avatar.",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "hangry/blocks/testimonial.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/testimonial.tsx"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "css": {
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
       "name": "not-found",
       "title": "404 Centered",
       "description": "A centered 404 page with oversized numerals and clear recovery links.",
@@ -3337,11 +3547,6 @@
           "path": "hangry/blocks/not-found.tsx",
           "type": "registry:component",
           "target": "@components/hangry-ui/blocks/not-found.tsx"
-        },
-        {
-          "path": "hangry/blocks/not-found.shared.tsx",
-          "type": "registry:lib",
-          "target": "@components/hangry-ui/blocks/not-found.shared.tsx"
         },
         {
           "path": "hangry/components/button.tsx",
@@ -4122,6 +4327,164 @@
         }
       ],
       "dependencies": ["cn@^0.2.6", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "halftone-aura-background",
+      "title": "Halftone Aura Background",
+      "description": "Color-cycling halftone bands with a hover glow and expanding click ripples.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/shader/halftone-aura-background.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/halftone-aura-background.tsx"
+        },
+        {
+          "path": "hangry/shader/halftone-aura-background.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/halftone-aura-background.wgsl"
+        },
+        {
+          "path": "hangry/shader/canvas.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.2.6",
+        "vgpu@0.6.0",
+        "@vgpu/wgsl@0.6.0",
+        "motion@^14.14.0"
+      ],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "grass-wrap-background",
+      "title": "Grass Wrap Background",
+      "description": "Wind-driven grass layers frame customizable text, with foreground blades crossing the letters.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/shader/grass-wrap-background.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/grass-wrap-background.tsx"
+        },
+        {
+          "path": "hangry/shader/grass-wrap-background.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/grass-wrap-background.wgsl"
+        },
+        {
+          "path": "hangry/shader/canvas.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.2.6",
+        "vgpu@0.6.0",
+        "@vgpu/wgsl@0.6.0",
+        "motion@^14.14.0"
+      ],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "astral-abyss",
+      "title": "Astral Abyss",
+      "description": "Silver filaments fall into a dark cosmic basin beneath distant stars and drifting wisps.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/shader/astral-abyss.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/astral-abyss.tsx"
+        },
+        {
+          "path": "hangry/shader/astral-abyss.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/astral-abyss.wgsl"
+        },
+        {
+          "path": "hangry/shader/canvas.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "path": "public/previews/astral-abyss.png",
+          "type": "registry:file",
+          "target": "public/previews/astral-abyss.png"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.2.6",
+        "vgpu@0.6.0",
+        "@vgpu/wgsl@0.6.0",
+        "motion@^14.14.0"
+      ],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "horizon-background",
+      "title": "Horizon Background",
+      "description": "A rose-colored horizon with flowing ordered dither and fine grain.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/shader/horizon-background.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/horizon-background.tsx"
+        },
+        {
+          "path": "hangry/shader/horizon-background.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/horizon-background.wgsl"
+        },
+        {
+          "path": "hangry/shader/canvas.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "path": "public/previews/horizon-background.png",
+          "type": "registry:file",
+          "target": "public/previews/horizon-background.png"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.2.6",
+        "vgpu@0.6.0",
+        "@vgpu/wgsl@0.6.0",
+        "motion@^14.14.0"
+      ],
       "meta": {
         "category": "shader"
       }

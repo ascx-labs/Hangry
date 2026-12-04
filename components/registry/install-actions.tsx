@@ -54,7 +54,7 @@ const InstallActions = memo(function InstallActions({ name }: { name: string }) 
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Open in v0"
-          className={`size-11 shrink-0 rounded-none! p-0! before:rounded-l-[11px] ${actionHover}`}
+          className={`size-9 min-h-9! shrink-0 rounded-none! p-0! before:rounded-l-[11px] ${actionHover}`}
         >
           <V0Dark className="size-5 invert dark:invert-0" aria-hidden="true" />
         </Button>
@@ -62,7 +62,7 @@ const InstallActions = memo(function InstallActions({ name }: { name: string }) 
       <Tooltip content="Copy AI installation prompt" side="bottom">
         <Button
           variant="ghost"
-          className={`size-11 shrink-0 rounded-none! border-l border-border p-0! ${actionHover}`}
+          className={`size-9 min-h-9! shrink-0 rounded-none! border-l border-border p-0! ${actionHover}`}
           aria-label="Copy AI installation prompt"
           onClick={() =>
             copy(
@@ -83,7 +83,7 @@ const InstallActions = memo(function InstallActions({ name }: { name: string }) 
           type="button"
           variant="ghost"
           aria-label={`Copy ${manager} installation command`}
-          className={`size-11 shrink-0 rounded-none! border-l border-border p-0! ${actionHover}`}
+          className={`size-9 min-h-9! shrink-0 rounded-none! border-l border-border p-0! ${actionHover}`}
           onClick={() =>
             copy(
               `${managers[manager].prefix} shadcn@latest add https://ui.razeev.com/r/${name}.json`,
@@ -102,7 +102,7 @@ const InstallActions = memo(function InstallActions({ name }: { name: string }) 
         <summary
           aria-label={`Select package manager (current: ${manager})`}
           title="Select package manager"
-          className={`flex h-11 w-8 cursor-pointer list-none items-center justify-center text-foreground focus-visible:outline-2 focus-visible:outline-ring before:rounded-r-[11px] [&::-webkit-details-marker]:hidden ${actionHover}`}
+          className={`flex h-9 w-8 cursor-pointer list-none items-center justify-center text-foreground focus-visible:outline-2 focus-visible:outline-ring before:rounded-r-[11px] [&::-webkit-details-marker]:hidden ${actionHover}`}
         >
           <ChevronDown
             className="size-3.5 group-open/package-manager:rotate-180"

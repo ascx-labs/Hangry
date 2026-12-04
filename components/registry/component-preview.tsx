@@ -42,12 +42,17 @@ const ComponentPreview = memo(function ComponentPreview({
       <section
         aria-label="Component preview"
         {...props}
-        data-preview-surface
+        data-preview-surface={category}
         className={cn(
           "surface-raised relative isolate mx-auto min-h-[max(24rem,calc(100dvh-8rem))] w-full min-w-0 rounded-2xl outline-[10px] outline-black scrollbar-none [--surface-color:var(--muted)] dark:[--surface-color:#131213] [&::-webkit-scrollbar]:hidden",
           fullBleed
             ? "overflow-hidden *:absolute *:inset-0 *:h-full *:w-full *:border-0!"
-            : "grid place-items-center overflow-auto *:m-4 *:min-w-0 *:max-w-[min(var(--container-4xl),calc(100%-2rem))]",
+            : "grid place-items-center overflow-auto *:m-4 *:min-w-0",
+          category === "components" || category === "blocks"
+            ? fullBleed
+              ? "*:mx-auto *:max-w-5xl"
+              : "*:max-w-[min(var(--container-5xl),calc(100%-2rem))]"
+            : !fullBleed && "*:max-w-[min(var(--container-4xl),calc(100%-2rem))]",
           className,
           previewSize.className,
         )}
@@ -57,7 +62,7 @@ const ComponentPreview = memo(function ComponentPreview({
       <div
         role="group"
         aria-label="Preview display"
-        className="absolute top-22 left-1/2 z-10 flex -translate-x-1/2 items-center divide-x divide-border overflow-hidden rounded-xl border border-border bg-card sm:top-7"
+        className="absolute top-7 left-1/2 z-10 hidden -translate-x-1/2 items-center divide-x divide-border overflow-hidden rounded-xl border border-border bg-card sm:flex"
       >
         {previewSizes.map((size) => (
           <Button
@@ -67,7 +72,7 @@ const ComponentPreview = memo(function ComponentPreview({
             aria-label={size.label}
             aria-pressed={previewSize.id === size.id}
             title={size.label}
-            className="size-11 shrink-0 rounded-none! p-0! text-muted-foreground focus-visible:-outline-offset-2! aria-pressed:bg-muted aria-pressed:text-foreground"
+            className="size-9 min-h-9! shrink-0 rounded-none! p-0! text-muted-foreground focus-visible:-outline-offset-2! aria-pressed:bg-muted aria-pressed:text-foreground"
             onClick={() => setPreviewSize(size)}
           >
             <size.icon className="size-5" aria-hidden="true" />

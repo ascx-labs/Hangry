@@ -6,7 +6,6 @@ import {
   TableHead,
   TableCell,
 } from "@/hangry/components/table";
-import { Card } from "@/hangry/components/card";
 import { NavbarAligned } from "@/hangry/blocks/navbar-aligned";
 import { CodeBlock } from "@/hangry/components/code-block";
 import ComponentPreview from "@/components/registry/dither-component-preview";
@@ -17,9 +16,8 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
 <DocsHeader name="navbar-aligned" />
 
 <ComponentPreview id="navbar-aligned">
-  <div className="flex h-full min-w-0 w-full flex-col">
-    <NavbarAligned activeHref="#components" />
-    <Card title="" description="" className="m-0! max-w-none! min-h-72 flex-1 border-t-0 p-0!" />
+  <div className="flex w-[calc(100%-2rem)] min-w-0 max-w-5xl! flex-col">
+    <NavbarAligned className="rounded-md" />
   </div>
 </ComponentPreview>
 

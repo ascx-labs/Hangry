@@ -248,7 +248,7 @@ overscroll-behavior: none;
 
 [data-preview-sidebar][aria-label="Collapsed sidebar"] {
   width: auto;
-  height: 2.5rem;
+  height: 2.25rem;
 
   > div {
     position: static;
@@ -259,6 +259,8 @@ overscroll-behavior: none;
   }
 
   button {
+    width: 2.25rem;
+    height: 2.25rem;
     margin: 0;
     background: var(--muted);
 
@@ -269,8 +271,7 @@ overscroll-behavior: none;
 }
 
 details[data-preview-sidebar] {
-  left: 4.625rem;
-  max-width: calc(100% - 6.375rem);
+  max-width: calc(100% - 3.5rem);
 
   &:not([open]) {
     background: transparent;
@@ -287,8 +288,8 @@ details[data-preview-sidebar] {
   }
 
   > summary {
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.25rem;
+    height: 2.25rem;
     justify-content: center;
     padding: 0;
   }
@@ -344,6 +345,12 @@ details[data-preview-sidebar] {
   .docs-page-toc {
     position: absolute !important;
     top: calc(100dvh + 4.5rem);
+  }
+}
+
+@layer utilities {
+  [data-slot="component-preview"] > [data-preview-surface="blocks"] {
+    padding-top: 4rem !important;
   }
 }
 

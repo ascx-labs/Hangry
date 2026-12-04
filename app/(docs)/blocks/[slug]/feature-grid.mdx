@@ -1,0 +1,58 @@
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { FeatureGrid } from "@/hangry/blocks/feature-grid";
+import { CalendarDays, MessageSquare, Search } from "lucide-react";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="feature-grid" />
+
+<ComponentPreview className="grid-cols-1">
+  <FeatureGrid
+    title="Tools for the whole team"
+    description="Plan work, share updates, and find decisions in one place."
+    features={[
+      {
+        id: "plan",
+        title: "Plan projects",
+        description: "Keep tasks, deadlines, and owners in a shared view.",
+        icon: <CalendarDays size={20} />,
+      },
+      {
+        id: "share",
+        title: "Share updates",
+        description: "Give teammates a quick view of what changed.",
+        icon: <MessageSquare size={20} />,
+      },
+      {
+        id: "search",
+        title: "Find decisions",
+        description: "Search past notes without digging through threads.",
+        icon: <Search size={20} />,
+      },
+    ]}
+  />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A responsive grid of feature cards with optional icons.
+
+## Installation
+
+<InstallationMenu name="feature-grid" />
+
+## How to use
+
+```tsx
+import { FeatureGrid } from "@/components/hangry-ui/blocks/feature-grid";
+
+<FeatureGrid
+  title="Workspace features"
+  features={[{ id: "plan", title: "Plan projects", description: "Track tasks and deadlines." }]}
+/>;
+```
+
+<DocsDependencies name="feature-grid" />
+
+</DocsReveal>

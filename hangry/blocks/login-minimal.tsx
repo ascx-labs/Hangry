@@ -52,7 +52,7 @@ export function LoginMinimal({
           description=""
           className={cn(
             "mx-auto max-w-md!",
-            "border-0! bg-transparent! p-6! @sm:p-10! text-foreground shadow-none!",
+            "rounded-md! border-0! bg-transparent! p-4! @xs:p-6! @sm:p-10! text-foreground shadow-none!",
           )}
         >
           {logo && <div className="mb-6">{logo}</div>}
@@ -136,10 +136,10 @@ function LoginForm({
       )}
       {showSocial && (
         <div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid gap-3 @min-[16rem]:grid-cols-2">
             <Button
               variant="outline"
-              className="px-4! font-medium!"
+              className="px-2! font-medium! @xs:px-4!"
               disabled={loading || !onProviderLogin}
               onClick={() => onProviderLogin?.("google")}
             >
@@ -148,7 +148,7 @@ function LoginForm({
             </Button>
             <Button
               variant="outline"
-              className="px-4! font-medium!"
+              className="px-2! font-medium! @xs:px-4!"
               disabled={loading || !onProviderLogin}
               onClick={() => onProviderLogin?.("github")}
             >
@@ -175,7 +175,7 @@ function LoginForm({
           placeholder="you@example.com"
           required
           disabled={loading}
-          className="min-h-11 w-full border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50"
+          className="min-h-11 w-full rounded-md border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50"
         />
       </div>
       <PasswordField id={id} loading={loading} forgotPasswordHref={forgotPasswordHref} />
@@ -227,7 +227,7 @@ function PasswordField({
           </a>
         )}
       </div>
-      <div className="flex items-center border border-border bg-background focus-within:outline-2 focus-within:outline-ring">
+      <div className="flex items-center rounded-md border border-border bg-background focus-within:outline-2 focus-within:outline-ring">
         <input
           id={`${id}-password`}
           name="password"

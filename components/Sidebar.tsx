@@ -308,15 +308,6 @@ export default function Sidebar({
     getServerSidebarOpen,
   );
   const reducedMotion = useReducedMotion();
-  const previewLogo = previewRoute && (
-    <Link
-      href="/"
-      aria-label="Hangry UI home"
-      className="pointer-events-auto inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-muted hover:bg-sidebar-foreground/20 focus-visible:outline-2 focus-visible:outline-sidebar-ring"
-    >
-      <Logo variant="logo" className="size-7" />
-    </Link>
-  );
   return (
     <>
       {commandLoaded && (
@@ -381,7 +372,6 @@ export default function Sidebar({
               className="sticky top-0 z-40 hidden h-dvh w-16 shrink-0 md:flex"
             >
               <div className="pointer-events-none absolute inset-y-0 left-0 flex w-16 min-h-0 flex-col gap-2 px-0 py-6">
-                {previewLogo}
                 <m.button
                   type="button"
                   whileTap={reducedMotion ? undefined : { scale: 0.96 }}
@@ -413,11 +403,6 @@ export default function Sidebar({
             </m.aside>
           )}
         </AnimatePresence>
-        {previewRoute && (
-          <div data-preview-sidebar className="md:hidden">
-            {previewLogo}
-          </div>
-        )}
         <details
           ref={attachMobileSidebar}
           onToggle={(event) => {

@@ -7,7 +7,7 @@ export const ErrorPage = memo(function ErrorPage({ className = "", ...props }: E
   return (
     <main
       {...props}
-      className={`flex min-h-screen items-center justify-center bg-background px-6 py-16 text-foreground ${className}`}
+      className={`@container flex min-h-dvh items-center justify-center px-4 py-10 text-foreground sm:px-6 sm:py-16 ${className}`}
     >
       <section className="flex w-full max-w-md flex-col items-center text-center">
         <svg
@@ -18,7 +18,7 @@ export const ErrorPage = memo(function ErrorPage({ className = "", ...props }: E
           viewBox="0 0 165 167"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="mb-10 h-auto w-80 sm:w-96"
+          className="mb-6 h-auto w-[clamp(8rem,45cqw,24rem)] max-w-full @lg:mb-10"
         >
           <path
             d="M24.25 48C37.5048 48 48.25 37.2548 48.25 24C48.25 10.7452 37.5048 0 24.25 0C10.9952 0 0.25 10.7452 0.25 24C0.25 37.2548 10.9952 48 24.25 48Z"

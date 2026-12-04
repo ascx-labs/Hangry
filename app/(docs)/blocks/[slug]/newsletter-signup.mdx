@@ -1,0 +1,33 @@
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { NewsletterSignupDemo } from "@/components/registry/newsletter-signup-demo";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="newsletter-signup" />
+
+<ComponentPreview className="grid-cols-1">
+  <NewsletterSignupDemo />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+An email signup form with native validation and a configurable submission action.
+
+## Installation
+
+<InstallationMenu name="newsletter-signup" />
+
+## How to use
+
+```tsx
+import { NewsletterSignup } from "@/components/hangry-ui/blocks/newsletter-signup";
+
+<NewsletterSignup action="/newsletter/subscribe" />
+```
+
+Pass a POST endpoint or a React form action that validates and stores the submitted email address. The preview uses a local confirmation.
+
+<DocsDependencies name="newsletter-signup" />
+
+</DocsReveal>
