@@ -57,16 +57,16 @@ export const RayFieldBackground = memo(function RayFieldBackground({
         label="ray-field-background"
         lightFallback="linear-gradient(100deg, #f0f7fc 30%, #164880 50%, #f0f7fc 65%)"
         fallback="radial-gradient(ellipse at 50% 50%, #1d5f9a 0%, transparent 28%), linear-gradient(110deg, #02070d, #071522 48%, #02070d)"
-        className="absolute inset-0 -z-10 h-full min-h-0 border-0 bg-transparent"
+        className="absolute inset-0 h-full min-h-0 border-0 bg-transparent"
         animated={rate > 0}
         fps={30}
-        uniforms={(time, size) => ({
+        uniforms={(time) => ({
           cfg: {
             ray: [
-              x.get() * size[0],
-              y.get() * size[1],
+              x.get() * 1337,
+              y.get() * 336,
               time * rate,
-              (interactive && !reducedMotion ? hover.get() : 0) * brightness,
+              interactive && !reducedMotion && brightness > 0 ? hover.get() : 0,
             ],
           },
         })}

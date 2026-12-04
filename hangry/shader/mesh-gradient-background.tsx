@@ -81,7 +81,7 @@ export const MeshGradientBackground = memo(function MeshGradientBackground({
             }
           />
         }
-        className="absolute inset-0 -z-10 h-full min-h-0 border-0 bg-transparent"
+        className="absolute inset-0 h-full min-h-0 border-0 bg-transparent"
         animated={rate > 0}
         fps={30}
         uniforms={(time, size) => ({

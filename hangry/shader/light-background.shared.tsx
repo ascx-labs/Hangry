@@ -112,7 +112,7 @@ export const LightBackground = memo(function LightBackground({
         className,
       )}
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div
           className="absolute inset-0 hidden dark:block"
           style={
