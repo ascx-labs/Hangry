@@ -35,7 +35,7 @@ fn thermal(value: f32) -> vec3f {
     cos(p.y * 2.8 - time * 0.5);
   let ripples = sin(length(p) * 8.0 - time * 1.2) * 0.08;
   let cursor = (uv - cfg.pointer.xy) * vec2f(aspect, 1.0);
-  let heat = exp(-dot(cursor, cursor) * 12.0) * cfg.pointer.z * 0.45;
+  let heat = exp(-dot(cursor, cursor) * 80.0) * cfg.pointer.z * 0.7;
   let temperature = 0.28 + waves * 0.16 + ripples + warm * 0.55 + warm2 * 0.3 - cool * 0.22 + heat;
   return vec4f(thermal(temperature) * cfg.metrics.w, 1.0);
 }

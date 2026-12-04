@@ -9,6 +9,7 @@ import {
 import { CodeBlock } from "@/hangry/components/code-block";
 import ComponentPreview from "@/components/registry/dither-component-preview";
 import { Tooltip } from "@/hangry/components/tooltip";
+import { Button } from "@/hangry/components/button";
 import DocsHeader from "@/components/registry/docs-header";
 import InstallationMenu from "@/components/registry/installation-menu";
 import DocsDependencies from "@/components/registry/docs-dependencies";
@@ -16,11 +17,12 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
 <DocsHeader name="tooltip" />
 
 <ComponentPreview className="h-full w-full">
-  <div className="flex flex-wrap items-center justify-center gap-8">
-    <Tooltip content="Copy to clipboard">
-      <button type="button" className="border border-border px-4 py-2 text-sm">
-        Simple tooltip
-      </button>
+  <div className="flex flex-col items-center justify-center gap-10 sm:flex-row sm:flex-wrap sm:gap-8">
+    <Tooltip side="top" content="Save your changes and keep editing.">
+      <Button variant="outline">Top</Button>
+    </Tooltip>
+    <Tooltip side="right" content="Move the selected item to your library.">
+      <Button variant="outline">Right</Button>
     </Tooltip>
     <Tooltip
       side="bottom"
@@ -28,9 +30,10 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
       description="Copy the source code and make it your own."
       icon={<span>⌘</span>}
     >
-      <button type="button" className="border border-border px-4 py-2 text-sm">
-        Title and description
-      </button>
+      <Button variant="outline">Bottom</Button>
+    </Tooltip>
+    <Tooltip side="left" title="Keyboard shortcut" content="Press ⌘ K to open search.">
+      <Button variant="outline">Left</Button>
     </Tooltip>
   </div>
 </ComponentPreview>
@@ -88,7 +91,7 @@ import { Tooltip } from "@/components/hangry-ui/components/tooltip";
         <code>{"title"}</code>
       </TableCell>
       <TableCell>—</TableCell>
-      <TableCell>Prominent heading with stronger weight and foreground color.</TableCell>
+      <TableCell>Optional 16px title with medium weight and foreground color.</TableCell>
     </TableRow>
     <TableRow>
       <TableCell>

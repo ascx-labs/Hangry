@@ -21,7 +21,7 @@ export const LightBackground = memo(function LightBackground({
   className,
   children,
   ...props
-}: LightBackgroundProps & { variant: "led" | "light-ray" }) {
+}: LightBackgroundProps & { variant: "led" | "light-ray" | "line-spiral" }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
@@ -50,8 +50,13 @@ export const LightBackground = memo(function LightBackground({
     const leave = () => {
       hover.set(0);
     };
+    const ray = variant === "light-ray" || variant === "line-spiral";
+    let colorClick = 0;
     const surge = () => {
-      if (variant === "light-ray" && interactive && !reducedMotion) surgeStart = previousTime;
+      if (ray && interactive && !reducedMotion) {
+        surgeStart = previousTime;
+        if (variant === "line-spiral") colorClick += 1;
+      }
     };
     host.addEventListener("pointerdown", surge);
     host.addEventListener("pointermove", track);
@@ -72,21 +77,28 @@ export const LightBackground = memo(function LightBackground({
       for (let i = 0; i < 2; i++) smoothed[i] += (pointer[i] - smoothed[i]) * follow;
       const age = elapsed - surgeStart;
       const reveal = reducedMotion || rate === 0 ? 1 : Math.min(1, elapsed / 1.8);
+      const pace = variant === "line-spiral" ? 0.2 : 1;
       return {
         cfg: {
-          metrics: [size[0], size[1], elapsed * rate, brightness],
+          metrics: [size[0], size[1], elapsed * rate * pace, brightness],
           pointer: [
-            ...(variant === "light-ray" ? smoothed : pointer),
+            ...(ray ? smoothed : pointer),
             reducedMotion ? 0 : hover.get(),
-            0,
+            variant === "line-spiral" ? 0.55 : 0,
           ],
-          ...(variant === "light-ray"
+          ...(ray
             ? {
                 animation: [
-                  elapsed * (rate + 0.2),
+                  elapsed * (rate + 0.2) * pace,
                   1.7 - reveal * reveal * (3 - 2 * reveal) * 3.6,
                   -0.6 + age * 2.6,
                   age < 2.4 ? Math.min(1, age / 0.12) * Math.exp(-age * 1.1) : 0,
+                ],
+                extra: [
+                  variant === "line-spiral" ? colorClick : 0,
+                  variant === "line-spiral" ? 2.4 - age * 2.6 : 0,
+                  variant === "line-spiral" ? 1 : 0,
+                  0,
                 ],
               }
             : {}),
@@ -97,7 +109,7 @@ export const LightBackground = memo(function LightBackground({
       label: `${variant}-background`,
       uniforms,
       animated: !reducedMotion && (rate > 0 || interactive),
-      fps: variant === "light-ray" ? 60 : 30,
+      fps: ray ? 60 : 30,
     });
     return cleanup;
   }, [variant, rate, interactive, reducedMotion, hover, brightness]);

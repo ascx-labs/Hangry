@@ -40,12 +40,17 @@ Prism.languages.insertBefore("bash", "function", {
   url: /\bhttps?:\/\/[^\s"'<>]+/,
 });
 
+const commentStyle = {
+  color: "light-dark(#557267, #94a8a0)",
+  fontStyle: "italic",
+} as const;
+
 const prismTheme: PrismTheme = {
   plain: { color: "var(--card-foreground)", backgroundColor: "transparent" },
   styles: [
     {
       types: ["comment", "prolog", "doctype", "cdata"],
-      style: { color: "light-dark(#557267, #94a8a0)", fontStyle: "italic" },
+      style: commentStyle,
     },
     {
       types: ["punctuation", "operator"],
@@ -138,16 +143,6 @@ export function CodeBlock({
     }
   }
 
-  const hideHeader = !commands && !filename;
-  const header = (
-    <CodeBlockHeader
-      commands={Boolean(commands)}
-      language={displayedLanguage}
-      filename={filename}
-      copied={currentResult?.success}
-      onCopy={copyCode}
-    />
-  );
   const useGuideBorder =
     !commands && !["text", "bash", "sh", "shell"].includes(displayedLanguage.toLowerCase());
   const content = (
@@ -162,6 +157,11 @@ export function CodeBlock({
         >
           <CopyFeedback copied={currentResult?.success} />
         </button>
+      )}
+      {!commands && filename && (
+        <div className="px-4 pt-4 [&+pre]:pt-0">
+          <CodeLanguageLabel language={displayedLanguage} filename={filename} />
+        </div>
       )}
       <CodeBlockRenderer
         code={displayedCode}
@@ -187,7 +187,7 @@ export function CodeBlock({
             onPackageManagerChange?.(next);
           }}
         >
-          {header}
+          <CodeBlockHeader copied={currentResult?.success} onCopy={copyCode} />
           {(["bun", "npm", "pnpm", "yarn"] as const).map((option) => (
             <TabsContent
               key={option}
@@ -199,24 +199,7 @@ export function CodeBlock({
           ))}
         </Tabs>
       ) : useGuideBorder ? (
-        <GuideCard className="[clip-path:inset(12px)]">
-          {hideHeader ? (
-            content
-          ) : (
-            <Tabs value="code" className="gap-0">
-              <TabsList
-                variant="line"
-                aria-label="Code file"
-                className="absolute left-[calc(var(--guide-inset)+8px)] top-[calc(var(--guide-inset)-1.5rem-6px)] z-10 p-0"
-              >
-                <TabsTrigger value="code" className="min-h-5 py-0">
-                  <CodeLanguageLabel language={displayedLanguage} filename={filename} />
-                </TabsTrigger>
-              </TabsList>
-              <TabsContent value="code">{content}</TabsContent>
-            </Tabs>
-          )}
-        </GuideCard>
+        <GuideCard className="[clip-path:inset(12px)]">{content}</GuideCard>
       ) : (
         <div className="overflow-hidden rounded-lg surface-raised">{content}</div>
       )}
@@ -238,30 +221,10 @@ export function CodeBlock({
   );
 }
 
-function CodeBlockHeader({
-  commands,
-  language,
-  filename,
-  copied,
-  onCopy,
-}: {
-  commands: boolean;
-  language: string;
-  filename: string;
-  copied?: boolean;
-  onCopy: () => void;
-}) {
+function CodeBlockHeader({ copied, onCopy }: { copied?: boolean; onCopy: () => void }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      {commands ? (
-        <PackageManagerTabs />
-      ) : !filename && ["text", "bash"].includes(language.toLowerCase()) ? null : (
-        <TabsList variant="line" aria-label="Code file">
-          <TabsTrigger value="code">
-            <CodeLanguageLabel language={language} filename={filename} />
-          </TabsTrigger>
-        </TabsList>
-      )}
+      <PackageManagerTabs />
       <button
         type="button"
         aria-label="Copy code"
@@ -370,7 +333,11 @@ const CodeLanguageLabel = memo(function CodeLanguageLabel({
 }) {
   const LanguageIcon = languageIcons[language.toLowerCase()] ?? FileCode;
   return (
-    <span className="flex min-w-0 items-center gap-2 font-mono text-xs text-muted-foreground">
+    <span
+      className="flex min-w-0 items-center gap-2 font-[family-name:var(--font-geist-mono)] text-sm leading-6"
+      style={commentStyle}
+    >
+      <span aria-hidden="true">{"//"}</span>
       <LanguageIcon
         width={16}
         height={16}

@@ -1,8 +1,7 @@
 import Link from "next/link";
-import Logo from "@/components/ui/Logo";
-import ThemeToggle from "@/components/theme-toggle";
 import Container from "@/components/layout/Container";
 import Footer from "@/components/layout/Footer";
+import PrimaryNavbar from "@/components/layout/PrimaryNavbar";
 import * as motion from "motion/react-client";
 import { SpotlightReveal } from "@/hangry/components/spotlight-reveal";
 import { Button, buttonClassName } from "@/hangry/components/button";
@@ -23,16 +22,7 @@ export default function Page() {
   return (
     <div className="isolate flex min-h-dvh w-full min-w-0 flex-col">
       <main className="relative z-10 flex min-h-dvh flex-1 flex-col bg-background">
-        <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-4 md:px-10">
-          <Link
-            href="/"
-            aria-label="Hangry UI home"
-            className="rounded-sm focus-visible:outline-2 focus-visible:outline-ring"
-          >
-            <Logo variant="logo" className="size-10" priority />
-          </Link>
-          <ThemeToggle />
-        </header>
+        <PrimaryNavbar activeHref="/" priorityLogo />
         <JsonLd
           data={{
             "@context": "https://schema.org",

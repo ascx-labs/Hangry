@@ -16,31 +16,12 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
 <DocsHeader name="kbd" />
 
 <ComponentPreview className="h-full w-full">
-  <div className="mx-auto w-full max-w-lg divide-y divide-border border border-border bg-card px-6 text-card-foreground sm:px-8 [&_kbd]:h-12 [&_kbd]:min-w-12 [&_kbd]:px-4 [&_kbd]:text-base">
-    <div className="flex items-center justify-between gap-6 py-6">
-      <span className="text-sm font-medium">Dismiss</span>
-      <Kbd>Esc</Kbd>
-    </div>
-    <div className="flex items-center justify-between gap-6 py-6">
-      <span className="text-sm font-medium">Search</span>
-      <span className="flex items-center gap-2">
-        <Kbd>⌘</Kbd>
-        <span aria-hidden="true" className="text-muted-foreground">
-          +
-        </span>
-        <Kbd>K</Kbd>
-      </span>
-    </div>
-    <div className="flex items-center justify-between gap-6 py-6">
-      <span className="text-sm font-medium">Quick search</span>
-      <span className="flex items-center gap-2">
-        <Kbd>Ctrl</Kbd>
-        <span aria-hidden="true" className="text-muted-foreground">
-          +
-        </span>
-        <Kbd>K</Kbd>
-      </span>
-    </div>
+  <div role="group" aria-label="Number keys" className="grid grid-cols-3 gap-2.5">
+    {["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"].map((digit) => (
+      <Kbd key={digit} className={`size-14 text-lg ${digit === "0" ? "col-start-2" : ""}`}>
+        {digit}
+      </Kbd>
+    ))}
   </div>
 </ComponentPreview>
 
@@ -57,7 +38,7 @@ A styled keyboard key or shortcut hint.
 ```tsx
 import { Kbd } from "@/components/hangry-ui/components/kbd";
 
-<Kbd>Ctrl K</Kbd>;
+<Kbd>7</Kbd>;
 ```
 
 ## Props

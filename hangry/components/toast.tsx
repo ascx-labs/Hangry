@@ -154,10 +154,13 @@ export const Toaster = memo(function Toaster() {
   const reducedMotion = useReducedMotion();
 
   // A new batch must not inherit the previous stack's interaction state.
-  if (notifications.length === 0 && expanded) setExpanded(false);
+  useEffect(() => {
+    if (notifications.length === 0) setExpanded(false);
+  }, [notifications.length]);
 
   return (
-    <aside
+    <div
+      role="region"
       aria-label="Notifications"
       className="pointer-events-none fixed inset-x-4 bottom-4 z-[100] mx-auto w-auto max-w-sm sm:left-auto sm:mx-0 sm:w-96"
     >
@@ -197,6 +200,7 @@ export const Toaster = memo(function Toaster() {
                   ? { duration: 0 }
                   : { type: "spring", stiffness: 280, damping: 30, opacity: { duration: 0.2 } }
               }
+              inert={!expanded && depth > 0}
               style={{ zIndex: 3 - depth, order: -depth, transformOrigin: "center bottom" }}
               className={`min-h-0 min-w-0 ${expanded ? "[grid-area:auto]" : `[grid-area:1/1] ${depth ? "h-full overflow-hidden [contain:size]" : ""}`}`}
             >
@@ -215,6 +219,6 @@ export const Toaster = memo(function Toaster() {
           ))}
         </AnimatePresence>
       </div>
-    </aside>
+    </div>
   );
 });

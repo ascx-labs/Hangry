@@ -1,0 +1,89 @@
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/hangry/components/table";
+import { CodeBlock } from "@/hangry/components/code-block";
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { TerracesBackground } from "@/hangry/shader/terraces-background";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="terraces-background" />
+
+<ComponentPreview fullBleed>
+  <TerracesBackground className="h-full w-full" />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Stepped rows grow in from both edges in shades of royal blue. A light runs along the strips, the rows lengthen and shorten, and the outer tips breathe. On a light page the field is white; in dark mode the same rows sit on navy.
+
+Terraces is a vgpu-powered React UI component that renders a WGSL shader through WebGPU. It supports reduced motion and provides a fallback for browsers without WebGPU. The row pattern is ported from the MIT-licensed PixilUI Terraces hero by Anant Jain.
+
+## Installation
+
+<InstallationMenu name="terraces-background" />
+
+## How to use
+
+```tsx
+import { TerracesBackground } from "@/components/hangry-ui/shader/terraces-background";
+
+<TerracesBackground speed={1} className="grid place-items-center p-12">
+  <h2 className="typography-section-title">Rows of light.</h2>
+</TerracesBackground>;
+```
+
+## Props
+
+<Table className="min-w-[40rem]">
+  <TableHeader>
+    <TableRow>
+      <TableHead>Prop</TableHead>
+      <TableHead>Type</TableHead>
+      <TableHead>Default</TableHead>
+      <TableHead>Description</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>
+        <code>{"speed"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"number"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"1"}</code>
+      </TableCell>
+      <TableCell>Nonnegative animation speed. 1 matches the designed pace. Set 0 to freeze the rows.</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>
+        <code>{"children"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"ReactNode"}</code>
+      </TableCell>
+      <TableCell>—</TableCell>
+      <TableCell>Content displayed above the shader.</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>Native div props</TableCell>
+      <TableCell>
+        <code>{"ComponentProps"}</code>
+      </TableCell>
+      <TableCell>—</TableCell>
+      <TableCell>Classes, styles, IDs, and accessibility attributes.</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+
+<DocsDependencies name="terraces-background" />
+
+</DocsReveal>

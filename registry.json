@@ -869,7 +869,7 @@
     {
       "name": "linear-gradient-background",
       "title": "Linear Gradient Background",
-      "description": "A simple top-to-bottom gradient background.",
+      "description": "A top-to-bottom gradient in shades of royal blue.",
       "type": "registry:component",
       "files": [
         {
@@ -886,7 +886,7 @@
     {
       "name": "gradient-grid-background",
       "title": "Gradient Grid Background",
-      "description": "A blue top-to-bottom gradient with a tight square grid pattern.",
+      "description": "A royal-blue gradient with a tight square grid.",
       "type": "registry:component",
       "files": [
         {
@@ -3887,6 +3887,48 @@
       }
     },
     {
+      "name": "line-spiral-background",
+      "title": "Line Spiral",
+      "description": "Light-ray strands wound into a spiral, with pulses, pointer steering, and a click surge.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/shader/line-spiral-background.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/line-spiral-background.tsx"
+        },
+        {
+          "path": "hangry/shader/light-background.shared.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/light-background.shared.tsx"
+        },
+        {
+          "path": "hangry/shader/led-background.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/led-background.wgsl"
+        },
+        {
+          "path": "hangry/shader/light-ray-background.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/light-ray-background.wgsl"
+        },
+        {
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "path": "hangry/shader/light-palette.shared.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/light-palette.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.3.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
       "name": "ray-field-background",
       "title": "Ray Field Background",
       "description": "A sweeping blue-white light ray with a soft glow and fading trail.",
@@ -4350,20 +4392,20 @@
       }
     },
     {
-      "name": "koi-pond-background",
-      "title": "Koi Pond",
-      "description": "Four koi react to the pointer in a green pond with rocks, grass, and click ripples.",
+      "name": "terraces-background",
+      "title": "Terraces",
+      "description": "Stepped rows in shades of royal blue breathe in from both edges.",
       "type": "registry:component",
       "files": [
         {
-          "path": "hangry/shader/koi-pond-background.tsx",
+          "path": "hangry/shader/terraces-background.tsx",
           "type": "registry:component",
-          "target": "@components/hangry-ui/shader/koi-pond-background.tsx"
+          "target": "@components/hangry-ui/shader/terraces-background.tsx"
         },
         {
-          "path": "hangry/shader/koi-pond-background.wgsl",
+          "path": "hangry/shader/terraces-background.wgsl",
           "type": "registry:file",
-          "target": "@components/hangry-ui/shader/koi-pond-background.wgsl"
+          "target": "@components/hangry-ui/shader/terraces-background.wgsl"
         },
         {
           "path": "hangry/shader/canvas.tsx",
@@ -4374,11 +4416,70 @@
           "path": "hangry/shader/shader-renderer.shared.ts",
           "type": "registry:lib",
           "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.3.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "heatwaves-background",
+      "title": "Heatwaves",
+      "description": "Warm air layers rise from the bottom and bend as they climb.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/shader/heatwaves-background.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/heatwaves-background.tsx"
         },
         {
-          "path": "hangry/shader/light-palette.shared.wgsl",
+          "path": "hangry/shader/heatwaves-background.wgsl",
           "type": "registry:file",
-          "target": "@components/hangry-ui/shader/light-palette.shared.wgsl"
+          "target": "@components/hangry-ui/shader/heatwaves-background.wgsl"
+        },
+        {
+          "path": "hangry/shader/canvas.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "type": "registry:lib",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.3.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "ascii-stream-background",
+      "title": "ASCII Stream",
+      "description": "Characters flow along ribbons of light that pinch through the center.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/shader/ascii-stream-background.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/ascii-stream-background.tsx"
+        },
+        {
+          "path": "hangry/shader/ascii-stream-background.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/ascii-stream-background.wgsl"
+        },
+        {
+          "path": "hangry/shader/canvas.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "type": "registry:lib",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.3.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],

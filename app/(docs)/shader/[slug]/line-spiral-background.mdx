@@ -1,0 +1,113 @@
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/hangry/components/table";
+import { CodeBlock } from "@/hangry/components/code-block";
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { LineSpiralBackground } from "@/hangry/shader/line-spiral-background";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="line-spiral-background" />
+
+<ComponentPreview fullBleed>
+  <LineSpiralBackground className="h-full w-full" />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+The same light-ray strands, wound so they spiral into the center. Each arm shifts from cyan at the rim through blue to violet near the middle. Pulses travel along the arms. Move the pointer to steer the spiral. A press sends one surge inward and one outward, and each press shifts the colors.
+
+Line Spiral renders that WGSL shader through WebGPU. It stays still when reduced motion is enabled and shows a static line pattern when WebGPU is unavailable.
+
+## Installation
+
+<InstallationMenu name="line-spiral-background" />
+
+## How to use
+
+```tsx
+import { LineSpiralBackground } from "@/components/hangry-ui/shader/line-spiral-background";
+
+<LineSpiralBackground speed={0.1} interactive className="grid place-items-center p-12">
+  <h2 className="typography-section-title text-white">Follow the spiral.</h2>
+</LineSpiralBackground>;
+```
+
+## Props
+
+<Table className="min-w-[40rem]">
+  <TableHeader>
+    <TableRow>
+      <TableHead>Prop</TableHead>
+      <TableHead>Type</TableHead>
+      <TableHead>Default</TableHead>
+      <TableHead>Description</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>
+        <code>{"speed"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"number"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"0.1"}</code>
+      </TableCell>
+      <TableCell>Nonnegative pulse and rotation speed. Set 0 to hold the spiral still.</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>
+        <code>{"intensity"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"number"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"1"}</code>
+      </TableCell>
+      <TableCell>Background brightness, clamped to 0–2.</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>
+        <code>{"interactive"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"boolean"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"true"}</code>
+      </TableCell>
+      <TableCell>Steer the spiral with the pointer and trigger a surge on press.</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>
+        <code>{"children"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"ReactNode"}</code>
+      </TableCell>
+      <TableCell>—</TableCell>
+      <TableCell>Content displayed above the shader.</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>Native div props</TableCell>
+      <TableCell>
+        <code>{"ComponentProps"}</code>
+      </TableCell>
+      <TableCell>—</TableCell>
+      <TableCell>Classes, styles, IDs, and accessibility attributes on the container.</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+
+<DocsDependencies name="line-spiral-background" />
+
+</DocsReveal>

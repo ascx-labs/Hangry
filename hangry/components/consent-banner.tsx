@@ -37,7 +37,7 @@ export const ConsentBanner = memo(function ConsentBanner({
       aria-describedby={`${id}-description`}
       className={`w-full max-w-sm ${className}`}
     >
-      <Card size="sm" className="max-w-none rounded-none [--surface-color:var(--background)]">
+      <Card size="sm" className="max-w-none [--surface-color:var(--background)]">
         <CardHeader>
           <CardTitle id={`${id}-title`}>{title}</CardTitle>
           <CardDescription id={`${id}-description`}>{description}</CardDescription>
@@ -47,7 +47,7 @@ export const ConsentBanner = memo(function ConsentBanner({
                 type="button"
                 aria-label="Dismiss analytics notice"
                 onClick={onDismiss}
-                className="inline-flex size-8 shrink-0 items-center justify-center border border-border text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+                className="inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-border text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
               >
                 <X size={20} strokeWidth={2} aria-hidden="true" />
               </button>
@@ -55,10 +55,10 @@ export const ConsentBanner = memo(function ConsentBanner({
           )}
         </CardHeader>
         <CardFooter className="flex-wrap gap-2 border-0 pt-0">
-          <Button variant="secondary" onClick={onReject}>
+          <Button variant="secondary" className="flex-auto" onClick={onReject}>
             Reject analytics
           </Button>
-          <Button variant="primary" onClick={onAccept}>
+          <Button variant="primary" className="flex-auto" onClick={onAccept}>
             Accept analytics
           </Button>
         </CardFooter>

@@ -13,14 +13,10 @@ export const LinearGradientBackground = memo(function LinearGradientBackground({
       {...props}
       data-slot="linear-gradient-background"
       className={cn(
-        "hangry-background relative isolate min-h-96 overflow-hidden border border-border bg-background",
+        "hangry-background relative isolate min-h-96 overflow-hidden border border-border [--terrace-a:#f4f7ff] [--terrace-b:#6b8cff] [--terrace-c:#1a2f8f] [--terrace-glow:#ffffff] dark:[--terrace-a:#243fbf] dark:[--terrace-b:#4169e1] dark:[--terrace-c:#d6e2ff] dark:[--terrace-glow:#9bb4ff] bg-[radial-gradient(ellipse_at_50%_0%,var(--terrace-glow),transparent_58%),linear-gradient(165deg,var(--terrace-a),var(--terrace-b)_46%,var(--terrace-c))]",
         className,
       )}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-linear-to-b from-emerald-50 to-emerald-200 dark:from-emerald-950 dark:to-emerald-400"
-      />
       {children}
     </div>
   );

@@ -11,7 +11,7 @@ import {
 } from "react";
 import { AnimatePresence, LazyMotion, domMax, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@/hangry/components/button";
 import { AspectRatio } from "@/hangry/components/aspect-ratio";
@@ -32,11 +32,12 @@ export const Carousel = memo(function Carousel({
       ? ["A fresh perspective.", "Space to explore.", "Something worth making."]
       : Children.toArray(children);
   const [navigation, setNavigation] = useState({ position: 0, direction: 1 });
+  const [playing, setPlaying] = useState(true);
   const id = useId();
   const reducedMotion = useReducedMotion();
   const index = navigation.position % slides.length;
   useEffect(() => {
-    if (slides.length < 2 || reducedMotion) return;
+    if (slides.length < 2 || reducedMotion || !playing) return;
     const timer = window.setInterval(
       () =>
         setNavigation((previous) => ({
@@ -46,7 +47,7 @@ export const Carousel = memo(function Carousel({
       4000,
     );
     return () => window.clearInterval(timer);
-  }, [index, slides.length, reducedMotion]);
+  }, [index, slides.length, reducedMotion, playing]);
   if (!slides.length) return null;
   const select = (next: number) =>
     setNavigation((previous) => ({
@@ -74,6 +75,8 @@ export const Carousel = memo(function Carousel({
         aria-roledescription="carousel"
         aria-label={label}
         className={cn("w-full max-w-sm", className)}
+        onPointerEnter={() => setPlaying(false)}
+        onFocusCapture={() => setPlaying(false)}
       >
         <AspectRatio
           id={id}
@@ -166,6 +169,22 @@ export const Carousel = memo(function Carousel({
             </div>
           )}
           <div className="ml-auto flex items-center gap-2">
+            {slides.length > 1 && !reducedMotion && (
+              <Button
+                variant="ghost"
+                aria-label="Carousel autoplay"
+                aria-pressed={playing}
+                title={playing ? "Pause autoplay" : "Resume autoplay"}
+                onClick={() => setPlaying((value) => !value)}
+                className="size-11 shrink-0 p-0!"
+              >
+                {playing ? (
+                  <Pause size={18} aria-hidden="true" />
+                ) : (
+                  <Play size={18} aria-hidden="true" />
+                )}
+              </Button>
+            )}
             <Button
               variant="ghost"
               aria-label="Previous slide"
