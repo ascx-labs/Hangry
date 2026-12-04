@@ -18,11 +18,8 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
   showTitleDescription={false}
 />
 
-<ComponentPreview className="grid-cols-1 px-2! py-8! sm:px-8! *:max-w-full!">
-  <ErrorPage
-    className="[&_section>h1]:hidden [&_section>p]:hidden [&_svg]:!mb-6 [&_svg]:!w-40"
-    style={{ minHeight: "28rem" }}
-  />
+<ComponentPreview className="grid-cols-1">
+  <ErrorPage className="w-full min-h-0!" />
 </ComponentPreview>
 
 <DocsReveal stagger>

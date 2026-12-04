@@ -1,0 +1,47 @@
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { Stats } from "@/hangry/blocks/stats";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="stats" />
+
+<ComponentPreview className="grid-cols-1">
+  <Stats
+    title="Workspace at a glance"
+    description="Activity from the last 30 days."
+    stats={[
+      { id: "projects", label: "Active projects", value: "12", detail: "Across 3 teams" },
+      { id: "tasks", label: "Tasks completed", value: "84", detail: "18 more than last month" },
+      {
+        id: "response",
+        label: "Median response time",
+        value: "2h 15m",
+        detail: "Across open requests",
+      },
+    ]}
+  />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A responsive section for labeled figures with optional supporting context.
+
+## Installation
+
+<InstallationMenu name="stats" />
+
+## How to use
+
+```tsx
+import { Stats } from "@/components/hangry-ui/blocks/stats";
+
+<Stats
+  title="Workspace at a glance"
+  stats={[{ id: "projects", label: "Active projects", value: "12" }]}
+/>;
+```
+
+<DocsDependencies name="stats" />
+
+</DocsReveal>

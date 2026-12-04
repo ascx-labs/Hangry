@@ -1,0 +1,31 @@
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { EmptyState } from "@/hangry/blocks/empty-state";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="empty-state" />
+
+<ComponentPreview className="grid-cols-1">
+  <EmptyState action={{ href: "/blocks", label: "Browse blocks" }} />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+An empty project state with an optional link to the next action.
+
+## Installation
+
+<InstallationMenu name="empty-state" />
+
+## How to use
+
+```tsx
+import { EmptyState } from "@/components/hangry-ui/blocks/empty-state";
+
+<EmptyState action={{ href: "/projects/new", label: "Create a project" }} />
+```
+
+<DocsDependencies name="empty-state" />
+
+</DocsReveal>

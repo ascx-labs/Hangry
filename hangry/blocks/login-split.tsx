@@ -22,7 +22,7 @@ interface LoginProps extends Omit<ComponentProps<"form">, "title" | "action"> {
 export function LoginSplit({ brand = "Studio", ...props }: LoginProps = {}) {
   return (
     <div data-slot="login" data-layout="split" className="@container w-full">
-      <div className="grid grid-cols-1 bg-card @xl:min-h-144 @xl:grid-cols-2">
+      <div className="grid grid-cols-1 overflow-hidden rounded-md bg-card @xl:min-h-144 @xl:grid-cols-2">
         <aside
           className="relative isolate flex min-w-0 flex-col justify-between gap-4 overflow-hidden border-b border-border bg-cover bg-center bg-no-repeat p-4 text-white @xl:border-r @xl:border-b-0"
           style={{ backgroundImage: `url("/2.webp")` }}

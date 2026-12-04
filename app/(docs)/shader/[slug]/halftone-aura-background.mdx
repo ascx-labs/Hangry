@@ -1,0 +1,33 @@
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { HalftoneAuraBackground } from "@/hangry/shader/halftone-aura-background";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="halftone-aura-background" />
+
+<ComponentPreview fullBleed>
+  <HalftoneAuraBackground className="h-full w-full" />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Halftone Aura Background adapts the supplied Kiln scene into a WebGPU shader. A seven-color palette cycles through two sweeping bands and a field of scattered dots. Hover to light up the nearby dots, or click or tap to send a ripple through them. Reduced motion renders a still frame.
+
+## Installation
+
+<InstallationMenu name="halftone-aura-background" />
+
+## How to use
+
+```tsx
+import { HalftoneAuraBackground } from "@/components/hangry-ui/shader/halftone-aura-background";
+
+<HalftoneAuraBackground cellSize={14} speed={1} intensity={1} />;
+```
+
+Set `speed={0}` to freeze the animation. Set `interactive={false}` to disable the hover and ripple effects.
+
+<DocsDependencies name="halftone-aura-background" />
+
+</DocsReveal>

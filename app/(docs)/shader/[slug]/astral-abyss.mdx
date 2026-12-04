@@ -1,0 +1,51 @@
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { AstralAbyssDemo } from "@/components/registry/astral-abyss-demo";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="astral-abyss" />
+
+<ComponentPreview fullBleed>
+  <AstralAbyssDemo />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+An original procedural interpretation of a cosmic filament basin. The still-image concept guides the composition, and the animation is authored separately.
+
+## How this shader works
+
+Silver filaments flow into a dark cosmic basin beneath a field of distant stars. Wisps drift in the foreground, and a tiny explorer stands near the edge for scale. Open **Adjust scene** to change the basin depth, filament density, turbulence, starlight, colors, and motion.
+
+## Tips
+
+- Increase **Basin depth** to deepen the opening.
+- Lower **Turbulence** for smoother, more orderly strands.
+- Use **Starlight** to adjust the brightness of the stars.
+- Change **Filaments** to gold for a warmer palette.
+- Set **Motion** to zero to hold the scene still. The shader also respects reduced motion.
+
+## Installation
+
+<InstallationMenu name="astral-abyss" />
+
+## How to use
+
+```tsx
+import { AstralAbyss } from "@/components/hangry-ui/shader/astral-abyss";
+
+<AstralAbyss
+  depth={0.8}
+  density={0.72}
+  turbulence={0.48}
+  starlight={0.68}
+  filamentColor="#cddcf3"
+  backgroundColor="#151d32"
+  speed={0.55}
+/>;
+```
+
+<DocsDependencies name="astral-abyss" />
+
+</DocsReveal>

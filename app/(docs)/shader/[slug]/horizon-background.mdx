@@ -1,0 +1,39 @@
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { HorizonBackground } from "@/hangry/shader/horizon-background";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="horizon-background" />
+
+<ComponentPreview fullBleed>
+  <div className="relative isolate">
+    <HorizonBackground />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Horizon Background combines a rose glow, flowing ordered dither, and fine grain. It renders a still frame with reduced motion and uses a local poster when WebGPU is unavailable.
+
+## Installation
+
+<InstallationMenu name="horizon-background" />
+
+## How to use
+
+```tsx
+import { HorizonBackground } from "@/components/hangry-ui/shader/horizon-background";
+
+<section className="relative isolate min-h-96">
+  <HorizonBackground speed={0.75} />
+</section>;
+```
+
+Set `animate={false}` for a still background. Pass a custom `poster` URL to replace the fallback image or use `poster={null}` for a gradient fallback.
+
+Original shader by Anant Jain, copyright 2026 Designpixil. [Horizon source](https://pixilui.com/backgrounds/horizon) · [MIT license](https://pixilui.com/backgrounds/files/LICENSE.txt)
+
+<DocsDependencies name="horizon-background" />
+
+</DocsReveal>

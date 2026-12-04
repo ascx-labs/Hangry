@@ -1,0 +1,39 @@
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { Testimonial } from "@/hangry/blocks/testimonial";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="testimonial" />
+
+<ComponentPreview className="grid-cols-1">
+  <Testimonial
+    quote="We used to spend the first ten minutes of every meeting finding the latest notes. Now we open the project and start where we left off."
+    author="Morgan Lee"
+    attribution="Example testimonial"
+  />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A quote with visible attribution and an optional avatar.
+
+## Installation
+
+<InstallationMenu name="testimonial" />
+
+## How to use
+
+```tsx
+import { Testimonial } from "@/components/hangry-ui/blocks/testimonial";
+
+<Testimonial
+  quote="Our team can find the latest decisions in one place."
+  author="Morgan Lee"
+  attribution="Product designer"
+/>;
+```
+
+<DocsDependencies name="testimonial" />
+
+</DocsReveal>

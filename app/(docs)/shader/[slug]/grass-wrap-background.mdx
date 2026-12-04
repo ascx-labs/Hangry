@@ -1,0 +1,33 @@
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { GrassWrapBackground } from "@/hangry/shader/grass-wrap-background";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="grass-wrap-background" />
+
+<ComponentPreview fullBleed>
+  <GrassWrapBackground text="GROW WILD" className="h-full w-full" />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Grass Wrap Background places editable HTML text between two WebGPU grass layers. Wind bends the blades at different depths, and taller foreground blades cross the edges of the lettering. With reduced motion enabled, the scene holds still.
+
+## Installation
+
+<InstallationMenu name="grass-wrap-background" />
+
+## How to use
+
+```tsx
+import { GrassWrapBackground } from "@/components/hangry-ui/shader/grass-wrap-background";
+
+<GrassWrapBackground text="GROW WILD" speed={0.75} />;
+```
+
+Use `text` to replace the heading and `speed={0}` for a still scene.
+
+<DocsDependencies name="grass-wrap-background" />
+
+</DocsReveal>

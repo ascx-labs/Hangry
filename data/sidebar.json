@@ -363,6 +363,42 @@
           "group": "Content"
         },
         {
+          "label": "Empty State",
+          "slug": "empty-state",
+          "description": "An empty project state with an optional link to the next action.",
+          "group": "Content"
+        },
+        {
+          "label": "Call to Action",
+          "slug": "call-to-action",
+          "description": "A responsive call-to-action section with primary and optional secondary links.",
+          "group": "Content"
+        },
+        {
+          "label": "Newsletter Signup",
+          "slug": "newsletter-signup",
+          "description": "An email signup form with native validation and a configurable submission action.",
+          "group": "Forms"
+        },
+        {
+          "label": "Feature Grid",
+          "slug": "feature-grid",
+          "description": "A responsive grid of feature cards with optional icons.",
+          "group": "Content"
+        },
+        {
+          "label": "Stats",
+          "slug": "stats",
+          "description": "A responsive section for labeled figures with optional supporting context.",
+          "group": "Content"
+        },
+        {
+          "label": "Testimonial",
+          "slug": "testimonial",
+          "description": "A quote with visible attribution and an optional avatar.",
+          "group": "Content"
+        },
+        {
           "label": "404 Centered",
           "slug": "not-found",
           "description": "A centered 404 page with oversized numerals and clear recovery links.",
@@ -497,6 +533,30 @@
           "label": "Gradient ASCII",
           "slug": "gradient-ascii-background",
           "description": "Animated ASCII characters illuminated by a shifting neon gradient.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Halftone Aura",
+          "slug": "halftone-aura-background",
+          "description": "Color-cycling halftone bands with a hover glow and expanding click ripples.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Grass Wrap",
+          "slug": "grass-wrap-background",
+          "description": "Wind-driven grass layers frame customizable text, with foreground blades crossing the letters.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Astral Abyss",
+          "slug": "astral-abyss",
+          "description": "Silver filaments fall into a dark cosmic basin beneath distant stars and drifting wisps.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Horizon",
+          "slug": "horizon-background",
+          "description": "A rose-colored horizon with flowing ordered dither and fine grain.",
           "group": "Backgrounds"
         },
         {

@@ -46,6 +46,8 @@ export const NavbarFloating = memo(function NavbarFloating({
   ...props
 }: NavbarProps = {}) {
   const [open, setOpen] = useState(false);
+  const [selectedHref, setSelectedHref] = useState<string>();
+  const currentHref = activeHref ?? selectedHref;
   const menuId = useId();
   const toggle = useRef<HTMLButtonElement>(null);
   function closeMenu() {
@@ -68,35 +70,36 @@ export const NavbarFloating = memo(function NavbarFloating({
       )}
       <div
         className={cn(
-          "grid grid-cols-[1fr_auto] items-center gap-4 px-5 py-4",
+          "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 @max-xs:grid-cols-1 @max-xs:gap-2 @max-xs:px-3",
           "@4xl:grid-cols-[1fr_auto_1fr]",
           "border border-border bg-card shadow-lg",
         )}
       >
         <a
           href={homeHref}
-          className="flex w-fit items-center gap-2 text-lg font-semibold focus-visible:outline-2 focus-visible:outline-ring"
+          className="flex w-fit min-w-0 max-w-full flex-wrap items-center gap-2 text-lg font-semibold focus-visible:outline-2 focus-visible:outline-ring"
         >
           {logo}
-          <span>{brand}</span>
+          <span className="min-w-0 wrap-anywhere">{brand}</span>
           {badge && <Badge variant="neutral">{badge}</Badge>}
         </a>
         <nav
           aria-label="Primary navigation"
-          className={cn("hidden items-center gap-6 @4xl:flex", "justify-center")}
+          className={cn("hidden items-center @4xl:flex", "justify-center")}
         >
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              aria-current={activeHref === link.href ? "page" : undefined}
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:text-foreground"
+              aria-current={currentHref === link.href ? "page" : undefined}
+              onClick={() => setSelectedHref(link.href)}
+              className="rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:bg-muted aria-[current=page]:text-foreground"
             >
               {link.label}
             </a>
           ))}
         </nav>
-        <div className="flex items-center justify-end gap-2">
+        <div className="flex min-w-0 flex-wrap items-center justify-end gap-2 @max-xs:justify-start">
           {supportHref && (
             <a
               href={supportHref}
@@ -153,9 +156,12 @@ export const NavbarFloating = memo(function NavbarFloating({
           <a
             key={link.href}
             href={link.href}
-            aria-current={activeHref === link.href ? "page" : undefined}
-            onClick={() => setOpen(false)}
-            className="block px-2 py-3 text-sm text-muted-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:text-foreground"
+            aria-current={currentHref === link.href ? "page" : undefined}
+            onClick={() => {
+              setSelectedHref(link.href);
+              setOpen(false);
+            }}
+            className="block rounded-md px-2 py-3 text-sm text-muted-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:bg-muted aria-[current=page]:text-foreground"
           >
             {link.label}
           </a>
