@@ -1,0 +1,35 @@
+import { PricingMesh } from "@/hangry/blocks/pricing-mesh";
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="pricing-mesh" />
+
+<ComponentPreview id="pricing-mesh" className="h-full w-full">
+  <PricingMesh />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A responsive pricing grid with an animated mesh gradient on the featured plan.
+
+## Installation
+
+<InstallationMenu name="pricing-mesh" />
+
+## How to use
+
+```tsx
+import { PricingMesh } from "@/components/hangry-ui/blocks/pricing-mesh";
+
+<PricingMesh />;
+```
+
+## Props
+
+`plans` accepts an array of objects with `name`, `description`, `price`, `period`, `features`, `href`, `label`, and an optional `featured` boolean. Standard section props are also supported.
+
+<DocsDependencies name="pricing-mesh" />
+
+</DocsReveal>

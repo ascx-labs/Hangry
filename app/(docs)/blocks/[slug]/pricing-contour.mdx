@@ -1,0 +1,35 @@
+import { PricingContour } from "@/hangry/blocks/pricing-contour";
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="pricing-contour" />
+
+<ComponentPreview id="pricing-contour" className="h-full w-full">
+  <PricingContour />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Three pricing cards with topographic shader artwork and an animated featured tier.
+
+## Installation
+
+<InstallationMenu name="pricing-contour" />
+
+## How to use
+
+```tsx
+import { PricingContour } from "@/components/hangry-ui/blocks/pricing-contour";
+
+<PricingContour />;
+```
+
+## Props
+
+`plans` accepts an array of objects with `name`, `description`, `price`, `period`, `features`, `href`, `label`, and an optional `featured` boolean. Standard section props are also supported.
+
+<DocsDependencies name="pricing-contour" />
+
+</DocsReveal>

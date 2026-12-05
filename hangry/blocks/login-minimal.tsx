@@ -14,6 +14,7 @@ interface LoginProps extends Omit<ComponentProps<"form">, "title" | "action"> {
   description?: string;
   brand?: string;
   logo?: ReactNode;
+  emailFirst?: boolean;
   showSocial?: boolean;
   onProviderLogin?: (provider: "google" | "github") => void;
   loading?: boolean;
@@ -30,6 +31,7 @@ export function LoginMinimal({
   description = "Sign in to pick up where you left off.",
   brand = "Studio",
   logo = <Image src="/logo.svg" alt={`${brand} logo`} width={40} height={40} className="size-10" />,
+  emailFirst = false,
   showSocial = true,
   onProviderLogin,
   loading = false,
@@ -51,8 +53,8 @@ export function LoginMinimal({
           title=""
           description=""
           className={cn(
-            "mx-auto max-w-md!",
-            "rounded-md! border-0! bg-transparent! p-4! @xs:p-6! @sm:p-10! text-foreground shadow-none!",
+            "mx-auto max-w-md! gap-0!",
+            "rounded-md! border-0! [background:transparent]! p-4! @xs:p-6! @sm:p-10! text-foreground shadow-none!",
           )}
         >
           {logo && <div className="mb-6">{logo}</div>}
@@ -62,6 +64,7 @@ export function LoginMinimal({
             <LoginForm
               {...props}
               title={title}
+              emailFirst={emailFirst}
               showSocial={showSocial}
               onProviderLogin={onProviderLogin}
               loading={loading}
@@ -107,6 +110,7 @@ export function LoginMinimal({
 }
 function LoginForm({
   title,
+  emailFirst,
   showSocial,
   onProviderLogin,
   loading,
@@ -136,7 +140,7 @@ function LoginForm({
       )}
       {showSocial && (
         <div>
-          <div className="grid gap-3 @min-[16rem]:grid-cols-2">
+          <div className={emailFirst ? "grid" : "grid gap-3 @min-[16rem]:grid-cols-2"}>
             <Button
               variant="outline"
               className="px-2! font-medium! @xs:px-4!"
@@ -144,17 +148,24 @@ function LoginForm({
               onClick={() => onProviderLogin?.("google")}
             >
               <Google width={16} height={16} aria-hidden="true" />
-              Google
+              {emailFirst ? "Continue with Google" : "Google"}
             </Button>
-            <Button
-              variant="outline"
-              className="px-2! font-medium! @xs:px-4!"
-              disabled={loading || !onProviderLogin}
-              onClick={() => onProviderLogin?.("github")}
-            >
-              <GitHubDark className="invert dark:invert-0" width={16} height={16} aria-hidden="true" />
-              GitHub
-            </Button>
+            {!emailFirst && (
+              <Button
+                variant="outline"
+                className="px-2! font-medium! @xs:px-4!"
+                disabled={loading || !onProviderLogin}
+                onClick={() => onProviderLogin?.("github")}
+              >
+                <GitHubDark
+                  className="invert dark:invert-0"
+                  width={16}
+                  height={16}
+                  aria-hidden="true"
+                />
+                GitHub
+              </Button>
+            )}
           </div>
           <div className="my-6 flex items-center gap-3 text-xs text-muted-foreground">
             <span className="h-px flex-1 bg-border" />
@@ -171,14 +182,16 @@ function LoginForm({
           id={`${id}-email`}
           name="email"
           type="email"
-          autoComplete="email"
+          autoComplete="username"
           placeholder="you@example.com"
           required
           disabled={loading}
           className="min-h-11 w-full rounded-md border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50"
         />
       </div>
-      <PasswordField id={id} loading={loading} forgotPasswordHref={forgotPasswordHref} />
+      {!emailFirst && (
+        <PasswordField id={id} loading={loading} forgotPasswordHref={forgotPasswordHref} />
+      )}
       {children}
       <Button
         type="submit"
@@ -186,7 +199,13 @@ function LoginForm({
         disabled={loading || !onSubmit}
         aria-busy={loading}
       >
-        {loading ? "Signing in…" : "Sign in"}
+        {emailFirst
+          ? loading
+            ? "Continuing…"
+            : "Continue with email"
+          : loading
+            ? "Signing in…"
+            : "Sign in"}
       </Button>
       {signupHref && (
         <p className="text-center text-sm leading-6 text-muted-foreground">
@@ -243,7 +262,7 @@ function PasswordField({
           disabled={loading}
           aria-label={visible ? "Hide password" : "Show password"}
           aria-pressed={visible}
-          onClick={() => setVisible(!visible)}
+          onClick={() => setVisible((current) => !current)}
         >
           {visible ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
         </Button>

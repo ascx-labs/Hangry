@@ -1,10 +1,10 @@
 "use client";
 
-import { useId, useState, type ComponentProps } from "react";
+import { useId, type ComponentProps } from "react";
+import { BillingTabs } from "@/hangry/blocks/billing-tabs.shared";
 import { Check } from "lucide-react";
 import { cn } from "cn";
 import { Badge } from "@/hangry/components/badge";
-import { Button } from "@/hangry/components/button";
 import {
   Table,
   TableHeader,
@@ -67,13 +67,9 @@ export function PricingComparison({
   children,
   ...props
 }: PricingProps = {}) {
-  const [billing, setBilling] = useState(defaultBilling);
   const id = useId();
   const actionClass =
     "inline-flex min-h-11 w-full items-center justify-center border border-border px-4 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-ring";
-  function price(plan: (typeof plans)[number]) {
-    return billing === "yearly" ? plan.yearlyPrice : plan.monthlyPrice;
-  }
   return (
     <section
       {...props}
@@ -88,79 +84,73 @@ export function PricingComparison({
         </h2>
         <p className={`mt-3 typography-body`}>{description}</p>
       </div>
-      <div role="group" aria-label="Billing period" className="flex justify-center gap-1">
-        <Button
-          variant={billing === "monthly" ? "primary" : "secondary"}
-          aria-pressed={billing === "monthly"}
-          onClick={() => setBilling("monthly")}
-        >
-          Monthly
-        </Button>
-        <Button
-          variant={billing === "yearly" ? "primary" : "secondary"}
-          aria-pressed={billing === "yearly"}
-          onClick={() => setBilling("yearly")}
-        >
-          Yearly
-        </Button>
-      </div>
-      <p aria-live="polite" className="text-center text-xs text-muted-foreground">
-        {billing === "yearly"
-          ? "Monthly prices shown. Billed once a year."
-          : "Billed monthly. Switch to yearly for lower monthly prices."}
-      </p>
-      {
-        <Table>
-          <TableCaption>Compare plans. All prices are in USD.</TableCaption>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Plan</TableHead>
-              <TableHead>Price / month</TableHead>
-              <TableHead>Includes</TableHead>
-              <TableHead>Get started</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {plans.map((plan) => (
-              <TableRow key={plan.name} data-state={plan.featured ? "selected" : undefined}>
-                <TableCell>
-                  <span className="font-semibold">{plan.name}</span>
-                  {plan.featured && (
-                    <div className="mt-2">
-                      <Badge variant="info">Popular</Badge>
-                    </div>
-                  )}
-                </TableCell>
-                <TableCell>
-                  <span className="text-lg font-semibold">${price(plan)}</span>
-                  {billing === "yearly" && (
-                    <p className="mt-1 text-xs text-muted-foreground">${price(plan) * 12} / year</p>
-                  )}
-                </TableCell>
-                <TableCell>
-                  <ul className="space-y-2">
-                    {plan.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2">
-                        <Check size={14} aria-hidden="true" className="mt-1 shrink-0" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </TableCell>
-                <TableCell>
-                  <a
-                    href={plan.href}
-                    aria-label={`${plan.label ?? "Get started"} with ${plan.name}`}
-                    className={cn(actionClass, "whitespace-nowrap hover:bg-muted")}
-                  >
-                    {plan.label ?? "Get started"}
-                  </a>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      }
+      <BillingTabs defaultBilling={defaultBilling}>
+        {(billing) => (
+          <>
+            <p aria-live="polite" className="text-center text-xs text-muted-foreground">
+              {billing === "yearly"
+                ? "Monthly prices shown. Billed once a year."
+                : "Billed monthly. Switch to yearly for lower monthly prices."}
+            </p>
+            {
+              <Table>
+                <TableCaption>Compare plans. All prices are in USD.</TableCaption>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Plan</TableHead>
+                    <TableHead>Price / month</TableHead>
+                    <TableHead>Includes</TableHead>
+                    <TableHead>Get started</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {plans.map((plan) => (
+                    <TableRow key={plan.name} data-state={plan.featured ? "selected" : undefined}>
+                      <TableCell>
+                        <span className="font-semibold">{plan.name}</span>
+                        {plan.featured && (
+                          <div className="mt-2">
+                            <Badge variant="info">Popular</Badge>
+                          </div>
+                        )}
+                      </TableCell>
+                      <TableCell>
+                        <span className="text-lg font-semibold">
+                          ${billing === "yearly" ? plan.yearlyPrice : plan.monthlyPrice}
+                        </span>
+                        {billing === "yearly" && (
+                          <p className="mt-1 text-xs text-muted-foreground">
+                            ${plan.yearlyPrice * 12} / year
+                          </p>
+                        )}
+                      </TableCell>
+                      <TableCell>
+                        <ul className="space-y-2">
+                          {plan.features.map((feature) => (
+                            <li key={feature} className="flex items-start gap-2">
+                              <Check size={14} aria-hidden="true" className="mt-1 shrink-0" />
+                              {feature}
+                            </li>
+                          ))}
+                        </ul>
+                      </TableCell>
+                      <TableCell>
+                        <a
+                          href={plan.href}
+                          aria-label={`${plan.label ?? "Get started"} with ${plan.name}`}
+                          className={cn(actionClass, "whitespace-nowrap hover:bg-muted")}
+                        >
+                          {plan.label ?? "Get started"}
+                        </a>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            }
+          </>
+        )}
+      </BillingTabs>
       {children}
     </section>
   );
