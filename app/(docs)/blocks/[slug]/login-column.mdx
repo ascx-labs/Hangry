@@ -1,0 +1,28 @@
+import { LoginColumn } from "@/hangry/blocks/login-column";
+import { CodeBlock } from "@/hangry/components/code-block";
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="login-column" />
+
+<ComponentPreview id="login-column" className="min-h-dvh! grid-cols-1 p-0! *:m-0! *:max-w-none!">
+  <LoginColumn />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A centered email-first login column with Google sign-in.
+
+## Installation
+
+<InstallationMenu name="login-column" />
+
+## How to use
+
+Pass an `onSubmit` handler to continue with the email from the form, and an `onProviderLogin` handler to start Google sign-in. Set `privacyHref` and `termsHref` to your policy pages.
+
+<DocsDependencies name="login-column" />
+
+</DocsReveal>

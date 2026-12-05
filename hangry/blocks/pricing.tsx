@@ -1,6 +1,7 @@
 "use client";
 
-import { memo, useId, useState, type ComponentProps } from "react";
+import { memo, useId, type ComponentProps } from "react";
+import { BillingTabs } from "@/hangry/blocks/billing-tabs.shared";
 import { Check } from "lucide-react";
 import { cn } from "cn";
 import { Badge } from "@/hangry/components/badge";
@@ -59,11 +60,7 @@ export const Pricing = memo(function Pricing({
   children,
   ...props
 }: PricingProps = {}) {
-  const [billing, setBilling] = useState(defaultBilling);
   const id = useId();
-  function price(plan: (typeof plans)[number]) {
-    return billing === "yearly" ? plan.yearlyPrice : plan.monthlyPrice;
-  }
   return (
     <section
       {...props}
@@ -78,80 +75,72 @@ export const Pricing = memo(function Pricing({
         </h2>
         <p className={`mt-3 typography-body`}>{description}</p>
       </div>
-      <div role="group" aria-label="Billing period" className="flex justify-center gap-1">
-        <Button
-          variant={billing === "monthly" ? "primary" : "secondary"}
-          aria-pressed={billing === "monthly"}
-          onClick={() => setBilling("monthly")}
-        >
-          Monthly
-        </Button>
-        <Button
-          variant={billing === "yearly" ? "primary" : "secondary"}
-          aria-pressed={billing === "yearly"}
-          onClick={() => setBilling("yearly")}
-        >
-          Yearly
-        </Button>
-      </div>
-      <p aria-live="polite" className="text-center text-xs text-muted-foreground">
-        {billing === "yearly"
-          ? "Monthly prices shown. Billed once a year."
-          : "Billed monthly. Switch to yearly for lower monthly prices."}
-      </p>
-      {
-        <div className={cn("grid gap-4", "@xl:grid-cols-3")}>
-          {plans.map((plan) => (
-            <Card
-              key={plan.name}
-              title=""
-              description=""
-              className={cn("max-w-none!", plan.featured && "border-primary")}
-              footer={
-                <Button
-                  href={plan.href}
-                  variant={plan.featured ? "primary" : "outline"}
-                  aria-label={`${plan.label ?? "Get started"} with ${plan.name}`}
-                  className="w-full"
-                >
-                  {plan.label ?? "Get started"}
-                </Button>
-              }
-            >
-              <div>
-                <div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h3 className={"typography-subsection-title"}>{plan.name}</h3>
-                    {plan.featured && <Badge variant="info">Popular</Badge>}
-                  </div>
-                  <p className={`mt-2 typography-body`}>{plan.description}</p>
-                  <p className="mt-5">
-                    <span className="text-3xl font-semibold">${price(plan)}</span>
-                    <span className="text-xs text-muted-foreground"> / month</span>
-                  </p>
-                  {billing === "yearly" && (
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      ${price(plan) * 12} billed yearly
-                    </p>
-                  )}
-                </div>
-                <ul className="mt-6 space-y-3 text-sm">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2">
-                      <Check
-                        size={16}
-                        aria-hidden="true"
-                        className="mt-0.5 shrink-0 text-secondary dark:text-primary"
-                      />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+      <BillingTabs defaultBilling={defaultBilling}>
+        {(billing) => (
+          <>
+            <p aria-live="polite" className="text-center text-xs text-muted-foreground">
+              {billing === "yearly"
+                ? "Monthly prices shown. Billed once a year."
+                : "Billed monthly. Switch to yearly for lower monthly prices."}
+            </p>
+            {
+              <div className={cn("grid gap-4", "@xl:grid-cols-3")}>
+                {plans.map((plan) => (
+                  <Card
+                    key={plan.name}
+                    title=""
+                    description=""
+                    className={cn("max-w-none!", plan.featured && "border-primary")}
+                    footer={
+                      <Button
+                        href={plan.href}
+                        variant={plan.featured ? "primary" : "outline"}
+                        aria-label={`${plan.label ?? "Get started"} with ${plan.name}`}
+                        className="w-full"
+                      >
+                        {plan.label ?? "Get started"}
+                      </Button>
+                    }
+                  >
+                    <div>
+                      <div>
+                        <div className="flex flex-wrap items-center gap-3">
+                          <h3 className={"typography-subsection-title"}>{plan.name}</h3>
+                          {plan.featured && <Badge variant="info">Popular</Badge>}
+                        </div>
+                        <p className={`mt-2 typography-body`}>{plan.description}</p>
+                        <p className="mt-5">
+                          <span className="text-3xl font-semibold">
+                            ${billing === "yearly" ? plan.yearlyPrice : plan.monthlyPrice}
+                          </span>
+                          <span className="text-xs text-muted-foreground"> / month</span>
+                        </p>
+                        {billing === "yearly" && (
+                          <p className="mt-1 text-xs text-muted-foreground">
+                            ${plan.yearlyPrice * 12} billed yearly
+                          </p>
+                        )}
+                      </div>
+                      <ul className="mt-6 space-y-3 text-sm">
+                        {plan.features.map((feature) => (
+                          <li key={feature} className="flex items-start gap-2">
+                            <Check
+                              size={16}
+                              aria-hidden="true"
+                              className="mt-0.5 shrink-0 text-secondary dark:text-primary"
+                            />
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </Card>
+                ))}
               </div>
-            </Card>
-          ))}
-        </div>
-      }
+            }
+          </>
+        )}
+      </BillingTabs>
       {children}
     </section>
   );

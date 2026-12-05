@@ -55,6 +55,7 @@ import { FooterStacked } from "@/hangry/blocks/footer-stacked";
 import { Kbd } from "@/hangry/components/kbd";
 import { Lightbox } from "@/hangry/components/lightbox";
 import { Login } from "@/hangry/blocks/login";
+import { LoginColumn } from "@/hangry/blocks/login-column";
 import { LoginMinimal } from "@/hangry/blocks/login-minimal";
 import { LoginSplit } from "@/hangry/blocks/login-split";
 import { LogoAnimation } from "@/hangry/components/logo-animation";
@@ -69,6 +70,9 @@ import { NavbarFloating } from "@/hangry/blocks/navbar-floating";
 import { Pricing } from "@/hangry/blocks/pricing";
 import { PricingCompact } from "@/hangry/blocks/pricing-compact";
 import { PricingComparison } from "@/hangry/blocks/pricing-comparison";
+import { PricingContour } from "@/hangry/blocks/pricing-contour";
+import { PricingMesh } from "@/hangry/blocks/pricing-mesh";
+import { PricingLifetime } from "@/hangry/blocks/pricing-lifetime";
 import { PricingFeatured } from "@/hangry/blocks/pricing-featured";
 import { PricingBracket } from "@/hangry/blocks/pricing-bracket";
 import { SpotlightReveal } from "@/hangry/components/spotlight-reveal";
@@ -136,6 +140,7 @@ export const previewEntries = {
   kbd: { component: Kbd, category: "components" },
   lightbox: { component: Lightbox, category: "components" },
   login: { component: Login, category: "blocks" },
+  "login-column": { component: LoginColumn, category: "blocks" },
   "login-minimal": { component: LoginMinimal, category: "blocks" },
   "login-split": { component: LoginSplit, category: "blocks" },
   "logo-animation": { component: LogoAnimation, category: "components" },
@@ -150,6 +155,9 @@ export const previewEntries = {
   pricing: { component: Pricing, category: "blocks" },
   "pricing-compact": { component: PricingCompact, category: "blocks" },
   "pricing-comparison": { component: PricingComparison, category: "blocks" },
+  "pricing-contour": { component: PricingContour, category: "blocks" },
+  "pricing-mesh": { component: PricingMesh, category: "blocks" },
+  "pricing-lifetime": { component: PricingLifetime, category: "blocks" },
   "pricing-featured": { component: PricingFeatured, category: "blocks" },
   "pricing-bracket": { component: PricingBracket, category: "blocks" },
   "spotlight-reveal": { component: SpotlightReveal, category: "components" },

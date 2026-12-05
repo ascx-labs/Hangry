@@ -893,6 +893,29 @@ export const previewProps: Record<string, PreviewProp[]> = {
       control: null,
     },
   ],
+  "pricing-contour": [
+    { name: "plans", type: "PricingContourPlan[]", required: false, control: null },
+  ],
+  "pricing-mesh": [
+    { name: "plans", type: "PricingMeshPlan[]", required: false, control: null },
+  ],
+  "pricing-lifetime": [
+    { name: "freePlan", type: "Plan", required: false, control: null },
+    { name: "proPlan", type: "Plan", required: false, control: null },
+    {
+      name: "lifetimePlan",
+      type: "Plan & { originalPrice: string; discount: string; href: string }",
+      required: false,
+      control: null,
+    },
+    {
+      name: "proHref",
+      type: "string",
+      required: false,
+      control: "text",
+      defaultValue: "/signup?plan=pro",
+    },
+  ],
   "pricing-featured": [
     {
       name: "title",

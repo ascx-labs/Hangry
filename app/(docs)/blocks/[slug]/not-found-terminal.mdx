@@ -1,0 +1,106 @@
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/hangry/components/table";
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { NotFoundTerminal } from "@/hangry/blocks/not-found-terminal";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="not-found-terminal" />
+
+<ComponentPreview className="grid-cols-1">
+  <NotFoundTerminal />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A terminal-inspired 404 page with a split layout and clear recovery actions.
+
+## Installation
+
+<InstallationMenu name="not-found-terminal" />
+
+## How to use
+
+```tsx
+import { NotFoundTerminal } from "@/components/hangry-ui/blocks/not-found-terminal";
+
+export default function NotFoundPage() {
+  return <NotFoundTerminal title="This route is missing." homeHref="/" secondaryHref="/contact" />;
+}
+```
+
+## Props
+
+<Table>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Prop</TableHead>
+      <TableHead>Type</TableHead>
+      <TableHead>Default</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>
+        <code>title</code>
+      </TableCell>
+      <TableCell>
+        <code>string</code>
+      </TableCell>
+      <TableCell>
+        <code>No route found.</code>
+      </TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>
+        <code>description</code>
+      </TableCell>
+      <TableCell>
+        <code>string</code>
+      </TableCell>
+      <TableCell>The address may be outdated, or the page may have moved.</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>
+        <code>homeHref</code> / <code>homeLabel</code>
+      </TableCell>
+      <TableCell>
+        <code>string</code>
+      </TableCell>
+      <TableCell>
+        <code>/</code> / <code>Back to home</code>
+      </TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>
+        <code>secondaryHref</code> / <code>secondaryLabel</code>
+      </TableCell>
+      <TableCell>
+        <code>string</code>
+      </TableCell>
+      <TableCell>
+        Optional link; label defaults to <code>Contact support</code>.
+      </TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>
+        <code>className</code>
+      </TableCell>
+      <TableCell>
+        <code>string</code>
+      </TableCell>
+      <TableCell>Additional classes on the section wrapper.</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+
+<DocsDependencies name="not-found-terminal" />
+
+</DocsReveal>

@@ -72,7 +72,7 @@ export const NavbarFloating = memo(function NavbarFloating({
         className={cn(
           "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 @max-xs:grid-cols-1 @max-xs:gap-2 @max-xs:px-3",
           "@4xl:grid-cols-[1fr_auto_1fr]",
-          "border border-border bg-card shadow-lg",
+          "rounded-md border border-border bg-card shadow-lg",
         )}
       >
         <a

@@ -303,6 +303,12 @@
           "group": "Forms"
         },
         {
+          "label": "Login Column",
+          "slug": "login-column",
+          "description": "A centered email-first login column with Google sign-in.",
+          "group": "Forms"
+        },
+        {
           "label": "Login Minimal",
           "slug": "login-minimal",
           "description": "An unframed login form for embedding in your own layout.",
@@ -324,6 +330,24 @@
           "label": "Pricing Comparison",
           "slug": "pricing-comparison",
           "description": "A pricing comparison table with billing controls.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Pricing Contour",
+          "slug": "pricing-contour",
+          "description": "Three pricing cards with topographic shader artwork and an animated featured tier.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Pricing Mesh",
+          "slug": "pricing-mesh",
+          "description": "A responsive pricing grid with an animated mesh gradient on the featured plan.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Pricing Lifetime",
+          "slug": "pricing-lifetime",
+          "description": "A two-card pricing block with a Free and Pro comparison and a highlighted lifetime offer.",
           "group": "Pricing"
         },
         {
@@ -396,6 +420,12 @@
           "label": "404 Centered",
           "slug": "not-found",
           "description": "A centered 404 page with oversized numerals and clear recovery links.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "404 Terminal",
+          "slug": "not-found-terminal",
+          "description": "A terminal-inspired 404 page with a split layout and recovery links.",
           "group": "Error Pages"
         },
         {

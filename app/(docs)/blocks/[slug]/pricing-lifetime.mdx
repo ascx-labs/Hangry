@@ -1,0 +1,35 @@
+import { PricingLifetime } from "@/hangry/blocks/pricing-lifetime";
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="pricing-lifetime" />
+
+<ComponentPreview id="pricing-lifetime" className="h-full w-full">
+  <PricingLifetime />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A two-card pricing block with a Free and Pro comparison and a highlighted lifetime offer.
+
+## Installation
+
+<InstallationMenu name="pricing-lifetime" />
+
+## How to use
+
+```tsx
+import { PricingLifetime } from "@/components/hangry-ui/blocks/pricing-lifetime";
+
+<PricingLifetime proHref="/signup?plan=pro" />;
+```
+
+## Props
+
+`freePlan` and `proPlan` accept an object with `price`, `period`, and `features`. `lifetimePlan` accepts those fields plus `originalPrice`, `discount`, and `href`. Use `proHref` to set the Pro action URL. The component also accepts standard section props.
+
+<DocsDependencies name="pricing-lifetime" />
+
+</DocsReveal>

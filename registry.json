@@ -1944,6 +1944,103 @@
       }
     },
     {
+      "name": "login-column",
+      "title": "Login Column",
+      "type": "registry:block",
+      "description": "A centered email-first login column with Google sign-in.",
+      "files": [
+        {
+          "path": "hangry/blocks/login-column.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/login-column.tsx"
+        },
+        {
+          "path": "hangry/blocks/login-minimal.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/login-minimal.tsx"
+        },
+        {
+          "path": "hangry/components/banner.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/banner.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        },
+        {
+          "path": "hangry/components/card.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/card.tsx"
+        },
+        {
+          "path": "public/logo.svg",
+          "type": "registry:file",
+          "target": "public/logo.svg"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "dependencies": [
+        "@ridemountainpig/svgl-react@^1.0.18",
+        "cn@^0.2.6",
+        "lucide-react@^1.48.0"
+      ],
+      "css": {
+        "@utility surface-raised": {
+          "border-width": "1px",
+          "border-color": "transparent",
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+        },
+        "@utility surface-status": {
+          "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
+          "--surface-stroke-top": "color-mix(in srgb, currentColor 25%, var(--card))",
+          "--surface-stroke-bottom": "color-mix(in srgb, currentColor 45%, var(--card))"
+        },
+        "@utility typography-page-title": {
+          "font-size": "2.25rem",
+          "line-height": "2.5rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)",
+          "@media (width >= 40rem)": {
+            "font-size": "3rem",
+            "line-height": "1"
+          }
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-subsection-title": {
+          "font-size": "1.25rem",
+          "line-height": "1.75rem",
+          "font-weight": "600"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility typography-label": {
+          "font-size": "0.875rem",
+          "line-height": "1.25rem",
+          "font-weight": "500"
+        },
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
       "name": "login-minimal",
       "title": "Login Minimal",
       "type": "registry:block",
@@ -2037,6 +2134,11 @@
       "type": "registry:block",
       "description": "A login form beside a brand and testimonial panel.",
       "files": [
+        {
+          "path": "public/2.webp",
+          "type": "registry:file",
+          "target": "public/2.webp"
+        },
         {
           "path": "hangry/blocks/login-split.tsx",
           "type": "registry:component",
@@ -2681,6 +2783,223 @@
       }
     },
     {
+      "name": "pricing-lifetime",
+      "title": "Pricing Lifetime",
+      "type": "registry:block",
+      "description": "A two-card pricing block with a Free and Pro comparison and a highlighted lifetime offer.",
+      "files": [
+        {
+          "path": "hangry/blocks/pricing-lifetime.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/pricing-lifetime.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        },
+        {
+          "path": "hangry/components/card.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/card.tsx"
+        },
+        {
+          "path": "hangry/shader/linear-gradient-background.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/linear-gradient-background.tsx"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "dependencies": [
+        "cn@^0.2.6",
+        "lucide-react@^1.48.0",
+        "motion@^14.3.0"
+      ],
+      "css": {
+        "@utility surface-raised": {
+          "border-width": "1px",
+          "border-color": "transparent",
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+        },
+        "@utility surface-status": {
+          "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
+          "--surface-stroke-top": "color-mix(in srgb, currentColor 25%, var(--card))",
+          "--surface-stroke-bottom": "color-mix(in srgb, currentColor 45%, var(--card))"
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        }
+      }
+    },
+    {
+      "name": "pricing-contour",
+      "title": "Pricing Contour",
+      "type": "registry:block",
+      "description": "Three pricing cards with topographic shader artwork and an animated featured tier.",
+      "files": [
+        {
+          "path": "hangry/blocks/pricing-contour.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/pricing-contour.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        },
+        {
+          "path": "hangry/components/card.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/card.tsx"
+        },
+        {
+          "path": "hangry/shader/topographic-contour-map.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/topographic-contour-map.tsx"
+        },
+        {
+          "path": "hangry/shader/topographic-contour-map.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/topographic-contour-map.wgsl"
+        },
+        {
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "path": "hangry/shader/light-palette.shared.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/light-palette.shared.wgsl"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "dependencies": [
+        "cn@^0.2.6",
+        "lucide-react@^1.48.0",
+        "motion@^14.3.0",
+        "vgpu@0.6.0",
+        "@vgpu/wgsl@0.6.0"
+      ],
+      "css": {
+        "@utility surface-raised": {
+          "border-width": "1px",
+          "border-color": "transparent",
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+        },
+        "@utility surface-status": {
+          "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
+          "--surface-stroke-top": "color-mix(in srgb, currentColor 25%, var(--card))",
+          "--surface-stroke-bottom": "color-mix(in srgb, currentColor 45%, var(--card))"
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "pricing-mesh",
+      "title": "Pricing Mesh",
+      "type": "registry:block",
+      "description": "A responsive pricing grid with an animated mesh gradient on the featured plan.",
+      "files": [
+        {
+          "path": "hangry/blocks/pricing-mesh.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/pricing-mesh.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        },
+        {
+          "path": "hangry/components/card.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/card.tsx"
+        },
+        {
+          "path": "hangry/shader/mesh-gradient-background.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/mesh-gradient-background.tsx"
+        },
+        {
+          "path": "hangry/shader/pastel-mascot-background.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/pastel-mascot-background.wgsl"
+        },
+        {
+          "path": "hangry/shader/canvas.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "path": "hangry/shader/light-palette.shared.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/light-palette.shared.wgsl"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "dependencies": [
+        "cn@^0.2.6",
+        "lucide-react@^1.48.0",
+        "motion@^14.3.0",
+        "vgpu@0.6.0",
+        "@vgpu/wgsl@0.6.0"
+      ],
+      "css": {
+        "@utility surface-raised": {
+          "border-width": "1px",
+          "border-color": "transparent",
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+        },
+        "@utility surface-status": {
+          "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
+          "--surface-stroke-top": "color-mix(in srgb, currentColor 25%, var(--card))",
+          "--surface-stroke-bottom": "color-mix(in srgb, currentColor 45%, var(--card))"
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
       "name": "pricing-featured",
       "title": "Pricing Featured",
       "type": "registry:block",
@@ -2732,6 +3051,16 @@
       "description": "A pricing card grid with featured plans and monthly or yearly billing.",
       "files": [
         {
+          "path": "hangry/blocks/billing-tabs.shared.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/billing-tabs.shared.tsx"
+        },
+        {
+          "path": "hangry/components/tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/tabs.tsx"
+        },
+        {
           "path": "hangry/blocks/pricing.tsx",
           "type": "registry:component",
           "target": "@components/hangry-ui/blocks/pricing.tsx"
@@ -2755,7 +3084,7 @@
       "meta": {
         "category": "blocks"
       },
-      "dependencies": ["cn@^0.2.6", "lucide-react@^1.48.0"],
+      "dependencies": ["cn@^0.2.6", "lucide-react@^1.48.0", "motion@^14.3.0"],
       "css": {
         "@utility surface-raised": {
           "border-width": "1px",
@@ -2842,6 +3171,16 @@
       "description": "Pricing plans presented as compact horizontal rows.",
       "files": [
         {
+          "path": "hangry/blocks/billing-tabs.shared.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/billing-tabs.shared.tsx"
+        },
+        {
+          "path": "hangry/components/tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/tabs.tsx"
+        },
+        {
           "path": "hangry/blocks/pricing-compact.tsx",
           "type": "registry:component",
           "target": "@components/hangry-ui/blocks/pricing-compact.tsx"
@@ -2865,7 +3204,7 @@
       "meta": {
         "category": "blocks"
       },
-      "dependencies": ["cn@^0.2.6", "lucide-react@^1.48.0"],
+      "dependencies": ["cn@^0.2.6", "lucide-react@^1.48.0", "motion@^14.3.0"],
       "css": {
         "@utility surface-raised": {
           "border-width": "1px",
@@ -2925,6 +3264,16 @@
       "description": "A pricing comparison table with billing controls.",
       "files": [
         {
+          "path": "hangry/blocks/billing-tabs.shared.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/billing-tabs.shared.tsx"
+        },
+        {
+          "path": "hangry/components/tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/tabs.tsx"
+        },
+        {
           "path": "hangry/blocks/pricing-comparison.tsx",
           "type": "registry:component",
           "target": "@components/hangry-ui/blocks/pricing-comparison.tsx"
@@ -2948,7 +3297,7 @@
       "meta": {
         "category": "blocks"
       },
-      "dependencies": ["cn@^0.2.6", "lucide-react@^1.48.0"],
+      "dependencies": ["cn@^0.2.6", "lucide-react@^1.48.0", "motion@^14.3.0"],
       "css": {
         "@utility surface-raised": {
           "border-width": "1px",
@@ -3577,6 +3926,45 @@
         "@utility typography-caption": {
           "font-size": "0.875rem",
           "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "not-found-terminal",
+      "title": "404 Terminal",
+      "description": "A terminal-inspired split 404 page with clear recovery links.",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "hangry/blocks/not-found-terminal.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/not-found-terminal.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "css": {
+        "@utility typography-page-title": {
+          "font-size": "2.25rem",
+          "line-height": "2.5rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)",
+          "@media (width >= 40rem)": {
+            "font-size": "3rem",
+            "line-height": "1"
+          }
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
           "color": "var(--muted-foreground)"
         }
       }
