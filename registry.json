@@ -1271,23 +1271,6 @@
       }
     },
     {
-      "name": "brand-palette",
-      "title": "Brand Palette",
-      "description": "Six brand color swatches and a green gradient.",
-      "type": "registry:component",
-      "files": [
-        {
-          "path": "hangry/components/brand-palette.tsx",
-          "type": "registry:component",
-          "target": "@components/hangry-ui/components/brand-palette.tsx"
-        }
-      ],
-      "meta": {
-        "category": "components"
-      },
-      "dependencies": ["cn@^0.2.6"]
-    },
-    {
       "name": "breadcrumb",
       "type": "registry:component",
       "title": "Breadcrumb",

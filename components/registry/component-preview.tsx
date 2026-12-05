@@ -1,17 +1,19 @@
 "use client";
 
-import { memo, useState, type ComponentProps } from "react";
+import { memo, useEffect, useRef, useState, type ComponentProps } from "react";
 import { usePathname } from "next/navigation";
-import { AppWindow, LayoutGrid, RectangleHorizontal, Smartphone } from "lucide-react";
+import { Expand, LayoutGrid, RectangleHorizontal, Shrink, Smartphone } from "lucide-react";
+import { useReducedMotion } from "motion/react";
+import * as motion from "motion/react-client";
 import { cn } from "@/lib/cn";
 import { Button } from "@/hangry/components/button";
+import { toast } from "@/hangry/components/toast";
 import SharedPreviewLayout from "@/components/registry/shared-preview-layout";
 
 type ComponentPreviewProps = ComponentProps<"section"> & { fullBleed?: boolean };
 
 const previewSizes = [
   { id: "wide", label: "Wide preview", icon: RectangleHorizontal, className: "" },
-  { id: "browser", label: "Browser-width preview", icon: AppWindow, className: "max-w-5xl" },
   { id: "phone", label: "Phone-width preview", icon: Smartphone, className: "max-w-[390px]" },
   {
     id: "card",
@@ -30,36 +32,98 @@ const ComponentPreview = memo(function ComponentPreview({
   const pathname = usePathname();
   const [category, name] = pathname.split("/").filter(Boolean).slice(-2);
   const [previewSize, setPreviewSize] = useState<(typeof previewSizes)[number]>(previewSizes[0]);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const previewRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
+  const {
+    onDrag,
+    onDragCapture,
+    onDragStart,
+    onDragStartCapture,
+    onDragEnd,
+    onDragEndCapture,
+    onAnimationStart,
+    onAnimationStartCapture,
+    ...sectionProps
+  } = props;
   const layoutId =
     category === "components" && name ? `catalog-preview-${category}-${name}` : undefined;
+  let contentClassName = "";
+
+  if (category === "components" || category === "blocks") {
+    contentClassName = fullBleed
+      ? "*:mx-auto *:max-w-5xl"
+      : "*:max-w-[min(var(--container-5xl),calc(100%-2rem))]";
+  } else if (!fullBleed) {
+    contentClassName = "*:max-w-[min(var(--container-4xl),calc(100%-2rem))]";
+  }
+
+  useEffect(() => {
+    function syncFullscreenState() {
+      setIsFullscreen(document.fullscreenElement === previewRef.current);
+    }
+
+    document.addEventListener("fullscreenchange", syncFullscreenState);
+    return () => document.removeEventListener("fullscreenchange", syncFullscreenState);
+  }, []);
+
+  async function toggleFullscreen() {
+    const preview = previewRef.current;
+    if (!preview) return;
+
+    try {
+      if (document.fullscreenElement === preview) {
+        await document.exitFullscreen();
+      } else {
+        await preview.requestFullscreen();
+      }
+    } catch {
+      toast.error("Could not toggle fullscreen preview. Please try again.");
+    }
+  }
 
   return (
     <SharedPreviewLayout
+      containerRef={previewRef}
       layoutId={layoutId}
       dataSlot="component-preview"
       className="relative mx-auto mb-10 w-full min-w-0 max-w-7xl rounded-3xl p-4 dark:bg-black"
     >
-      <section
+      <motion.section
         aria-label="Component preview"
-        {...props}
+        {...sectionProps}
+        onDragCapture={(event) => {
+          onDragCapture?.(event);
+          onDrag?.(event);
+        }}
+        onDragStartCapture={(event) => {
+          onDragStartCapture?.(event);
+          onDragStart?.(event);
+        }}
+        onDragEndCapture={(event) => {
+          onDragEndCapture?.(event);
+          onDragEnd?.(event);
+        }}
+        onAnimationStartCapture={(event) => {
+          onAnimationStartCapture?.(event);
+          onAnimationStart?.(event);
+        }}
         data-preview-surface={category}
+        layout={!reducedMotion}
+        transition={{ layout: { duration: 0.45, ease: "easeInOut" } }}
         className={cn(
-          "surface-raised relative isolate mx-auto min-h-[max(24rem,calc(100dvh-8rem))] w-full min-w-0 rounded-2xl outline-[10px] outline-black scrollbar-none [--surface-color:var(--muted)] dark:[--surface-color:#131213] [&::-webkit-scrollbar]:hidden",
+          "surface-raised relative isolate mx-auto min-h-[max(24rem,calc(100dvh-8rem))] w-full min-w-0 rounded-2xl outline-2 outline-black scrollbar-none [--surface-color:var(--muted)] dark:[--surface-color:#0C0C0C] [&::-webkit-scrollbar]:hidden",
           fullBleed
             ? "overflow-hidden *:absolute *:inset-0 *:h-full *:w-full *:border-0!"
             : "grid place-items-center overflow-auto *:m-4 *:min-w-0",
-          category === "components" || category === "blocks"
-            ? fullBleed
-              ? "*:mx-auto *:max-w-5xl"
-              : "*:max-w-[min(var(--container-5xl),calc(100%-2rem))]"
-            : !fullBleed && "*:max-w-[min(var(--container-4xl),calc(100%-2rem))]",
+          contentClassName,
           className,
           previewSize.className,
         )}
       >
         {children}
-      </section>
-      <div
+      </motion.section>
+      <fieldset
         role="group"
         aria-label="Preview display"
         className="absolute top-7 left-1/2 z-10 hidden -translate-x-1/2 items-center divide-x divide-border overflow-hidden rounded-xl border border-border bg-card sm:flex"
@@ -78,7 +142,22 @@ const ComponentPreview = memo(function ComponentPreview({
             <size.icon className="size-5" aria-hidden="true" />
           </Button>
         ))}
-      </div>
+        <Button
+          type="button"
+          variant="ghost"
+          aria-label="Fullscreen preview"
+          aria-pressed={isFullscreen}
+          title={isFullscreen ? "Exit fullscreen preview" : "Enter fullscreen preview"}
+          className="size-9 min-h-9! shrink-0 rounded-none! p-0! text-muted-foreground focus-visible:-outline-offset-2! aria-pressed:bg-muted aria-pressed:text-foreground"
+          onClick={toggleFullscreen}
+        >
+          {isFullscreen ? (
+            <Shrink className="size-5" aria-hidden="true" />
+          ) : (
+            <Expand className="size-5" aria-hidden="true" />
+          )}
+        </Button>
+      </fieldset>
     </SharedPreviewLayout>
   );
 });

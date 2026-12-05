@@ -7,14 +7,14 @@ import { cn } from "cn";
 import { Button } from "@/hangry/components/button";
 
 const springGreen = "var(--color-spring-green, #05dc7f)";
-const green = "var(--color-brand-green, #00664e)";
+const green = "var(--color-brand-green, #E5E4E4)";
 const darkGreen = "var(--color-dark-green, #152e2b)";
 const brandTheme = {
   backInsetColor: "0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.35 0",
   flapFillOpacity: 0.45,
   flapInsetColor: "0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.12 0",
   cardFill: "var(--color-palette-white, #dbe3e6)",
-  cardStroke: green,
+  cardStroke: darkGreen,
   cardLineFill: darkGreen,
 } as const;
 const themes = {
@@ -22,9 +22,9 @@ const themes = {
     ...brandTheme,
     backFill: springGreen,
     flapFill: springGreen,
-    flapStroke: green,
+    flapStroke: darkGreen,
   },
-  green: { ...brandTheme, backFill: green, flapFill: green, flapStroke: springGreen },
+  green: { ...brandTheme, backFill: green, flapFill: green, flapStroke: darkGreen },
   "dark-green": { ...brandTheme, backFill: darkGreen, flapFill: darkGreen, flapStroke: green },
   white: {
     backFill: "#ffffff",
