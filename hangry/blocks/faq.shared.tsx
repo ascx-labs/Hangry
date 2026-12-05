@@ -15,6 +15,7 @@ export interface FaqProps extends Omit<ComponentProps<"section">, "title"> {
   items?: readonly FaqItem[];
   multiple?: boolean;
   defaultOpenId?: string;
+  headerAlign?: "left" | "center";
 }
 
 const defaultItems: readonly FaqItem[] = [
@@ -86,6 +87,7 @@ export const FaqLayout = memo(function FaqLayout({
   layout = "list",
   multiple = false,
   defaultOpenId,
+  headerAlign = "center",
   className,
   ...props
 }: FaqProps & { layout?: "list" | "cards" | "split" } = {}) {
@@ -101,7 +103,12 @@ export const FaqLayout = memo(function FaqLayout({
       className={cn("@container w-full text-foreground", className)}
     >
       <div className={split ? "grid items-start gap-8 @3xl:grid-cols-[2fr_3fr]" : "space-y-8"}>
-        <header className={split ? "space-y-3" : "mx-auto max-w-xl space-y-3 text-center"}>
+        <header
+          className={cn(
+            "space-y-3",
+            split || headerAlign === "left" ? "max-w-2xl" : "mx-auto max-w-xl text-center",
+          )}
+        >
           <h2 id={`${id}-title`} className={"typography-section-title"}>
             {title}
           </h2>
