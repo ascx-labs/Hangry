@@ -52,12 +52,6 @@
           "group": "Feedback & Overlays"
         },
         {
-          "label": "Brand Palette",
-          "slug": "brand-palette",
-          "description": "Six brand color swatches and a green gradient.",
-          "group": "Data Display"
-        },
-        {
           "label": "Breadcrumb",
           "slug": "breadcrumb",
           "description": "A breadcrumb navigation trail with links and a current-page indicator.",

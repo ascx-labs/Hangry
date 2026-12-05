@@ -55,7 +55,6 @@ Use the installation command on the relevant documentation page for other compon
 - [Banner](https://ui.razeev.com/components/banner): A status banner with matching icons, optional descriptions, and reduced-motion-aware hover animation.
 - [Border Highlight](https://ui.razeev.com/components/border-highlight): A glowing border that follows your pointer with spring motion.
 - [Sheet](https://ui.razeev.com/components/sheet): A modal sheet that opens from any edge, with native focus management and Escape dismissal.
-- [Brand Palette](https://ui.razeev.com/components/brand-palette): Six brand color swatches and a green gradient.
 - [Breadcrumb](https://ui.razeev.com/components/breadcrumb): A breadcrumb navigation trail with links and a current-page indicator.
 - [Button](https://ui.razeev.com/components/button): An accessible button with primary, secondary, ghost, destructive, and outline variants.
 - [Card](https://ui.razeev.com/components/card): A flexible content card with primary, secondary, ghost, and destructive variants, plus a body and footer.

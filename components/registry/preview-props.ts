@@ -314,10 +314,6 @@ export const previewProps: Record<string, PreviewProp[]> = {
     { name: "children", type: "ReactNode", required: false, control: null },
     { name: "className", type: "string", required: false, control: "text", defaultValue: "" },
   ],
-  "brand-palette": [
-    { name: "colors", type: "BrandColor[]", required: false, control: null },
-    { name: "className", type: "string", required: false, control: "text" },
-  ],
   breadcrumb: [
     { name: "items", type: "{ label: string; href?: string }[]", required: false, control: null },
   ],

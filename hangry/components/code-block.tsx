@@ -58,7 +58,7 @@ const prismTheme: PrismTheme = {
     },
     {
       types: ["keyword", "tag", "selector", "atrule"],
-      style: { color: "light-dark(#00664e, #05dc7f)" },
+      style: { color: "light-dark(var(--color-dark-green), var(--color-spring-green))" },
     },
     {
       types: ["string", "char", "attr-value", "url"],

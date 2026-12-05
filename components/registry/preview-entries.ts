@@ -30,7 +30,6 @@ import { Badge } from "@/hangry/components/badge";
 import { Banner } from "@/hangry/components/banner";
 import { BorderHighlight } from "@/hangry/components/border-highlight";
 import { Sheet } from "@/hangry/components/sheet";
-import { BrandPalette } from "@/hangry/components/brand-palette";
 import { Breadcrumb } from "@/hangry/components/breadcrumb";
 import { Button } from "@/hangry/components/button";
 import { ThemeSwitcher } from "@/hangry/components/theme-switcher";
@@ -125,7 +124,6 @@ export const previewEntries = {
   banner: { component: Banner, category: "components" },
   "border-highlight": { component: BorderHighlight, category: "components" },
   sheet: { component: Sheet, category: "components" },
-  "brand-palette": { component: BrandPalette, category: "components" },
   breadcrumb: { component: Breadcrumb, category: "components" },
   button: { component: Button, category: "components" },
   "theme-switcher": { component: ThemeSwitcher, category: "components" },

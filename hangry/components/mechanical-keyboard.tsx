@@ -5,7 +5,7 @@ import { cn } from "cn";
 const palette = {
   white: "var(--color-palette-white, #dbe3e6)",
   spring: "var(--color-spring-green, #05dc7f)",
-  green: "var(--color-brand-green, #00664e)",
+  green: "var(--color-brand-green, #E5E4E4)",
   darkGreen: "var(--color-dark-green, #152e2b)",
   gray: "var(--color-palette-gray, #1f1f1f)",
   black: "var(--color-black, #000000)",

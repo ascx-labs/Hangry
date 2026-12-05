@@ -1,10 +1,12 @@
 import Footer from "@/components/layout/Footer";
 import * as motion from "motion/react-client";
 import { SpotlightReveal } from "@/hangry/components/spotlight-reveal";
+import { Button } from "@/hangry/components/button";
 import Container from "@/components/layout/Container";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import type { ResolvingMetadata } from "next";
+import PrimaryNavbar from "@/components/layout/PrimaryNavbar";
 
 export async function generateMetadata(_props: unknown, parent: ResolvingMetadata) {
   return pageMetadata(
@@ -41,6 +43,7 @@ export default function SponsorPage() {
   return (
     <div className="isolate flex min-h-dvh w-full min-w-0 flex-col">
       <div className="relative z-10 min-h-dvh bg-background text-foreground">
+        <PrimaryNavbar />
         <main>
           <Container className="px-6 py-20 md:px-10 md:py-28">
             <motion.div
@@ -101,22 +104,22 @@ export default function SponsorPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
               >
-                <a
+                <Button
                   href="https://github.com/sponsors/razeevascx"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-11 items-center justify-center bg-emerald-400 px-5 py-2 text-sm font-semibold text-neutral-950 transition-colors hover:bg-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
+                  variant="primary"
                 >
                   Sponsor on GitHub
-                </a>
-                <a
+                </Button>
+                <Button
                   href="https://github.com/ascx-studio/ui"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-11 items-center justify-center bg-secondary px-5 py-2 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
+                  variant="secondary"
                 >
                   Star on GitHub
-                </a>
+                </Button>
               </motion.div>
             </div>
 
