@@ -139,8 +139,20 @@ export const MetalWallet = memo(function MetalWallet({
       >
         <defs>
           <filter id={`${id}-shadow`} x="-30%" y="-20%" width="170%" height="160%">
-            <feDropShadow dx="0" dy="14" stdDeviation="14" floodColor="var(--color-black)" floodOpacity="0.25" />
-            <feDropShadow dx="2" dy="2" stdDeviation="2" floodColor="var(--color-black)" floodOpacity="0.35" />
+            <feDropShadow
+              dx="0"
+              dy="14"
+              stdDeviation="14"
+              floodColor="var(--color-black)"
+              floodOpacity="0.25"
+            />
+            <feDropShadow
+              dx="2"
+              dy="2"
+              stdDeviation="2"
+              floodColor="var(--color-black)"
+              floodOpacity="0.35"
+            />
           </filter>
           <filter id={`${id}-back-inset`} colorInterpolationFilters="sRGB">
             <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur" />

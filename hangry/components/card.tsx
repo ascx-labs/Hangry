@@ -79,7 +79,11 @@ const CardHeader = memo(function CardHeader({ className, ...props }: ComponentPr
 
 const CardTitle = memo(function CardTitle({ className, ...props }: ComponentProps<"h3">) {
   return (
-    <h3 data-slot="card-title" className={cn("typography-section-title text-card-foreground", className)} {...props} />
+    <h3
+      data-slot="card-title"
+      className={cn("typography-section-title text-card-foreground", className)}
+      {...props}
+    />
   );
 });
 

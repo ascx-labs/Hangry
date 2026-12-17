@@ -23,10 +23,13 @@ Use Tab or the arrow keys to move through links. Escape returns focus to the tri
 ```tsx
 import { NavigationDropdown } from "@/components/hangry-ui/components/navigation-dropdown";
 
-<NavigationDropdown label="Legal" links={[
-  { title: "Privacy", href: "/privacy", description: "How we use your data" },
-  { title: "Terms", href: "/terms" },
-]} />
+<NavigationDropdown
+  label="Legal"
+  links={[
+    { title: "Privacy", href: "/privacy", description: "How we use your data" },
+    { title: "Terms", href: "/terms" },
+  ]}
+/>;
 ```
 
 <DocsDependencies name="navigation-dropdown" />

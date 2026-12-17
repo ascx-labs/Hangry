@@ -142,24 +142,23 @@ export const Tooltip = memo(function Tooltip({
                     )}
                     <div className="min-w-0 text-left">
                       {title && (
-                        <p className="text-base font-medium leading-6 text-foreground">
-                          {title}
-                        </p>
+                        <p className="text-base font-medium leading-6 text-foreground">{title}</p>
                       )}
                       {description && (
                         <p className={cn("typography-caption", title && "mt-1.5")}>{description}</p>
                       )}
                       {content && (
-                        <div className={cn("text-base leading-6", (title || description) && "mt-2")}>
+                        <div
+                          className={cn("text-base leading-6", (title || description) && "mt-2")}
+                        >
                           {content}
                         </div>
                       )}
-                      {!title &&
-                        !description &&
-                        !content &&
+                      {!title && !description && !content && (
                         <span className="text-base leading-6">
                           A little extra context, right when you need it.
-                        </span>}
+                        </span>
+                      )}
                     </div>
                   </div>
                 </Card>

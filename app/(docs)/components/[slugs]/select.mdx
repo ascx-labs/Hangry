@@ -8,17 +8,17 @@ import InstallationMenu from "@/components/registry/installation-menu";
 
 <ComponentPreview>
   <form className="grid w-full place-items-center">
-<Select
-  className="w-[min(100%,20rem)]"
-  label="Time zone"
-  name="timezone"
-  defaultValue="Europe/London"
-  options={[
-    { value: "America/New_York", label: "New York" },
-    { value: "Europe/London", label: "London" },
-    { value: "Asia/Tokyo", label: "Tokyo" },
-  ]}
-/>
+    <Select
+      className="w-[min(100%,20rem)]"
+      label="Time zone"
+      name="timezone"
+      defaultValue="Europe/London"
+      options={[
+        { value: "America/New_York", label: "New York" },
+        { value: "Europe/London", label: "London" },
+        { value: "Asia/Tokyo", label: "Tokyo" },
+      ]}
+    />
   </form>
 </ComponentPreview>
 
@@ -47,7 +47,7 @@ import { Select } from "@/components/hangry-ui/components/select";
     { value: "Europe/London", label: "London" },
     { value: "Asia/Tokyo", label: "Tokyo" },
   ]}
-/>
+/>;
 ```
 
 The form submits the option value under `name`. Use `value` and `onValueChange` in a client component for a controlled selection. Set `disabled: true` on an unavailable option.

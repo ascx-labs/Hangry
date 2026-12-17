@@ -19,7 +19,13 @@ const nextConfig: NextConfig = {
     },
   },
   async redirects() {
-    return [{ source: "/components/dithered-logo", destination: "/shader/dithered-logo", permanent: true }];
+    return [
+      {
+        source: "/components/dithered-logo",
+        destination: "/shader/dithered-logo",
+        permanent: true,
+      },
+    ];
   },
   async rewrites() {
     return posthogHost ? [{ source: "/ingest/:path*", destination: `${posthogHost}/:path*` }] : [];

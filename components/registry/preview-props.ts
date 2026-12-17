@@ -206,7 +206,6 @@ export const previewProps: Record<string, PreviewProp[]> = {
       control: "boolean",
       defaultValue: true,
     },
-
   ],
   "gradient-ascii-background": [
     { name: "cellSize", type: "number", required: false, control: "number", defaultValue: 14 },
@@ -288,8 +287,15 @@ export const previewProps: Record<string, PreviewProp[]> = {
     { name: "children", type: "ReactNode", required: false, control: null },
     { name: "className", type: "string", required: false, control: "text" },
   ],
-  "sheet": [
-    { name: "side", type: '"top" | "right" | "bottom" | "left"', required: false, control: "select", options: ["top", "right", "bottom", "left"], defaultValue: "bottom" },
+  sheet: [
+    {
+      name: "side",
+      type: '"top" | "right" | "bottom" | "left"',
+      required: false,
+      control: "select",
+      options: ["top", "right", "bottom", "left"],
+      defaultValue: "bottom",
+    },
     {
       name: "triggerLabel",
       type: "string",
@@ -896,9 +902,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
   "pricing-contour": [
     { name: "plans", type: "PricingContourPlan[]", required: false, control: null },
   ],
-  "pricing-mesh": [
-    { name: "plans", type: "PricingMeshPlan[]", required: false, control: null },
-  ],
+  "pricing-mesh": [{ name: "plans", type: "PricingMeshPlan[]", required: false, control: null }],
   "pricing-lifetime": [
     { name: "freePlan", type: "Plan", required: false, control: null },
     { name: "proPlan", type: "Plan", required: false, control: null },

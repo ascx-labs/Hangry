@@ -1,4 +1,11 @@
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/hangry/components/table";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/hangry/components/table";
 import { PastelMascotBackground } from "@/hangry/shader/pastel-mascot-background";
 import ComponentPreview from "@/components/registry/dither-component-preview";
 import DocsHeader from "@/components/registry/docs-header";
@@ -24,17 +31,57 @@ A floating mascot with an animated pink, sky-blue, and navy mesh gradient. Its e
 ```tsx
 import { PastelMascotBackground } from "@/components/hangry-ui/shader/pastel-mascot-background";
 
-<PastelMascotBackground className="max-w-60" />
+<PastelMascotBackground className="max-w-60" />;
 ```
 
 ## Props
 
 <Table>
-  <TableHeader><TableRow><TableHead>Prop</TableHead><TableHead>Type</TableHead><TableHead>Default</TableHead><TableHead>Description</TableHead></TableRow></TableHeader>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Prop</TableHead>
+      <TableHead>Type</TableHead>
+      <TableHead>Default</TableHead>
+      <TableHead>Description</TableHead>
+    </TableRow>
+  </TableHeader>
   <TableBody>
-    <TableRow><TableCell><code>{"speed"}</code></TableCell><TableCell><code>{"number"}</code></TableCell><TableCell><code>{"0.5"}</code></TableCell><TableCell>Gradient animation rate; set to 0 to pause.</TableCell></TableRow>
-    <TableRow><TableCell><code>{"intensity"}</code></TableCell><TableCell><code>{"number"}</code></TableCell><TableCell><code>{"1"}</code></TableCell><TableCell>Gradient brightness, clamped from 0 to 2.</TableCell></TableRow>
-    <TableRow><TableCell><code>{"interactive"}</code></TableCell><TableCell><code>{"boolean"}</code></TableCell><TableCell><code>{"true"}</code></TableCell><TableCell>Enables pointer-following eye movement.</TableCell></TableRow>
+    <TableRow>
+      <TableCell>
+        <code>{"speed"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"number"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"0.5"}</code>
+      </TableCell>
+      <TableCell>Gradient animation rate; set to 0 to pause.</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>
+        <code>{"intensity"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"number"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"1"}</code>
+      </TableCell>
+      <TableCell>Gradient brightness, clamped from 0 to 2.</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>
+        <code>{"interactive"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"boolean"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"true"}</code>
+      </TableCell>
+      <TableCell>Enables pointer-following eye movement.</TableCell>
+    </TableRow>
   </TableBody>
 </Table>
 

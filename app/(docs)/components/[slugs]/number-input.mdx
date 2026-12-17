@@ -8,7 +8,14 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
 
 <ComponentPreview>
   <div className="grid w-full place-items-center">
-    <NumberInput className="w-[min(100%,14rem)]" label="Quantity" name="quantity" min={1} max={10} defaultValue={3} />
+    <NumberInput
+      className="w-[min(100%,14rem)]"
+      label="Quantity"
+      name="quantity"
+      min={1}
+      max={10}
+      defaultValue={3}
+    />
   </div>
 </ComponentPreview>
 
@@ -29,7 +36,14 @@ Type a number or use the arrow keys to adjust it. Set `step` for a different inc
 ```tsx
 import { NumberInput } from "@/components/hangry-ui/components/number-input";
 
-<NumberInput className="w-[min(100%,14rem)]" label="Quantity" name="quantity" min={1} max={10} defaultValue={3} />
+<NumberInput
+  className="w-[min(100%,14rem)]"
+  label="Quantity"
+  name="quantity"
+  min={1}
+  max={10}
+  defaultValue={3}
+/>;
 ```
 
 <DocsDependencies name="number-input" />

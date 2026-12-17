@@ -8,7 +8,15 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
 
 <ComponentPreview>
   <div className="grid w-full place-items-center">
-    <Slider className="w-[min(100%,20rem)]" label="Volume" name="volume" min={0} max={100} step={5} defaultValue={65} />
+    <Slider
+      className="w-[min(100%,20rem)]"
+      label="Volume"
+      name="volume"
+      min={0}
+      max={100}
+      step={5}
+      defaultValue={65}
+    />
   </div>
 </ComponentPreview>
 
@@ -29,7 +37,15 @@ Use the arrow keys for small changes, or Home and End to reach the limits. Pass 
 ```tsx
 import { Slider } from "@/components/hangry-ui/components/slider";
 
-<Slider className="w-[min(100%,20rem)]" label="Volume" name="volume" min={0} max={100} step={5} defaultValue={65} />
+<Slider
+  className="w-[min(100%,20rem)]"
+  label="Volume"
+  name="volume"
+  min={0}
+  max={100}
+  step={5}
+  defaultValue={65}
+/>;
 ```
 
 <DocsDependencies name="slider" />

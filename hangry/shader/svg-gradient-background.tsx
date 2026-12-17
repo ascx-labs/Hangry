@@ -31,13 +31,7 @@ export const SvgGradientBackground = memo(function SvgGradientBackground({
         className="pointer-events-none absolute inset-0 z-0 h-full w-full [&_path[fill=white]]:fill-foreground"
       >
         <g clipPath={`url(#${clipId})`}>
-          <rect
-            width="160"
-            height="278"
-            rx="20"
-            className="fill-background"
-            fillOpacity="0.7"
-          />
+          <rect width="160" height="278" rx="20" className="fill-background" fillOpacity="0.7" />
           <g filter={`url(#${blueBlurId})`}>
             <path
               d="M75 118.265C27.4 105.865 -11.8333 123.432 -25.5 133.765L-32.5 251.265L168 257.765V146.265C156.833 142.098 122.6 130.665 75 118.265Z"

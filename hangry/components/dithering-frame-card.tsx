@@ -1,6 +1,9 @@
 import { memo } from "react";
 import { CardDescription, CardHeader, CardTitle } from "@/hangry/components/card";
-import { ShaderFrameCard, type ShaderFrameCardProps } from "@/hangry/components/shader-frame-card.shared";
+import {
+  ShaderFrameCard,
+  type ShaderFrameCardProps,
+} from "@/hangry/components/shader-frame-card.shared";
 import { DitherBackground, type DitherBackgroundProps } from "@/hangry/shader/dither-background";
 
 type DitheringFrameCardProps = ShaderFrameCardProps &

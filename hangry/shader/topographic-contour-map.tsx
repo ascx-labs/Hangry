@@ -171,14 +171,9 @@ export const TopographicContourMap = memo(function TopographicContourMap({
       {...props}
       ref={hostRef}
       data-slot="topographic-contour-map"
-      className={cn(
-        " relative isolate min-h-96 overflow-hidden border border-border",
-        className,
-      )}
+      className={cn(" relative isolate min-h-96 overflow-hidden border border-border", className)}
     >
-
-        <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full opacity-0" />
-
+      <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full opacity-0" />
     </div>
   );
 });

@@ -8,8 +8,17 @@ import InstallationMenu from "@/components/registry/installation-menu";
 <ComponentPreview>
   <div className="grid w-full place-items-center">
     <div className="grid w-[min(100%,20rem)] gap-2">
-      <label htmlFor="work-email" className="text-sm font-medium">Work email</label>
-      <Input id="work-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
+      <label htmlFor="work-email" className="text-sm font-medium">
+        Work email
+      </label>
+      <Input
+        id="work-email"
+        name="email"
+        type="email"
+        autoComplete="email"
+        placeholder="you@example.com"
+        required
+      />
     </div>
   </div>
 </ComponentPreview>
@@ -30,9 +39,18 @@ Use the native type and autoComplete attributes for browser validation and autof
 import { Input } from "@/components/hangry-ui/components/input";
 
 <div className="grid w-full max-w-xs gap-2">
-  <label htmlFor="work-email" className="text-sm font-medium">Work email</label>
-  <Input id="work-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
-</div>
+  <label htmlFor="work-email" className="text-sm font-medium">
+    Work email
+  </label>
+  <Input
+    id="work-email"
+    name="email"
+    type="email"
+    autoComplete="email"
+    placeholder="you@example.com"
+    required
+  />
+</div>;
 ```
 
 </DocsReveal>

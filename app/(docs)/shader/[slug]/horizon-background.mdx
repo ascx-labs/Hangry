@@ -70,9 +70,16 @@ export default { turbopack: { rules: { "*.wgsl": wgslTurbopackRule() } } };
 Supply five RGB stops from dark to light with channels from zero to one. Move the glow toward the right with `focalX`. Without WebGPU, custom colors or placement produce a matching gradient unless you provide a poster.
 
 ```tsx
-<HorizonBackground focalX={0.8} palette={[
-  [0, 0, 0.1], [0, 0.1, 0.3], [0.05, 0.3, 0.8], [0.3, 0.7, 1], [0.9, 1, 1]
-]} />
+<HorizonBackground
+  focalX={0.8}
+  palette={[
+    [0, 0, 0.1],
+    [0, 0.1, 0.3],
+    [0.05, 0.3, 0.8],
+    [0.3, 0.7, 1],
+    [0.9, 1, 1],
+  ]}
+/>
 ```
 
 <DocsDependencies name="horizon-background" />

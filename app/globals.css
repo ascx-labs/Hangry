@@ -15,8 +15,20 @@ overscroll-behavior: none;
 
 /* Brand palette sampled from public/pallet.png. Black uses Tailwind's built-in token. */
 @theme {
-  --background-image-pricing-lifetime: linear-gradient(180deg, #5264ff 0%, #151c70 17%, #060617 38%, #060617 73%, #3238bb 100%);
-  --background-image-pricing-mesh: linear-gradient(180deg, rgb(10 15 65 / 68%), rgb(6 6 20 / 94%) 54%, rgb(15 20 65 / 85%));
+  --background-image-pricing-lifetime: linear-gradient(
+    180deg,
+    #5264ff 0%,
+    #151c70 17%,
+    #060617 38%,
+    #060617 73%,
+    #3238bb 100%
+  );
+  --background-image-pricing-mesh: linear-gradient(
+    180deg,
+    rgb(10 15 65 / 68%),
+    rgb(6 6 20 / 94%) 54%,
+    rgb(15 20 65 / 85%)
+  );
 
   --color-light-paper: #f4faf6;
   --color-light-surface: #d8eee2;
@@ -74,8 +86,8 @@ overscroll-behavior: none;
   --grid-a: #eef3ff;
   --grid-b: #8eabff;
   --grid-c: #2a4ad4;
-  --grid-line: rgba(26,47,143,0.55);
-  --grid-shade: rgba(16,28,84,0.22);
+  --grid-line: rgba(26, 47, 143, 0.55);
+  --grid-shade: rgba(16, 28, 84, 0.22);
   color-scheme: light;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -155,8 +167,8 @@ overscroll-behavior: none;
   --grid-a: #1e3ad4;
   --grid-b: #4169e1;
   --grid-c: #a9c0ff;
-  --grid-line: rgba(238,243,255,0.62);
-  --grid-shade: rgba(8,14,40,0.45);
+  --grid-line: rgba(238, 243, 255, 0.62);
+  --grid-shade: rgba(8, 14, 40, 0.45);
   color-scheme: dark;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -321,7 +333,8 @@ overscroll-behavior: none;
     @apply bg-background text-foreground;
     letter-spacing: var(--tracking-normal);
   }
-  button:not(:disabled), [role="button"]:not(:disabled) {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
     cursor: pointer;
   }
   html {
@@ -553,14 +566,44 @@ details[data-preview-sidebar] {
 @utility surface-raised {
   border-width: 1px;
   border-color: transparent;
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box;
+  background:
+    linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)),
+        var(
+          --surface-bottom,
+          color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground))
+        )
+      )
+      padding-box,
+    linear-gradient(
+        to bottom,
+        var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))),
+        var(--surface-stroke-bottom, var(--border))
+      )
+      border-box;
   box-shadow: var(--shadow-md);
 }
 
 @utility sidebar-surface {
   border-width: 0 1px 0 0;
   border-color: transparent;
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box;
+  background:
+    linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)),
+        var(
+          --surface-bottom,
+          color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground))
+        )
+      )
+      padding-box,
+    linear-gradient(
+        to bottom,
+        var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))),
+        var(--surface-stroke-bottom, var(--border))
+      )
+      border-box;
   box-shadow: var(--shadow-sm);
 }
 

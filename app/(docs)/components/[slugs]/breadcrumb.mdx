@@ -17,7 +17,10 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
 
 <ComponentPreview className="h-full w-full">
   <div className="flex flex-col gap-8">
-    <Breadcrumb aria-label="Settings breadcrumb" items={[{ label: "Home", href: "/" }, { label: "Settings" }]} />
+    <Breadcrumb
+      aria-label="Settings breadcrumb"
+      items={[{ label: "Home", href: "/" }, { label: "Settings" }]}
+    />
     <Breadcrumb aria-label="Components breadcrumb" />
   </div>
 </ComponentPreview>
@@ -35,7 +38,10 @@ A breadcrumb navigation trail with links and a current-page indicator.
 ```tsx
 import { Breadcrumb } from "@/components/hangry-ui/components/breadcrumb";
 
-<Breadcrumb aria-label="Settings breadcrumb" items={[{ label: "Home", href: "/" }, { label: "Settings" }]} />;
+<Breadcrumb
+  aria-label="Settings breadcrumb"
+  items={[{ label: "Home", href: "/" }, { label: "Settings" }]}
+/>;
 ```
 
 ## Props
