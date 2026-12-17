@@ -3,8 +3,7 @@
 import { memo, type ReactNode } from "react";
 import { LayoutGroup } from "motion/react";
 import { usePathname } from "next/navigation";
-import Sidebar from "@/components/Sidebar";
-import type { RegistryCategory } from "@/lib/registry";
+import Sidebar, { type SidebarCategory } from "@/components/Sidebar";
 
 const SidebarPageLayout = memo(function SidebarPageLayout({
   children,
@@ -14,19 +13,21 @@ const SidebarPageLayout = memo(function SidebarPageLayout({
   sidebarClassName,
 }: {
   children: ReactNode;
-  category: RegistryCategory;
+  category: SidebarCategory;
   className?: string;
   contentClassName?: string;
   sidebarClassName?: string;
 }) {
   const pathname = usePathname();
-  const showSidebar = pathname !== `/${category}`;
+  const showSidebar = pathname !== `/${category}` && pathname !== "/sound/studio";
 
   return (
     <LayoutGroup id="documentation-sidebar-layout">
       <div data-sidebar-layout className={className}>
         {showSidebar ? <Sidebar category={category} className={sidebarClassName} /> : null}
-        <div className={contentClassName}>{children}</div>
+        <div data-preview-host className={contentClassName}>
+          {children}
+        </div>
       </div>
     </LayoutGroup>
   );

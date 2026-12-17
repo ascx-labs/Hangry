@@ -1,6 +1,13 @@
 "use client";
 
-import { memo, useEffect, useRef, useState, type ComponentProps } from "react";
+import {
+  memo,
+  useContext,
+  useSyncExternalStore,
+  useRef,
+  useState,
+  type ComponentProps,
+} from "react";
 import { usePathname } from "next/navigation";
 import { Expand, LayoutGrid, RectangleHorizontal, Shrink, Smartphone } from "lucide-react";
 import { useReducedMotion } from "motion/react";
@@ -8,6 +15,7 @@ import * as motion from "motion/react-client";
 import { cn } from "@/lib/cn";
 import { Button } from "@/hangry/components/button";
 import { toast } from "@/hangry/components/toast";
+import { PreviewControls } from "./preview-navigation";
 import SharedPreviewLayout from "@/components/registry/shared-preview-layout";
 
 type ComponentPreviewProps = ComponentProps<"section"> & { fullBleed?: boolean };
@@ -23,16 +31,22 @@ const previewSizes = [
   },
 ] as const;
 
+function subscribeFullscreen(update: () => void) {
+  document.addEventListener("fullscreenchange", update);
+  return () => document.removeEventListener("fullscreenchange", update);
+}
+
 const ComponentPreview = memo(function ComponentPreview({
   children,
   className,
   fullBleed = false,
   ...props
 }: ComponentPreviewProps) {
+  const controls = useContext(PreviewControls);
   const pathname = usePathname();
   const [category, name] = pathname.split("/").filter(Boolean).slice(-2);
   const [previewSize, setPreviewSize] = useState<(typeof previewSizes)[number]>(previewSizes[0]);
-  const [isFullscreen, setIsFullscreen] = useState(false);
+
   const previewRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const {
@@ -58,17 +72,19 @@ const ComponentPreview = memo(function ComponentPreview({
     contentClassName = "*:max-w-[min(var(--container-4xl),calc(100%-2rem))]";
   }
 
-  useEffect(() => {
-    function syncFullscreenState() {
-      setIsFullscreen(document.fullscreenElement === previewRef.current);
-    }
+  function fullscreenTarget() {
+    const preview = previewRef.current;
+    return preview?.closest<HTMLElement>("[data-preview-host]") ?? preview;
+  }
 
-    document.addEventListener("fullscreenchange", syncFullscreenState);
-    return () => document.removeEventListener("fullscreenchange", syncFullscreenState);
-  }, []);
+  const isFullscreen = useSyncExternalStore(
+    subscribeFullscreen,
+    () => document.fullscreenElement?.isSameNode(fullscreenTarget()) ?? false,
+    () => false,
+  );
 
   async function toggleFullscreen() {
-    const preview = previewRef.current;
+    const preview = fullscreenTarget();
     if (!preview) return;
 
     try {
@@ -123,6 +139,7 @@ const ComponentPreview = memo(function ComponentPreview({
       >
         {children}
       </motion.section>
+      {controls}
       <fieldset
         role="group"
         aria-label="Preview display"

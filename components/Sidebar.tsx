@@ -17,6 +17,7 @@ import {
 import { AnimatePresence, LazyMotion, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { NavLine } from "@/hangry/components/nav-line";
+import sounds from "@/app/(docs)/sound/sounds.json";
 import sidebarData from "@/data/sidebar.json";
 import { browseSection } from "@/data/Navlinks";
 import type { RegistryCategory } from "@/lib/registry";
@@ -37,8 +38,22 @@ const CommandDialog = lazy(() =>
   import("@/components/command-dialog").then((module) => ({ default: module.CommandDialog })),
 );
 
+export type SidebarCategory = RegistryCategory | "sound";
+const categories = {
+  ...sidebarData.categories,
+  sound: {
+    title: "Sound",
+    items: sounds.map(({ name, slug, description, group }) => ({
+      label: name,
+      slug,
+      description,
+      group,
+    })),
+  },
+};
+
 const commandItems = [
-  ...Object.entries(sidebarData.categories).flatMap(([category, config]) =>
+  ...Object.entries(categories).flatMap(([category, config]) =>
     config.items.map((item) => ({
       id: `/${category}/${item.slug}`,
       label: item.label,
@@ -54,9 +69,9 @@ let mobileSidebarOpen = false;
 function Navigation({
   category,
   collapsed = false,
-}: Readonly<{ category: RegistryCategory; collapsed?: boolean }>) {
+}: Readonly<{ category: SidebarCategory; collapsed?: boolean }>) {
   const pathname = usePathname();
-  const categoryConfig = sidebarData.categories[category as keyof typeof sidebarData.categories];
+  const categoryConfig = categories[category as keyof typeof categories];
   const toLinks = (entries: { label: string; slug: string; description?: string }[]) =>
     entries.map(({ label, slug, description }) => ({
       label,
@@ -169,7 +184,7 @@ function Navigation({
 export default function Sidebar({
   category,
   className = "",
-}: Readonly<{ category: RegistryCategory; className?: string }>) {
+}: Readonly<{ category: SidebarCategory; className?: string }>) {
   const router = useRouter();
   const pathname = usePathname();
   const previewRoute = pathname.split("/").filter(Boolean).length > 1;
@@ -321,13 +336,12 @@ const SidebarActions = memo(function SidebarActions({
   command,
 }: {
   mobile?: boolean;
-  category: RegistryCategory;
+  category: SidebarCategory;
   command: ReturnType<typeof useSidebarCommand>;
 }) {
   const { commandId, commandOpen, commandLayoutId, openCommand } = command;
   const reducedMotion = useReducedMotion();
-  const pageLabel =
-    sidebarData.categories[category as keyof typeof sidebarData.categories]?.title ?? "Library";
+  const pageLabel = categories[category as keyof typeof categories]?.title ?? "Library";
   return (
     <div className="mb-4 flex shrink-0 items-center gap-2">
       <details
@@ -405,7 +419,7 @@ const MobileNavigation = memo(function MobileNavigation({
   command,
   previewRoute,
 }: {
-  category: RegistryCategory;
+  category: SidebarCategory;
   command: ReturnType<typeof useSidebarCommand>;
   previewRoute: boolean;
 }) {
@@ -473,7 +487,7 @@ const CollapsedNavigation = memo(function CollapsedNavigation({
   category,
   previewRoute,
 }: {
-  category: RegistryCategory;
+  category: SidebarCategory;
   previewRoute: boolean;
 }) {
   const reducedMotion = useReducedMotion();

@@ -104,7 +104,7 @@ export function TabsList({
             ...event.currentTarget.querySelectorAll<HTMLButtonElement>(
               '[role="tab"]:not(:disabled)',
             ),
-          ].filter((tab) => tab.closest('[role="tablist" tabIndex={-1}]') === event.currentTarget);
+          ].filter((tab) => tab.closest('[role="tablist"]') === event.currentTarget);
           const index = triggers.indexOf(event.target as HTMLButtonElement);
           if (index < 0) return;
           const forward = orientation === "horizontal" ? "ArrowRight" : "ArrowDown";

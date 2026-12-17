@@ -14,8 +14,12 @@ const managers = [
   { name: "pnpm", prefix: "pnpm dlx", icon: PnpmDark },
 ];
 
-const InstallationMenu = memo(function InstallationMenu({ name }: { name: string }) {
-  const [selected, setSelected] = useState("prompt");
+const InstallationMenu = memo(function InstallationMenu({
+  name,
+  sound = false,
+}: Readonly<{ name: string; sound?: boolean }>) {
+  const [selected, setSelected] = useState(sound ? "bun" : "prompt");
+  const url = `https://ui.razeev.com/r/${sound ? "sound/" : ""}${name}.json`;
   const reducedMotion = useReducedMotion();
   const animation = {
     initial: reducedMotion ? (false as const) : { opacity: 0, y: 6 },
@@ -30,6 +34,10 @@ const InstallationMenu = memo(function InstallationMenu({ name }: { name: string
     name === "horizon-background"
       ? "Check the installed Motion major first. This item requests Motion 14.14.0 or a later 14.x release. Stop and review any major version change before installation."
       : buttonReview;
+  const soundInstruction = name.startsWith("pack-")
+    ? "Import playSound from the installed sound modules you need and call it in the relevant event handlers."
+    : "Import playSound from the installed module and call it in the button click handler, keeping its existing behavior.";
+  const reviewNote = review ? review + "\n\n" : "";
   return (
     <Tabs value={selected} onValueChange={setSelected} className="relative">
       <TabsList aria-label="Installation package manager" className="max-w-full flex-wrap">
@@ -48,10 +56,7 @@ const InstallationMenu = memo(function InstallationMenu({ name }: { name: string
         <TabsContent key={manager} value={manager}>
           {selected === manager && (
             <motion.div key={manager} {...animation}>
-              <CodeBlock
-                language="bash"
-                code={`${prefix} shadcn@latest add https://ui.razeev.com/r/${name}.json`}
-              />
+              <CodeBlock language="bash" code={`${prefix} shadcn@latest add ${url}`} />
             </motion.div>
           )}
         </TabsContent>
@@ -61,13 +66,17 @@ const InstallationMenu = memo(function InstallationMenu({ name }: { name: string
           <motion.div key="prompt" {...animation} initial={false}>
             <CodeBlock
               language="text"
-              code={`Add the ${name} component from Hangry UI to this project.
+              code={
+                sound
+                  ? `Run shadcn@latest add ${url} using the project package manager. ${soundInstruction}`
+                  : `Add the ${name} component from Hangry UI to this project.
 
-${review ? review + "\n\n" : ""}Use the project's package manager to run:
-shadcn@latest add https://ui.razeev.com/r/${name}.json
+${reviewNote}Use the project's package manager to run:
+shadcn@latest add ${url}
 
 Integrate the component with the existing layout and styling.
-Keep its interactions and reduced-motion support intact.`}
+Keep its interactions and reduced-motion support intact.`
+              }
             />
           </motion.div>
         )}

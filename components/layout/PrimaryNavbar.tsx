@@ -4,12 +4,9 @@ import Logo from "@/components/ui/Logo";
 import ThemeToggle from "@/components/theme-toggle";
 import MobileNavbarMenu from "@/components/layout/MobileNavbarMenu";
 
-const browseLinks = [
-  { label: "Blocks", href: "/blocks" },
-  { label: "Components", href: "/components" },
-  { label: "Templates", href: "/templates" },
-  { label: "Shaders", href: "/shader" },
-] as const;
+import { browseSection } from "@/data/Navlinks";
+
+const browseLinks = browseSection.links;
 
 type PrimaryNavbarProps = {
   activeHref?: string;
@@ -28,7 +25,7 @@ const PrimaryNavbar = memo(function PrimaryNavbar({
       <MobileNavbarMenu links={browseLinks} activeHref={activeHref} />
       <nav
         aria-label="Main navigation"
-        className="col-start-1 row-start-1 hidden justify-self-start md:block"
+        className="col-start-1 row-start-1 hidden justify-self-start lg:block"
       >
         <ul className="flex items-center gap-1">
           {browseLinks.map((link) => (

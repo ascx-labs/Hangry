@@ -7,6 +7,9 @@ import { Search } from "lucide-react";
 import type { CommandItem } from "@/hangry/components/command";
 import Image from "next/image";
 import Link from "next/link";
+import { FavoriteButton, useFavorites } from "./favorites";
+import { useRecentSounds } from "@/app/(docs)/sound/history";
+import { SoundCard, type Sound } from "@/app/(docs)/sound/sound-library";
 import { AspectRatio } from "@/hangry/components/aspect-ratio";
 import SharedPreviewLayout from "./shared-preview-layout";
 import type { RegistryCategory } from "@/lib/registry";
@@ -87,7 +90,7 @@ export const CatalogTabs = memo(function CatalogTabs({
   filters,
   children,
 }: Readonly<{
-  category: RegistryCategory;
+  category: RegistryCategory | "sound";
   filters: CatalogGroup[];
   children: ReactNode;
 }>) {
@@ -109,76 +112,119 @@ export const CatalogTabs = memo(function CatalogTabs({
       {children}
       {filters.map((group) => (
         <TabsContent key={group.title} value={group.title}>
-          {group === selected && <CatalogGrid category={category} group={group} />}
+          {group === selected &&
+            (group.title === "Recently played" ? (
+              <RecentGrid group={group} />
+            ) : (
+              <CatalogGrid category={category} group={group} />
+            ))}
         </TabsContent>
       ))}
     </Tabs>
   );
 });
 
-type CatalogGroup = {
+export type CatalogGroup = {
   title: string;
-  items: { name: string; title: string; href: string; gpu: boolean }[];
+  items: { name: string; title: string; href: string; gpu: boolean; sound?: Sound }[];
 };
 
 // Match the container padding and the outer and inner grid gutters.
 const previewSizes =
   "auto, (min-width: 1280px) 368px, (min-width: 1024px) calc(33.33vw - 58px), (min-width: 768px) calc(50vw - 64px), (min-width: 640px) calc(50vw - 40px), calc(100vw - 32px)";
 
+const tabletGutters = ["sm:pr-6", "sm:border-l sm:border-border sm:pl-6"];
 const desktopGutters = [
   "lg:border-l-0 lg:pr-8 lg:pl-0",
   "lg:border-l lg:border-border lg:px-8",
   "lg:border-l lg:border-border lg:pr-0 lg:pl-8",
 ];
 
+const RecentGrid = memo(function RecentGrid({ group }: Readonly<{ group: CatalogGroup }>) {
+  const recent = useRecentSounds();
+  const byName = new Map(group.items.map((item) => [item.name, item]));
+  const items = recent.split(",").flatMap((name) => {
+    const item = byName.get(name);
+    return item ? [item] : [];
+  });
+  if (!items.length)
+    return <p className="mt-6 typography-body">Play a waveform to see your last 20 sounds here.</p>;
+  return <CatalogGrid group={{ ...group, items }} category="sound" />;
+});
+
 const CatalogGrid = memo(function CatalogGrid({
   category,
   group,
-}: Readonly<{ category: RegistryCategory; group: CatalogGroup }>) {
+}: Readonly<{ category: RegistryCategory | "sound"; group: CatalogGroup }>) {
+  const favorites = useFavorites(category);
+  const items =
+    group.title === "Favorites"
+      ? group.items.filter((item) => favorites.has(item.name))
+      : group.items;
+  if (!items.length)
+    return (
+      <p className="mt-6 typography-body">Select the heart on a card or preview to save it here.</p>
+    );
   return (
     <section className="mt-12 first:mt-0" aria-label={group.title}>
       <ul className="mt-6 grid items-stretch gap-x-0 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-        {group.items.map((item, index) => (
+        {items.map((item, index) => (
           <li
             key={item.name}
-            className={`min-w-0 ${index % 2 === 1 ? "sm:border-l sm:border-border sm:pl-6" : "sm:pr-6"} ${desktopGutters[index % 3]}`}
+            className={`min-w-0 ${tabletGutters[index % 2]} ${desktopGutters[index % 3]}`}
           >
-            <Link href={item.href} className="flex h-full flex-col">
-              <SharedPreviewLayout
-                className="pointer-events-auto! opacity-100!"
-                layoutId={
-                  category === "components" ? `catalog-preview-${category}-${item.name}` : undefined
-                }
-              >
-                <AspectRatio
-                  ratio={16 / 9}
-                  className="overflow-hidden rounded-lg border border-border bg-background"
+            {item.sound ? (
+              <SoundCard sound={item.sound} />
+            ) : (
+              <article className="relative isolate flex h-full flex-col">
+                <SharedPreviewLayout
+                  className="pointer-events-auto! opacity-100!"
+                  layoutId={
+                    category === "components"
+                      ? `catalog-preview-${category}-${item.name}`
+                      : undefined
+                  }
                 >
-                  <Image
-                    src={`/previews/${item.name}.png`}
-                    alt={`${item.title} ${category === "shader" && item.gpu ? "vgpu WebGPU shader" : "React component"} preview`}
-                    fill
-                    sizes={previewSizes}
-                    className={`size-full object-cover ${category === "shader" ? "hidden dark:block" : ""}`}
-                  />
-                  {category === "shader" && (
+                  <AspectRatio
+                    ratio={16 / 9}
+                    className="overflow-hidden rounded-lg border border-border bg-background"
+                  >
                     <Image
-                      src={`/previews/light/${item.name}.png`}
-                      alt={`${item.title} light mode preview`}
+                      src={`/previews/${item.name}.png`}
+                      alt={`${item.title} ${category === "shader" && item.gpu ? "vgpu WebGPU shader" : "React component"} preview`}
                       fill
                       sizes={previewSizes}
-                      className="size-full object-cover dark:hidden"
+                      className={`size-full object-cover ${category === "shader" ? "hidden dark:block" : ""}`}
                     />
-                  )}
-                </AspectRatio>
-              </SharedPreviewLayout>
-              <h3 className="mt-5 typography-section-title">{item.title}</h3>
-              {category === "shader" && (
-                <p className="mt-2 text-sm/6 text-muted-foreground">
-                  {item.gpu ? "vgpu · React · WebGPU" : "React · CSS / SVG"}
-                </p>
-              )}
-            </Link>
+                    {category === "shader" && (
+                      <Image
+                        src={`/previews/light/${item.name}.png`}
+                        alt={`${item.title} light mode preview`}
+                        fill
+                        sizes={previewSizes}
+                        className="size-full object-cover dark:hidden"
+                      />
+                    )}
+                  </AspectRatio>
+                </SharedPreviewLayout>
+                <div className="mt-5 flex items-center justify-between gap-2">
+                  <h3 className="typography-section-title">
+                    <Link
+                      href={item.href}
+                      className="after:absolute after:inset-0 hover:underline focus-visible:underline"
+                    >
+                      {item.title}
+                    </Link>
+                  </h3>
+                  <FavoriteButton category={category} name={item.title} slug={item.name} />
+                </div>
+                {category === "shader" && (
+                  <p className="mt-2 text-sm/6 text-muted-foreground">
+                    {item.gpu ? "vgpu · React · WebGPU" : "React · CSS / SVG"}
+                  </p>
+                )}
+              </article>
+            )}
           </li>
         ))}
       </ul>

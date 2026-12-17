@@ -19,7 +19,7 @@ const MobileNavbarMenu = memo(function MobileNavbarMenu({
 
   return (
     <>
-      <div className="col-start-1 row-start-1 justify-self-start md:hidden">
+      <div className="col-start-1 row-start-1 justify-self-start lg:hidden">
         <Button
           variant="ghost"
           className="size-11 p-0!"

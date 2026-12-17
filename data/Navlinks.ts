@@ -30,5 +30,12 @@ export const browseSection = {
       external: false,
       icon: "shader",
     },
+    {
+      label: "Sound",
+      description: "Preview and install sounds for interfaces.",
+      href: "/sound",
+      external: false,
+      icon: "sound",
+    },
   ],
 } as const;

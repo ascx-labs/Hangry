@@ -417,6 +417,15 @@ details[data-preview-sidebar] {
   }
 }
 
+[data-preview-host]:fullscreen {
+  overflow: hidden;
+  background: var(--background);
+
+  [data-registry-detail] > article > :not([data-slot="component-preview"]) {
+    display: none;
+  }
+}
+
 [data-registry-detail] > article:has(> [data-slot="component-preview"]) {
   padding-top: calc(100dvh + 1rem);
 
