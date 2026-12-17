@@ -10,6 +10,7 @@
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test:theme": "node scripts/check-theme.mjs",
     "test:installs": "node scripts/test-installs.mjs",
     "test:effects": "node scripts/test-effects.mjs",
     "shader:check": "bun scripts/check-shaders.mjs",

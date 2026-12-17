@@ -73,7 +73,10 @@ export const PricingMesh = memo(function PricingMesh({
         {plans.map((plan) => (
           <Card
             key={plan.name}
-            className="relative isolate min-h-116 max-w-none! gap-0 overflow-hidden rounded-3xl border border-neutral-800 p-6 text-white [background:#080808] shadow-none @md:p-8"
+            className={cn(
+              "relative isolate min-h-116 max-w-none! gap-0 overflow-hidden rounded-3xl border border-border p-6 text-card-foreground [background:var(--card)] shadow-none @md:p-8",
+              plan.featured && "pricing-featured-surface",
+            )}
           >
             {plan.featured && (
               <>
@@ -85,24 +88,24 @@ export const PricingMesh = memo(function PricingMesh({
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,15,65,0.68),rgba(6,6,20,0.94)_54%,rgba(15,20,65,0.85))]"
+                  className="pointer-events-none absolute inset-0 -z-10 bg-pricing-mesh"
                 />
               </>
             )}
             <header>
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="typography-section-title text-white!">{plan.name}</h3>
+                <h3 className="typography-section-title">{plan.name}</h3>
                 {plan.featured && (
-                  <span className="rounded-full border border-white/40 px-3 py-1 text-xs font-medium">
+                  <span className="rounded-full border border-border px-3 py-1 text-xs font-medium">
                     Popular
                   </span>
                 )}
               </div>
-              <p className="typography-body mt-2 text-neutral-300!">{plan.description}</p>
+              <p className="typography-body mt-2">{plan.description}</p>
             </header>
             <p className="mt-8 flex flex-wrap items-baseline gap-2">
               <span className="text-5xl font-semibold tracking-tight">{plan.price}</span>
-              <span className="text-sm text-neutral-300">{plan.period}</span>
+              <span className="text-sm text-muted-foreground">{plan.period}</span>
             </p>
             <ul className="mt-8 space-y-4 text-sm leading-6">
               {plan.features.map((feature) => (
@@ -115,13 +118,8 @@ export const PricingMesh = memo(function PricingMesh({
             <footer className="mt-auto pt-8">
               <Button
                 href={plan.href}
-                variant="ghost"
-                className={cn(
-                  "w-full rounded-full! py-3",
-                  plan.featured
-                    ? "bg-white! text-black! hover:bg-neutral-100!"
-                    : "bg-neutral-800! text-white! hover:bg-neutral-700!",
-                )}
+                variant={plan.featured ? "primary" : "secondary"}
+                className="w-full rounded-full! py-3"
               >
                 {plan.label}
               </Button>

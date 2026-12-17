@@ -75,16 +75,16 @@ export const PricingLifetime = memo(function PricingLifetime({
       className={cn("@container w-full", className)}
     >
       <div className="grid gap-4 @2xl:grid-cols-2">
-        <Card className="min-h-[32rem] max-w-none! gap-0 rounded-[2rem] border border-neutral-800 p-6 text-white [background:#080808] shadow-none @md:p-8">
+        <Card className="min-h-[32rem] max-w-none! gap-0 rounded-4xl border border-border p-6 text-card-foreground [background:var(--card)] shadow-none @md:p-8">
           <header className="flex flex-wrap items-center justify-between gap-4">
             <div
               role="group"
               aria-label="Choose a plan to compare"
-              className="relative isolate flex rounded-full bg-neutral-900 p-1"
+              className="relative isolate flex rounded-full bg-muted p-1"
             >
               <motion.div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-1 left-1 -z-10 w-16 rounded-full bg-black"
+                className="pointer-events-none absolute inset-y-1 left-1 -z-10 w-16 rounded-full bg-background"
                 initial={false}
                 animate={{ x: selected === "free" ? "100%" : "0%" }}
                 transition={{ duration: reducedMotion ? 0 : 0.3, ease: "easeInOut" }}
@@ -95,14 +95,14 @@ export const PricingLifetime = memo(function PricingLifetime({
                   type="button"
                   aria-pressed={selected === option}
                   onClick={() => setSelected(option)}
-                  className="min-h-10 w-16 rounded-full text-sm font-medium text-neutral-400 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-pressed:text-white"
+                  className="min-h-10 w-16 rounded-full text-sm font-medium text-muted-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:text-card-foreground"
                 >
                   {option === "free" ? "Free" : "Pro"}
                 </button>
               ))}
             </div>
             {selected === "free" && (
-              <span className="rounded-full bg-white px-5 py-2 text-sm font-medium text-black">
+              <span className="rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground">
                 Your plan
               </span>
             )}
@@ -115,7 +115,7 @@ export const PricingLifetime = memo(function PricingLifetime({
           >
             <p className="mt-8 flex flex-wrap items-baseline gap-2">
               <span className="text-5xl font-semibold tracking-tight">{plan.price}</span>
-              <span className="text-sm text-neutral-400">{plan.period}</span>
+              <span className="text-sm text-muted-foreground">{plan.period}</span>
             </p>
             <ul className="mt-8 space-y-4 text-sm leading-6">
               {plan.features.map((feature) => (
@@ -127,45 +127,37 @@ export const PricingLifetime = memo(function PricingLifetime({
             </ul>
           </motion.div>
           {selected === "free" ? (
-            <Button
-              disabled
-              variant="ghost"
-              className="mt-auto w-full rounded-full! bg-neutral-900! pt-3 pb-3 text-neutral-400!"
-            >
+            <Button disabled variant="secondary" className="mt-auto w-full rounded-full! py-3">
               You’re on Free
             </Button>
           ) : (
-            <Button
-              href={proHref}
-              variant="ghost"
-              className="mt-auto w-full rounded-full! bg-white! pt-3 pb-3 text-black!"
-            >
+            <Button href={proHref} className="mt-auto w-full rounded-full! py-3">
               Get Pro
             </Button>
           )}
         </Card>
-        <Card className="relative isolate min-h-[32rem] max-w-none! gap-0 overflow-hidden rounded-[2rem] border-0 p-6 text-white shadow-none @md:p-8">
+        <Card className="relative isolate min-h-[32rem] max-w-none! gap-0 overflow-hidden rounded-4xl border-0 p-6 text-card-foreground shadow-none @md:p-8 pricing-featured-surface">
           <LinearGradientBackground
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 min-h-0 border-0 [background:linear-gradient(180deg,#5264ff_0%,#151c70_17%,#060617_38%,#060617_73%,#3238bb_100%)]!"
+            className="pointer-events-none absolute inset-0 -z-10 min-h-0 border-0 bg-pricing-lifetime!"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle,rgba(255,255,255,0.28)_1px,transparent_1.5px)] bg-size-[12px_12px] [mask-image:linear-gradient(to_bottom,black,transparent_48%)]"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle,var(--border)_1px,transparent_1.5px)] bg-size-[12px_12px] [mask-image:linear-gradient(to_bottom,black,transparent_48%)]"
           />
           <header className="flex flex-wrap items-center gap-3">
-            <h3 className="typography-section-title text-white!">Forever</h3>
-            <span className="rounded-lg border border-white/70 px-2 py-0.5 text-sm">
+            <h3 className="typography-section-title">Forever</h3>
+            <span className="rounded-lg border border-border px-2 py-0.5 text-sm">
               {lifetimePlan.discount}
             </span>
           </header>
           <p className="mt-8 flex flex-wrap items-baseline gap-3">
-            <span className="text-2xl text-indigo-200 line-through">
+            <span className="text-2xl text-muted-foreground line-through">
               <span className="sr-only">Originally </span>
               {lifetimePlan.originalPrice}
             </span>
             <span className="text-5xl font-semibold tracking-tight">{lifetimePlan.price}</span>
-            <span className="text-sm text-indigo-100">{lifetimePlan.period}</span>
+            <span className="text-sm text-card-foreground">{lifetimePlan.period}</span>
           </p>
           <ul className="mt-8 space-y-4 text-sm leading-6">
             {lifetimePlan.features.map((feature) => (
@@ -176,14 +168,10 @@ export const PricingLifetime = memo(function PricingLifetime({
             ))}
           </ul>
           <footer className="mt-auto pt-8 text-center">
-            <Button
-              href={lifetimePlan.href}
-              variant="ghost"
-              className="w-full rounded-full! bg-white! py-3 text-black! hover:bg-neutral-100!"
-            >
+            <Button href={lifetimePlan.href} className="w-full rounded-full! py-3">
               Get Pro forever
             </Button>
-            <p className="mt-3 text-sm text-indigo-100">Pay once · 14-day refund</p>
+            <p className="mt-3 text-sm text-card-foreground">Pay once · 14-day refund</p>
           </footer>
         </Card>
       </div>

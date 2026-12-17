@@ -19,18 +19,13 @@ export function buttonClassName(
     icon: "size-11 p-0",
   };
   const styles = {
-    primary: "[--button-color:var(--primary)] text-primary-foreground",
-    secondary: "[--button-color:var(--secondary)] text-secondary-foreground",
+    primary: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm",
+    secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 shadow-sm",
     ghost: "bg-transparent text-foreground hover:bg-muted",
-    destructive: "[--button-color:var(--destructive)] text-destructive-foreground",
-    outline:
-      "[--button-color:var(--background)] [--button-top:var(--background)] [--button-bottom:var(--muted)] [--button-stroke-top:var(--border)] [--button-stroke-bottom:color-mix(in_srgb,var(--foreground)_25%,var(--border))] text-foreground hover:[--button-top:var(--muted)]",
+    destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-sm",
+    outline: "border border-input bg-background text-foreground hover:bg-muted shadow-xs",
   };
-  const surface =
-    variant === "ghost"
-      ? ""
-      : "border border-transparent [background:linear-gradient(to_bottom,var(--button-top,color-mix(in_srgb,var(--button-color)_88%,white)),var(--button-bottom,var(--button-color)))_padding-box,linear-gradient(to_bottom,var(--button-stroke-top,color-mix(in_srgb,var(--button-color)_65%,white)),var(--button-stroke-bottom,color-mix(in_srgb,var(--button-color)_65%,black)))_border-box] shadow-[0_1px_2px_rgb(0_0_0/0.12),0_4px_8px_-2px_rgb(0_0_0/0.18)] hover:[--button-top:color-mix(in_srgb,var(--button-color)_78%,white)]";
-  return `inline-flex ${sizing[size]} items-center justify-center gap-2 rounded-lg text-sm font-semibold  transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 ${surface} ${styles[variant] ?? styles.primary} ${className}`;
+  return `inline-flex ${sizing[size]} items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 ${styles[variant] ?? styles.primary} ${className}`;
 }
 
 export const Button = memo(function Button({

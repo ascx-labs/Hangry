@@ -23,8 +23,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         }
       }
     },
@@ -150,8 +150,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -223,8 +223,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -296,8 +296,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -374,8 +374,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -442,8 +442,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -515,8 +515,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -578,8 +578,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         }
       }
     },
@@ -598,6 +598,39 @@
       "dependencies": [],
       "meta": {
         "category": "components"
+      },
+      "cssVars": {
+        "theme": {
+          "color-phone-sage-body": "#bdc8b2",
+          "color-phone-sage-edge": "#747e6b",
+          "color-phone-sage-light": "#e6ebdf",
+          "color-phone-sage-accent": "#789479",
+          "color-phone-lavender-body": "#d6cfe6",
+          "color-phone-lavender-edge": "#898096",
+          "color-phone-lavender-light": "#f0eaf7",
+          "color-phone-lavender-accent": "#9a83be",
+          "color-phone-mist-blue-body": "#c4d2df",
+          "color-phone-mist-blue-edge": "#788796",
+          "color-phone-mist-blue-light": "#edf3f7",
+          "color-phone-mist-blue-accent": "#7e9fbf",
+          "color-phone-black-body": "#343535",
+          "color-phone-black-edge": "#151616",
+          "color-phone-black-light": "#747878",
+          "color-phone-black-accent": "#707e8c",
+          "color-phone-white-body": "#e8e8e3",
+          "color-phone-white-edge": "#9b9c97",
+          "color-phone-white-light": "#ffffff",
+          "color-phone-white-accent": "#a4adb6",
+          "color-phone-glass": "#1c3735",
+          "color-phone-sky": "#353966",
+          "color-phone-horizon": "#152f3b",
+          "color-phone-ground": "#080d16",
+          "color-phone-bezel": "#080a09",
+          "color-phone-rim": "#151a17",
+          "color-phone-control": "#1c302b",
+          "color-phone-camera": "#030504",
+          "color-phone-lens": "#56687c"
+        }
       }
     },
     {
@@ -635,8 +668,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -675,6 +708,20 @@
           "font-size": "0.875rem",
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "info": "var(--color-sky-800)",
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)",
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "info": "var(--color-sky-300)",
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)",
+          "destructive-foreground": "var(--background)"
         }
       }
     },
@@ -723,8 +770,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -763,6 +810,14 @@
           "font-size": "0.875rem",
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)"
         }
       }
     },
@@ -806,8 +861,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -881,6 +936,20 @@
       "dependencies": ["cn@^0.2.6"],
       "meta": {
         "category": "shader"
+      },
+      "cssVars": {
+        "light": {
+          "gradient-a": "#f4f7ff",
+          "gradient-b": "#6b8cff",
+          "gradient-c": "#1a2f8f",
+          "gradient-glow": "#ffffff"
+        },
+        "dark": {
+          "gradient-a": "#243fbf",
+          "gradient-b": "#4169e1",
+          "gradient-c": "#d6e2ff",
+          "gradient-glow": "#9bb4ff"
+        }
       }
     },
     {
@@ -898,6 +967,22 @@
       "dependencies": ["cn@^0.2.6"],
       "meta": {
         "category": "shader"
+      },
+      "cssVars": {
+        "light": {
+          "grid-a": "#eef3ff",
+          "grid-b": "#8eabff",
+          "grid-c": "#2a4ad4",
+          "grid-line": "rgba(26,47,143,0.55)",
+          "grid-shade": "rgba(16,28,84,0.22)"
+        },
+        "dark": {
+          "grid-a": "#1e3ad4",
+          "grid-b": "#4169e1",
+          "grid-c": "#a9c0ff",
+          "grid-line": "rgba(238,243,255,0.62)",
+          "grid-shade": "rgba(8,14,40,0.45)"
+        }
       }
     },
     {
@@ -974,8 +1059,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
@@ -1004,8 +1089,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
@@ -1050,6 +1135,32 @@
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
         }
+      },
+      "cssVars": {
+        "light": {
+          "info": "var(--color-sky-800)",
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)",
+          "tone-blue": "var(--color-blue-800)",
+          "tone-purple": "var(--color-purple-800)",
+          "tone-pink": "var(--color-pink-800)",
+          "tone-teal": "var(--color-teal-800)",
+          "tone-orange": "var(--color-orange-800)",
+          "tone-violet": "var(--color-violet-800)",
+          "tone-yellow": "var(--color-yellow-800)"
+        },
+        "dark": {
+          "info": "var(--color-sky-300)",
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)",
+          "tone-blue": "var(--color-blue-300)",
+          "tone-purple": "var(--color-purple-300)",
+          "tone-pink": "var(--color-pink-300)",
+          "tone-teal": "var(--color-teal-300)",
+          "tone-orange": "var(--color-orange-300)",
+          "tone-violet": "var(--color-violet-300)",
+          "tone-yellow": "var(--color-yellow-300)"
+        }
       }
     },
     {
@@ -1072,13 +1183,25 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
           "--surface-stroke-top": "color-mix(in srgb, currentColor 25%, var(--card))",
           "--surface-stroke-bottom": "color-mix(in srgb, currentColor 45%, var(--card))"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "info": "var(--color-sky-800)",
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)"
+        },
+        "dark": {
+          "info": "var(--color-sky-300)",
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)"
         }
       }
     },
@@ -1112,8 +1235,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-section-title": {
           "font-size": "1.5rem",
@@ -1126,6 +1249,14 @@
           "font-size": "1rem",
           "line-height": "1.75rem",
           "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)"
         }
       }
     },
@@ -1154,8 +1285,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -1227,8 +1358,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -1268,6 +1399,16 @@
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
         }
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)",
+          "scrim": "var(--color-black)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)",
+          "scrim": "var(--color-black)"
+        }
       }
     },
     {
@@ -1302,6 +1443,14 @@
       "dependencies": [],
       "meta": {
         "category": "components"
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)"
+        }
       }
     },
     {
@@ -1324,8 +1473,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -1397,8 +1546,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -1437,6 +1586,14 @@
           "font-size": "0.875rem",
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)"
         }
       }
     },
@@ -1487,8 +1644,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -1527,6 +1684,20 @@
           "font-size": "0.875rem",
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "info": "var(--color-sky-800)",
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)",
+          "tone-purple": "var(--color-purple-800)"
+        },
+        "dark": {
+          "info": "var(--color-sky-300)",
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)",
+          "tone-purple": "var(--color-purple-300)"
         }
       }
     },
@@ -1570,8 +1741,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
@@ -1616,6 +1787,32 @@
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
         }
+      },
+      "cssVars": {
+        "light": {
+          "info": "var(--color-sky-800)",
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)",
+          "tone-blue": "var(--color-blue-800)",
+          "tone-purple": "var(--color-purple-800)",
+          "tone-pink": "var(--color-pink-800)",
+          "tone-teal": "var(--color-teal-800)",
+          "tone-orange": "var(--color-orange-800)",
+          "tone-violet": "var(--color-violet-800)",
+          "tone-yellow": "var(--color-yellow-800)"
+        },
+        "dark": {
+          "info": "var(--color-sky-300)",
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)",
+          "tone-blue": "var(--color-blue-300)",
+          "tone-purple": "var(--color-purple-300)",
+          "tone-pink": "var(--color-pink-300)",
+          "tone-teal": "var(--color-teal-300)",
+          "tone-orange": "var(--color-orange-300)",
+          "tone-violet": "var(--color-violet-300)",
+          "tone-yellow": "var(--color-yellow-300)"
+        }
       }
     },
     {
@@ -1648,8 +1845,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -1731,8 +1928,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
@@ -1777,6 +1974,32 @@
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
         }
+      },
+      "cssVars": {
+        "light": {
+          "info": "var(--color-sky-800)",
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)",
+          "tone-blue": "var(--color-blue-800)",
+          "tone-purple": "var(--color-purple-800)",
+          "tone-pink": "var(--color-pink-800)",
+          "tone-teal": "var(--color-teal-800)",
+          "tone-orange": "var(--color-orange-800)",
+          "tone-violet": "var(--color-violet-800)",
+          "tone-yellow": "var(--color-yellow-800)"
+        },
+        "dark": {
+          "info": "var(--color-sky-300)",
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)",
+          "tone-blue": "var(--color-blue-300)",
+          "tone-purple": "var(--color-purple-300)",
+          "tone-pink": "var(--color-pink-300)",
+          "tone-teal": "var(--color-teal-300)",
+          "tone-orange": "var(--color-orange-300)",
+          "tone-violet": "var(--color-violet-300)",
+          "tone-yellow": "var(--color-yellow-300)"
+        }
       }
     },
     {
@@ -1799,8 +2022,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         }
       }
     },
@@ -1859,6 +2082,16 @@
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
         }
+      },
+      "cssVars": {
+        "light": {
+          "scrim": "var(--color-black)",
+          "on-media": "var(--color-white)"
+        },
+        "dark": {
+          "scrim": "var(--color-black)",
+          "on-media": "var(--color-white)"
+        }
       }
     },
     {
@@ -1911,8 +2144,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
@@ -1956,6 +2189,20 @@
           "font-size": "0.875rem",
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "info": "var(--color-sky-800)",
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)",
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "info": "var(--color-sky-300)",
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)",
+          "destructive-foreground": "var(--background)"
         }
       }
     },
@@ -2024,8 +2271,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
@@ -2069,6 +2316,20 @@
           "font-size": "0.875rem",
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "info": "var(--color-sky-800)",
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)",
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "info": "var(--color-sky-300)",
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)",
+          "destructive-foreground": "var(--background)"
         }
       }
     },
@@ -2117,8 +2378,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
@@ -2162,6 +2423,20 @@
           "font-size": "0.875rem",
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "info": "var(--color-sky-800)",
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)",
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "info": "var(--color-sky-300)",
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)",
+          "destructive-foreground": "var(--background)"
         }
       }
     },
@@ -2220,8 +2495,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
@@ -2266,6 +2541,24 @@
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
         }
+      },
+      "cssVars": {
+        "light": {
+          "info": "var(--color-sky-800)",
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)",
+          "destructive-foreground": "var(--background)",
+          "scrim": "var(--color-black)",
+          "on-media": "var(--color-white)"
+        },
+        "dark": {
+          "info": "var(--color-sky-300)",
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)",
+          "destructive-foreground": "var(--background)",
+          "scrim": "var(--color-black)",
+          "on-media": "var(--color-white)"
+        }
       }
     },
     {
@@ -2300,7 +2593,16 @@
       "meta": {
         "category": "components"
       },
-      "dependencies": ["cn@^0.2.6", "motion@^14.3.0"]
+      "dependencies": ["cn@^0.2.6", "motion@^14.3.0"],
+      "cssVars": {
+        "theme": {
+          "color-spring-green": "#05dc7f",
+          "color-brand-green": "#e5e4e4",
+          "color-dark-green": "#152e2b",
+          "color-palette-white": "#e7f3ec",
+          "color-palette-gray": "#1f1f1f"
+        }
+      }
     },
     {
       "name": "metal-wallet",
@@ -2322,7 +2624,21 @@
       "meta": {
         "category": "components"
       },
-      "dependencies": ["cn@^0.2.6", "motion@^14.3.0"]
+      "dependencies": ["cn@^0.2.6", "motion@^14.3.0"],
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)"
+        },
+        "theme": {
+          "color-spring-green": "#05dc7f",
+          "color-brand-green": "#e5e4e4",
+          "color-dark-green": "#152e2b",
+          "color-palette-white": "#e7f3ec"
+        }
+      }
     },
     {
       "name": "nav-line",
@@ -2354,8 +2670,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -2442,8 +2758,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-section-title": {
           "font-size": "1.5rem",
@@ -2456,6 +2772,20 @@
           "font-size": "1rem",
           "line-height": "1.75rem",
           "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "info": "var(--color-sky-800)",
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)",
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "info": "var(--color-sky-300)",
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)",
+          "destructive-foreground": "var(--background)"
         }
       }
     },
@@ -2595,8 +2925,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
@@ -2640,6 +2970,34 @@
           "font-size": "0.875rem",
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "info": "var(--color-sky-800)",
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)",
+          "destructive-foreground": "var(--background)",
+          "tone-blue": "var(--color-blue-800)",
+          "tone-purple": "var(--color-purple-800)",
+          "tone-pink": "var(--color-pink-800)",
+          "tone-teal": "var(--color-teal-800)",
+          "tone-orange": "var(--color-orange-800)",
+          "tone-violet": "var(--color-violet-800)",
+          "tone-yellow": "var(--color-yellow-800)"
+        },
+        "dark": {
+          "info": "var(--color-sky-300)",
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)",
+          "destructive-foreground": "var(--background)",
+          "tone-blue": "var(--color-blue-300)",
+          "tone-purple": "var(--color-purple-300)",
+          "tone-pink": "var(--color-pink-300)",
+          "tone-teal": "var(--color-teal-300)",
+          "tone-orange": "var(--color-orange-300)",
+          "tone-violet": "var(--color-violet-300)",
+          "tone-yellow": "var(--color-yellow-300)"
         }
       }
     },
@@ -2693,8 +3051,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
@@ -2738,6 +3096,34 @@
           "font-size": "0.875rem",
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "info": "var(--color-sky-800)",
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)",
+          "destructive-foreground": "var(--background)",
+          "tone-blue": "var(--color-blue-800)",
+          "tone-purple": "var(--color-purple-800)",
+          "tone-pink": "var(--color-pink-800)",
+          "tone-teal": "var(--color-teal-800)",
+          "tone-orange": "var(--color-orange-800)",
+          "tone-violet": "var(--color-violet-800)",
+          "tone-yellow": "var(--color-yellow-800)"
+        },
+        "dark": {
+          "info": "var(--color-sky-300)",
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)",
+          "destructive-foreground": "var(--background)",
+          "tone-blue": "var(--color-blue-300)",
+          "tone-purple": "var(--color-purple-300)",
+          "tone-pink": "var(--color-pink-300)",
+          "tone-teal": "var(--color-teal-300)",
+          "tone-orange": "var(--color-orange-300)",
+          "tone-violet": "var(--color-violet-300)",
+          "tone-yellow": "var(--color-yellow-300)"
         }
       }
     },
@@ -2791,8 +3177,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
@@ -2837,6 +3223,34 @@
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
         }
+      },
+      "cssVars": {
+        "light": {
+          "info": "var(--color-sky-800)",
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)",
+          "destructive-foreground": "var(--background)",
+          "tone-blue": "var(--color-blue-800)",
+          "tone-purple": "var(--color-purple-800)",
+          "tone-pink": "var(--color-pink-800)",
+          "tone-teal": "var(--color-teal-800)",
+          "tone-orange": "var(--color-orange-800)",
+          "tone-violet": "var(--color-violet-800)",
+          "tone-yellow": "var(--color-yellow-800)"
+        },
+        "dark": {
+          "info": "var(--color-sky-300)",
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)",
+          "destructive-foreground": "var(--background)",
+          "tone-blue": "var(--color-blue-300)",
+          "tone-purple": "var(--color-purple-300)",
+          "tone-pink": "var(--color-pink-300)",
+          "tone-teal": "var(--color-teal-300)",
+          "tone-orange": "var(--color-orange-300)",
+          "tone-violet": "var(--color-violet-300)",
+          "tone-yellow": "var(--color-yellow-300)"
+        }
       }
     },
     {
@@ -2874,8 +3288,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
@@ -2888,6 +3302,37 @@
           "font-weight": "600",
           "letter-spacing": "-0.025em",
           "color": "var(--foreground)"
+        },
+        "@utility pricing-featured-surface": {
+          "--card-foreground": "var(--on-media)",
+          "--foreground": "var(--on-media)",
+          "--muted-foreground": "color-mix(in srgb, var(--on-media) 82%, transparent)",
+          "--border": "color-mix(in srgb, var(--on-media) 40%, transparent)",
+          "--primary": "var(--on-media)",
+          "--primary-foreground": "var(--scrim)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)",
+          "gradient-a": "#f4f7ff",
+          "gradient-b": "#6b8cff",
+          "gradient-c": "#1a2f8f",
+          "gradient-glow": "#ffffff",
+          "on-media": "var(--color-white)",
+          "scrim": "var(--color-black)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)",
+          "gradient-a": "#243fbf",
+          "gradient-b": "#4169e1",
+          "gradient-c": "#d6e2ff",
+          "gradient-glow": "#9bb4ff",
+          "on-media": "var(--color-white)",
+          "scrim": "var(--color-black)"
+        },
+        "theme": {
+          "background-image-pricing-lifetime": "linear-gradient(180deg, #5264ff 0%, #151c70 17%, #060617 38%, #060617 73%, #3238bb 100%)"
         }
       }
     },
@@ -2947,8 +3392,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
@@ -2966,6 +3411,14 @@
           "font-size": "1rem",
           "line-height": "1.75rem",
           "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)"
         }
       }
     },
@@ -3030,8 +3483,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
@@ -3049,6 +3502,29 @@
           "font-size": "1rem",
           "line-height": "1.75rem",
           "color": "var(--muted-foreground)"
+        },
+        "@utility pricing-featured-surface": {
+          "--card-foreground": "var(--on-media)",
+          "--foreground": "var(--on-media)",
+          "--muted-foreground": "color-mix(in srgb, var(--on-media) 82%, transparent)",
+          "--border": "color-mix(in srgb, var(--on-media) 40%, transparent)",
+          "--primary": "var(--on-media)",
+          "--primary-foreground": "var(--scrim)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)",
+          "on-media": "var(--color-white)",
+          "scrim": "var(--color-black)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)",
+          "on-media": "var(--color-white)",
+          "scrim": "var(--color-black)"
+        },
+        "theme": {
+          "background-image-pricing-mesh": "linear-gradient(180deg, rgb(10 15 65 / 68%), rgb(6 6 20 / 94%) 54%, rgb(15 20 65 / 85%))"
         }
       }
     },
@@ -3087,13 +3563,41 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
           "--surface-stroke-top": "color-mix(in srgb, currentColor 25%, var(--card))",
           "--surface-stroke-bottom": "color-mix(in srgb, currentColor 45%, var(--card))"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "info": "var(--color-sky-800)",
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)",
+          "destructive-foreground": "var(--background)",
+          "tone-blue": "var(--color-blue-800)",
+          "tone-purple": "var(--color-purple-800)",
+          "tone-pink": "var(--color-pink-800)",
+          "tone-teal": "var(--color-teal-800)",
+          "tone-orange": "var(--color-orange-800)",
+          "tone-violet": "var(--color-violet-800)",
+          "tone-yellow": "var(--color-yellow-800)"
+        },
+        "dark": {
+          "info": "var(--color-sky-300)",
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)",
+          "destructive-foreground": "var(--background)",
+          "tone-blue": "var(--color-blue-300)",
+          "tone-purple": "var(--color-purple-300)",
+          "tone-pink": "var(--color-pink-300)",
+          "tone-teal": "var(--color-teal-300)",
+          "tone-orange": "var(--color-orange-300)",
+          "tone-violet": "var(--color-violet-300)",
+          "tone-yellow": "var(--color-yellow-300)"
         }
       }
     },
@@ -3142,8 +3646,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
@@ -3188,6 +3692,34 @@
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
         }
+      },
+      "cssVars": {
+        "light": {
+          "info": "var(--color-sky-800)",
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)",
+          "destructive-foreground": "var(--background)",
+          "tone-blue": "var(--color-blue-800)",
+          "tone-purple": "var(--color-purple-800)",
+          "tone-pink": "var(--color-pink-800)",
+          "tone-teal": "var(--color-teal-800)",
+          "tone-orange": "var(--color-orange-800)",
+          "tone-violet": "var(--color-violet-800)",
+          "tone-yellow": "var(--color-yellow-800)"
+        },
+        "dark": {
+          "info": "var(--color-sky-300)",
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)",
+          "destructive-foreground": "var(--background)",
+          "tone-blue": "var(--color-blue-300)",
+          "tone-purple": "var(--color-purple-300)",
+          "tone-pink": "var(--color-pink-300)",
+          "tone-teal": "var(--color-teal-300)",
+          "tone-orange": "var(--color-orange-300)",
+          "tone-violet": "var(--color-violet-300)",
+          "tone-yellow": "var(--color-yellow-300)"
+        }
       }
     },
     {
@@ -3225,8 +3757,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -3265,6 +3797,14 @@
           "font-size": "0.875rem",
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)"
         }
       }
     },
@@ -3313,8 +3853,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
@@ -3358,6 +3898,34 @@
           "font-size": "0.875rem",
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "info": "var(--color-sky-800)",
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)",
+          "destructive-foreground": "var(--background)",
+          "tone-blue": "var(--color-blue-800)",
+          "tone-purple": "var(--color-purple-800)",
+          "tone-pink": "var(--color-pink-800)",
+          "tone-teal": "var(--color-teal-800)",
+          "tone-orange": "var(--color-orange-800)",
+          "tone-violet": "var(--color-violet-800)",
+          "tone-yellow": "var(--color-yellow-800)"
+        },
+        "dark": {
+          "info": "var(--color-sky-300)",
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)",
+          "destructive-foreground": "var(--background)",
+          "tone-blue": "var(--color-blue-300)",
+          "tone-purple": "var(--color-purple-300)",
+          "tone-pink": "var(--color-pink-300)",
+          "tone-teal": "var(--color-teal-300)",
+          "tone-orange": "var(--color-orange-300)",
+          "tone-violet": "var(--color-violet-300)",
+          "tone-yellow": "var(--color-yellow-300)"
         }
       }
     },
@@ -3406,8 +3974,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility surface-status": {
           "--surface-color": "color-mix(in srgb, currentColor 10%, var(--card))",
@@ -3451,6 +4019,34 @@
           "font-size": "0.875rem",
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "info": "var(--color-sky-800)",
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)",
+          "destructive-foreground": "var(--background)",
+          "tone-blue": "var(--color-blue-800)",
+          "tone-purple": "var(--color-purple-800)",
+          "tone-pink": "var(--color-pink-800)",
+          "tone-teal": "var(--color-teal-800)",
+          "tone-orange": "var(--color-orange-800)",
+          "tone-violet": "var(--color-violet-800)",
+          "tone-yellow": "var(--color-yellow-800)"
+        },
+        "dark": {
+          "info": "var(--color-sky-300)",
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)",
+          "destructive-foreground": "var(--background)",
+          "tone-blue": "var(--color-blue-300)",
+          "tone-purple": "var(--color-purple-300)",
+          "tone-pink": "var(--color-pink-300)",
+          "tone-teal": "var(--color-teal-300)",
+          "tone-orange": "var(--color-orange-300)",
+          "tone-violet": "var(--color-violet-300)",
+          "tone-yellow": "var(--color-yellow-300)"
         }
       }
     },
@@ -3511,8 +4107,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         }
       }
     },
@@ -3630,8 +4226,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -3693,6 +4289,14 @@
       "dependencies": ["lucide-react@^1.48.0"],
       "meta": {
         "category": "components"
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)"
+        }
       }
     },
     {
@@ -3720,8 +4324,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -3797,7 +4401,15 @@
           "color": "var(--muted-foreground)"
         }
       },
-      "dependencies": ["lucide-react@^1.87.0"]
+      "dependencies": ["lucide-react@^1.87.0"],
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)"
+        }
+      }
     },
     {
       "name": "call-to-action",
@@ -3831,6 +4443,14 @@
           "font-size": "1rem",
           "line-height": "1.75rem",
           "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)"
         }
       }
     },
@@ -3867,6 +4487,14 @@
           "line-height": "1.75rem",
           "color": "var(--muted-foreground)"
         }
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)"
+        }
       }
     },
     {
@@ -3898,8 +4526,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-section-title": {
           "font-size": "1.5rem",
@@ -4028,6 +4656,14 @@
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
         }
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)"
+        }
       }
     },
     {
@@ -4066,6 +4702,18 @@
           "font-size": "1rem",
           "line-height": "1.75rem",
           "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "success": "var(--color-emerald-800)",
+          "warning": "var(--color-amber-800)",
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "success": "var(--color-emerald-300)",
+          "warning": "var(--color-amber-300)",
+          "destructive-foreground": "var(--background)"
         }
       }
     },
@@ -4107,6 +4755,18 @@
           "line-height": "1.75rem",
           "color": "var(--muted-foreground)"
         }
+      },
+      "cssVars": {
+        "light": {
+          "success": "var(--color-emerald-800)",
+          "destructive-foreground": "var(--background)",
+          "success-foreground": "var(--background)"
+        },
+        "dark": {
+          "success": "var(--color-emerald-300)",
+          "destructive-foreground": "var(--background)",
+          "success-foreground": "var(--background)"
+        }
       }
     },
     {
@@ -4129,8 +4789,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-body": {
           "font-size": "1rem",
@@ -4218,8 +4878,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -4432,8 +5092,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         },
         "@utility typography-page-title": {
           "font-size": "2.25rem",
@@ -4701,6 +5361,14 @@
       "dependencies": ["cn@^0.2.6", "motion@^14.3.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
       "meta": {
         "category": "shader"
+      },
+      "cssVars": {
+        "light": {
+          "success": "var(--color-emerald-800)"
+        },
+        "dark": {
+          "success": "var(--color-emerald-300)"
+        }
       }
     },
     {
@@ -4763,6 +5431,14 @@
       "dependencies": ["cn@^0.2.6", "motion@^14.3.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
       "meta": {
         "category": "shader"
+      },
+      "cssVars": {
+        "light": {
+          "success": "var(--color-emerald-800)"
+        },
+        "dark": {
+          "success": "var(--color-emerald-300)"
+        }
       }
     },
     {
@@ -4864,6 +5540,14 @@
       "dependencies": ["cn@^0.2.6", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0", "motion@^14.14.0"],
       "meta": {
         "category": "shader"
+      },
+      "cssVars": {
+        "light": {
+          "on-media": "var(--color-white)"
+        },
+        "dark": {
+          "on-media": "var(--color-white)"
+        }
       }
     },
     {
@@ -5000,6 +5684,14 @@
       "dependencies": ["cn@^0.2.6", "motion@^14.3.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
       "meta": {
         "category": "shader"
+      },
+      "cssVars": {
+        "light": {
+          "success": "var(--color-emerald-800)"
+        },
+        "dark": {
+          "success": "var(--color-emerald-300)"
+        }
       }
     },
     {
@@ -5062,6 +5754,14 @@
       "dependencies": ["cn@^0.2.6", "motion@^14.3.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
       "meta": {
         "category": "shader"
+      },
+      "cssVars": {
+        "light": {
+          "success": "var(--color-emerald-800)"
+        },
+        "dark": {
+          "success": "var(--color-emerald-300)"
+        }
       }
     },
     {
@@ -5166,6 +5866,14 @@
       "dependencies": ["cn@^0.2.6", "motion@^14.3.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
       "meta": {
         "category": "shader"
+      },
+      "cssVars": {
+        "light": {
+          "success": "var(--color-emerald-800)"
+        },
+        "dark": {
+          "success": "var(--color-emerald-300)"
+        }
       }
     },
     {
@@ -5326,8 +6034,8 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
         }
       }
     },
@@ -5408,8 +6116,16 @@
         "@utility surface-raised": {
           "border-width": "1px",
           "border-color": "transparent",
-          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
-          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)"
         }
       }
     },

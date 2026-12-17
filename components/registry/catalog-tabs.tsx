@@ -56,7 +56,7 @@ export const CatalogSearchControl = memo(function CatalogSearchControl({
           setLoaded(true);
           setOpen(true);
         }}
-        className="ml-auto inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground transition-colors hover:bg-secondary/15 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring dark:bg-[#1f1f1f]"
+        className="ml-auto inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground transition-colors hover:bg-primary/10 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
       >
         <Search aria-hidden="true" className="size-4" />
       </motion.button>

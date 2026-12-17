@@ -15,11 +15,11 @@ interface BannerProps {
 }
 
 const statusStyles = {
-  neutral: "bg-neutral-500/10 text-neutral-700 dark:text-neutral-400",
-  info: "bg-sky-500/10 text-sky-700 dark:text-sky-400",
-  success: "bg-green-500/10 text-green-700 dark:text-green-400",
-  warning: "bg-amber-500/10 text-amber-700 dark:text-amber-400",
-  error: "bg-red-500/10 text-red-700 dark:text-red-400",
+  neutral: "bg-muted text-foreground",
+  info: "bg-info/10 text-info",
+  success: "bg-success/10 text-success",
+  warning: "bg-warning/10 text-warning",
+  error: "bg-destructive/10 text-destructive",
 };
 
 const statusIcons = {
@@ -64,7 +64,7 @@ export const Banner = memo(function Banner({
           type="button"
           aria-label="Dismiss banner"
           onClick={() => setDismissed(true)}
-          className="flex size-9 shrink-0 items-center justify-center hover:bg-black/10 focus-visible:outline-2 focus-visible:outline-current"
+          className="flex size-9 shrink-0 items-center justify-center hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-current"
         >
           <span aria-hidden="true">×</span>
         </button>

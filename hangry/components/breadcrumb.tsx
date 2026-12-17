@@ -26,7 +26,7 @@ export function Breadcrumb({
             {item.href && index < items.length - 1 ? (
               <a
                 href={item.href}
-                className="text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-emerald-400"
+                className="text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
               >
                 {item.label}
               </a>

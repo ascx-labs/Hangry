@@ -25,12 +25,12 @@ export function LoginSplit({ brand = "Studio", ...props }: LoginProps = {}) {
       <div className="grid grid-cols-1 overflow-hidden rounded-md bg-card @xl:min-h-144 @xl:grid-cols-2">
         <aside
           aria-hidden="true"
-          className="relative isolate hidden min-w-0 @xl:flex flex-col justify-between gap-4 overflow-hidden border-b border-border bg-cover bg-center bg-no-repeat p-4 text-white @xl:border-r @xl:border-b-0"
+          className="relative isolate hidden min-w-0 @xl:flex flex-col justify-between gap-4 overflow-hidden border-b border-border bg-cover bg-center bg-no-repeat p-4 text-on-media @xl:border-r @xl:border-b-0"
           style={{ backgroundImage: `url("/2.webp")` }}
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-slate-950/30 backdrop-blur-[2px]"
+            className="pointer-events-none absolute inset-0 bg-scrim/60 backdrop-blur-[2px]"
           />
         </aside>
         <div className="min-w-0 @xl:flex @xl:flex-col @xl:justify-center">

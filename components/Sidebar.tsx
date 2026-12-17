@@ -335,7 +335,7 @@ export default function Sidebar({
               animate={{ opacity: 1 }}
               exit={reducedMotion ? undefined : { opacity: 0 }}
               transition={{ duration: reducedMotion ? 0 : 0.24, ease: "easeOut" }}
-              className={`sticky top-0 hidden h-dvh w-70 shrink-0 flex-col overflow-y-auto scrollbar-none [&::-webkit-scrollbar]:hidden sidebar-surface [--surface-color:var(--muted)] dark:[--surface-color:#131313] px-4 py-6 text-sidebar-foreground md:flex ${className}`}
+              className={`sticky top-0 hidden h-dvh w-70 shrink-0 flex-col overflow-y-auto scrollbar-none [&::-webkit-scrollbar]:hidden sidebar-surface [--surface-color:var(--sidebar)] px-4 py-6 text-sidebar-foreground md:flex ${className}`}
             >
               <m.div
                 initial={reducedMotion ? false : { opacity: 0, y: 4 }}
@@ -409,7 +409,7 @@ export default function Sidebar({
             mobileSidebarOpen = event.currentTarget.open;
           }}
           data-preview-sidebar={previewRoute || undefined}
-          className="group sidebar-surface [--surface-color:var(--muted)] text-sidebar-foreground dark:[--surface-color:#131313] md:hidden"
+          className="group sidebar-surface [--surface-color:var(--sidebar)] text-sidebar-foreground md:hidden"
         >
           <summary className="flex cursor-pointer list-none items-center gap-3 p-4 focus-visible:outline-2 focus-visible:outline-sidebar-ring [&::-webkit-details-marker]:hidden">
             <PanelLeft size={20} aria-hidden="true" />

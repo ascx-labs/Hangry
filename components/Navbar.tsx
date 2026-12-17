@@ -18,7 +18,7 @@ export default function Navbar() {
   }
 
   const iconLinkClass =
-    "inline-flex size-10 shrink-0 items-center justify-center border border-border bg-background text-muted-foreground transition-colors hover:border-primary/50 hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring";
+    "inline-flex size-10 shrink-0 items-center justify-center border border-border bg-background text-muted-foreground transition-colors hover:border-primary/50 hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring";
 
   return (
     <header className=" top-0 z-40 w-dvw overflow-x-clip px-2 py-2  sm:px-3 sm:py-3">
@@ -66,7 +66,7 @@ export default function Navbar() {
                     onClick={(event) =>
                       event.currentTarget.closest("details")?.removeAttribute("open")
                     }
-                    className="px-3 py-2.5 font-medium text-muted-foreground hover:bg-accent hover:text-foreground aria-[current=page]:bg-accent aria-[current=page]:text-foreground"
+                    className="px-3 py-2.5 font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground"
                   >
                     {link.label}
                   </Link>

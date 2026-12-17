@@ -26,7 +26,7 @@ export const BillingTabs = memo(function BillingTabs({
       <TabsList aria-label="Billing period" className="relative isolate mx-auto">
         <motion.span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0.5 left-0.5 w-20 rounded-md bg-secondary/15 dark:bg-[#282727]"
+          className="pointer-events-none absolute inset-y-0.5 left-0.5 w-20 rounded-md bg-background shadow-xs"
           initial={false}
           animate={{ x: selected === "monthly" ? "0%" : "100%" }}
           transition={{ duration: reduced ? 0 : 0.22, ease: "easeOut" }}

@@ -29,7 +29,7 @@ const Card = memo(function Card({
 }: CardProps) {
   const hasLegacyContent = Boolean(title || description || footer);
   const classes = cn(
-    "group/card flex w-full flex-col text-base leading-7",
+    "group/card flex w-full flex-col text-base leading-7 text-card-foreground",
     "outline-ring focus-visible:outline-[length:var(--focus-ring-width,2px)] focus-visible:outline-offset-[var(--focus-ring-offset,2px)]",
     "[a&]:transition-colors [a&]:duration-[var(--duration-fast,150ms)] [a&]:ease-out [a&]:hover:[--surface-bottom:var(--muted)] motion-reduce:transition-none",
     size !== "flush" && "max-w-sm rounded-lg surface-raised",
@@ -79,7 +79,7 @@ const CardHeader = memo(function CardHeader({ className, ...props }: ComponentPr
 
 const CardTitle = memo(function CardTitle({ className, ...props }: ComponentProps<"h3">) {
   return (
-    <h3 data-slot="card-title" className={cn("typography-section-title", className)} {...props} />
+    <h3 data-slot="card-title" className={cn("typography-section-title text-card-foreground", className)} {...props} />
   );
 });
 

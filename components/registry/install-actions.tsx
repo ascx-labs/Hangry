@@ -109,7 +109,7 @@ const InstallActions = memo(function InstallActions({ name }: { name: string }) 
             aria-hidden="true"
           />
         </summary>
-        <div className="absolute right-0 top-full z-20 mt-1 min-w-32 rounded-md border border-border bg-card p-2 shadow-lg">
+        <div className="absolute right-0 top-full z-20 mt-1 min-w-32 rounded-md border border-border bg-popover p-2 text-popover-foreground shadow-lg">
           {(Object.entries(managers) as [Manager, (typeof managers)[Manager]][]).map(
             ([option, { icon: OptionIcon }]) => (
               <button

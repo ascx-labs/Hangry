@@ -5,10 +5,10 @@ import { useAnimate, useReducedMotion } from "motion/react";
 
 const portfolioLogo = (
   <svg viewBox="0 0 32 32" aria-hidden="true">
-    <rect width="32" height="32" fill="white" />
+    <rect width="32" height="32" fill="var(--background)" />
     <path
       d="M12 26H8V6H20V10H12V14H20V18H12V26ZM24 14H20V10H24V14ZM24 26H20V18H24V26Z"
-      fill="black"
+      fill="var(--foreground)"
     />
   </svg>
 );

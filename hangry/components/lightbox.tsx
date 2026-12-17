@@ -92,14 +92,14 @@ export const Lightbox = memo(function Lightbox({
         aria-describedby={caption ? captionId : undefined}
         {...({ closedby: "any" } as { closedby: "any" })}
         onClose={() => setOpen(false)}
-        className="m-auto h-[90dvh] w-[min(92vw,80rem)] max-h-[90dvh] max-w-none overscroll-contain overflow-visible border-0 bg-transparent p-0 text-foreground backdrop:bg-black/80 [&::backdrop]:overflow-hidden [&::backdrop]:overscroll-contain"
+        className="m-auto h-[90dvh] w-[min(92vw,80rem)] max-h-[90dvh] max-w-none overscroll-contain overflow-visible border-0 bg-transparent p-0 text-foreground backdrop:bg-scrim/80 [&::backdrop]:overflow-hidden [&::backdrop]:overscroll-contain"
       >
         <button
           type="button"
           aria-label="Close image"
           autoFocus
           onClick={() => dialogRef.current?.close()}
-          className="fixed top-4 right-4 z-50 inline-flex size-11 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white shadow-lg backdrop-blur transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="fixed top-4 right-4 z-50 inline-flex size-11 items-center justify-center rounded-full border border-on-media/20 bg-scrim/60 text-on-media shadow-lg backdrop-blur transition-colors hover:bg-scrim/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-media"
         >
           <X aria-hidden="true" className="size-5" />
         </button>
@@ -139,7 +139,7 @@ export const Lightbox = memo(function Lightbox({
             </button>
           </div>
           {caption && (
-            <p id={captionId} className="typography-caption text-center text-white">
+            <p id={captionId} className="typography-caption text-center text-on-media!">
               {caption}
             </p>
           )}

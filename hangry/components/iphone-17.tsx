@@ -1,11 +1,36 @@
 import { memo, useId, type ReactNode } from "react";
 
 const finishes = {
-  sage: { body: "#bdc8b2", edge: "#747e6b", light: "#e6ebdf", accent: "#789479" },
-  lavender: { body: "#d6cfe6", edge: "#898096", light: "#f0eaf7", accent: "#9a83be" },
-  "mist-blue": { body: "#c4d2df", edge: "#788796", light: "#edf3f7", accent: "#7e9fbf" },
-  black: { body: "#343535", edge: "#151616", light: "#747878", accent: "#707e8c" },
-  white: { body: "#e8e8e3", edge: "#9b9c97", light: "#ffffff", accent: "#a4adb6" },
+  sage: {
+    body: "var(--color-phone-sage-body)",
+    edge: "var(--color-phone-sage-edge)",
+    light: "var(--color-phone-sage-light)",
+    accent: "var(--color-phone-sage-accent)",
+  },
+  lavender: {
+    body: "var(--color-phone-lavender-body)",
+    edge: "var(--color-phone-lavender-edge)",
+    light: "var(--color-phone-lavender-light)",
+    accent: "var(--color-phone-lavender-accent)",
+  },
+  "mist-blue": {
+    body: "var(--color-phone-mist-blue-body)",
+    edge: "var(--color-phone-mist-blue-edge)",
+    light: "var(--color-phone-mist-blue-light)",
+    accent: "var(--color-phone-mist-blue-accent)",
+  },
+  black: {
+    body: "var(--color-phone-black-body)",
+    edge: "var(--color-phone-black-edge)",
+    light: "var(--color-phone-black-light)",
+    accent: "var(--color-phone-black-accent)",
+  },
+  white: {
+    body: "var(--color-phone-white-body)",
+    edge: "var(--color-phone-white-edge)",
+    light: "var(--color-phone-white-light)",
+    accent: "var(--color-phone-white-accent)",
+  },
 } as const;
 
 interface IPhone17Props {
@@ -57,9 +82,9 @@ export const IPhone17 = memo(function IPhone17({
           y2="570"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="white" stopOpacity="0.24" />
-          <stop offset="0.5" stopColor="white" stopOpacity="0" />
-          <stop offset="1" stopColor="white" stopOpacity="0.07" />
+          <stop stopColor="var(--color-white)" stopOpacity="0.24" />
+          <stop offset="0.5" stopColor="var(--color-white)" stopOpacity="0" />
+          <stop offset="1" stopColor="var(--color-white)" stopOpacity="0.07" />
         </linearGradient>
         <linearGradient
           id={`${id}-screen`}
@@ -83,12 +108,12 @@ export const IPhone17 = memo(function IPhone17({
         >
           <stop stopColor={finish.light} />
           <stop offset="0.5" stopColor={finish.accent} />
-          <stop offset="1" stopColor="#1c3735" />
+          <stop offset="1" stopColor="var(--color-phone-glass)" />
         </linearGradient>
         <radialGradient id={`${id}-lens`}>
-          <stop stopColor="#353966" />
-          <stop offset="0.5" stopColor="#152f3b" />
-          <stop offset="1" stopColor="#080d16" />
+          <stop stopColor="var(--color-phone-sky)" />
+          <stop offset="0.5" stopColor="var(--color-phone-horizon)" />
+          <stop offset="1" stopColor="var(--color-phone-ground)" />
         </radialGradient>
         <filter
           id={`${id}-shadow`}
@@ -98,7 +123,13 @@ export const IPhone17 = memo(function IPhone17({
           height="160%"
           colorInterpolationFilters="sRGB"
         >
-          <feDropShadow dx="8" dy="24" stdDeviation="18" floodColor="#000" floodOpacity="0.35" />
+          <feDropShadow
+            dx="8"
+            dy="24"
+            stdDeviation="18"
+            floodColor="var(--color-black)"
+            floodOpacity="0.35"
+          />
         </filter>
         <clipPath id={`${id}-display`}>
           <rect x="11" y="11" width="258" height="564" rx="39" />
@@ -120,7 +151,15 @@ export const IPhone17 = memo(function IPhone17({
           stroke={finish.light}
           strokeOpacity="0.6"
         />
-        <rect x="4" y="4" width="272" height="578" rx="43" fill="#080a09" stroke="#151a17" />
+        <rect
+          x="4"
+          y="4"
+          width="272"
+          height="578"
+          rx="43"
+          fill="var(--color-phone-bezel)"
+          stroke="var(--color-phone-rim)"
+        />
         <g clipPath={ref("display")}>
           {children != null ? (
             <foreignObject x="11" y="11" width="258" height="564">
@@ -150,7 +189,7 @@ export const IPhone17 = memo(function IPhone17({
                 x="140"
                 y="106"
                 textAnchor="middle"
-                fill="#1c302b"
+                fill="var(--color-phone-control)"
                 fontFamily="system-ui, sans-serif"
                 fontSize="13"
                 fontWeight="500"
@@ -161,7 +200,7 @@ export const IPhone17 = memo(function IPhone17({
                 x="140"
                 y="177"
                 textAnchor="middle"
-                fill="#1c302b"
+                fill="var(--color-phone-control)"
                 fontFamily="system-ui, sans-serif"
                 fontSize="74"
                 fontWeight="600"
@@ -169,13 +208,18 @@ export const IPhone17 = memo(function IPhone17({
               >
                 9:41
               </text>
-              <g fill="#fff" fillOpacity="0.16" stroke="#fff" strokeOpacity="0.2">
+              <g
+                fill="var(--color-white)"
+                fillOpacity="0.16"
+                stroke="var(--color-white)"
+                strokeOpacity="0.2"
+              >
                 <circle cx="53" cy="527" r="19" />
                 <circle cx="227" cy="527" r="19" />
               </g>
               <path
                 d="M49 521h8l-2 5v9h-4v-9l-2-5Zm1-3h6"
-                stroke="#fff"
+                stroke="var(--color-white)"
                 strokeWidth="1.5"
                 strokeLinejoin="round"
               />
@@ -185,19 +229,27 @@ export const IPhone17 = memo(function IPhone17({
                 width="18"
                 height="12"
                 rx="3"
-                stroke="white"
+                stroke="var(--color-white)"
                 strokeWidth="1.5"
               />
-              <circle cx="227" cy="528" r="3.5" stroke="white" strokeWidth="1.5" />
-              <rect x="221" y="519" width="6" height="3" rx="1" fill="white" />
+              <circle cx="227" cy="528" r="3.5" stroke="var(--color-white)" strokeWidth="1.5" />
+              <rect x="221" y="519" width="6" height="3" rx="1" fill="var(--color-white)" />
             </g>
           )}
         </g>
-        <rect x="97" y="21" width="86" height="25" rx="12.5" fill="#030504" />
+        <rect x="97" y="21" width="86" height="25" rx="12.5" fill="var(--color-phone-camera)" />
         <circle cx="170" cy="33.5" r="5" fill={ref("lens")} />
-        <circle cx="169" cy="32" r="1.5" fill="#56687c" opacity="0.55" />
-        <rect x="97" y="560" width="86" height="4" rx="2" fill="white" fillOpacity="0.8" />
-        <path d="M4 57v-9C4 24 24 4 48 4h184" stroke="white" strokeOpacity="0.6" />
+        <circle cx="169" cy="32" r="1.5" fill="var(--color-phone-lens)" opacity="0.55" />
+        <rect
+          x="97"
+          y="560"
+          width="86"
+          height="4"
+          rx="2"
+          fill="var(--color-white)"
+          fillOpacity="0.8"
+        />
+        <path d="M4 57v-9C4 24 24 4 48 4h184" stroke="var(--color-white)" strokeOpacity="0.6" />
       </g>
     </svg>
   );

@@ -28,14 +28,14 @@ export const SvgGradientBackground = memo(function SvgGradientBackground({
         aria-hidden="true"
         viewBox="0 0 160 278"
         preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-0 z-0 h-full w-full [&_path[fill=white]]:fill-slate-500 dark:[&_path[fill=white]]:fill-white"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full [&_path[fill=white]]:fill-foreground"
       >
         <g clipPath={`url(#${clipId})`}>
           <rect
             width="160"
             height="278"
             rx="20"
-            className="fill-sky-50 dark:fill-black"
+            className="fill-background"
             fillOpacity="0.7"
           />
           <g filter={`url(#${blueBlurId})`}>

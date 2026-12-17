@@ -73,14 +73,14 @@ export const PricingContour = memo(function PricingContour({
         {plans.map((plan) => (
           <Card
             key={plan.name}
-            className="relative isolate min-h-[29rem] max-w-none! gap-0 overflow-hidden rounded-3xl border border-neutral-800 p-6 text-white [background:#080808] shadow-none @md:p-8"
+            className="relative isolate min-h-[29rem] max-w-none! gap-0 overflow-hidden rounded-3xl border border-border p-6 text-card-foreground [background:var(--card)] shadow-none @md:p-8"
           >
             <div
               aria-hidden="true"
               className={
                 plan.featured
-                  ? "pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-violet-500/60"
-                  : "relative -mx-6 -mt-6 mb-6 h-28 shrink-0 overflow-hidden bg-[radial-gradient(ellipse_at_top_right,#293448,#080808_75%)] [mask-image:linear-gradient(to_bottom,black_70%,transparent)] @md:-mx-8 @md:-mt-8"
+                  ? "pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-primary/60"
+                  : "relative -mx-6 -mt-6 mb-6 h-28 shrink-0 overflow-hidden bg-[radial-gradient(ellipse_at_top_right,var(--muted),var(--card)_75%)] [mask-image:linear-gradient(to_bottom,black_70%,transparent)] @md:-mx-8 @md:-mt-8"
               }
             >
               <TopographicContourMap
@@ -96,7 +96,7 @@ export const PricingContour = memo(function PricingContour({
                 className="absolute! inset-0 h-full! min-h-0! border-0!"
               />
               {plan.featured && (
-                <div className="absolute inset-[8px] rounded-[calc(1.5rem-8px)] bg-[linear-gradient(to_bottom,transparent_4.8rem,#080808_7rem)]" />
+                <div className="absolute inset-[8px] rounded-[calc(var(--radius-3xl)-8px)] bg-[linear-gradient(to_bottom,transparent_4.8rem,var(--card)_7rem)]" />
               )}
             </div>
             {plan.featured && (
@@ -104,18 +104,18 @@ export const PricingContour = memo(function PricingContour({
             )}
             <header>
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="typography-section-title text-white!">{plan.name}</h3>
+                <h3 className="typography-section-title">{plan.name}</h3>
                 {plan.featured && (
-                  <span className="rounded-full border border-white/40 px-3 py-1 text-xs font-medium">
+                  <span className="rounded-full border border-border px-3 py-1 text-xs font-medium">
                     Popular
                   </span>
                 )}
               </div>
-              <p className="typography-body mt-2 text-neutral-300!">{plan.description}</p>
+              <p className="typography-body mt-2">{plan.description}</p>
             </header>
             <p className="mt-8 flex flex-wrap items-baseline gap-2">
               <span className="text-5xl font-semibold tracking-tight">{plan.price}</span>
-              <span className="text-sm text-neutral-300">{plan.period}</span>
+              <span className="text-sm text-muted-foreground">{plan.period}</span>
             </p>
             <ul className="mt-8 space-y-4 text-sm leading-6">
               {plan.features.map((feature) => (
@@ -128,13 +128,8 @@ export const PricingContour = memo(function PricingContour({
             <footer className="mt-auto pt-8">
               <Button
                 href={plan.href}
-                variant="ghost"
-                className={cn(
-                  "w-full rounded-full! py-3",
-                  plan.featured
-                    ? "bg-white! text-black! hover:bg-neutral-100!"
-                    : "bg-neutral-800! text-white! hover:bg-neutral-700!",
-                )}
+                variant={plan.featured ? "primary" : "secondary"}
+                className="w-full rounded-full! py-3"
               >
                 {plan.label}
               </Button>

@@ -44,7 +44,7 @@ export const NavigationDropdown = memo(function NavigationDropdown({
         style={{ margin: 0 }}
         id={id}
         ref={panel}
-        className="fixed inset-auto m-0 w-[min(30rem,calc(100vw-1rem))] overflow-auto rounded-lg border border-border bg-card p-2 text-card-foreground shadow-lg"
+        className="fixed inset-auto m-0 w-[min(30rem,calc(100vw-1rem))] overflow-auto rounded-lg border border-border bg-popover p-2 text-popover-foreground shadow-lg"
         onToggle={(event) => {
           const menu = event.currentTarget;
           listeners.current?.abort();

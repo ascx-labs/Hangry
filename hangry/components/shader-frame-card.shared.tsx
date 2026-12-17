@@ -52,7 +52,7 @@ export const ShaderFrameCard = memo(function ShaderFrameCard({
         }
         style={{
           padding: inset,
-          maskImage: "linear-gradient(#000 0 0), linear-gradient(#000 0 0)",
+          maskImage: "linear-gradient(currentColor 0 0), linear-gradient(currentColor 0 0)",
           maskClip: "content-box, border-box",
           maskComposite: "exclude",
           WebkitMaskComposite: "xor",

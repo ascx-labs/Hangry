@@ -54,7 +54,7 @@ export const BorderHighlight = memo(function BorderHighlight({
       {children}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px rounded-[inherit] border-2 border-primary shadow-[0_0_20px_color-mix(in_srgb,var(--primary)_25%,transparent)]"
+        className="pointer-events-none absolute -inset-px rounded-[inherit] border-2 border-primary shadow-lg shadow-primary/25"
         variants={{ rest: { opacity: 0 }, hover: { opacity: 1 } }}
         transition={{ duration: reducedMotion ? 0 : 0.2 }}
         style={{ maskImage: mask, WebkitMaskImage: mask }}

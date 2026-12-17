@@ -76,7 +76,7 @@ export const WordmarkShader = memo(function WordmarkShader({
   }, [shader, label, uniforms, surface, reducedMotion]);
 
   return (
-    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-white dark:bg-background isolate">
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-background isolate">
       <div
         ref={markRef}
         role={alt ? "img" : undefined}

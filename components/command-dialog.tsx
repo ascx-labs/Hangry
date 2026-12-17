@@ -52,7 +52,7 @@ export const CommandDialog = memo(function CommandDialog({
         pendingSelection.current = null;
         if (item) onSelect?.(item);
       }}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden border-0 bg-transparent p-0 text-foreground outline-none backdrop:bg-black/60"
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden border-0 bg-transparent p-0 text-foreground outline-none backdrop:bg-scrim/60"
     >
       <button
         type="button"

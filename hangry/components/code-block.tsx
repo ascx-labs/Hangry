@@ -41,7 +41,7 @@ Prism.languages.insertBefore("bash", "function", {
 });
 
 const commentStyle = {
-  color: "light-dark(#557267, #94a8a0)",
+  color: "var(--muted-foreground)",
   fontStyle: "italic",
 } as const;
 
@@ -54,19 +54,19 @@ const prismTheme: PrismTheme = {
     },
     {
       types: ["punctuation", "operator"],
-      style: { color: "light-dark(#315d50, #a6b3ad)" },
+      style: { color: "var(--muted-foreground)" },
     },
     {
       types: ["keyword", "tag", "selector", "atrule"],
-      style: { color: "light-dark(var(--color-dark-green), var(--color-spring-green))" },
+      style: { color: "var(--success)" },
     },
     {
       types: ["string", "char", "attr-value", "url"],
-      style: { color: "light-dark(#285ee8, #6bd8ff)" },
+      style: { color: "var(--info)" },
     },
     {
       types: ["number", "boolean", "constant"],
-      style: { color: "light-dark(#a85d00, #ffe77a)" },
+      style: { color: "var(--warning)" },
     },
     {
       types: ["function", "class-name", "property", "attr-name"],
@@ -74,7 +74,7 @@ const prismTheme: PrismTheme = {
     },
     {
       types: ["builtin", "important", "command"],
-      style: { color: "light-dark(#8244d8, #c29aff)" },
+      style: { color: "var(--tone-purple)" },
     },
   ],
 };

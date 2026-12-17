@@ -187,7 +187,7 @@ export const ShareMenu = memo(function ShareMenu({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: reduced ? 0 : -6, scale: reduced ? 1 : 0.97 }}
             transition={{ duration: reduced ? 0 : 0.12 }}
-            className="absolute top-[calc(100%+6px)] z-50 min-w-55 rounded-lg border border-border bg-card py-1.5 shadow-lg"
+            className="absolute top-[calc(100%+6px)] z-50 min-w-55 rounded-lg border border-border bg-popover py-1.5 text-popover-foreground shadow-lg"
           >
             <button type="button" role="menuitem" onClick={copyLink} className={row}>
               <Copy className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />

@@ -140,7 +140,7 @@ export const Sheet = memo(function Sheet({
           aria-labelledby={`${id}-title`}
           aria-describedby={`${id}-description`}
           data-side={side}
-          className={`fixed my-0 max-w-none overflow-x-hidden overflow-y-auto rounded-lg surface-raised p-0 text-card-foreground backdrop:bg-black/60 ${placement}`}
+          className={`fixed my-0 max-w-none overflow-x-hidden overflow-y-auto rounded-lg surface-raised p-0 text-card-foreground backdrop:bg-scrim/60 ${placement}`}
         >
           {horizontal && (
             <div
