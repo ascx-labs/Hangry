@@ -117,7 +117,8 @@ export const TopographicContourMap = memo(function TopographicContourMap({
     const renderer = createShaderRenderer(canvas, topoShader, {
       label: "topographic-contour-map",
       fps: 30,
-      animated: !reducedMotion && (rate > 0 || mouseInfluence),
+      animated: !reducedMotion && rate > 0,
+      interactionMs: !reducedMotion && mouseInfluence ? 1200 : 0,
       uniforms: (time, size) => {
         pointer = [
           pointer[0],
@@ -173,7 +174,7 @@ export const TopographicContourMap = memo(function TopographicContourMap({
       data-slot="topographic-contour-map"
       className={cn(" relative isolate min-h-96 overflow-hidden border border-border", className)}
     >
-      <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full opacity-0" />
+      <canvas ref={canvasRef} className="absolute inset-0 block size-full  opacity-0" />
     </div>
   );
 });

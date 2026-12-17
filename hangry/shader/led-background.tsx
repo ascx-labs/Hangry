@@ -1,3 +1,4 @@
+import shader from "@/hangry/shader/led-background.wgsl";
 import { memo } from "react";
 import {
   LightBackground,
@@ -7,5 +8,5 @@ import {
 export type LedBackgroundProps = LightBackgroundProps;
 
 export const LedBackground = memo(function LedBackground(props: LedBackgroundProps = {}) {
-  return <LightBackground {...props} variant="led" />;
+  return <LightBackground {...props} shader={shader} variant="led" />;
 });

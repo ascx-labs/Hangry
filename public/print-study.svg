@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="800" viewBox="0 0 720 800">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#999"/><stop offset="1" stop-color="#eee"/></linearGradient>
+<linearGradient id="skin"><stop stop-color="#393939"/><stop offset=".65" stop-color="#bbb"/><stop offset="1" stop-color="#fafafa"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h720v800H0z"/>
+<circle fill="#fafafa" cx="370" cy="350" r="310"/>
+<path fill="#111" d="M15 800Q40 660 245 605L298 440Q118 417 126 249Q191 24 372 95Q536 110 538 290L417 584Q635 624 720 800"/>
+<path fill="url(#skin)" d="M256 594L301 400L311 251L477 184L530 284L520 342L573 398L524 414L511 441L489 450L508 466L485 525L382 505L426 607L337 684Z"/>
+<path fill="#222" d="M259 376Q183 264 239 177Q340 78 488 135L556 220L391 201Q381 326 307 341L284 418Z"/>
+<path fill="#333" d="M410 315L474 288L516 306L479 306ZM439 340L495 326L486 347Z M433 449L509 434L493 452Z"/>
+<path fill="#111" d="M0 800L248 553L355 654L430 574L720 800"/>
+<ellipse cx="291" cy="385" rx="26" ry="48" fill="#898989"/>
+<circle cx="287" cy="441" r="27" fill="none" stroke="white" stroke-width="7"/>
+</svg>

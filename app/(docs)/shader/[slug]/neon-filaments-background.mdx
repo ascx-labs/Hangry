@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { NeonFilamentsBackground } from "@/hangry/shader/neon-filaments-background";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="neon-filaments-background" />
+
+<ComponentPreview fullBleed>
+  <NeonFilamentsBackground className="h-full w-full" />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Thin glowing strands weave together and bend around the pointer.
+
+## Installation
+
+<InstallationMenu name="neon-filaments-background" />
+
+## How to use
+
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { NeonFilamentsBackground } from "@/components/hangry-ui/shader/neon-filaments-background";
+
+<NeonFilamentsBackground speed={0.8} className="min-h-96" />;
+```
+
+<DocsDependencies name="neon-filaments-background" />
+
+</DocsReveal>

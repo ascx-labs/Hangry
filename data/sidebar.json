@@ -2082,6 +2082,126 @@
           "slug": "liquid-surface-background",
           "description": "An interactive liquid surface with metallic reflections, ripples, and iridescent highlights.",
           "group": "Backgrounds"
+        },
+        {
+          "label": "Silk Flow",
+          "slug": "silk-flow-background",
+          "description": "Long folds roll through a sheet of luminous silk. The pointer pulls the fabric sideways.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Aurora Veil",
+          "slug": "aurora-veil-background",
+          "description": "Translucent polar curtains drift over a field of tiny stars.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Magnetic Dust",
+          "slug": "magnetic-dust-background",
+          "description": "Fine metallic particles follow sweeping field lines and gather around the pointer.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Liquid Glass",
+          "slug": "liquid-glass-background",
+          "description": "A traveling glass lens bends an image and separates its color channels along the rim.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Film Burn",
+          "slug": "film-burn-background",
+          "description": "A grainy film edge leaks red, amber and cream as it travels across the frame.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Prismatic Crystal",
+          "slug": "prismatic-crystal-background",
+          "description": "Triangular cut faces scatter spectral highlights across a rotating crystal.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Dot Matrix",
+          "slug": "dot-matrix-background",
+          "description": "A regular lamp grid lights up in waves around the cursor.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Ink Diffusion",
+          "slug": "ink-diffusion-background",
+          "description": "Two turbulent ink fronts fold into one another, leaving fine pigment rings.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Solar Eclipse",
+          "slug": "solar-eclipse-background",
+          "description": "A moving corona and a grazing flare trace the edge of a dark moon.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Ripple Typography",
+          "slug": "ripple-typography",
+          "description": "Refraction waves travel through the Hangry wordmark and follow the pointer.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Wireframe Terrain",
+          "slug": "wireframe-terrain-background",
+          "description": "A perspective grid runs over rolling hills under a glowing horizon.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Chromatic Noise",
+          "slug": "chromatic-noise-background",
+          "description": "Fine spectral interference separates drifting layers of colored grain.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Frosted Bloom",
+          "slug": "frosted-bloom-background",
+          "description": "A frosted pane scatters light from three drifting luminous shapes.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Particle Vortex",
+          "slug": "particle-vortex-background",
+          "description": "Orbiting sparks accelerate toward the eye of a spiral.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Caustic Water",
+          "slug": "caustic-water-background",
+          "description": "A network of moving light concentrates along the boundaries of water cells.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Digital Rain",
+          "slug": "digital-rain-background",
+          "description": "Staggered streams of tiny procedural glyphs fall at different speeds.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Velvet Waves",
+          "slug": "velvet-waves-background",
+          "description": "Monochrome velvet ridges catch narrow bands of side light.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Neon Filaments",
+          "slug": "neon-filaments-background",
+          "description": "Thin glowing strands weave together and bend around the pointer.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Halftone Portrait",
+          "slug": "halftone-portrait-background",
+          "description": "An angled print screen converts the source image to variable-size ink dots.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Pixel Dissolve",
+          "slug": "pixel-dissolve-background",
+          "description": "An image breaks into stepped tiles and reassembles behind the moving edge.",
+          "group": "Interactive"
         }
       ]
     },

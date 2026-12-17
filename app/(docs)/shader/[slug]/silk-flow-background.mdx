@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { SilkFlowBackground } from "@/hangry/shader/silk-flow-background";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="silk-flow-background" />
+
+<ComponentPreview fullBleed>
+  <SilkFlowBackground className="h-full w-full" />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Long folds roll through a sheet of luminous silk. The pointer pulls the fabric sideways.
+
+## Installation
+
+<InstallationMenu name="silk-flow-background" />
+
+## How to use
+
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { SilkFlowBackground } from "@/components/hangry-ui/shader/silk-flow-background";
+
+<SilkFlowBackground speed={0.8} className="min-h-96" />;
+```
+
+<DocsDependencies name="silk-flow-background" />
+
+</DocsReveal>

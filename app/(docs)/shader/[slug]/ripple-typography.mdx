@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { RippleTypography } from "@/hangry/shader/ripple-typography";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="ripple-typography" />
+
+<ComponentPreview fullBleed>
+  <RippleTypography />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Refraction waves travel through the Hangry wordmark and follow the pointer.
+
+## Installation
+
+<InstallationMenu name="ripple-typography" />
+
+## How to use
+
+Pass a transparent wordmark URL with `src` and use `alt` for its accessible name.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { RippleTypography } from "@/components/hangry-ui/shader/ripple-typography";
+
+<RippleTypography />;
+```
+
+<DocsDependencies name="ripple-typography" />
+
+</DocsReveal>

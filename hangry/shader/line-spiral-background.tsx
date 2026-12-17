@@ -1,3 +1,4 @@
+import shader from "@/hangry/shader/light-ray-background.wgsl";
 import { memo } from "react";
 import {
   LightBackground,
@@ -12,5 +13,13 @@ export const LineSpiralBackground = memo(function LineSpiralBackground({
   speed = 0.1,
   ...props
 }: LineSpiralBackgroundProps = {}) {
-  return <LightBackground {...props} intensity={intensity} speed={speed} variant="line-spiral" />;
+  return (
+    <LightBackground
+      {...props}
+      intensity={intensity}
+      speed={speed}
+      shader={shader}
+      variant="line-spiral"
+    />
+  );
 });

@@ -13,6 +13,8 @@ import { createShaderRenderer, type PostProcessOptions } from "./shader-renderer
 import { cn } from "cn";
 
 type RendererOptions = Parameters<typeof createShaderRenderer>[2];
+// Selector shared with background-motion.css.
+const backgroundClass = "hangry-background";
 export interface CanvasProps extends ComponentProps<"div"> {
   canvasRef?: RefObject<HTMLCanvasElement | null>;
   shader: Parameters<typeof createShaderRenderer>[1];
@@ -22,6 +24,8 @@ export interface CanvasProps extends ComponentProps<"div"> {
   fallbackContent?: ReactNode;
   uniforms: RendererOptions["uniforms"];
   animated?: boolean;
+  interactionMs?: number;
+  imageSrc?: string;
   fps?: number;
   dpr?: number | [number, number];
   postProcess?: PostProcessOptions;
@@ -37,6 +41,8 @@ export const Canvas = memo(function Canvas({
   fallbackContent,
   uniforms,
   animated = true,
+  interactionMs = 0,
+  imageSrc,
   fps = 30,
   dpr = 1,
   postProcess,
@@ -61,6 +67,8 @@ export const Canvas = memo(function Canvas({
       label,
       uniforms: (time, size, gpu) => latestUniforms.current(time, size, gpu),
       animated: animated && !reducedMotion,
+      imageSrc,
+      interactionMs: reducedMotion ? 0 : interactionMs,
       fps,
       surface: { dpr: minDpr === maxDpr ? minDpr : [minDpr, maxDpr] },
       postProcess,
@@ -70,13 +78,26 @@ export const Canvas = memo(function Canvas({
       renderer.dispose();
       rendererRef.current = null;
     };
-  }, [shader, label, animated, reducedMotion, fps, minDpr, maxDpr, postProcess, canvasRef]);
+  }, [
+    shader,
+    label,
+    imageSrc,
+    interactionMs,
+    animated,
+    reducedMotion,
+    fps,
+    minDpr,
+    maxDpr,
+    postProcess,
+    canvasRef,
+  ]);
   return (
     <div
       {...props}
       data-slot={label}
       className={cn(
-        "hangry-background relative isolate min-h-96 overflow-hidden border border-border bg-background",
+        backgroundClass,
+        "relative isolate min-h-96 overflow-hidden border border-border bg-background",
         className,
       )}
     >
@@ -86,7 +107,7 @@ export const Canvas = memo(function Canvas({
           <div className="absolute inset-0" style={{ backgroundImage: fallback }} />
           {fallbackContent}
         </div>
-        <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full opacity-0" />
+        <canvas ref={canvasRef} className="absolute inset-0 block size-full  opacity-0" />
       </div>
       {children}
     </div>

@@ -45,6 +45,7 @@ export const HeatwavesBackground = memo(function HeatwavesBackground({
       lightFallback="linear-gradient(160deg, #e06a2c, #ffb067 38%, #fff4e8 90%)"
       fallback="linear-gradient(160deg, #e8893a, #7a2e12 42%, #140c09 90%)"
       animated={rate > 0}
+      interactionMs={1}
       uniforms={(time, size) => ({
         cfg: {
           metrics: [size[0], size[1], time * rate, 0],

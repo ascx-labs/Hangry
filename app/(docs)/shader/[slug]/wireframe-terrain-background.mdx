@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { WireframeTerrainBackground } from "@/hangry/shader/wireframe-terrain-background";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="wireframe-terrain-background" />
+
+<ComponentPreview fullBleed>
+  <WireframeTerrainBackground className="h-full w-full" />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A perspective grid runs over rolling hills under a glowing horizon.
+
+## Installation
+
+<InstallationMenu name="wireframe-terrain-background" />
+
+## How to use
+
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { WireframeTerrainBackground } from "@/components/hangry-ui/shader/wireframe-terrain-background";
+
+<WireframeTerrainBackground speed={0.8} className="min-h-96" />;
+```
+
+<DocsDependencies name="wireframe-terrain-background" />
+
+</DocsReveal>

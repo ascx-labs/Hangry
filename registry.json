@@ -5159,11 +5159,6 @@
           "target": "@components/hangry-ui/shader/led-background.wgsl"
         },
         {
-          "path": "hangry/shader/light-ray-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/light-ray-background.wgsl"
-        },
-        {
           "path": "hangry/shader/shader-renderer.shared.ts",
           "type": "registry:component",
           "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
@@ -5194,11 +5189,6 @@
           "path": "hangry/shader/light-background.shared.tsx",
           "type": "registry:component",
           "target": "@components/hangry-ui/shader/light-background.shared.tsx"
-        },
-        {
-          "path": "hangry/shader/led-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/led-background.wgsl"
         },
         {
           "path": "hangry/shader/light-ray-background.wgsl",
@@ -5236,11 +5226,6 @@
           "path": "hangry/shader/light-background.shared.tsx",
           "type": "registry:component",
           "target": "@components/hangry-ui/shader/light-background.shared.tsx"
-        },
-        {
-          "path": "hangry/shader/led-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/led-background.wgsl"
         },
         {
           "path": "hangry/shader/light-ray-background.wgsl",
@@ -5322,21 +5307,6 @@
           "target": "@components/hangry-ui/shader/chroma-background.wgsl"
         },
         {
-          "path": "hangry/shader/ascii-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/ascii-background.wgsl"
-        },
-        {
-          "path": "hangry/shader/heatmap-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/heatmap-background.wgsl"
-        },
-        {
-          "path": "hangry/shader/liquid-chrome-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/liquid-chrome-background.wgsl"
-        },
-        {
           "path": "hangry/shader/shader-renderer.shared.ts",
           "type": "registry:component",
           "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
@@ -5350,11 +5320,6 @@
           "path": "hangry/shader/canvas.tsx",
           "type": "registry:component",
           "target": "@components/hangry-ui/shader/canvas.tsx"
-        },
-        {
-          "path": "hangry/shader/plasma-rift-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/plasma-rift-background.wgsl"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.3.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -5387,24 +5352,9 @@
           "target": "@components/hangry-ui/shader/procedural-background.shared.tsx"
         },
         {
-          "path": "hangry/shader/chroma-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/chroma-background.wgsl"
-        },
-        {
           "path": "hangry/shader/ascii-background.wgsl",
           "type": "registry:file",
           "target": "@components/hangry-ui/shader/ascii-background.wgsl"
-        },
-        {
-          "path": "hangry/shader/heatmap-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/heatmap-background.wgsl"
-        },
-        {
-          "path": "hangry/shader/liquid-chrome-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/liquid-chrome-background.wgsl"
         },
         {
           "path": "hangry/shader/shader-renderer.shared.ts",
@@ -5420,11 +5370,6 @@
           "path": "hangry/shader/canvas.tsx",
           "type": "registry:component",
           "target": "@components/hangry-ui/shader/canvas.tsx"
-        },
-        {
-          "path": "hangry/shader/plasma-rift-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/plasma-rift-background.wgsl"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.3.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -5640,24 +5585,9 @@
           "target": "@components/hangry-ui/shader/procedural-background.shared.tsx"
         },
         {
-          "path": "hangry/shader/chroma-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/chroma-background.wgsl"
-        },
-        {
-          "path": "hangry/shader/ascii-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/ascii-background.wgsl"
-        },
-        {
           "path": "hangry/shader/heatmap-background.wgsl",
           "type": "registry:file",
           "target": "@components/hangry-ui/shader/heatmap-background.wgsl"
-        },
-        {
-          "path": "hangry/shader/liquid-chrome-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/liquid-chrome-background.wgsl"
         },
         {
           "path": "hangry/shader/shader-renderer.shared.ts",
@@ -5673,11 +5603,6 @@
           "path": "hangry/shader/canvas.tsx",
           "type": "registry:component",
           "target": "@components/hangry-ui/shader/canvas.tsx"
-        },
-        {
-          "path": "hangry/shader/plasma-rift-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/plasma-rift-background.wgsl"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.3.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -5710,21 +5635,6 @@
           "target": "@components/hangry-ui/shader/procedural-background.shared.tsx"
         },
         {
-          "path": "hangry/shader/chroma-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/chroma-background.wgsl"
-        },
-        {
-          "path": "hangry/shader/ascii-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/ascii-background.wgsl"
-        },
-        {
-          "path": "hangry/shader/heatmap-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/heatmap-background.wgsl"
-        },
-        {
           "path": "hangry/shader/liquid-chrome-background.wgsl",
           "type": "registry:file",
           "target": "@components/hangry-ui/shader/liquid-chrome-background.wgsl"
@@ -5743,11 +5653,6 @@
           "path": "hangry/shader/canvas.tsx",
           "type": "registry:component",
           "target": "@components/hangry-ui/shader/canvas.tsx"
-        },
-        {
-          "path": "hangry/shader/plasma-rift-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/plasma-rift-background.wgsl"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.3.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -5815,31 +5720,6 @@
           "path": "hangry/shader/plasma-rift-background.tsx",
           "type": "registry:component",
           "target": "@components/hangry-ui/shader/plasma-rift-background.tsx"
-        },
-        {
-          "path": "hangry/shader/procedural-background.shared.tsx",
-          "type": "registry:component",
-          "target": "@components/hangry-ui/shader/procedural-background.shared.tsx"
-        },
-        {
-          "path": "hangry/shader/chroma-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/chroma-background.wgsl"
-        },
-        {
-          "path": "hangry/shader/ascii-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/ascii-background.wgsl"
-        },
-        {
-          "path": "hangry/shader/heatmap-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/heatmap-background.wgsl"
-        },
-        {
-          "path": "hangry/shader/liquid-chrome-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/liquid-chrome-background.wgsl"
         },
         {
           "path": "hangry/shader/shader-renderer.shared.ts",
@@ -12591,11 +12471,6 @@
           "target": "@components/hangry-ui/shader/light-background.shared.tsx"
         },
         {
-          "path": "hangry/shader/led-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/led-background.wgsl"
-        },
-        {
           "path": "hangry/shader/light-ray-background.wgsl",
           "type": "registry:file",
           "target": "@components/hangry-ui/shader/light-ray-background.wgsl"
@@ -12604,31 +12479,6 @@
           "path": "hangry/shader/plasma-rift-background.tsx",
           "type": "registry:component",
           "target": "@components/hangry-ui/shader/plasma-rift-background.tsx"
-        },
-        {
-          "path": "hangry/shader/procedural-background.shared.tsx",
-          "type": "registry:component",
-          "target": "@components/hangry-ui/shader/procedural-background.shared.tsx"
-        },
-        {
-          "path": "hangry/shader/chroma-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/chroma-background.wgsl"
-        },
-        {
-          "path": "hangry/shader/ascii-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/ascii-background.wgsl"
-        },
-        {
-          "path": "hangry/shader/heatmap-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/heatmap-background.wgsl"
-        },
-        {
-          "path": "hangry/shader/liquid-chrome-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/liquid-chrome-background.wgsl"
         },
         {
           "path": "hangry/shader/plasma-rift-background.wgsl",
@@ -24350,6 +24200,846 @@
           "line-height": "1.5rem",
           "color": "var(--muted-foreground)"
         }
+      }
+    },
+    {
+      "name": "silk-flow-background",
+      "title": "Silk Flow",
+      "description": "Long folds roll through a sheet of luminous silk. The pointer pulls the fabric sideways.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/silk-flow-background.tsx",
+          "target": "@components/hangry-ui/shader/silk-flow-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/silk-flow-background.wgsl",
+          "target": "@components/hangry-ui/shader/silk-flow-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "aurora-veil-background",
+      "title": "Aurora Veil",
+      "description": "Translucent polar curtains drift over a field of tiny stars.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/aurora-veil-background.tsx",
+          "target": "@components/hangry-ui/shader/aurora-veil-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/aurora-veil-background.wgsl",
+          "target": "@components/hangry-ui/shader/aurora-veil-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "magnetic-dust-background",
+      "title": "Magnetic Dust",
+      "description": "Fine metallic particles follow sweeping field lines and gather around the pointer.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/magnetic-dust-background.tsx",
+          "target": "@components/hangry-ui/shader/magnetic-dust-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/magnetic-dust-background.wgsl",
+          "target": "@components/hangry-ui/shader/magnetic-dust-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "liquid-glass-background",
+      "title": "Liquid Glass",
+      "description": "A traveling glass lens bends an image and separates its color channels along the rim.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/liquid-glass-background.tsx",
+          "target": "@components/hangry-ui/shader/liquid-glass-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/liquid-glass-background.wgsl",
+          "target": "@components/hangry-ui/shader/liquid-glass-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/1.webp",
+          "target": "public/1.webp"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "film-burn-background",
+      "title": "Film Burn",
+      "description": "A grainy film edge leaks red, amber and cream as it travels across the frame.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/film-burn-background.tsx",
+          "target": "@components/hangry-ui/shader/film-burn-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/film-burn-background.wgsl",
+          "target": "@components/hangry-ui/shader/film-burn-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "prismatic-crystal-background",
+      "title": "Prismatic Crystal",
+      "description": "Triangular cut faces scatter spectral highlights across a rotating crystal.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/prismatic-crystal-background.tsx",
+          "target": "@components/hangry-ui/shader/prismatic-crystal-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/prismatic-crystal-background.wgsl",
+          "target": "@components/hangry-ui/shader/prismatic-crystal-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "dot-matrix-background",
+      "title": "Dot Matrix",
+      "description": "A regular lamp grid lights up in waves around the cursor.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/dot-matrix-background.tsx",
+          "target": "@components/hangry-ui/shader/dot-matrix-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/dot-matrix-background.wgsl",
+          "target": "@components/hangry-ui/shader/dot-matrix-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "ink-diffusion-background",
+      "title": "Ink Diffusion",
+      "description": "Two turbulent ink fronts fold into one another, leaving fine pigment rings.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/ink-diffusion-background.tsx",
+          "target": "@components/hangry-ui/shader/ink-diffusion-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/ink-diffusion-background.wgsl",
+          "target": "@components/hangry-ui/shader/ink-diffusion-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "solar-eclipse-background",
+      "title": "Solar Eclipse",
+      "description": "A moving corona and a grazing flare trace the edge of a dark moon.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/solar-eclipse-background.tsx",
+          "target": "@components/hangry-ui/shader/solar-eclipse-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/solar-eclipse-background.wgsl",
+          "target": "@components/hangry-ui/shader/solar-eclipse-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "ripple-typography",
+      "title": "Ripple Typography",
+      "description": "Refraction waves travel through the Hangry wordmark and follow the pointer.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/ripple-typography.tsx",
+          "target": "@components/hangry-ui/shader/ripple-typography.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/ripple-typography.wgsl",
+          "target": "@components/hangry-ui/shader/ripple-typography.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/wordmark-shader.shared.tsx",
+          "target": "@components/hangry-ui/shader/wordmark-shader.shared.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/wordmark-light.svg",
+          "target": "public/wordmark-light.svg"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/wordmark.svg",
+          "target": "public/wordmark.svg"
+        }
+      ],
+      "dependencies": ["motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "wireframe-terrain-background",
+      "title": "Wireframe Terrain",
+      "description": "A perspective grid runs over rolling hills under a glowing horizon.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/wireframe-terrain-background.tsx",
+          "target": "@components/hangry-ui/shader/wireframe-terrain-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/wireframe-terrain-background.wgsl",
+          "target": "@components/hangry-ui/shader/wireframe-terrain-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "chromatic-noise-background",
+      "title": "Chromatic Noise",
+      "description": "Fine spectral interference separates drifting layers of colored grain.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/chromatic-noise-background.tsx",
+          "target": "@components/hangry-ui/shader/chromatic-noise-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/chromatic-noise-background.wgsl",
+          "target": "@components/hangry-ui/shader/chromatic-noise-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "frosted-bloom-background",
+      "title": "Frosted Bloom",
+      "description": "A frosted pane scatters light from three drifting luminous shapes.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/frosted-bloom-background.tsx",
+          "target": "@components/hangry-ui/shader/frosted-bloom-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/frosted-bloom-background.wgsl",
+          "target": "@components/hangry-ui/shader/frosted-bloom-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "particle-vortex-background",
+      "title": "Particle Vortex",
+      "description": "Orbiting sparks accelerate toward the eye of a spiral.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/particle-vortex-background.tsx",
+          "target": "@components/hangry-ui/shader/particle-vortex-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/particle-vortex-background.wgsl",
+          "target": "@components/hangry-ui/shader/particle-vortex-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "caustic-water-background",
+      "title": "Caustic Water",
+      "description": "A network of moving light concentrates along the boundaries of water cells.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/caustic-water-background.tsx",
+          "target": "@components/hangry-ui/shader/caustic-water-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/caustic-water-background.wgsl",
+          "target": "@components/hangry-ui/shader/caustic-water-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "digital-rain-background",
+      "title": "Digital Rain",
+      "description": "Staggered streams of tiny procedural glyphs fall at different speeds.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/digital-rain-background.tsx",
+          "target": "@components/hangry-ui/shader/digital-rain-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/digital-rain-background.wgsl",
+          "target": "@components/hangry-ui/shader/digital-rain-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "velvet-waves-background",
+      "title": "Velvet Waves",
+      "description": "Monochrome velvet ridges catch narrow bands of side light.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/velvet-waves-background.tsx",
+          "target": "@components/hangry-ui/shader/velvet-waves-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/velvet-waves-background.wgsl",
+          "target": "@components/hangry-ui/shader/velvet-waves-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "neon-filaments-background",
+      "title": "Neon Filaments",
+      "description": "Thin glowing strands weave together and bend around the pointer.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/neon-filaments-background.tsx",
+          "target": "@components/hangry-ui/shader/neon-filaments-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/neon-filaments-background.wgsl",
+          "target": "@components/hangry-ui/shader/neon-filaments-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "halftone-portrait-background",
+      "title": "Halftone Portrait",
+      "description": "An angled print screen converts the source image to variable-size ink dots.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/halftone-portrait-background.tsx",
+          "target": "@components/hangry-ui/shader/halftone-portrait-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/halftone-portrait-background.wgsl",
+          "target": "@components/hangry-ui/shader/halftone-portrait-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/print-study.svg",
+          "target": "public/print-study.svg"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "pixel-dissolve-background",
+      "title": "Pixel Dissolve",
+      "description": "An image breaks into stepped tiles and reassembles behind the moving edge.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/pixel-dissolve-background.tsx",
+          "target": "@components/hangry-ui/shader/pixel-dissolve-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/pixel-dissolve-background.wgsl",
+          "target": "@components/hangry-ui/shader/pixel-dissolve-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/2.webp",
+          "target": "public/2.webp"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
       }
     }
   ]

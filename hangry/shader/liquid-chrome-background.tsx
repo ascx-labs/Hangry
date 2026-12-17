@@ -1,3 +1,4 @@
+import shader from "@/hangry/shader/liquid-chrome-background.wgsl";
 import { memo } from "react";
 import {
   ProceduralBackground,
@@ -23,6 +24,11 @@ export const LiquidChromeBackground = memo(function LiquidChromeBackground({
   const blur = Number.isFinite(roughness) ? Math.max(0, Math.min(1, roughness)) : 0.3;
   const light = Number.isFinite(exposure) ? Math.max(0, Math.min(4, exposure)) : 1;
   return (
-    <ProceduralBackground {...props} variant="liquid-chrome" settings={[zoom, warp, blur, light]} />
+    <ProceduralBackground
+      {...props}
+      shader={shader}
+      variant="liquid-chrome"
+      settings={[zoom, warp, blur, light]}
+    />
   );
 });

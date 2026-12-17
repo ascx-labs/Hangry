@@ -1,4 +1,6 @@
 import {
+  clock,
+  texture,
   effect,
   frame,
   frameLoop,
@@ -32,10 +34,147 @@ interface ShaderRendererOptions {
   postProcess?: PostProcessOptions;
   themeAware?: boolean;
   themeMask?: boolean;
+  imageSrc?: string;
+  interactionMs?: number;
 }
 
 /** Owns one canvas effect. Components supply bindings and retain their own input/UI logic. */
 export function createShaderRenderer(
+  canvas: HTMLCanvasElement,
+  source: ShaderSource,
+  options: ShaderRendererOptions,
+) {
+  let closed = false;
+  let session: ReturnType<typeof createSession> | undefined;
+  function connect() {
+    session = createSession(canvas, source, options, () => {
+      if (closed) return;
+      session?.dispose();
+      connect();
+    });
+  }
+  connect();
+  return {
+    render: () => session?.render(),
+    dispose: () => {
+      closed = true;
+      session?.dispose();
+      session = undefined;
+    },
+  };
+}
+
+type Gpu = Awaited<ReturnType<typeof init>>;
+async function loadImage(gpu: Gpu, src: string, signal: AbortSignal) {
+  const image = new Image();
+  image.crossOrigin = "anonymous";
+  image.src = src;
+  await image.decode();
+  signal.throwIfAborted();
+  const bitmap = await createImageBitmap(image, { premultiplyAlpha: "none" });
+  try {
+    signal.throwIfAborted();
+    const size: [number, number] = [bitmap.width, bitmap.height];
+    const photo = texture(gpu, {
+      kind: "2d",
+      size,
+      format: "rgba8unorm",
+      usage: ["texture_binding", "copy_dst", "render_attachment"],
+    });
+    gpu.gpu.queue.copyExternalImageToTexture({ source: bitmap }, { texture: photo.gpu }, size);
+    return { photo, photoSampler: sampler(gpu, { magFilter: "linear", minFilter: "linear" }) };
+  } finally {
+    bitmap.close();
+  }
+}
+
+// Static canvases redraw on invalidation. Pointer-driven springs can request a bounded tail.
+function schedule(
+  canvas: HTMLCanvasElement,
+  gpu: Gpu,
+  draw: (current: Frame) => void,
+  animated: boolean,
+  fps: number,
+  interactionMs: number,
+) {
+  const controller = new AbortController();
+  const options = { signal: controller.signal };
+  let visible = typeof IntersectionObserver === "undefined";
+  let loop: ReturnType<typeof frameLoop> | undefined;
+  let pending = 0;
+  let timer = 0;
+  let active = false;
+  function stop() {
+    loop?.stop();
+    loop = undefined;
+    cancelAnimationFrame(pending);
+    pending = 0;
+  }
+  function sync() {
+    if (controller.signal.aborted || !visible || document.hidden) {
+      stop();
+      return;
+    }
+    if (animated || active) {
+      if (!loop) {
+        cancelAnimationFrame(pending);
+        pending = 0;
+        loop = frameLoop(gpu, draw, { fps });
+      }
+    } else if (!pending) {
+      loop?.stop();
+      loop = undefined;
+      pending = requestAnimationFrame(() => {
+        pending = 0;
+        if (!controller.signal.aborted) frame(gpu, draw);
+      });
+    }
+  }
+  const intersection = visible
+    ? undefined
+    : new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      });
+  intersection?.observe(canvas);
+  document.addEventListener("visibilitychange", sync, options);
+  const resize = animated ? undefined : new ResizeObserver(sync);
+  resize?.observe(canvas);
+  if (!animated && interactionMs > 0) {
+    const host = canvas.closest("[data-slot]") ?? canvas.parentElement;
+    const wake = () => {
+      active = true;
+      sync();
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        active = false;
+        sync();
+      }, interactionMs);
+    };
+    for (const event of [
+      "pointermove",
+      "pointerdown",
+      "pointerleave",
+      "pointercancel",
+      "pointerup",
+      "click",
+    ])
+      host?.addEventListener(event, wake, options);
+  }
+  sync();
+  return {
+    render: sync,
+    dispose() {
+      controller.abort();
+      stop();
+      clearTimeout(timer);
+      intersection?.disconnect();
+      resize?.disconnect();
+    },
+  };
+}
+
+function createSession(
   canvas: HTMLCanvasElement,
   source: ShaderSource,
   {
@@ -47,7 +186,10 @@ export function createShaderRenderer(
     postProcess,
     themeAware = true,
     themeMask = false,
+    imageSrc,
+    interactionMs = 0,
   }: ShaderRendererOptions,
+  restart: () => void,
 ) {
   let disposed = false;
   let gpu: Awaited<ReturnType<typeof init>> | undefined;
@@ -59,33 +201,68 @@ export function createShaderRenderer(
   let sceneSampler: ReturnType<typeof sampler> | undefined;
   let shader: ReturnType<typeof effect> | undefined;
   let postShader: ReturnType<typeof effect> | undefined;
-  let loop: ReturnType<typeof frameLoop> | undefined;
-  let observer: ResizeObserver | undefined;
+  const controller = new AbortController();
+  let scheduler: ReturnType<typeof schedule> | undefined;
   let unsubscribeResize: (() => void) | undefined;
-  let pendingFrame = 0;
-  let draw: ((currentFrame: Frame) => void) | undefined;
+
+  function draw(currentFrame: Frame) {
+    if (!output || !shader || !gpu || disposed) return;
+    const time = animated || interactionMs > 0 ? clock(gpu).time : 0;
+    const renderTarget = scene ?? output;
+    shader.set({ ...uniforms(time, renderTarget.size, gpu), theme: theme() });
+    if (postShader && scene && sceneSampler) {
+      postShader.set({
+        theme: theme(),
+        scene,
+        sceneSampler,
+        ...postProcess?.uniforms?.(time, output.size),
+      });
+      currentFrame.pass(scene, shader);
+      currentFrame.pass(output, postShader);
+    } else {
+      currentFrame.pass(scene ?? output, shader);
+    }
+    canvas.style.opacity = "1";
+  }
+
   canvas.style.opacity = "0";
 
   const dispose = () => {
     if (disposed) return;
     disposed = true;
-    loop?.stop();
-    observer?.disconnect();
+    controller.abort();
+    scheduler?.dispose();
     themeObserver?.disconnect();
-    cancelAnimationFrame(pendingFrame);
+
     unsubscribeResize?.();
     shader?.dispose();
     postShader?.dispose();
     output?.dispose();
     gpu?.dispose();
   };
-  const render = () => {
-    if (disposed || !draw || animated) return;
-    cancelAnimationFrame(pendingFrame);
-    pendingFrame = requestAnimationFrame(() => {
-      if (!disposed && gpu && draw) frame(gpu, draw);
-    });
-  };
+  const render = () => scheduler?.render();
+  function observeChanges() {
+    if (output && scene && sceneSampler) {
+      unsubscribeResize = output.onResize(({ width, height }) => {
+        scene?.resize([width, height]);
+        postShader?.set({
+          scene,
+          sceneSampler,
+          ...postProcess?.uniforms?.(0, [width, height]),
+        });
+      });
+    }
+    if (themeAware) {
+      themeObserver = new MutationObserver(() => {
+        light = themeAware && !document.documentElement.classList.contains("dark");
+        render();
+      });
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+    }
+  }
   const start = async () => {
     const initialized = await init();
     if (disposed) {
@@ -93,6 +270,11 @@ export function createShaderRenderer(
       return;
     }
     gpu = initialized;
+    void initialized.lost.then(() => {
+      if (!disposed) restart();
+    });
+    const imageBindings = imageSrc ? await loadImage(initialized, imageSrc, controller.signal) : {};
+    if (disposed) return;
     output = surface(gpu, canvas, surfaceOptions);
     scene = postProcess ? target(gpu, { size: output.size }) : undefined;
     sceneSampler = postProcess
@@ -101,7 +283,7 @@ export function createShaderRenderer(
     light = themeAware && !document.documentElement.classList.contains("dark");
     shader = effect(gpu, source, {
       label,
-      set: { ...uniforms(0, (scene ?? output).size, gpu), theme: theme() },
+      set: { ...imageBindings, ...uniforms(0, (scene ?? output).size, gpu), theme: theme() },
     });
     postShader = postProcess
       ? effect(gpu, postProcess.source, {
@@ -115,54 +297,12 @@ export function createShaderRenderer(
         })
       : undefined;
     await shader.compile(scene ?? output);
+    if (disposed) return;
     await postShader?.compile(output);
     if (disposed) return;
-    const startedAt = performance.now();
-    if (output && scene && sceneSampler) {
-      unsubscribeResize = output.onResize(({ width, height }) => {
-        scene?.resize([width, height]);
-        postShader?.set({
-          scene,
-          sceneSampler,
-          ...postProcess?.uniforms?.(0, [width, height]),
-        });
-      });
-    }
-    draw = (currentFrame) => {
-      if (!output || !shader || disposed) return;
-      const time = animated ? (performance.now() - startedAt) / 1000 : 0;
-      const renderTarget = scene ?? output;
-      shader.set({ ...uniforms(time, renderTarget.size, gpu!), theme: theme() });
-      if (postShader && scene && sceneSampler) {
-        postShader.set({
-          theme: theme(),
-          scene,
-          sceneSampler,
-          ...postProcess?.uniforms?.(time, output.size),
-        });
-        currentFrame.pass(scene, shader);
-        currentFrame.pass(output, postShader);
-      } else {
-        currentFrame.pass(scene ?? output, shader);
-      }
-      canvas.style.opacity = "1";
-    };
-    if (themeAware) {
-      themeObserver = new MutationObserver(() => {
-        light = themeAware && !document.documentElement.classList.contains("dark");
-        render();
-      });
-      themeObserver.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ["class"],
-      });
-    }
-    if (animated) loop = frameLoop(gpu, draw, { fps });
-    else {
-      observer = new ResizeObserver(render);
-      observer.observe(canvas);
-      render();
-    }
+
+    observeChanges();
+    scheduler = schedule(canvas, gpu, draw, animated, fps, interactionMs);
   };
   void start().catch((error: unknown) => {
     if (!disposed) {

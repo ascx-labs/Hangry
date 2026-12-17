@@ -59,8 +59,7 @@ export const RayFieldBackground = memo(function RayFieldBackground({
       }}
     >
       <Canvas
-        aria-label="Animated blue light ray field"
-        role="img"
+        aria-hidden="true"
         shader={shader}
         label="ray-field-background"
         lightFallback="linear-gradient(100deg, #f0f7fc 30%, #164880 50%, #f0f7fc 65%)"

@@ -1,3 +1,4 @@
+import shader from "@/hangry/shader/light-ray-background.wgsl";
 import { memo } from "react";
 import {
   LightBackground,
@@ -11,5 +12,13 @@ export const LightRayBackground = memo(function LightRayBackground({
   speed = 0.1,
   ...props
 }: LightRayBackgroundProps = {}) {
-  return <LightBackground {...props} intensity={intensity} speed={speed} variant="light-ray" />;
+  return (
+    <LightBackground
+      {...props}
+      intensity={intensity}
+      speed={speed}
+      shader={shader}
+      variant="light-ray"
+    />
+  );
 });

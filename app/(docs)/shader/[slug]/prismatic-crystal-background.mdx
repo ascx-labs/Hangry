@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { PrismaticCrystalBackground } from "@/hangry/shader/prismatic-crystal-background";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="prismatic-crystal-background" />
+
+<ComponentPreview fullBleed>
+  <PrismaticCrystalBackground className="h-full w-full" />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Triangular cut faces scatter spectral highlights across a rotating crystal.
+
+## Installation
+
+<InstallationMenu name="prismatic-crystal-background" />
+
+## How to use
+
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { PrismaticCrystalBackground } from "@/components/hangry-ui/shader/prismatic-crystal-background";
+
+<PrismaticCrystalBackground speed={0.8} className="min-h-96" />;
+```
+
+<DocsDependencies name="prismatic-crystal-background" />
+
+</DocsReveal>

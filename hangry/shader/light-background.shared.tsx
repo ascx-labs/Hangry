@@ -4,9 +4,9 @@ import { memo, useEffect, useRef, type ComponentProps } from "react";
 import { useReducedMotion, useSpring } from "motion/react";
 import { createShaderRenderer } from "@/hangry/shader/shader-renderer.shared";
 import { cn } from "cn";
-import ledShader from "@/hangry/shader/led-background.wgsl";
-import lightRayShader from "@/hangry/shader/light-ray-background.wgsl";
 
+// Selector shared with background-motion.css.
+const backgroundClass = "hangry-background";
 export interface LightBackgroundProps extends ComponentProps<"div"> {
   speed?: number;
   interactive?: boolean;
@@ -14,6 +14,7 @@ export interface LightBackgroundProps extends ComponentProps<"div"> {
 }
 
 export const LightBackground = memo(function LightBackground({
+  shader,
   variant,
   speed = 1,
   interactive = true,
@@ -21,7 +22,10 @@ export const LightBackground = memo(function LightBackground({
   className,
   children,
   ...props
-}: LightBackgroundProps & { variant: "led" | "light-ray" | "line-spiral" }) {
+}: LightBackgroundProps & {
+  shader: Parameters<typeof createShaderRenderer>[1];
+  variant: "led" | "light-ray" | "line-spiral";
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
@@ -50,12 +54,14 @@ export const LightBackground = memo(function LightBackground({
     const leave = () => {
       hover.set(0);
     };
-    const ray = variant === "light-ray" || variant === "line-spiral";
+    const spiral = variant === "line-spiral";
+    const ray = variant === "light-ray" || spiral;
     let colorClick = 0;
-    const surge = () => {
+    const surge = (event: PointerEvent) => {
+      if (event.button !== 0 || event.defaultPrevented) return;
       if (ray && interactive && !reducedMotion) {
         surgeStart = previousTime;
-        if (variant === "line-spiral") colorClick += 1;
+        if (spiral) colorClick += 1;
       }
     };
     host.addEventListener("pointerdown", surge);
@@ -70,49 +76,47 @@ export const LightBackground = memo(function LightBackground({
       hover.jump(0);
       renderer.dispose();
     };
+    const pace = spiral ? 0.2 : 1;
+    const animationRate = rate > 0 ? (rate + 0.2) * pace : 0;
+    function raySettings(elapsed: number, age: number) {
+      const reveal = reducedMotion || rate === 0 ? 1 : Math.min(1, elapsed / 1.8);
+      return {
+        animation: [
+          elapsed * animationRate,
+          1.7 - reveal * reveal * (3 - 2 * reveal) * 3.6,
+          -0.6 + age * 2.6,
+          age < 2.4 ? Math.min(1, age / 0.12) * Math.exp(-age * 1.1) : 0,
+        ],
+        extra: spiral ? [colorClick, 2.4 - age * 2.6, 1, 0] : [0, 0, 0, 0],
+      };
+    }
     const uniforms = (elapsed: number, size: readonly [number, number]) => {
       const dt = Math.min(0.05, Math.max(0, elapsed - previousTime));
       previousTime = elapsed;
       const follow = 1 - Math.exp(-dt / 0.6);
       for (let i = 0; i < 2; i++) smoothed[i] += (pointer[i] - smoothed[i]) * follow;
       const age = elapsed - surgeStart;
-      const reveal = reducedMotion || rate === 0 ? 1 : Math.min(1, elapsed / 1.8);
-      const pace = variant === "line-spiral" ? 0.2 : 1;
       return {
         cfg: {
           metrics: [size[0], size[1], elapsed * rate * pace, brightness],
           pointer: [
             ...(ray ? smoothed : pointer),
             reducedMotion ? 0 : hover.get(),
-            variant === "line-spiral" ? 0.55 : 0,
+            spiral ? 0.55 : 0,
           ],
-          ...(ray
-            ? {
-                animation: [
-                  elapsed * (rate + 0.2) * pace,
-                  1.7 - reveal * reveal * (3 - 2 * reveal) * 3.6,
-                  -0.6 + age * 2.6,
-                  age < 2.4 ? Math.min(1, age / 0.12) * Math.exp(-age * 1.1) : 0,
-                ],
-                extra: [
-                  variant === "line-spiral" ? colorClick : 0,
-                  variant === "line-spiral" ? 2.4 - age * 2.6 : 0,
-                  variant === "line-spiral" ? 1 : 0,
-                  0,
-                ],
-              }
-            : {}),
+          ...(ray ? raySettings(elapsed, age) : {}),
         },
       };
     };
-    const renderer = createShaderRenderer(canvas, variant === "led" ? ledShader : lightRayShader, {
+    const renderer = createShaderRenderer(canvas, shader, {
       label: `${variant}-background`,
       uniforms,
-      animated: !reducedMotion && (rate > 0 || interactive),
+      animated: !reducedMotion && rate > 0,
+      interactionMs: !reducedMotion && interactive ? 2500 : 0,
       fps: ray ? 60 : 30,
     });
     return cleanup;
-  }, [variant, rate, interactive, reducedMotion, hover, brightness]);
+  }, [shader, variant, rate, interactive, reducedMotion, hover, brightness]);
 
   return (
     <div
@@ -120,7 +124,8 @@ export const LightBackground = memo(function LightBackground({
       ref={hostRef}
       data-slot={`${variant}-background`}
       className={cn(
-        "hangry-background relative isolate min-h-96 overflow-hidden border border-border bg-background",
+        backgroundClass,
+        "relative isolate min-h-96 overflow-hidden border border-border bg-background",
         className,
       )}
     >
@@ -148,7 +153,7 @@ export const LightBackground = memo(function LightBackground({
                 : "repeating-conic-gradient(from 12deg, #edf5fa 0deg 5deg, #57758c 5.2deg 5.5deg, #edf5fa 5.8deg 12deg)",
           }}
         />
-        <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full opacity-0" />
+        <canvas ref={canvasRef} className="absolute inset-0 block size-full  opacity-0" />
       </div>
       {children}
     </div>

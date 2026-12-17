@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import { LiquidGlassBackground } from "@/hangry/shader/liquid-glass-background";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="liquid-glass-background" />
+
+<ComponentPreview fullBleed>
+  <LiquidGlassBackground className="h-full w-full" />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A traveling glass lens bends an image and separates its color channels along the rim.
+
+## Installation
+
+<InstallationMenu name="liquid-glass-background" />
+
+## How to use
+
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input. Replace the bundled image with `src`. Use a same-origin image or one that permits cross-origin access.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { LiquidGlassBackground } from "@/components/hangry-ui/shader/liquid-glass-background";
+
+<LiquidGlassBackground speed={0.8} className="min-h-96" />;
+```
+
+<DocsDependencies name="liquid-glass-background" />
+
+</DocsReveal>
