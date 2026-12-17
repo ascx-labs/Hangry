@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useEffect, useId, useRef } from "react";
+import { memo, useEffect, useId, useRef, useState } from "react";
 
 type Props = {
   label?: string;
@@ -18,10 +18,62 @@ export const NavigationDropdown = memo(function NavigationDropdown({
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const listeners = useRef<AbortController | null>(null);
-  useEffect(() => () => listeners.current?.abort(), []);
+  const [usePopover, setUsePopover] = useState(false);
+  useEffect(() => {
+    setUsePopover("showPopover" in HTMLElement.prototype);
+    return () => listeners.current?.abort();
+  }, []);
   function focusLink(index: number) {
     const anchors = panel.current?.querySelectorAll("a");
     if (anchors?.length) anchors[(index + anchors.length) % anchors.length].focus();
+  }
+  const items = (
+    <ul className="grid gap-1 sm:grid-cols-2">
+      {links.map(({ title, href, description }, index) => (
+        <li key={href}>
+          <a
+            href={href}
+            className="block rounded-md p-3 break-words hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+            onClick={() => panel.current?.hidePopover()}
+            onKeyDown={(event) => {
+              if (!usePopover) return;
+              if (event.key === "Escape") {
+                panel.current?.hidePopover();
+                trigger.current?.focus();
+                return;
+              }
+              const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+              if (step) {
+                event.preventDefault();
+                focusLink(index + step);
+              }
+            }}
+          >
+            <span className="font-medium">{title}</span>
+            {description && <span className="typography-body block">{description}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+  if (!usePopover) {
+    return (
+      <details
+        className="max-w-full"
+        onKeyDown={(event) => {
+          if (event.key !== "Escape") return;
+          event.currentTarget.open = false;
+          event.currentTarget.querySelector("summary")?.focus();
+        }}
+      >
+        <summary className="cursor-pointer rounded-lg px-3 py-2 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring">
+          {label}
+        </summary>
+        <div className="rounded-lg border border-border bg-popover p-2 text-popover-foreground">
+          {items}
+        </div>
+      </details>
+    );
   }
   return (
     <>
@@ -74,34 +126,7 @@ export const NavigationDropdown = memo(function NavigationDropdown({
           window.addEventListener("scroll", place, options);
         }}
       >
-        <ul className="grid gap-1 sm:grid-cols-2">
-          {links.map(({ title, href, description }, index) => (
-            <li key={href}>
-              <a
-                href={href}
-                className="block rounded-md p-3 break-words hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
-                onClick={() => panel.current?.hidePopover()}
-                onKeyDown={(event) => {
-                  if (event.key === "Escape") {
-                    panel.current?.hidePopover();
-                    trigger.current?.focus();
-                    return;
-                  }
-                  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[
-                    event.key
-                  ];
-                  if (step) {
-                    event.preventDefault();
-                    focusLink(index + step);
-                  }
-                }}
-              >
-                <span className="font-medium">{title}</span>
-                {description && <span className="typography-body block">{description}</span>}
-              </a>
-            </li>
-          ))}
-        </ul>
+        {items}
       </div>
     </>
   );

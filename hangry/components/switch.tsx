@@ -8,6 +8,7 @@ export const Switch = memo(function Switch({ className, ...props }: SwitchProps)
     <input
       {...props}
       type="checkbox"
+      {...{ switch: "" }}
       role="switch"
       className={cn(
         "h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full border border-border bg-muted p-0.5 shadow-inner checked:border-primary checked:bg-primary",

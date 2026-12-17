@@ -74,7 +74,7 @@ export const Carousel = memo(function Carousel({
       <section
         aria-roledescription="carousel"
         aria-label={label}
-        className={cn("w-full max-w-sm", className)}
+        className={cn("w-full min-w-0 max-w-sm", className)}
         onPointerEnter={() => setPlaying(false)}
         onFocusCapture={() => setPlaying(false)}
       >
@@ -123,9 +123,9 @@ export const Carousel = memo(function Carousel({
             </m.div>
           </AnimatePresence>
         </AspectRatio>
-        <div className="mt-4 flex items-center justify-between gap-3">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           {slides.length > 1 && (
-            <div className="flex items-center" aria-label="Choose slide">
+            <div className="flex flex-wrap items-center" aria-label="Choose slide">
               {slides.map((_, slideIndex) => (
                 <button
                   key={slideIndex}

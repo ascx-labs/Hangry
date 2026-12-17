@@ -304,7 +304,11 @@ const CodeBlockRenderer = memo(function CodeBlockRenderer({
 
 const PackageManagerTabs = memo(function PackageManagerTabs() {
   return (
-    <TabsList variant="line" aria-label="Package manager">
+    <TabsList
+      variant="line"
+      className="min-w-0 flex-wrap justify-start"
+      aria-label="Package manager"
+    >
       {(["bun", "npm", "pnpm", "yarn"] as const).map((option) => {
         const ManagerIcon = managerIcons[option];
         return (

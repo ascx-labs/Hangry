@@ -72,7 +72,7 @@ export const Lightbox = memo(function Lightbox({
       <button
         {...props}
         type="button"
-        aria-label={`Open image: ${alt}`}
+        aria-label={`${triggerLabel}: ${alt}`}
         onClick={() => {
           setZoom(1);
           setOpen(true);

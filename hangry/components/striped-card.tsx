@@ -37,11 +37,11 @@ export const StripedCard = memo(function StripedCard({
         />
         <div
           style={stripes}
-          className="absolute inset-x-[-30%] -top-10 h-8 mask-r-from-90% mask-l-from-90%"
+          className="absolute inset-x-[-min(30%,2.5rem)] -top-10 h-8 mask-r-from-90% mask-l-from-90%"
         />
         <div
           style={stripes}
-          className="absolute inset-x-[-30%] -bottom-10 h-8 mask-r-from-90% mask-l-from-90%"
+          className="absolute inset-x-[-min(30%,2.5rem)] -bottom-10 h-8 mask-r-from-90% mask-l-from-90%"
         />
       </div>
       <Card title="" description="" className="relative w-full! max-w-none! overflow-hidden p-0!">

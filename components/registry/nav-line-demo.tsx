@@ -31,7 +31,11 @@ export default function NavLineDemo() {
   return (
     <div className="relative h-96 w-full max-w-2xl border border-border bg-background">
       <NavLine items={items} variant="contained" scrollRootRef={root} />
-      <div ref={root} className="h-full overflow-y-auto overscroll-contain">
+      <div
+        ref={root}
+        tabIndex={0}
+        className="focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring h-full overflow-y-auto overscroll-contain"
+      >
         {sections.map((section, index) => (
           <section
             key={section.label}

@@ -74,7 +74,8 @@ export const Command = memo(function Command({
   const filtered = items.filter((item) => {
     const text = [item.label, item.group, ...(item.keywords ?? [])].join(" ").toLocaleLowerCase();
     return (
-      (!scope || words.length > 0 || (item.group ?? "Commands") === scope) && words.every((word) => text.includes(word))
+      (!scope || words.length > 0 || (item.group ?? "Commands") === scope) &&
+      words.every((word) => text.includes(word))
     );
   });
   const enabled = filtered.filter((item) => !item.disabled);
@@ -117,7 +118,7 @@ export const Command = memo(function Command({
         onSelect?.(item);
       }}
       variant="ghost"
-      className="relative min-h-11! w-full! justify-start! gap-3! rounded-lg! px-2.5! py-0! text-left! text-base! font-normal! focus-visible:outline-none! focus-visible:ring-0"
+      className="relative min-h-11! w-full! justify-start! gap-3! rounded-lg! px-2.5! py-0! text-left! text-base! font-normal! focus-visible:outline-offset-[-2px]"
     >
       {item.id === active?.id && (
         <motion.span
@@ -185,7 +186,7 @@ export const Command = memo(function Command({
               setActiveId(null);
             }
           }}
-          className="h-14 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
+          className="h-14 min-w-0 flex-1 bg-transparent text-base focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 placeholder:text-muted-foreground"
         />
         <Kbd label="Esc" aria-hidden="true" className="shrink-0" />
       </div>
@@ -212,7 +213,7 @@ export const Command = memo(function Command({
                     }
                   }}
                   variant="ghost"
-                  className="min-h-11! w-full! justify-between! gap-3! rounded-lg! bg-card! px-2.5! py-0! text-left! text-base! font-normal! text-foreground! hover:bg-muted! focus-visible:outline-none! focus-visible:ring-0"
+                  className="min-h-11! w-full! justify-between! gap-3! rounded-lg! bg-card! px-2.5! py-0! text-left! text-base! font-normal! text-foreground! hover:bg-muted! focus-visible:outline-offset-[-2px]"
                 >
                   <span className="min-w-0 flex-1 truncate">
                     {scope || categories[0] || "Select page"}
@@ -262,7 +263,7 @@ export const Command = memo(function Command({
                           categoryTriggerRef.current?.focus();
                         }}
                         variant="ghost"
-                        className="min-h-11! w-full! justify-start! rounded-lg! px-2.5! py-0! text-left! text-base! font-normal! focus-visible:outline-none! focus-visible:ring-0"
+                        className="min-h-11! w-full! justify-start! rounded-lg! px-2.5! py-0! text-left! text-base! font-normal! focus-visible:outline-offset-[-2px]"
                       >
                         {value}
                       </Button>

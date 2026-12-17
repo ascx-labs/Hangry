@@ -26,10 +26,10 @@ export const ScaleCard = memo(function ScaleCard({
       <div className="pointer-events-none absolute inset-y-[-30%] -right-10 w-8 mask-t-from-90% mask-b-from-90%">
         <Scales size={size} orientation="vertical" />
       </div>
-      <div className="pointer-events-none absolute inset-x-[-30%] -top-10 h-8 mask-r-from-90% mask-l-from-90%">
+      <div className="pointer-events-none absolute inset-x-[-min(30%,2.5rem)] -top-10 h-8 mask-r-from-90% mask-l-from-90%">
         <Scales size={size} />
       </div>
-      <div className="pointer-events-none absolute inset-x-[-30%] -bottom-10 h-8 mask-r-from-90% mask-l-from-90%">
+      <div className="pointer-events-none absolute inset-x-[-min(30%,2.5rem)] -bottom-10 h-8 mask-r-from-90% mask-l-from-90%">
         <Scales size={size} />
       </div>
       <Card title="" description="" className="relative z-10 max-w-none overflow-hidden p-0!">

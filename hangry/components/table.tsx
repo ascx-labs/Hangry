@@ -1,9 +1,12 @@
-import type { ComponentProps } from "react";
+import { memo, type ComponentProps } from "react";
 import { cn } from "cn";
 
-export function Table({ className, ...props }: ComponentProps<"table">) {
+export const Table = memo(function Table({ className, ...props }: ComponentProps<"table">) {
   return (
-    <div className="w-full overflow-x-auto rounded-lg border border-border">
+    <div
+      tabIndex={0}
+      className="focus-visible:outline-2 focus-visible:outline-ring w-full overflow-x-auto rounded-lg border border-border"
+    >
       <table
         {...props}
         data-slot="table"
@@ -11,9 +14,12 @@ export function Table({ className, ...props }: ComponentProps<"table">) {
       />
     </div>
   );
-}
+});
 
-export function TableHeader({ className, ...props }: ComponentProps<"thead">) {
+export const TableHeader = memo(function TableHeader({
+  className,
+  ...props
+}: ComponentProps<"thead">) {
   return (
     <thead
       {...props}
@@ -21,9 +27,9 @@ export function TableHeader({ className, ...props }: ComponentProps<"thead">) {
       className={cn("bg-muted text-muted-foreground [&_tr]:border-b", className)}
     />
   );
-}
+});
 
-export function TableBody({ className, ...props }: ComponentProps<"tbody">) {
+export const TableBody = memo(function TableBody({ className, ...props }: ComponentProps<"tbody">) {
   return (
     <tbody
       {...props}
@@ -31,9 +37,12 @@ export function TableBody({ className, ...props }: ComponentProps<"tbody">) {
       className={cn("[&_tr:last-child]:border-0", className)}
     />
   );
-}
+});
 
-export function TableFooter({ className, ...props }: ComponentProps<"tfoot">) {
+export const TableFooter = memo(function TableFooter({
+  className,
+  ...props
+}: ComponentProps<"tfoot">) {
   return (
     <tfoot
       {...props}
@@ -41,9 +50,9 @@ export function TableFooter({ className, ...props }: ComponentProps<"tfoot">) {
       className={cn("border-t border-border bg-muted font-medium", className)}
     />
   );
-}
+});
 
-export function TableRow({ className, ...props }: ComponentProps<"tr">) {
+export const TableRow = memo(function TableRow({ className, ...props }: ComponentProps<"tr">) {
   return (
     <tr
       {...props}
@@ -54,9 +63,13 @@ export function TableRow({ className, ...props }: ComponentProps<"tr">) {
       )}
     />
   );
-}
+});
 
-export function TableHead({ className, scope = "col", ...props }: ComponentProps<"th">) {
+export const TableHead = memo(function TableHead({
+  className,
+  scope = "col",
+  ...props
+}: ComponentProps<"th">) {
   return (
     <th
       {...props}
@@ -65,13 +78,16 @@ export function TableHead({ className, scope = "col", ...props }: ComponentProps
       className={cn("px-4 py-3 align-middle font-medium", className)}
     />
   );
-}
+});
 
-export function TableCell({ className, ...props }: ComponentProps<"td">) {
+export const TableCell = memo(function TableCell({ className, ...props }: ComponentProps<"td">) {
   return <td {...props} data-slot="table-cell" className={cn("px-4 py-3 align-top", className)} />;
-}
+});
 
-export function TableCaption({ className, ...props }: ComponentProps<"caption">) {
+export const TableCaption = memo(function TableCaption({
+  className,
+  ...props
+}: ComponentProps<"caption">) {
   return (
     <caption
       {...props}
@@ -79,4 +95,4 @@ export function TableCaption({ className, ...props }: ComponentProps<"caption">)
       className={cn("border-t border-border px-4 py-3 text-sm text-muted-foreground", className)}
     />
   );
-}
+});
