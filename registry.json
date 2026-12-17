@@ -6388,6 +6388,547 @@
       "meta": {
         "category": "components"
       }
+    },
+    {
+      "name": "dialog",
+      "type": "registry:component",
+      "title": "Dialog",
+      "description": "A centered modal for a short task, with native focus handling and Escape dismissal.",
+      "files": [
+        {
+          "path": "hangry/components/dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/dialog.tsx"
+        },
+        {
+          "path": "hangry/components/card.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/card.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "lucide-react@^1.94.0"],
+      "meta": {
+        "category": "components"
+      },
+      "css": {
+        "@utility surface-raised": {
+          "border-width": "1px",
+          "border-color": "transparent",
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
+        },
+        "@utility typography-page-title": {
+          "font-size": "2.25rem",
+          "line-height": "2.5rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)",
+          "@media (width >= 40rem)": {
+            "font-size": "3rem",
+            "line-height": "1"
+          }
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-subsection-title": {
+          "font-size": "1.25rem",
+          "line-height": "1.75rem",
+          "font-weight": "600"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility typography-label": {
+          "font-size": "0.875rem",
+          "line-height": "1.25rem",
+          "font-weight": "500"
+        },
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)"
+        }
+      }
+    },
+    {
+      "name": "alert",
+      "type": "registry:component",
+      "title": "Alert",
+      "description": "An inline notice with a title, supporting text, and optional actions or validation links.",
+      "files": [
+        {
+          "path": "hangry/components/alert.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/alert.tsx"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "lucide-react@^1.94.0"],
+      "meta": {
+        "category": "components"
+      },
+      "css": {
+        "@utility typography-page-title": {
+          "font-size": "2.25rem",
+          "line-height": "2.5rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)",
+          "@media (width >= 40rem)": {
+            "font-size": "3rem",
+            "line-height": "1"
+          }
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-subsection-title": {
+          "font-size": "1.25rem",
+          "line-height": "1.75rem",
+          "font-weight": "600"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility typography-label": {
+          "font-size": "0.875rem",
+          "line-height": "1.25rem",
+          "font-weight": "500"
+        },
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:component",
+      "title": "File Upload",
+      "description": "A file picker with drag and drop, selection feedback, and a clear button.",
+      "files": [
+        {
+          "path": "hangry/components/file-upload.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/file-upload.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        }
+      ],
+      "dependencies": ["lucide-react@^1.94.0"],
+      "meta": {
+        "category": "components"
+      },
+      "css": {
+        "@utility typography-page-title": {
+          "font-size": "2.25rem",
+          "line-height": "2.5rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)",
+          "@media (width >= 40rem)": {
+            "font-size": "3rem",
+            "line-height": "1"
+          }
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-subsection-title": {
+          "font-size": "1.25rem",
+          "line-height": "1.75rem",
+          "font-weight": "600"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility typography-label": {
+          "font-size": "0.875rem",
+          "line-height": "1.25rem",
+          "font-weight": "500"
+        },
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)"
+        }
+      }
+    },
+    {
+      "name": "pagination",
+      "type": "registry:component",
+      "title": "Pagination",
+      "description": "Page controls with a sliding window of page numbers and a compact layout for narrow containers.",
+      "files": [
+        {
+          "path": "hangry/components/pagination.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/pagination.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        }
+      ],
+      "dependencies": ["lucide-react@^1.94.0"],
+      "meta": {
+        "category": "components"
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)"
+        }
+      }
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:component",
+      "title": "Skeleton",
+      "description": "A loading placeholder that reserves space for content and respects reduced motion.",
+      "files": [
+        {
+          "path": "hangry/components/skeleton.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/skeleton.tsx"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0"],
+      "meta": {
+        "category": "components"
+      }
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:component",
+      "title": "Copy Button",
+      "description": "Copy text to the clipboard with a confirmation and a fallback message if access is blocked.",
+      "files": [
+        {
+          "path": "hangry/components/copy-button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/copy-button.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        },
+        {
+          "path": "hangry/components/copy-feedback.shared.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/copy-feedback.shared.tsx"
+        }
+      ],
+      "dependencies": ["motion@^14.14.0"],
+      "meta": {
+        "category": "components"
+      },
+      "css": {
+        "@utility typography-page-title": {
+          "font-size": "2.25rem",
+          "line-height": "2.5rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)",
+          "@media (width >= 40rem)": {
+            "font-size": "3rem",
+            "line-height": "1"
+          }
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-subsection-title": {
+          "font-size": "1.25rem",
+          "line-height": "1.75rem",
+          "font-weight": "600"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility typography-label": {
+          "font-size": "0.875rem",
+          "line-height": "1.25rem",
+          "font-weight": "500"
+        },
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)"
+        }
+      }
+    },
+    {
+      "name": "rating",
+      "type": "registry:component",
+      "title": "Rating",
+      "description": "A five-star rating field with native radio buttons and keyboard selection.",
+      "files": [
+        {
+          "path": "hangry/components/rating.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/rating.tsx"
+        }
+      ],
+      "dependencies": ["lucide-react@^1.94.0"],
+      "meta": {
+        "category": "components"
+      },
+      "css": {
+        "@utility typography-page-title": {
+          "font-size": "2.25rem",
+          "line-height": "2.5rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)",
+          "@media (width >= 40rem)": {
+            "font-size": "3rem",
+            "line-height": "1"
+          }
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-subsection-title": {
+          "font-size": "1.25rem",
+          "line-height": "1.75rem",
+          "font-weight": "600"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility typography-label": {
+          "font-size": "0.875rem",
+          "line-height": "1.25rem",
+          "font-weight": "500"
+        },
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:component",
+      "title": "Segmented Control",
+      "description": "A compact group of mutually exclusive choices for a form or view setting.",
+      "files": [
+        {
+          "path": "hangry/components/segmented-control.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/segmented-control.tsx"
+        }
+      ],
+      "dependencies": [],
+      "meta": {
+        "category": "components"
+      },
+      "css": {
+        "@utility typography-page-title": {
+          "font-size": "2.25rem",
+          "line-height": "2.5rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)",
+          "@media (width >= 40rem)": {
+            "font-size": "3rem",
+            "line-height": "1"
+          }
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-subsection-title": {
+          "font-size": "1.25rem",
+          "line-height": "1.75rem",
+          "font-weight": "600"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility typography-label": {
+          "font-size": "0.875rem",
+          "line-height": "1.25rem",
+          "font-weight": "500"
+        },
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "stepper",
+      "type": "registry:component",
+      "title": "Stepper",
+      "description": "An ordered list showing completed, current, and upcoming steps in a workflow.",
+      "files": [
+        {
+          "path": "hangry/components/stepper.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/stepper.tsx"
+        }
+      ],
+      "dependencies": ["lucide-react@^1.94.0"],
+      "meta": {
+        "category": "components"
+      }
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:component",
+      "title": "Tag Input",
+      "description": "Add and remove tags with the keyboard or pointer and submit each tag as a form value.",
+      "files": [
+        {
+          "path": "hangry/components/tag-input.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/tag-input.tsx"
+        },
+        {
+          "path": "hangry/components/input.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/input.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        },
+        {
+          "path": "hangry/lib/form-control-styles.ts",
+          "type": "registry:lib",
+          "target": "@components/hangry-ui/lib/form-control-styles.ts"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "lucide-react@^1.94.0"],
+      "meta": {
+        "category": "components"
+      },
+      "css": {
+        "@utility typography-page-title": {
+          "font-size": "2.25rem",
+          "line-height": "2.5rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)",
+          "@media (width >= 40rem)": {
+            "font-size": "3rem",
+            "line-height": "1"
+          }
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-subsection-title": {
+          "font-size": "1.25rem",
+          "line-height": "1.75rem",
+          "font-weight": "600"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility typography-label": {
+          "font-size": "0.875rem",
+          "line-height": "1.25rem",
+          "font-weight": "500"
+        },
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      },
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--background)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--background)"
+        }
+      }
     }
   ]
 }

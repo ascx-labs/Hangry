@@ -1,0 +1,47 @@
+import { Alert } from "@/hangry/components/alert";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="alert" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-lg gap-4">
+      <Alert title="Draft saved" description="Only you can see this draft until you publish it." />
+      <Alert variant="error" title="Two fields need attention">
+        <ul className="typography-body list-disc pl-5">
+          <li>Enter a project name.</li>
+          <li>Choose a workspace.</li>
+        </ul>
+      </Alert>
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Keep important information next to the part of the page it concerns. The message remains visible until your application removes it.
+
+## Installation
+
+<InstallationMenu name="alert" />
+
+## How to use
+
+Use `variant="error"` for validation failures and add links to the affected fields as children. Set `announce` only for urgent messages that appear after an action. Static notices are silent by default.
+
+```tsx
+import { Alert } from "@/components/hangry-ui/components/alert";
+
+<Alert variant="error" title="Check your email address" announce>
+  <a href="#email" className="underline">
+    Return to the email field
+  </a>
+</Alert>;
+```
+
+<DocsDependencies name="alert" />
+
+</DocsReveal>

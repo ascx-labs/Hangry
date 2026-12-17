@@ -314,6 +314,66 @@
           "slug": "progress",
           "description": "A labeled progress bar with a percentage for tasks with a known total.",
           "group": "Feedback & Overlays"
+        },
+        {
+          "label": "Dialog",
+          "slug": "dialog",
+          "description": "A centered modal for a short task, with native focus handling and Escape dismissal.",
+          "group": "Feedback & Overlays"
+        },
+        {
+          "label": "Alert",
+          "slug": "alert",
+          "description": "An inline notice with a title, supporting text, and optional actions or validation links.",
+          "group": "Feedback & Overlays"
+        },
+        {
+          "label": "File Upload",
+          "slug": "file-upload",
+          "description": "A file picker with drag and drop, selection feedback, and a clear button.",
+          "group": "Forms"
+        },
+        {
+          "label": "Pagination",
+          "slug": "pagination",
+          "description": "Page controls with a sliding window of page numbers and a compact layout for narrow containers.",
+          "group": "Navigation"
+        },
+        {
+          "label": "Skeleton",
+          "slug": "skeleton",
+          "description": "A loading placeholder that reserves space for content and respects reduced motion.",
+          "group": "Feedback & Overlays"
+        },
+        {
+          "label": "Copy Button",
+          "slug": "copy-button",
+          "description": "Copy text to the clipboard with a confirmation and a fallback message if access is blocked.",
+          "group": "Controls"
+        },
+        {
+          "label": "Rating",
+          "slug": "rating",
+          "description": "A five-star rating field with native radio buttons and keyboard selection.",
+          "group": "Forms"
+        },
+        {
+          "label": "Segmented Control",
+          "slug": "segmented-control",
+          "description": "A compact group of mutually exclusive choices for a form or view setting.",
+          "group": "Controls"
+        },
+        {
+          "label": "Stepper",
+          "slug": "stepper",
+          "description": "An ordered list showing completed, current, and upcoming steps in a workflow.",
+          "group": "Navigation"
+        },
+        {
+          "label": "Tag Input",
+          "slug": "tag-input",
+          "description": "Add and remove tags with the keyboard or pointer and submit each tag as a form value.",
+          "group": "Forms"
         }
       ]
     },

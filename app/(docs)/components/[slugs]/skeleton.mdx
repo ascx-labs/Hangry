@@ -1,0 +1,56 @@
+import { Skeleton } from "@/hangry/components/skeleton";
+import { Card } from "@/hangry/components/card";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="skeleton" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <Card>
+      <div className="flex items-center gap-4">
+        <Skeleton className="size-12 shrink-0 rounded-full" />
+        <div className="grid flex-1 gap-2">
+          <Skeleton className="w-3/5" />
+          <Skeleton className="h-3 w-2/5" />
+        </div>
+      </div>
+      <div className="grid gap-2">
+        <Skeleton />
+        <Skeleton className="w-5/6" />
+        <Skeleton className="w-2/3" />
+      </div>
+    </Card>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Reserve space for an avatar, heading, or text while data loads. The pulse stops after three cycles and respects reduced motion.
+
+## Installation
+
+<InstallationMenu name="skeleton" />
+
+## How to use
+
+Match the size of the final content with `className`. Set `animate={false}` for a static placeholder. The shapes are hidden from assistive technology, so announce loading once for the entire region.
+
+```tsx
+import { Skeleton } from "@/components/hangry-ui/components/skeleton";
+
+<div className="flex items-center gap-3">
+  <output className="sr-only">Loading profile…</output>
+  <Skeleton className="size-10 shrink-0 rounded-full" />
+  <div className="grid flex-1 gap-2">
+    <Skeleton className="w-1/2" />
+    <Skeleton className="h-3 w-3/4" />
+  </div>
+</div>;
+```
+
+<DocsDependencies name="skeleton" />
+
+</DocsReveal>

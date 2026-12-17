@@ -1,0 +1,41 @@
+import { CopyButton } from "@/hangry/components/copy-button";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="copy-button" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="flex max-w-full flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card p-3">
+      <code className="pl-1 text-sm wrap-anywhere">https://ui.razeev.com</code>
+      <CopyButton text="https://ui.razeev.com" label="Copy link" />
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Copy a link, command, or short piece of text. The button confirms a successful copy and offers a manual fallback when the browser blocks clipboard access.
+
+## Installation
+
+<InstallationMenu name="copy-button" />
+
+## How to use
+
+Pass the exact string to `text` and a short action to `label`. Keep the source text visible and selectable. Clipboard access requires HTTPS or a local development server.
+
+```tsx
+import { CopyButton } from "@/components/hangry-ui/components/copy-button";
+
+<div className="flex items-center gap-3">
+  <code>bun run dev</code>
+  <CopyButton text="bun run dev" label="Copy command" />
+</div>;
+```
+
+<DocsDependencies name="copy-button" />
+
+</DocsReveal>

@@ -1,0 +1,57 @@
+import { FileUpload } from "@/hangry/components/file-upload";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="file-upload" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <form className="w-full max-w-sm">
+      <FileUpload
+        label="Attachments"
+        name="attachments"
+        hint="PDF, PNG or JPG"
+        accept=".pdf,.png,.jpg,.jpeg"
+        multiple
+      />
+    </form>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Drop files on the field or open the file picker. The preview keeps your selection on this device. Clear removes the selected files.
+
+## Installation
+
+<InstallationMenu name="file-upload" />
+
+## How to use
+
+Use `name` to include files in form data. Set `multiple` to allow more than one file, or read the current selection with `onFilesChange`. The component does not send files by itself.
+
+```tsx
+import { FileUpload } from "@/components/hangry-ui/components/file-upload";
+
+<form action="/attachments" method="post" encType="multipart/form-data">
+  <FileUpload
+    name="attachments"
+    label="Attachments"
+    accept=".pdf,.png,.jpg,.jpeg"
+    hint="PDF, PNG or JPG"
+    multiple
+    required
+  />
+  <button type="submit">Upload</button>
+</form>;
+```
+
+## Handling files
+
+Replace `/attachments` with your upload endpoint. The `accept` prop guides the file picker. Validate file type and size on the server before storing files.
+
+<DocsDependencies name="file-upload" />
+
+</DocsReveal>

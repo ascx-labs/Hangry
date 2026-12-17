@@ -1,0 +1,33 @@
+import { StepperDemo } from "@/components/registry/stepper-demo";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="stepper" />
+
+<ComponentPreview>
+  <StepperDemo />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Show where someone is in a multi-step task. Try moving forward and back through checkout.
+
+## Installation
+
+<InstallationMenu name="stepper" />
+
+## How to use
+
+Pass unique labels in order. The first step is `1`. Set `current` to one past the last step when the task is complete. Your form decides when a visitor can continue.
+
+```tsx
+import { Stepper } from "@/components/hangry-ui/components/stepper";
+
+<Stepper label="Account setup" steps={["Profile", "Preferences", "Review"]} current={2} />;
+```
+
+<DocsDependencies name="stepper" />
+
+</DocsReveal>

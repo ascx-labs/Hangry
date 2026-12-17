@@ -566,22 +566,9 @@ details[data-preview-sidebar] {
 @utility surface-raised {
   border-width: 1px;
   border-color: transparent;
-  background:
-    linear-gradient(
-        to bottom,
-        color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)),
-        var(
-          --surface-bottom,
-          color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground))
-        )
-      )
-      padding-box,
-    linear-gradient(
-        to bottom,
-        var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))),
-        var(--surface-stroke-bottom, var(--border))
-      )
-      border-box;
+  /* Keep the declaration aligned with the registry utility. */
+  /* prettier-ignore */
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box;
   box-shadow: var(--shadow-md);
 }
 

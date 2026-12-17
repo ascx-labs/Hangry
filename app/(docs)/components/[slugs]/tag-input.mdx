@@ -1,0 +1,41 @@
+import { TagInputDemo } from "@/components/registry/tag-input-demo";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="tag-input" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <TagInputDemo />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Enter a tag and press Enter or select Add. Each tag has a remove button. The field trims spaces and rejects duplicates regardless of letter case.
+
+## Installation
+
+<InstallationMenu name="tag-input" />
+
+## How to use
+
+Store unique tags in `value` and update the list with `onValueChange`. Each added tag becomes a hidden field with the same `name`. Read the list with `formData.getAll("topics")`.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { TagInput } from "@/components/hangry-ui/components/tag-input";
+
+export function Topics() {
+  const [topics, setTopics] = useState(["React"]);
+  return <TagInput label="Topics" name="topics" value={topics} onValueChange={setTopics} />;
+}
+```
+
+<DocsDependencies name="tag-input" />
+
+</DocsReveal>
