@@ -6169,6 +6169,226 @@
       "meta": {
         "category": "components"
       }
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "description": "A single-line field for names, email addresses, passwords, and other text.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/components/input.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/input.tsx"
+        },
+        {
+          "path": "hangry/lib/form-control-styles.ts",
+          "type": "registry:lib",
+          "target": "@components/hangry-ui/lib/form-control-styles.ts"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6"],
+      "meta": {
+        "category": "components"
+      }
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "description": "A resizable multiline field for feedback and longer messages.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/components/textarea.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/textarea.tsx"
+        },
+        {
+          "path": "hangry/lib/form-control-styles.ts",
+          "type": "registry:lib",
+          "target": "@components/hangry-ui/lib/form-control-styles.ts"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6"],
+      "meta": {
+        "category": "components"
+      }
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "description": "A custom dropdown with keyboard navigation, typeahead, and a checkmark beside the selected option.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/components/select.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/select.tsx"
+        },
+        {
+          "path": "hangry/lib/form-control-styles.ts",
+          "type": "registry:lib",
+          "target": "@components/hangry-ui/lib/form-control-styles.ts"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.2.6",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "lucide-react@^1.87.0"
+      ],
+      "meta": {
+        "category": "components"
+      }
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "description": "A native checkbox for independent choices and confirmations.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/components/checkbox.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/checkbox.tsx"
+        },
+        {
+          "path": "hangry/lib/form-control-styles.ts",
+          "type": "registry:lib",
+          "target": "@components/hangry-ui/lib/form-control-styles.ts"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6"],
+      "meta": {
+        "category": "components"
+      }
+    },
+    {
+      "name": "radio-group",
+      "title": "Radio Group",
+      "description": "A labeled set of mutually exclusive choices with native arrow-key navigation.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/components/radio-group.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/radio-group.tsx"
+        },
+        {
+          "path": "hangry/lib/form-control-styles.ts",
+          "type": "registry:lib",
+          "target": "@components/hangry-ui/lib/form-control-styles.ts"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6"],
+      "meta": {
+        "category": "components"
+      }
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "description": "A keyboard-accessible on or off setting with native form submission.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/components/switch.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/switch.tsx"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6"],
+      "meta": {
+        "category": "components"
+      }
+    },
+    {
+      "name": "number-input",
+      "title": "Number Input",
+      "description": "A numeric field with step buttons and optional limits.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/components/number-input.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/number-input.tsx"
+        },
+        {
+          "path": "hangry/lib/form-control-styles.ts",
+          "type": "registry:lib",
+          "target": "@components/hangry-ui/lib/form-control-styles.ts"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.2.6",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "lucide-react@^1.87.0"
+      ],
+      "meta": {
+        "category": "components"
+      }
+    },
+    {
+      "name": "password-input",
+      "title": "Password Input",
+      "description": "A masked field with a button to reveal or hide the password.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/components/password-input.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/password-input.tsx"
+        },
+        {
+          "path": "hangry/lib/form-control-styles.ts",
+          "type": "registry:lib",
+          "target": "@components/hangry-ui/lib/form-control-styles.ts"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.2.6",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "lucide-react@^1.87.0"
+      ],
+      "meta": {
+        "category": "components"
+      }
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "description": "A draggable control with a live value and keyboard support.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/components/slider.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/slider.tsx"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "meta": {
+        "category": "components"
+      }
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "description": "A labeled progress bar with a percentage for tasks with a known total.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/components/progress.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/progress.tsx"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "meta": {
+        "category": "components"
+      }
     }
   ]
 }

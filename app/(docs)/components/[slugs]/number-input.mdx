@@ -1,0 +1,37 @@
+import { NumberInput } from "@/hangry/components/number-input";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="number-input" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <NumberInput className="w-[min(100%,14rem)]" label="Quantity" name="quantity" min={1} max={10} defaultValue={3} />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A numeric field with step buttons and optional limits.
+
+## Installation
+
+<InstallationMenu name="number-input" />
+
+Import `@ui-sdk/core/layer.css` before Tailwind in your global stylesheet.
+
+## How to use
+
+Type a number or use the arrow keys to adjust it. Set `step` for a different increment. Use `onValueCommit` to save a change after editing.
+
+```tsx
+import { NumberInput } from "@/components/hangry-ui/components/number-input";
+
+<NumberInput className="w-[min(100%,14rem)]" label="Quantity" name="quantity" min={1} max={10} defaultValue={3} />
+```
+
+<DocsDependencies name="number-input" />
+
+</DocsReveal>

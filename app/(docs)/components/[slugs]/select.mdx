@@ -1,0 +1,57 @@
+import DocsDependencies from "@/components/registry/docs-dependencies";
+import { Select } from "@/hangry/components/select";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+
+<DocsHeader name="select" />
+
+<ComponentPreview>
+  <form className="grid w-full place-items-center">
+<Select
+  className="w-[min(100%,20rem)]"
+  label="Time zone"
+  name="timezone"
+  defaultValue="Europe/London"
+  options={[
+    { value: "America/New_York", label: "New York" },
+    { value: "Europe/London", label: "London" },
+    { value: "Asia/Tokyo", label: "Tokyo" },
+  ]}
+/>
+  </form>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A custom dropdown with keyboard navigation, typeahead, and a checkmark beside the selected option.
+
+## Installation
+
+<InstallationMenu name="select" />
+
+## How to use
+
+Open the dropdown with Enter or Space. Use the arrow keys or type a city name, then press Enter to select it. Escape closes the list without changing the selection.
+
+```tsx
+import { Select } from "@/components/hangry-ui/components/select";
+
+<Select
+  className="w-[min(100%,20rem)]"
+  label="Time zone"
+  name="timezone"
+  defaultValue="Europe/London"
+  options={[
+    { value: "America/New_York", label: "New York" },
+    { value: "Europe/London", label: "London" },
+    { value: "Asia/Tokyo", label: "Tokyo" },
+  ]}
+/>
+```
+
+The form submits the option value under `name`. Use `value` and `onValueChange` in a client component for a controlled selection. Set `disabled: true` on an unavailable option.
+
+<DocsDependencies name="select" />
+
+</DocsReveal>

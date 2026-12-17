@@ -1,0 +1,37 @@
+import { Progress } from "@/hangry/components/progress";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="progress" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <Progress className="w-[min(100%,20rem)]" label="Uploading files" value={72} max={100} />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A labeled progress bar with a percentage for tasks with a known total.
+
+## Installation
+
+<InstallationMenu name="progress" />
+
+Import `@ui-sdk/core/layer.css` before Tailwind in your global stylesheet.
+
+## How to use
+
+Pass the completed amount as `value` and the total as `max`. For example, 18 completed files out of 25 displays 72%.
+
+```tsx
+import { Progress } from "@/components/hangry-ui/components/progress";
+
+<Progress className="w-[min(100%,20rem)]" label="Uploading files" value={72} max={100} />
+```
+
+<DocsDependencies name="progress" />
+
+</DocsReveal>

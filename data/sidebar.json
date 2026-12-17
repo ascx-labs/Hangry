@@ -254,6 +254,66 @@
           "slug": "command",
           "description": "Search grouped actions with keyboard navigation and shortcut hints.",
           "group": "Navigation"
+        },
+        {
+          "label": "Input",
+          "slug": "input",
+          "description": "A single-line field for names, email addresses, passwords, and other text.",
+          "group": "Forms"
+        },
+        {
+          "label": "Textarea",
+          "slug": "textarea",
+          "description": "A resizable multiline field for feedback and longer messages.",
+          "group": "Forms"
+        },
+        {
+          "label": "Select",
+          "slug": "select",
+          "description": "A custom dropdown with keyboard navigation, typeahead, and a checkmark beside the selected option.",
+          "group": "Forms"
+        },
+        {
+          "label": "Checkbox",
+          "slug": "checkbox",
+          "description": "A native checkbox for independent choices and confirmations.",
+          "group": "Forms"
+        },
+        {
+          "label": "Radio Group",
+          "slug": "radio-group",
+          "description": "A labeled set of mutually exclusive choices with native arrow-key navigation.",
+          "group": "Forms"
+        },
+        {
+          "label": "Switch",
+          "slug": "switch",
+          "description": "A keyboard-accessible on or off setting with native form submission.",
+          "group": "Forms"
+        },
+        {
+          "label": "Number Input",
+          "slug": "number-input",
+          "description": "A numeric field with step buttons and optional limits.",
+          "group": "Forms"
+        },
+        {
+          "label": "Password Input",
+          "slug": "password-input",
+          "description": "A masked field with a button to reveal or hide the password.",
+          "group": "Forms"
+        },
+        {
+          "label": "Slider",
+          "slug": "slider",
+          "description": "A draggable control with a live value and keyboard support.",
+          "group": "Controls"
+        },
+        {
+          "label": "Progress",
+          "slug": "progress",
+          "description": "A labeled progress bar with a percentage for tasks with a known total.",
+          "group": "Feedback & Overlays"
         }
       ]
     },
