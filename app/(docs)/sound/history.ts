@@ -1,5 +1,7 @@
 "use client";
 
+import { trackAction } from "@/lib/analytics-consent";
+
 import { useSyncExternalStore } from "react";
 
 const key = "hangry.sound-history";
@@ -21,6 +23,7 @@ function subscribe(listener: () => void) {
 }
 
 export function recordPlay(slug: string) {
+  trackAction("sound_played", { slug });
   const recent = read()
     .split(",")
     .filter((item) => item && item !== slug);

@@ -1,6 +1,8 @@
 "use client";
 
-import { memo, useRef, useState } from "react";
+import { trackAction } from "@/lib/analytics-consent";
+
+import { memo, useEffect, useRef, useState } from "react";
 import { Play, Plus, Square, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -234,6 +236,8 @@ const Themes = memo(function Themes({ items, change, play }: Readonly<Choices>) 
         language="tsx"
         code={`"use client";
 
+import { trackAction } from "@/lib/analytics-consent";
+
 ${code}
 
 export function Action({ save }: Readonly<{ save: () => Promise<void> }>) {
@@ -258,6 +262,14 @@ const Installer = memo(function Installer({ items, change, play }: Readonly<Choi
   const matches = sounds.filter((s) =>
     `${s.name} ${s.group}`.toLowerCase().includes(query.trim().toLowerCase()),
   );
+  useEffect(() => {
+    if (!query.trim()) return;
+    const timer = setTimeout(() => {
+      trackAction("search_performed", { results: matches.length });
+      if (!matches.length) trackAction("search_no_results");
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [query, matches.length]);
   const sources = items.map((slug) => `https://ui.razeev.com/r/sound/${slug}.json`).join(" ");
   const install = `shadcn@latest add ${sources}`;
   return (

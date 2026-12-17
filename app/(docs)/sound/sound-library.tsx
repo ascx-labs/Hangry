@@ -1,5 +1,6 @@
 "use client";
 
+import { trackAction } from "@/lib/analytics-consent";
 import { memo, useEffect, useRef, useState } from "react";
 import * as motion from "motion/react-client";
 import { useReducedMotion } from "motion/react";
@@ -132,8 +133,13 @@ const WaveformPlayer = memo(function WaveformPlayer({
   useEffect(() => {
     const audio = player.current;
     if (!audio) return;
-    audio.preservesPitch = false;
-    audio.playbackRate = rate;
+    try {
+      audio.preservesPitch = false;
+      audio.playbackRate = rate;
+    } catch {
+      // Some mobile browsers restrict playback speed.
+      trackAction("sound_speed_unsupported", { rate });
+    }
   }, [rate]);
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState(false);
@@ -143,13 +149,19 @@ const WaveformPlayer = memo(function WaveformPlayer({
   useEffect(() => {
     const audio = player.current;
     if (!audio) return;
-    audio.volume = 0.75;
+
     if (autoPlay)
-      void audio.play().catch(() => {
+      void playAudio(audio).catch(() => {
         /* Manual playback remains available. */
       });
     return () => audio.pause();
   }, [autoPlay]);
+
+  async function playAudio(audio: HTMLAudioElement) {
+    audio.volume = 0.75;
+    if (audio.currentTime > 0) audio.currentTime = 0;
+    await audio.play();
+  }
 
   function replay() {
     const audio = player.current;
@@ -159,9 +171,10 @@ const WaveformPlayer = memo(function WaveformPlayer({
       return;
     }
     setError(false);
-    audio.currentTime = 0;
-    audio.play().catch((reason: unknown) => {
+    void playAudio(audio).catch((reason: unknown) => {
       if (reason instanceof DOMException && reason.name === "AbortError") return;
+      trackAction("sound_playback_failed", { slug: sound.slug, code: audio.error?.code ?? 0 });
+      setPlaying(false);
       setError(true);
     });
   }
@@ -176,6 +189,7 @@ const WaveformPlayer = memo(function WaveformPlayer({
         onPause={() => setPlaying(false)}
         preload={autoPlay ? "auto" : "none"}
         onPlaying={() => {
+          setError(false);
           setPlaying(true);
           recordPlay(sound.slug);
         }}

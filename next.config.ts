@@ -7,6 +7,7 @@ const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST?.replace(/\/$/, "");
 const registrySources = ["./hangry/**/*"];
 
 const nextConfig: NextConfig = {
+  crossOrigin: "anonymous",
   experimental: { requestInsights: true },
   // Detail pages read registry source as text, without importing consumer code.
   outputFileTracingIncludes: {

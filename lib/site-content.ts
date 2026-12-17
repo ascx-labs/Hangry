@@ -33,7 +33,7 @@ export const informationPages = {
       },
       {
         title: "Analytics and session replay",
-        text: "When analytics is configured, the site uses PostHog for page views, interface interactions, errors, performance measurements, and session replay. Analytics starts by default unless a rejection is stored. Use the controls below to reject or accept analytics at any time. Session replay is disabled on localhost and loopback addresses. Replay masks input fields, blocks hidden and file inputs, and masks elements marked as sensitive. Request headers, request bodies, and console-log recording are disabled in replay configuration. Do not enter confidential information into public component demos.",
+        text: "When analytics is configured, the site uses PostHog for page views, interface interactions, errors, performance measurements, and session replay. Analytics starts by default unless a rejection is stored. Use the controls below to reject or accept analytics at any time. PostHog browser analytics runs only on ui.razeev.com in production. Replay masks input fields, blocks hidden and file inputs, and masks elements marked as sensitive. Request headers, request bodies, and console-log recording are disabled in replay configuration. Do not enter confidential information into public component demos.",
       },
       {
         title: "Browser storage and preferences",

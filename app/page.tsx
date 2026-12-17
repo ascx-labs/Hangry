@@ -116,11 +116,7 @@ export default function Page() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Link
-                href="/components"
-                transitionTypes={["hero-components"]}
-                className={buttonClassName()}
-              >
+              <Link href="/components" className={buttonClassName()}>
                 Explore components
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>

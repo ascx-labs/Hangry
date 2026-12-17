@@ -1,5 +1,7 @@
 "use client";
 
+import { trackAction } from "@/lib/analytics-consent";
+
 import { memo, useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { Button } from "@/hangry/components/button";
 import { Slider } from "@/hangry/components/slider";
@@ -41,6 +43,7 @@ function shareLink(settings: Settings) {
 async function copy(value: string) {
   try {
     await navigator.clipboard.writeText(value);
+    trackAction(value.startsWith("https://") ? "share_link_copied" : "code_copied");
     toast.success("Copied to clipboard");
   } catch {
     toast.error("Clipboard access is unavailable.");

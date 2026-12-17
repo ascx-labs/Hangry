@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { trackAction } from "@/lib/analytics-consent";
 import { toast } from "@/hangry/components/toast";
 import { recordPlay } from "../history";
 import sounds from "../sounds.json";
@@ -21,40 +22,55 @@ export function usePlayer() {
   }, []);
   useEffect(() => stop, [stop]);
 
-  function start(slug: string) {
+  async function start(slug: string) {
     const sound = bySlug.get(slug);
     if (!sound) return;
-    const audio = new Audio(sound.src);
-    audio.volume = 0.75;
+    const { name } = sound;
+    const audio = new Audio();
+
     active.current.add(audio);
     function finish() {
       if (!active.current.delete(audio)) return;
       if (!pending.current.size && !active.current.size) setPlaying(false);
     }
-    audio.onplaying = () => recordPlay(slug);
-    audio.onended = finish;
-    audio.play().catch(() => {
-      if (active.current.has(audio)) toast.error("Could not play " + sound.name);
+    function failed() {
+      if (!active.current.has(audio)) return;
       finish();
-    });
+      trackAction("sound_playback_failed", { slug, code: audio.error?.code ?? 0 });
+      toast.error("Could not play " + name);
+    }
+    audio.onplaying = () => {
+      if (active.current.has(audio)) recordPlay(slug);
+    };
+    audio.onended = finish;
+    audio.onerror = failed;
+    try {
+      audio.src = sound.src;
+      audio.volume = 0.75;
+      await audio.play();
+    } catch {
+      failed();
+    }
   }
 
   function run(steps: Step[]) {
     stop();
-    setPlaying(true);
+    const valid = steps.filter(({ slug }) => bySlug.has(slug));
+    if (!valid.length) return;
     let offset = 0;
-    for (const { slug, delay } of steps) {
+    for (const { slug, delay } of valid) {
       offset += delay;
       if (!offset) {
-        start(slug);
+        void start(slug);
         continue;
       }
       const timer = window.setTimeout(() => {
         pending.current.delete(timer);
-        start(slug);
+        void start(slug);
       }, offset);
       pending.current.add(timer);
     }
+    setPlaying(Boolean(pending.current.size || active.current.size));
   }
   return { run, stop, playing, play: (slug: string) => run([{ slug, delay: 0 }]) };
 }

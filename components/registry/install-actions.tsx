@@ -1,5 +1,7 @@
 "use client";
 
+import { trackAction } from "@/lib/analytics-consent";
+
 import { memo, useEffect, useRef, useState } from "react";
 import { Bun, NPM, PnpmDark, V0Dark } from "@ridemountainpig/svgl-react";
 import { Check, ChevronDown, Sparkles } from "lucide-react";
@@ -30,6 +32,9 @@ const InstallActions = memo(function InstallActions({ name }: { name: string }) 
   async function copy(value: string, label: string) {
     try {
       await navigator.clipboard.writeText(value);
+      trackAction(label === "AI prompt" ? "prompt_copied" : "install_command_copied", {
+        item: name,
+      });
       setCopied(label);
       clearTimeout(copiedTimer.current);
       copiedTimer.current = setTimeout(() => setCopied(undefined), 1200);

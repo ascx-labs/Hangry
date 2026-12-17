@@ -78,6 +78,12 @@ export const CodeBlock = memo(function CodeBlock({
   async function copyCode() {
     try {
       await navigator.clipboard.writeText(displayedCode);
+      const contentEvent = displayedLanguage === "text" ? "prompt_copied" : "code_copied";
+      window.dispatchEvent(
+        new CustomEvent("hangry:copy", {
+          detail: commands ? "install_command_copied" : contentEvent,
+        }),
+      );
       setCopyResult({ code: displayedCode, success: true });
       const message = displayedLanguage === "text" ? "Prompt copied" : "Code copied";
       toast.success(commands ? "Install command copied" : message);
