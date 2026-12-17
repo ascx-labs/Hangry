@@ -22,12 +22,14 @@ const InstallationMenu = memo(function InstallationMenu({ name }: { name: string
     animate: { opacity: 1, y: 0 },
     transition: { duration: reducedMotion ? 0 : 0.2 },
   };
+  const buttonReview =
+    name === "theme-switcher"
+      ? "Preview the diff with --dry-run and preserve any customized Button."
+      : "";
   const review =
     name === "horizon-background"
       ? "Check the installed Motion major first. This item requests Motion 14.14.0 or a later 14.x release. Stop and review any major version change before installation."
-      : name === "theme-switcher"
-        ? "Preview the diff with --dry-run and preserve any customized Button."
-        : "";
+      : buttonReview;
   return (
     <Tabs value={selected} onValueChange={setSelected} className="relative">
       <TabsList aria-label="Installation package manager" className="max-w-full flex-wrap">

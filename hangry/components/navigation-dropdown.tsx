@@ -1,7 +1,8 @@
 "use client";
 
-import { memo, useEffect, useId, useRef, useState } from "react";
+import { memo, useEffect, useId, useRef, useSyncExternalStore } from "react";
 
+const noSubscription = () => () => {};
 type Props = {
   label?: string;
   links?: readonly { href: string; title: string; description?: string }[];
@@ -18,9 +19,12 @@ export const NavigationDropdown = memo(function NavigationDropdown({
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const listeners = useRef<AbortController | null>(null);
-  const [usePopover, setUsePopover] = useState(false);
+  const supportsPopover = useSyncExternalStore(
+    noSubscription,
+    () => "showPopover" in HTMLElement.prototype,
+    () => false,
+  );
   useEffect(() => {
-    setUsePopover("showPopover" in HTMLElement.prototype);
     return () => listeners.current?.abort();
   }, []);
   function focusLink(index: number) {
@@ -36,7 +40,7 @@ export const NavigationDropdown = memo(function NavigationDropdown({
             className="block rounded-md p-3 wrap-break-word hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
             onClick={() => panel.current?.hidePopover()}
             onKeyDown={(event) => {
-              if (!usePopover) return;
+              if (!supportsPopover) return;
               if (event.key === "Escape") {
                 panel.current?.hidePopover();
                 trigger.current?.focus();
@@ -56,14 +60,20 @@ export const NavigationDropdown = memo(function NavigationDropdown({
       ))}
     </ul>
   );
-  if (!usePopover) {
+  if (!supportsPopover) {
     return (
       <details
         className="max-w-full"
-        onKeyDown={(event) => {
-          if (event.key !== "Escape") return;
-          event.currentTarget.open = false;
-          event.currentTarget.querySelector("summary")?.focus();
+        ref={(details) => {
+          if (!details) return;
+          function close(event: KeyboardEvent) {
+            if (event.key !== "Escape" || !details?.open) return;
+            event.preventDefault();
+            details.open = false;
+            details.querySelector("summary")?.focus();
+          }
+          details.addEventListener("keydown", close);
+          return () => details.removeEventListener("keydown", close);
         }}
       >
         <summary className="cursor-pointer rounded-lg px-3 py-2 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring">

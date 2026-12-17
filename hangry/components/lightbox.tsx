@@ -33,12 +33,6 @@ export const Lightbox = memo(function Lightbox({
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-  }, [open]);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
     if (!dialog || "closedBy" in dialog) return;
 
     let pressedOutside = false;
@@ -75,6 +69,7 @@ export const Lightbox = memo(function Lightbox({
         aria-label={`${triggerLabel}: ${alt}`}
         onClick={() => {
           setZoom(1);
+          dialogRef.current?.showModal();
           setOpen(true);
         }}
         className={cn(
@@ -97,7 +92,6 @@ export const Lightbox = memo(function Lightbox({
         <button
           type="button"
           aria-label="Close image"
-          autoFocus
           onClick={() => dialogRef.current?.close()}
           className="fixed top-4 right-4 z-50 inline-flex size-11 items-center justify-center rounded-full border border-on-media/20 bg-scrim/60 text-on-media shadow-lg backdrop-blur-sm transition-colors hover:bg-scrim/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-media"
         >
@@ -138,9 +132,11 @@ export const Lightbox = memo(function Lightbox({
               />
             </button>
           </div>
-          {caption ? <p id={captionId} className="text-center typography-caption text-on-media!">
+          {caption ? (
+            <p id={captionId} className="text-center typography-caption text-on-media!">
               {caption}
-            </p> : null}
+            </p>
+          ) : null}
         </motion.div>
       </dialog>
     </>

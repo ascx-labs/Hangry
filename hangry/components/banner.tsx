@@ -45,8 +45,8 @@ export const Banner = memo(function Banner({
   if (dismissed) return null;
 
   return (
-    <motion.div
-      role={variant === "error" ? "alert" : "status"}
+    <motion.output
+      aria-live={variant === "error" ? "assertive" : "polite"}
       initial={reducedMotion ? false : { opacity: 0, y: 10 }}
       whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
@@ -59,14 +59,16 @@ export const Banner = memo(function Banner({
         <div className="font-semibold">{children ?? message}</div>
         {description ? <p className="mt-1 text-sm/6 opacity-90">{description}</p> : null}
       </div>
-      {dismissible ? <button
+      {dismissible ? (
+        <button
           type="button"
           aria-label="Dismiss banner"
           onClick={() => setDismissed(true)}
           className="flex size-9 shrink-0 items-center justify-center hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-current"
         >
           <span aria-hidden="true">×</span>
-        </button> : null}
-    </motion.div>
+        </button>
+      ) : null}
+    </motion.output>
   );
 });

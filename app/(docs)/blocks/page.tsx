@@ -15,7 +15,7 @@ export async function generateMetadata(_props: unknown, parent: ResolvingMetadat
 
 export default function Page() {
   return (
-    <div className="page-entrance isolate flex min-h-dvh w-full min-w-0 flex-col">
+    <div className="isolate flex min-h-dvh w-full min-w-0 page-entrance flex-col">
       <div className="relative z-10 min-h-dvh w-full flex-1 bg-background">
         <PrimaryNavbar activeHref="/blocks" />
         <Container className="max-w-7xl p-4">

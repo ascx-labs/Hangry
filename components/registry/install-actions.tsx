@@ -41,10 +41,11 @@ const InstallActions = memo(function InstallActions({ name }: { name: string }) 
     }
   }
 
+  const copyMessage = copied ? `${copied} copied.` : "";
   return (
-    <div
+    <fieldset
       className="flex shrink-0 items-center rounded-xl border border-border bg-card sm:ml-auto"
-      role="group"
+
       aria-label="Install actions"
     >
       <Tooltip content="Open in v0" side="bottom">
@@ -137,13 +138,9 @@ const InstallActions = memo(function InstallActions({ name }: { name: string }) 
         </div>
       </details>
       <output className="sr-only">
-        {error
-          ? "Could not copy installation command. Please try again."
-          : copied
-            ? `${copied} copied.`
-            : ""}
+        {error ? "Could not copy installation command. Please try again." : copyMessage}
       </output>
-    </div>
+    </fieldset>
   );
 });
 

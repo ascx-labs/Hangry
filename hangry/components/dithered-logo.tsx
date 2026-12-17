@@ -31,13 +31,12 @@ export const DitheredLogo = memo(function DitheredLogo({
       ref={interactionRef}
       ratio={Number.isFinite(ratio) && ratio > 0 ? ratio : 2}
       data-slot="dithered-logo"
-      role={alt ? "img" : undefined}
-      aria-label={alt || undefined}
+
       aria-hidden={alt ? undefined : true}
       className={cn("w-full max-w-lg", className)}
     >
-      <div
-        aria-hidden="true"
+      <figure
+        aria-label={alt || undefined}
         className="pointer-events-none absolute inset-0 isolate"
         style={{
           backgroundImage: color ? undefined : mask,
@@ -64,7 +63,7 @@ export const DitheredLogo = memo(function DitheredLogo({
           speed={speed}
           className={cn("size-full min-h-0 border-0", !color && "mix-blend-multiply")}
         />
-      </div>
+      </figure>
     </AspectRatio>
   );
 });

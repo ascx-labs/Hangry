@@ -12,7 +12,6 @@ export const ErrorPage = memo(function ErrorPage({ className = "", ...props }: E
       <section className="flex w-full max-w-md flex-col items-center text-center">
         <svg
           aria-label="Confused character illustration"
-          role="img"
           width="165"
           height="167"
           viewBox="0 0 165 167"

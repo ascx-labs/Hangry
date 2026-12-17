@@ -30,7 +30,7 @@ const mdxComponents = {
   LinkedCard: ({ className, ...props }: React.ComponentProps<typeof Link>) => (
     <Link
       className={cn(
-        "bg-surface text-surface-foreground hover:bg-surface/80 flex w-full flex-col items-center p-6 transition-colors sm:p-10",
+        "flex w-full flex-col items-center bg-card p-6 text-card-foreground transition-colors hover:bg-card/80 sm:p-10",
         className,
       )}
       {...props}
@@ -46,7 +46,7 @@ const mdxComponents = {
   ),
   Steps: ({ ...props }: React.ComponentProps<"div">) => (
     <div
-      className="steps [&>h3]:step [counter-reset:step] md:ml-4 md:border-l md:pl-8"
+      className="[counter-reset:step] md:ml-4 md:border-l md:pl-8 [&>h3]:[counter-increment:step]"
       {...props}
     />
   ),
@@ -64,9 +64,21 @@ const mdxComponents = {
   figure: ({ className, ...props }: React.ComponentProps<"figure">) => (
     <figure className={cn(className)} {...props} />
   ),
-  h1: (props) => <h1 {...props} className="mb-8 typography-page-title" />,
-  h2: (props) => <h2 {...props} className="mt-10 mb-4 typography-section-title" />,
-  h3: (props) => <h3 {...props} className="mt-8 mb-3 typography-subsection-title" />,
+  h1: (props) => (
+    <h1 {...props} className="mb-8 typography-page-title">
+      {props.children}
+    </h1>
+  ),
+  h2: (props) => (
+    <h2 {...props} className="mt-10 mb-4 typography-section-title">
+      {props.children}
+    </h2>
+  ),
+  h3: (props) => (
+    <h3 {...props} className="mt-8 mb-3 typography-subsection-title">
+      {props.children}
+    </h3>
+  ),
   h4: ({ className, children, ...props }: React.ComponentProps<"h4">) => (
     <h4
       className={cn(

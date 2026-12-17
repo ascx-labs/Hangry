@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useEffect, useRef } from "react";
+import { memo, useCallback, useRef } from "react";
 import * as motion from "motion/react-client";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import { Command, type CommandItem, type CommandProps } from "@/hangry/components/command";
@@ -11,8 +11,8 @@ interface CommandDialogProps {
   layoutId?: string;
   onClose: () => void;
   onClosed?: () => void;
-  items?: CommandProps["items"];
-  onSelect?: CommandProps["onSelect"];
+  items?: NonNullable<CommandProps["items"]>;
+  onSelect?: NonNullable<CommandProps["onSelect"]>;
 }
 
 export const CommandDialog = memo(function CommandDialog({
@@ -28,17 +28,19 @@ export const CommandDialog = memo(function CommandDialog({
   const pendingSelection = useRef<CommandItem | null>(null);
   const reducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (open && dialog) {
+  const attachDialog = useCallback(
+    (dialog: HTMLDialogElement | null) => {
+      dialogRef.current = dialog;
+      if (!open || !dialog) return;
       if (!dialog.open) dialog.showModal();
       dialog.querySelector<HTMLInputElement>("input")?.focus();
-    }
-  }, [open]);
-
+    },
+    [open],
+  );
+  const exit = layoutId ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.97, filter: "blur(4px)" };
   return (
     <dialog
-      ref={dialogRef}
+      ref={attachDialog}
       id={id}
       aria-label="Command menu"
       onCancel={(event) => {
@@ -67,7 +69,8 @@ export const CommandDialog = memo(function CommandDialog({
             if (!open) dialogRef.current?.close();
           }}
         >
-          {open ? <motion.div
+          {open ? (
+            <motion.div
               key="command-panel"
               layoutId={reducedMotion ? undefined : layoutId}
               className="pointer-events-auto max-h-[calc(100dvh-2rem)] w-full max-w-xl scrollbar-none overflow-y-auto [&::-webkit-scrollbar]:hidden"
@@ -77,13 +80,7 @@ export const CommandDialog = memo(function CommandDialog({
                   : { opacity: 0, y: 24, scale: 0.95, filter: "blur(4px)" }
               }
               animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-              exit={
-                reducedMotion
-                  ? { opacity: 0 }
-                  : layoutId
-                    ? { opacity: 1 }
-                    : { opacity: 0, y: 12, scale: 0.97, filter: "blur(4px)" }
-              }
+              exit={reducedMotion ? { opacity: 0 } : exit}
               transition={{ duration: reducedMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
             >
               <Command
@@ -93,7 +90,8 @@ export const CommandDialog = memo(function CommandDialog({
                   onClose();
                 }}
               />
-            </motion.div> : null}
+            </motion.div>
+          ) : null}
         </AnimatePresence>
       </div>
     </dialog>

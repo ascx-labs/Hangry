@@ -32,7 +32,7 @@ export default function HomeHero() {
           <Logo
             variant="wordmark"
             className="size-full object-contain"
-            priority
+            preload
             sizes="(max-width: 768px) 100vw, 1152px"
           />
         }

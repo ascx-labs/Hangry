@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ChevronDown, PanelLeft, PanelLeftClose } from "lucide-react";
 import {
+  memo,
   lazy,
   Suspense,
   useCallback,
@@ -172,8 +173,69 @@ export default function Sidebar({
   const router = useRouter();
   const pathname = usePathname();
   const previewRoute = pathname.split("/").filter(Boolean).length > 1;
-  const sidebarCategory = sidebarData.categories[category as keyof typeof sidebarData.categories];
-  const pageLabel = sidebarCategory?.title ?? "Library";
+
+  const command = useSidebarCommand();
+  const { commandLoaded, commandId, commandOpen, commandOrigin, setCommandOpen, commandTrigger } =
+    command;
+  const readDesktopOpen = useCallback(() => getSidebarOpen(!previewRoute), [previewRoute]);
+  const desktopOpen = useSyncExternalStore(
+    subscribeSidebarOpen,
+    readDesktopOpen,
+    getServerSidebarOpen,
+  );
+  const reducedMotion = useReducedMotion();
+  return (
+    <>
+      {commandLoaded ? (
+        <Suspense fallback={<output className="sr-only">Loading command menu…</output>}>
+          <CommandDialog
+            id={commandId}
+            open={commandOpen}
+            layoutId={commandOrigin}
+            onClose={() => setCommandOpen(false)}
+            onClosed={() => commandTrigger.current?.focus()}
+            items={commandItems}
+            onSelect={(item) => router.push(item.id)}
+          />
+        </Suspense>
+      ) : null}
+      <LazyMotion features={loadFeatures} strict>
+        <AnimatePresence initial={false} mode="wait">
+          {desktopOpen ? (
+            <m.aside
+              key="expanded"
+              data-preview-sidebar={previewRoute ? "expanded" : undefined}
+              layout
+              layoutRoot
+              initial={false}
+              animate={{ opacity: 1 }}
+              exit={reducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: reducedMotion ? 0 : 0.24, ease: "easeOut" }}
+              className={`sticky top-0 hidden h-dvh w-70 shrink-0 scrollbar-none flex-col overflow-y-auto sidebar-surface px-4 py-6 text-sidebar-foreground [--surface-color:var(--sidebar)] md:flex [&::-webkit-scrollbar]:hidden ${className}`}
+            >
+              <SidebarHeader /> <SidebarActions category={category} command={command} />
+              <Navigation category={category} />
+            </m.aside>
+          ) : (
+            <m.aside
+              key="collapsed"
+              data-preview-sidebar={previewRoute || undefined}
+              layout
+              layoutRoot
+              aria-label="Collapsed sidebar"
+              className="sticky top-0 z-40 hidden h-dvh w-16 shrink-0 md:flex"
+            >
+              <CollapsedNavigation category={category} previewRoute={previewRoute} />
+            </m.aside>
+          )}
+        </AnimatePresence>
+        <MobileNavigation category={category} command={command} previewRoute={previewRoute} />{" "}
+      </LazyMotion>
+    </>
+  );
+}
+
+function useMobileSidebar() {
   const mobileSidebar = useRef<HTMLDetailsElement>(null);
   const attachMobileSidebar = useCallback((sidebar: HTMLDetailsElement | null) => {
     mobileSidebar.current = sidebar;
@@ -200,6 +262,9 @@ export default function Sidebar({
     document.addEventListener("keydown", dismiss);
     return () => document.removeEventListener("keydown", dismiss);
   }, [closeMobileSidebar]);
+  return attachMobileSidebar;
+}
+function useSidebarCommand() {
   const commandId = useId();
   const [commandOpen, setCommandOpen] = useState(false);
   const [commandLoaded, setCommandLoaded] = useState(false);
@@ -233,15 +298,50 @@ export default function Sidebar({
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [commandOpen, commandLayoutId]);
-  const commandButton = (mobile = false) => (
+  function openCommand(button: HTMLButtonElement, mobile: boolean) {
+    setCommandLoaded(true);
+    commandTrigger.current = button;
+    setCommandOrigin(mobile ? undefined : commandLayoutId);
+    setCommandOpen(true);
+  }
+  return {
+    commandLoaded,
+    commandId,
+    commandOpen,
+    commandOrigin,
+    setCommandOpen,
+    commandTrigger,
+    commandLayoutId,
+    openCommand,
+  };
+}
+const SidebarActions = memo(function SidebarActions({
+  mobile = false,
+  category,
+  command,
+}: {
+  mobile?: boolean;
+  category: RegistryCategory;
+  command: ReturnType<typeof useSidebarCommand>;
+}) {
+  const { commandId, commandOpen, commandLayoutId, openCommand } = command;
+  const reducedMotion = useReducedMotion();
+  const pageLabel =
+    sidebarData.categories[category as keyof typeof sidebarData.categories]?.title ?? "Library";
+  return (
     <div className="mb-4 flex shrink-0 items-center gap-2">
       <details
         className="group/category relative mr-auto min-w-0"
-        onKeyDown={(event) => {
-          if (event.key !== "Escape" || !event.currentTarget.open) return;
-          event.preventDefault();
-          event.currentTarget.open = false;
-          event.currentTarget.querySelector("summary")?.focus();
+        ref={(details) => {
+          if (!details) return;
+          function close(event: KeyboardEvent) {
+            if (event.key !== "Escape" || !details?.open) return;
+            event.preventDefault();
+            details.open = false;
+            details.querySelector("summary")?.focus();
+          }
+          details.addEventListener("keydown", close);
+          return () => details.removeEventListener("keydown", close);
         }}
       >
         <summary className="flex cursor-pointer list-none items-center gap-1.5 rounded-md bg-sidebar-foreground/20 px-2 py-1 text-sm font-medium hover:bg-sidebar-foreground/25 focus-visible:outline-2 focus-visible:outline-sidebar-ring [&::-webkit-details-marker]:hidden">
@@ -285,10 +385,7 @@ export default function Sidebar({
           aria-controls={commandId}
           aria-keyshortcuts="Meta+K Control+K"
           onClick={(event) => {
-            setCommandLoaded(true);
-            commandTrigger.current = event.currentTarget;
-            setCommandOrigin(mobile ? undefined : commandLayoutId);
-            setCommandOpen(true);
+            openCommand(event.currentTarget, mobile);
           }}
           className="h-9 min-h-9! p-1! font-normal"
         >
@@ -301,136 +398,115 @@ export default function Sidebar({
       <ThemeToggle />
     </div>
   );
-  const readDesktopOpen = useCallback(() => getSidebarOpen(!previewRoute), [previewRoute]);
-  const desktopOpen = useSyncExternalStore(
-    subscribeSidebarOpen,
-    readDesktopOpen,
-    getServerSidebarOpen,
+});
+
+const MobileNavigation = memo(function MobileNavigation({
+  category,
+  command,
+  previewRoute,
+}: {
+  category: RegistryCategory;
+  command: ReturnType<typeof useSidebarCommand>;
+  previewRoute: boolean;
+}) {
+  const attachMobileSidebar = useMobileSidebar();
+  return (
+    <details
+      ref={attachMobileSidebar}
+      onToggle={(event) => {
+        mobileSidebarOpen = event.currentTarget.open;
+      }}
+      data-preview-sidebar={previewRoute || undefined}
+      className="group sidebar-surface text-sidebar-foreground [--surface-color:var(--sidebar)] md:hidden"
+    >
+      <summary className="flex cursor-pointer list-none items-center gap-3 p-4 focus-visible:outline-2 focus-visible:outline-sidebar-ring [&::-webkit-details-marker]:hidden">
+        <PanelLeft size={20} aria-hidden="true" />
+        <span className={previewRoute ? "sr-only" : "flex-1 text-sm font-semibold"}>
+          Library navigation
+        </span>
+        <ChevronDown
+          size={18}
+          aria-hidden="true"
+          className={
+            previewRoute
+              ? "hidden"
+              : "transition-transform group-open:rotate-180 motion-reduce:transition-none"
+          }
+        />
+      </summary>
+      <div className="max-h-[75dvh] scrollbar-none overflow-y-auto px-4 pb-6 [&::-webkit-scrollbar]:hidden">
+        <SidebarActions mobile category={category} command={command} />
+        <Navigation category={category} />
+      </div>
+    </details>
   );
+});
+const SidebarHeader = memo(function SidebarHeader() {
   const reducedMotion = useReducedMotion();
   return (
-    <>
-      {commandLoaded ? <Suspense fallback={<output className="sr-only">Loading command menu…</output>}>
-          <CommandDialog
-            id={commandId}
-            open={commandOpen}
-            layoutId={commandOrigin}
-            onClose={() => setCommandOpen(false)}
-            onClosed={() => commandTrigger.current?.focus()}
-            items={commandItems}
-            onSelect={(item) => router.push(item.id)}
-          />
-        </Suspense> : null}
-      <LazyMotion features={loadFeatures} strict>
-        <AnimatePresence initial={false} mode="wait">
-          {desktopOpen ? (
-            <m.aside
-              key="expanded"
-              data-preview-sidebar={previewRoute ? "expanded" : undefined}
-              layout
-              layoutRoot
-              initial={false}
-              animate={{ opacity: 1 }}
-              exit={reducedMotion ? undefined : { opacity: 0 }}
-              transition={{ duration: reducedMotion ? 0 : 0.24, ease: "easeOut" }}
-              className={`sticky top-0 hidden h-dvh w-70 shrink-0 scrollbar-none flex-col overflow-y-auto sidebar-surface px-4 py-6 text-sidebar-foreground [--surface-color:var(--sidebar)] md:flex [&::-webkit-scrollbar]:hidden ${className}`}
-            >
-              <m.div
-                initial={reducedMotion ? false : { opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: reducedMotion ? 0 : 0.18 }}
-                className="mb-6 flex shrink-0 items-center gap-2"
-              >
-                <Link href="/" aria-label="Hangry UI home" className="mr-auto">
-                  <Logo variant="wordmark" className="w-28" />
-                </Link>
-                <div className="flex shrink-0 items-center gap-1">
-                  <m.button
-                    type="button"
-                    whileTap={reducedMotion ? undefined : { scale: 0.96 }}
-                    onClick={() => setSidebarOpen(false)}
-                    aria-label="Close sidebar"
-                    title="Close sidebar"
-                    className="inline-flex size-10 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-sidebar-foreground/10 hover:text-sidebar-foreground focus-visible:outline-2 focus-visible:outline-sidebar-ring motion-reduce:transition-none"
-                  >
-                    <PanelLeftClose size={22} aria-hidden="true" />
-                  </m.button>
-                </div>
-              </m.div>
-              {commandButton()}
-              <Navigation category={category} />
-            </m.aside>
-          ) : (
-            <m.aside
-              key="collapsed"
-              data-preview-sidebar={previewRoute || undefined}
-              layout
-              layoutRoot
-              aria-label="Collapsed sidebar"
-              className="sticky top-0 z-40 hidden h-dvh w-16 shrink-0 md:flex"
-            >
-              <div className="pointer-events-none absolute inset-y-0 left-0 flex min-h-0 w-16 flex-col gap-2 px-0 py-6">
-                <m.button
-                  type="button"
-                  whileTap={reducedMotion ? undefined : { scale: 0.96 }}
-                  onClick={() => setSidebarOpen(true)}
-                  tabIndex={0}
-                  aria-label="Open sidebar"
-                  title="Open sidebar"
-                  className="group/toggle pointer-events-auto relative ml-3 inline-flex size-10 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors duration-200 ease-out hover:bg-sidebar-foreground/10 hover:text-sidebar-foreground focus-visible:outline-2 focus-visible:outline-sidebar-ring motion-reduce:transition-none"
-                >
-                  {!previewRoute && (
-                    <span
-                      aria-hidden="true"
-                      className="scale-100 opacity-100 transition-[opacity,transform] duration-200 ease-out group-hover/toggle:scale-90 group-hover/toggle:opacity-0 group-focus-visible/toggle:scale-90 group-focus-visible/toggle:opacity-0 motion-reduce:transform-none motion-reduce:transition-none"
-                    >
-                      <Logo variant="logo" className="size-8" />
-                    </span>
-                  )}
-                  <PanelLeft
-                    size={20}
-                    aria-hidden="true"
-                    className={
-                      previewRoute
-                        ? undefined
-                        : "absolute scale-90 opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover/toggle:scale-100 group-hover/toggle:opacity-100 group-focus-visible/toggle:scale-100 group-focus-visible/toggle:opacity-100 motion-reduce:transform-none motion-reduce:transition-none"
-                    }
-                  />
-                </m.button>
-                {!previewRoute && <Navigation category={category} collapsed />}
-              </div>
-            </m.aside>
-          )}
-        </AnimatePresence>
-        <details
-          ref={attachMobileSidebar}
-          onToggle={(event) => {
-            mobileSidebarOpen = event.currentTarget.open;
-          }}
-          data-preview-sidebar={previewRoute || undefined}
-          className="group sidebar-surface text-sidebar-foreground [--surface-color:var(--sidebar)] md:hidden"
+    <m.div
+      initial={reducedMotion ? false : { opacity: 0, y: 4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reducedMotion ? 0 : 0.18 }}
+      className="mb-6 flex shrink-0 items-center gap-2"
+    >
+      <Link href="/" aria-label="Hangry UI home" className="mr-auto">
+        <Logo variant="wordmark" className="w-28" />
+      </Link>
+      <div className="flex shrink-0 items-center gap-1">
+        <m.button
+          type="button"
+          whileTap={reducedMotion ? undefined : { scale: 0.96 }}
+          onClick={() => setSidebarOpen(false)}
+          aria-label="Close sidebar"
+          title="Close sidebar"
+          className="inline-flex size-10 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-sidebar-foreground/10 hover:text-sidebar-foreground focus-visible:outline-2 focus-visible:outline-sidebar-ring motion-reduce:transition-none"
         >
-          <summary className="flex cursor-pointer list-none items-center gap-3 p-4 focus-visible:outline-2 focus-visible:outline-sidebar-ring [&::-webkit-details-marker]:hidden">
-            <PanelLeft size={20} aria-hidden="true" />
-            <span className={previewRoute ? "sr-only" : "flex-1 text-sm font-semibold"}>
-              Library navigation
-            </span>
-            <ChevronDown
-              size={18}
-              aria-hidden="true"
-              className={
-                previewRoute
-                  ? "hidden"
-                  : "transition-transform group-open:rotate-180 motion-reduce:transition-none"
-              }
-            />
-          </summary>
-          <div className="max-h-[75dvh] scrollbar-none overflow-y-auto px-4 pb-6 [&::-webkit-scrollbar]:hidden">
-            {commandButton(true)}
-            <Navigation category={category} />
-          </div>
-        </details>
-      </LazyMotion>
-    </>
+          <PanelLeftClose size={22} aria-hidden="true" />
+        </m.button>
+      </div>
+    </m.div>
   );
-}
+});
+
+const CollapsedNavigation = memo(function CollapsedNavigation({
+  category,
+  previewRoute,
+}: {
+  category: RegistryCategory;
+  previewRoute: boolean;
+}) {
+  const reducedMotion = useReducedMotion();
+  return (
+    <div className="pointer-events-none absolute inset-y-0 left-0 flex min-h-0 w-16 flex-col gap-2 px-0 py-6">
+      <m.button
+        type="button"
+        whileTap={reducedMotion ? undefined : { scale: 0.96 }}
+        onClick={() => setSidebarOpen(true)}
+        tabIndex={0}
+        aria-label="Open sidebar"
+        title="Open sidebar"
+        className="group/toggle pointer-events-auto relative ml-3 inline-flex size-10 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors duration-200 ease-out hover:bg-sidebar-foreground/10 hover:text-sidebar-foreground focus-visible:outline-2 focus-visible:outline-sidebar-ring motion-reduce:transition-none"
+      >
+        {!previewRoute && (
+          <span
+            aria-hidden="true"
+            className="scale-100 opacity-100 transition-[opacity,transform] duration-200 ease-out group-hover/toggle:scale-90 group-hover/toggle:opacity-0 group-focus-visible/toggle:scale-90 group-focus-visible/toggle:opacity-0 motion-reduce:transform-none motion-reduce:transition-none"
+          >
+            <Logo variant="logo" className="size-8" />
+          </span>
+        )}
+        <PanelLeft
+          size={20}
+          aria-hidden="true"
+          className={
+            previewRoute
+              ? undefined
+              : "absolute scale-90 opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover/toggle:scale-100 group-hover/toggle:opacity-100 group-focus-visible/toggle:scale-100 group-focus-visible/toggle:opacity-100 motion-reduce:transform-none motion-reduce:transition-none"
+          }
+        />
+      </m.button>
+      {!previewRoute && <Navigation category={category} collapsed />}
+    </div>
+  );
+});

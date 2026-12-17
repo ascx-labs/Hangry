@@ -44,7 +44,7 @@ export const ImageCropper = memo(function ImageCropper({ src, alt }: ImageCroppe
         <ImageCropperImage alt={alt} />
         <ImageCropperSelection className="border-2 border-background" />
       </ImageCropperViewport>
-      <ImageCropperZoom aria-label="Zoom" className={rangeStyles + "w-48"} />
+      <ImageCropperZoom aria-label="Zoom" className={[rangeStyles, "w-48"].join(" ")} />
       <Button disabled={!crop} onClick={save}>
         Download crop
       </Button>

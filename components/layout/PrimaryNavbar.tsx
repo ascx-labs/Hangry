@@ -50,7 +50,7 @@ const PrimaryNavbar = memo(function PrimaryNavbar({
         aria-current={activeHref === "/" ? "page" : undefined}
         className="col-start-2 row-start-1 justify-self-center rounded-sm focus-visible:outline-2 focus-visible:outline-ring"
       >
-        <Logo variant="logo" className="size-10" priority={priorityLogo} />
+        <Logo variant="logo" className="size-10" preload={priorityLogo} />
       </Link>
       <div className="col-start-3 row-start-1 justify-self-end">
         <ThemeToggle />

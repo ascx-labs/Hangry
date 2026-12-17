@@ -56,15 +56,7 @@ export const Tooltip = memo(function Tooltip({
   const id = useId();
   const [open, setOpen] = useState(false);
   const reducedMotion = useReducedMotion();
-  const offset =
-    side === "top"
-      ? { y: 4 }
-      : side === "bottom"
-        ? { y: -4 }
-        : side === "left"
-          ? { x: 4 }
-          : { x: -4 };
-
+  const offset = { top: { y: 4 }, bottom: { y: -4 }, left: { x: 4 }, right: { x: -4 } }[side];
   useEffect(() => {
     if (!open) return;
     const dismiss = (event: KeyboardEvent) => {
@@ -78,8 +70,8 @@ export const Tooltip = memo(function Tooltip({
     <LazyMotion features={domAnimation} strict>
       <div
         className="relative inline-flex"
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={(event) => {
+        onPointerEnter={() => setOpen(true)}
+        onPointerLeave={(event) => {
           if (!event.currentTarget.querySelector(":focus-visible")) setOpen(false);
         }}
         onFocusCapture={(event) => {
@@ -112,51 +104,69 @@ export const Tooltip = memo(function Tooltip({
           className={cn("absolute z-50 w-max max-w-[min(20rem,calc(100vw-2rem))]", positions[side])}
         >
           <AnimatePresence initial={false}>
-            {open ? <m.div
+            {open ? (
+              <m.div
                 key="tooltip-panel"
                 initial={reducedMotion ? false : { opacity: 0, scale: 0.98, ...offset }}
                 animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
                 exit={reducedMotion ? undefined : { opacity: 0, scale: 0.98, ...offset }}
                 transition={{ duration: reducedMotion ? 0 : 0.16, ease: "easeOut" }}
               >
-                <Card
-                  title=""
-                  description=""
-                  className={cn(
-                    "w-max max-w-full",
-                    title || description
-                      ? "w-64 p-3! text-base"
-                      : "px-3! py-1.5! text-base/7",
-                    className,
-                  )}
-                >
-                  <div className="flex items-start gap-3">
-                    {icon ? <span
-                        aria-hidden="true"
-                        className="flex size-8 shrink-0 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary"
-                      >
-                        {icon}
-                      </span> : null}
-                    <div className="min-w-0 text-left">
-                      {title ? <p className="text-base/6 font-medium text-foreground">{title}</p> : null}
-                      {description ? <p className={cn("typography-caption", title && "mt-1.5")}>{description}</p> : null}
-                      {content ? <div
-                          className={cn("text-base/6", (title || description) && "mt-2")}
-                        >
-                          {content}
-                        </div> : null}
-                      {!title && !description && !content && (
-                        <span className="text-base/6">
-                          A little extra context, right when you need it.
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </Card>
-              </m.div> : null}
+                <TooltipCard
+                  title={title}
+                  description={description}
+                  content={content}
+                  icon={icon}
+                  className={className}
+                />
+              </m.div>
+            ) : null}
           </AnimatePresence>
         </div>
       </div>
     </LazyMotion>
+  );
+});
+
+const TooltipCard = memo(function TooltipCard({
+  title,
+  description,
+  content,
+  icon,
+  className,
+}: TooltipProps) {
+  return (
+    <Card
+      title=""
+      description=""
+      className={cn(
+        "w-max max-w-full",
+        title || description ? "w-64 p-3! text-base" : "px-3! py-1.5! text-base/7",
+        className,
+      )}
+    >
+      <div className="flex items-start gap-3">
+        {icon ? (
+          <span
+            aria-hidden="true"
+            className="flex size-8 shrink-0 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary"
+          >
+            {icon}
+          </span>
+        ) : null}
+        <div className="min-w-0 text-left">
+          {title ? <p className="text-base/6 font-medium text-foreground">{title}</p> : null}
+          {description ? (
+            <p className={cn("typography-caption", title && "mt-1.5")}>{description}</p>
+          ) : null}
+          {content ? (
+            <div className={cn("text-base/6", (title || description) && "mt-2")}>{content}</div>
+          ) : null}
+          {!title && !description && !content && (
+            <span className="text-base/6">A little extra context, right when you need it.</span>
+          )}
+        </div>
+      </div>
+    </Card>
   );
 });

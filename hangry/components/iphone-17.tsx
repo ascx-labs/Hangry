@@ -52,89 +52,13 @@ export const IPhone17 = memo(function IPhone17({
 
   return (
     <svg
-      role={children != null ? "group" : "img"}
       aria-labelledby={`${id}-title`}
       viewBox="0 0 360 666"
       fill="none"
       className={`mx-auto h-auto w-full max-w-sm ${className}`}
     >
       <title id={`${id}-title`}>{label}</title>
-      <defs>
-        <linearGradient
-          id={`${id}-frame`}
-          x1="0"
-          y1="0"
-          x2="280"
-          y2="580"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor={finish.light} />
-          <stop offset="0.15" stopColor={finish.edge} />
-          <stop offset="0.48" stopColor={finish.body} />
-          <stop offset="0.72" stopColor={finish.light} />
-          <stop offset="1" stopColor={finish.edge} />
-        </linearGradient>
-        <linearGradient
-          id={`${id}-glass`}
-          x1="30"
-          y1="15"
-          x2="250"
-          y2="570"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor="var(--color-white)" stopOpacity="0.24" />
-          <stop offset="0.5" stopColor="var(--color-white)" stopOpacity="0" />
-          <stop offset="1" stopColor="var(--color-white)" stopOpacity="0.07" />
-        </linearGradient>
-        <linearGradient
-          id={`${id}-screen`}
-          x1="30"
-          y1="0"
-          x2="250"
-          y2="580"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor={finish.light} />
-          <stop offset="0.45" stopColor={finish.body} />
-          <stop offset="1" stopColor={finish.accent} />
-        </linearGradient>
-        <linearGradient
-          id={`${id}-ribbon`}
-          x1="80"
-          y1="180"
-          x2="270"
-          y2="470"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor={finish.light} />
-          <stop offset="0.5" stopColor={finish.accent} />
-          <stop offset="1" stopColor="var(--color-phone-glass)" />
-        </linearGradient>
-        <radialGradient id={`${id}-lens`}>
-          <stop stopColor="var(--color-phone-sky)" />
-          <stop offset="0.5" stopColor="var(--color-phone-horizon)" />
-          <stop offset="1" stopColor="var(--color-phone-ground)" />
-        </radialGradient>
-        <filter
-          id={`${id}-shadow`}
-          x="-50%"
-          y="-25%"
-          width="200%"
-          height="160%"
-          colorInterpolationFilters="sRGB"
-        >
-          <feDropShadow
-            dx="8"
-            dy="24"
-            stdDeviation="18"
-            floodColor="var(--color-black)"
-            floodOpacity="0.35"
-          />
-        </filter>
-        <clipPath id={`${id}-display`}>
-          <rect x="11" y="11" width="258" height="564" rx="39" />
-        </clipPath>
-      </defs>
+      <PhoneDefinitions id={id} finish={finish} />
 
       {/* Front device: thin bezel, Dynamic Island, and an original abstract wallpaper. */}
       <g transform="translate(40 40)" filter={ref("shadow")}>
@@ -252,5 +176,92 @@ export const IPhone17 = memo(function IPhone17({
         <path d="M4 57v-9C4 24 24 4 48 4h184" stroke="var(--color-white)" strokeOpacity="0.6" />
       </g>
     </svg>
+  );
+});
+
+const PhoneDefinitions = memo(function PhoneDefinitions({
+  id,
+  finish,
+}: {
+  id: string;
+  finish: (typeof finishes)[keyof typeof finishes];
+}) {
+  return (
+    <defs>
+      <linearGradient
+        id={`${id}-frame`}
+        x1="0"
+        y1="0"
+        x2="280"
+        y2="580"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stopColor={finish.light} />
+        <stop offset="0.15" stopColor={finish.edge} />
+        <stop offset="0.48" stopColor={finish.body} />
+        <stop offset="0.72" stopColor={finish.light} />
+        <stop offset="1" stopColor={finish.edge} />
+      </linearGradient>
+      <linearGradient
+        id={`${id}-glass`}
+        x1="30"
+        y1="15"
+        x2="250"
+        y2="570"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stopColor="var(--color-white)" stopOpacity="0.24" />
+        <stop offset="0.5" stopColor="var(--color-white)" stopOpacity="0" />
+        <stop offset="1" stopColor="var(--color-white)" stopOpacity="0.07" />
+      </linearGradient>
+      <linearGradient
+        id={`${id}-screen`}
+        x1="30"
+        y1="0"
+        x2="250"
+        y2="580"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stopColor={finish.light} />
+        <stop offset="0.45" stopColor={finish.body} />
+        <stop offset="1" stopColor={finish.accent} />
+      </linearGradient>
+      <linearGradient
+        id={`${id}-ribbon`}
+        x1="80"
+        y1="180"
+        x2="270"
+        y2="470"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stopColor={finish.light} />
+        <stop offset="0.5" stopColor={finish.accent} />
+        <stop offset="1" stopColor="var(--color-phone-glass)" />
+      </linearGradient>
+      <radialGradient id={`${id}-lens`}>
+        <stop stopColor="var(--color-phone-sky)" />
+        <stop offset="0.5" stopColor="var(--color-phone-horizon)" />
+        <stop offset="1" stopColor="var(--color-phone-ground)" />
+      </radialGradient>
+      <filter
+        id={`${id}-shadow`}
+        x="-50%"
+        y="-25%"
+        width="200%"
+        height="160%"
+        colorInterpolationFilters="sRGB"
+      >
+        <feDropShadow
+          dx="8"
+          dy="24"
+          stdDeviation="18"
+          floodColor="var(--color-black)"
+          floodOpacity="0.35"
+        />
+      </filter>
+      <clipPath id={`${id}-display`}>
+        <rect x="11" y="11" width="258" height="564" rx="39" />
+      </clipPath>
+    </defs>
   );
 });

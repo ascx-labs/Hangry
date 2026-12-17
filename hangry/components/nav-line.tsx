@@ -1,7 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { memo, useEffect, useMemo, useState, type ReactNode, type RefObject } from "react";
+import {
+  memo,
+  useEffect,
+  useSyncExternalStore,
+  useMemo,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { cn } from "cn";
 import { Tooltip } from "@/hangry/components/tooltip";
 import { LazyMotion, domAnimation, useReducedMotion } from "motion/react";
@@ -72,112 +80,13 @@ export const NavLine = memo(function NavLine({
   const reducedMotion = useReducedMotion();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [proximityIndex, setProximityIndex] = useState<number | null>(null);
-  const [tracked, setTracked] = useState(() => items[0]?.id ?? "");
-  const active = activeId ?? (items.some((item) => item.id === tracked) ? tracked : items[0]?.id);
-  const scrollIds = useMemo(
-    () => items.filter((item) => !item.href).map((item) => item.id),
-    [items],
+  const { active, scrollTo } = useTrackedSections(
+    items,
+    activeId,
+    variant,
+    scrollRootRef,
+    onSectionClick,
   );
-
-  useEffect(() => {
-    if (!scrollIds.length || activeId !== undefined) return;
-
-    const startTracking = () => {
-      const scrollRoot = scrollRootRef?.current ?? null;
-      const targets = scrollIds
-        .map((id) => document.getElementById(id))
-        .filter((target): target is HTMLElement =>
-          Boolean(target && (!scrollRoot || scrollRoot.contains(target))),
-        );
-      if (!targets.length) return () => {};
-
-      const visible = new Set<HTMLElement>();
-      const pickClosest = () => {
-        const rootTop = scrollRoot?.getBoundingClientRect().top ?? 0;
-        const rootHeight = scrollRoot?.clientHeight ?? window.innerHeight;
-        const bandCenter = rootTop + rootHeight * 0.4;
-        let closest: HTMLElement | undefined;
-        let bestDistance = Infinity;
-        for (const target of targets) {
-          if (!visible.has(target)) continue;
-          const distance = Math.abs(target.getBoundingClientRect().top - bandCenter);
-          if (distance < bestDistance) {
-            closest = target;
-            bestDistance = distance;
-          }
-        }
-        if (closest) setTracked(closest.id);
-      };
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            const target = entry.target as HTMLElement;
-            if (entry.isIntersecting) visible.add(target);
-            else visible.delete(target);
-          }
-          pickClosest();
-        },
-        { root: scrollRoot, rootMargin: "-25% 0px -45% 0px", threshold: 0 },
-      );
-      targets.forEach((target) => observer.observe(target));
-
-      const onScroll = () => {
-        const scrollHeight = scrollRoot?.scrollHeight ?? document.documentElement.scrollHeight;
-        const clientHeight = scrollRoot?.clientHeight ?? window.innerHeight;
-        const scrollTop = scrollRoot?.scrollTop ?? window.scrollY;
-        if (scrollHeight > clientHeight && scrollHeight - scrollTop - clientHeight < 4) {
-          setTracked(targets[targets.length - 1].id);
-        } else {
-          pickClosest();
-        }
-      };
-      const source = scrollRoot ?? window;
-      source.addEventListener("scroll", onScroll, { passive: true });
-      return () => {
-        observer.disconnect();
-        source.removeEventListener("scroll", onScroll);
-      };
-    };
-
-    if (variant === "contained") return startTracking();
-    const query = window.matchMedia("(min-width: 64rem)");
-    let teardown: (() => void) | undefined;
-    const syncTracking = () => {
-      if (query.matches && !teardown) teardown = startTracking();
-      else if (!query.matches && teardown) {
-        teardown();
-        teardown = undefined;
-      }
-    };
-    syncTracking();
-    query.addEventListener("change", syncTracking);
-    return () => {
-      query.removeEventListener("change", syncTracking);
-      teardown?.();
-    };
-  }, [scrollIds, scrollRootRef, variant, activeId]);
-
-  const scrollTo = (id: string) => {
-    const scrollRoot = scrollRootRef?.current ?? null;
-    const target = document.getElementById(id);
-    if (!target || (scrollRoot && !scrollRoot.contains(target))) return;
-    onSectionClick?.(id, active);
-    setTracked(id);
-    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? "auto"
-      : "smooth";
-    if (scrollRoot) {
-      scrollRoot.scrollTo({
-        top:
-          scrollRoot.scrollTop +
-          target.getBoundingClientRect().top -
-          scrollRoot.getBoundingClientRect().top -
-          scrollRoot.clientTop,
-        behavior,
-      });
-    } else target.scrollIntoView({ behavior, block: "start" });
-  };
-
   const widths = LINE_WIDTHS[size];
   const activeIndex = Math.max(
     0,
@@ -219,17 +128,21 @@ export const NavLine = memo(function NavLine({
         />
         {items.map((item, index) => {
           const isActive = active === item.id;
-          const isSelected = isActive || hoveredIndex === index || proximityIndex === index;
-          const activeWidth = widths[Math.min(Math.abs(activeIndex - index), widths.length - 1)];
-          const hoverIndex = proximityIndex ?? hoveredIndex;
-          const hoverWidth =
-            hoverIndex === null
-              ? 0
-              : widths[Math.min(Math.abs(hoverIndex - index), widths.length - 1)];
-          const width = Math.max(activeWidth, hoverWidth);
-          const highlighted = isSelected;
+          const { width, highlighted } = dashState(
+            isActive,
+            index,
+            activeIndex,
+            hoveredIndex,
+            proximityIndex,
+            widths,
+          );
           const rowClass =
             "group relative -my-1.5 flex cursor-pointer items-center gap-3 py-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring";
+          const animation = rowMotion(
+            variant === "contained" && !reducedMotion,
+            !!reducedMotion,
+            index,
+          );
           const contents = (
             <>
               <ProximityDash
@@ -237,12 +150,14 @@ export const NavLine = memo(function NavLine({
                 reducedMotion={reducedMotion}
                 highlighted={highlighted}
               />
-              {showLabels ? <span
+              {showLabels ? (
+                <span
                   data-nav-label=""
                   className="text-sm whitespace-nowrap text-muted-foreground transition-colors group-hover:text-foreground group-focus-visible:text-foreground group-aria-[current=location]:text-foreground group-aria-[current=page]:text-foreground motion-reduce:transition-none"
                 >
                   {item.label}
-                </span> : null}
+                </span>
+              ) : null}
             </>
           );
           return (
@@ -261,12 +176,7 @@ export const NavLine = memo(function NavLine({
                   href={item.href}
                   aria-label={item.label}
                   aria-current={isActive ? "page" : undefined}
-                  initial={variant === "contained" && !reducedMotion ? { opacity: 0, y: 5 } : false}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: reducedMotion ? 0 : 0.16,
-                    delay: variant === "contained" && !reducedMotion ? index * 0.03 : 0,
-                  }}
+                  {...animation}
                   className={rowClass}
                   onHoverStart={() => setHoveredIndex(index)}
                   onFocus={() => setHoveredIndex(index)}
@@ -279,12 +189,7 @@ export const NavLine = memo(function NavLine({
                   type="button"
                   aria-label={item.label}
                   aria-current={isActive ? "location" : undefined}
-                  initial={variant === "contained" && !reducedMotion ? { opacity: 0, y: 5 } : false}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: reducedMotion ? 0 : 0.16,
-                    delay: variant === "contained" && !reducedMotion ? index * 0.03 : 0,
-                  }}
+                  {...animation}
                   onClick={() => scrollTo(item.id)}
                   className={rowClass}
                   onHoverStart={() => setHoveredIndex(index)}
@@ -301,3 +206,133 @@ export const NavLine = memo(function NavLine({
     </LazyMotion>
   );
 });
+
+function rowMotion(enter: boolean, reduced: boolean, index: number) {
+  return {
+    initial: enter ? { opacity: 0, y: 5 } : (false as const),
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: reduced ? 0 : 0.16, delay: enter ? index * 0.03 : 0 },
+  };
+}
+function dashState(
+  isActive: boolean,
+  index: number,
+  activeIndex: number,
+  hoveredIndex: number | null,
+  proximityIndex: number | null,
+  widths: number[],
+) {
+  const isSelected = isActive || hoveredIndex === index || proximityIndex === index;
+  const activeWidth = widths[Math.min(Math.abs(activeIndex - index), widths.length - 1)];
+  const hoverIndex = proximityIndex ?? hoveredIndex;
+  const hoverWidth =
+    hoverIndex === null ? 0 : widths[Math.min(Math.abs(hoverIndex - index), widths.length - 1)];
+  const width = Math.max(activeWidth, hoverWidth);
+  const highlighted = isSelected;
+
+  return { highlighted, width };
+}
+const wideQuery = "(min-width: 64rem)";
+const isWide = () => window.matchMedia(wideQuery).matches;
+function watchWidth(update: () => void) {
+  const media = window.matchMedia(wideQuery);
+  media.addEventListener("change", update);
+  return () => media.removeEventListener("change", update);
+}
+function useTrackedSections(
+  items: NavLineItem[],
+  activeId: string | undefined,
+  variant: NavLineProps["variant"],
+  scrollRootRef: NavLineProps["scrollRootRef"],
+  onSectionClick: NavLineProps["onSectionClick"],
+) {
+  const [tracked, setTracked] = useState(() => items[0]?.id ?? "");
+  const active = activeId ?? (items.some((item) => item.id === tracked) ? tracked : items[0]?.id);
+  const scrollIds = useMemo(
+    () => items.filter((item) => !item.href).map((item) => item.id),
+    [items],
+  );
+
+  const wide = useSyncExternalStore(watchWidth, isWide, () => false);
+  useEffect(() => {
+    if (variant !== "contained" && !wide) return;
+    if (!scrollIds.length || activeId !== undefined) return;
+
+    const scrollRoot = scrollRootRef?.current ?? null;
+    const targets = scrollIds
+      .map((id) => document.getElementById(id))
+      .filter((target): target is HTMLElement =>
+        Boolean(target && (!scrollRoot || scrollRoot.contains(target))),
+      );
+    if (!targets.length) return () => {};
+
+    const visible = new Set<HTMLElement>();
+    const pickClosest = () => {
+      const rootTop = scrollRoot?.getBoundingClientRect().top ?? 0;
+      const rootHeight = scrollRoot?.clientHeight ?? window.innerHeight;
+      const bandCenter = rootTop + rootHeight * 0.4;
+      let closest: HTMLElement | undefined;
+      let bestDistance = Infinity;
+      for (const target of targets) {
+        if (!visible.has(target)) continue;
+        const distance = Math.abs(target.getBoundingClientRect().top - bandCenter);
+        if (distance < bestDistance) {
+          closest = target;
+          bestDistance = distance;
+        }
+      }
+      if (closest) setTracked(closest.id);
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const target = entry.target as HTMLElement;
+          if (entry.isIntersecting) visible.add(target);
+          else visible.delete(target);
+        }
+        pickClosest();
+      },
+      { root: scrollRoot, rootMargin: "-25% 0px -45% 0px", threshold: 0 },
+    );
+    targets.forEach((target) => observer.observe(target));
+
+    const onScroll = () => {
+      const scrollHeight = scrollRoot?.scrollHeight ?? document.documentElement.scrollHeight;
+      const clientHeight = scrollRoot?.clientHeight ?? window.innerHeight;
+      const scrollTop = scrollRoot?.scrollTop ?? window.scrollY;
+      if (scrollHeight > clientHeight && scrollHeight - scrollTop - clientHeight < 4) {
+        setTracked(targets[targets.length - 1].id);
+      } else {
+        pickClosest();
+      }
+    };
+    const source = scrollRoot ?? window;
+    source.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      source.removeEventListener("scroll", onScroll);
+    };
+  }, [scrollIds, scrollRootRef, variant, activeId, wide]);
+  const scrollTo = (id: string) => {
+    const scrollRoot = scrollRootRef?.current ?? null;
+    const target = document.getElementById(id);
+    if (!target || (scrollRoot && !scrollRoot.contains(target))) return;
+    onSectionClick?.(id, active);
+    setTracked(id);
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+    if (scrollRoot) {
+      scrollRoot.scrollTo({
+        top:
+          scrollRoot.scrollTop +
+          target.getBoundingClientRect().top -
+          scrollRoot.getBoundingClientRect().top -
+          scrollRoot.clientTop,
+        behavior,
+      });
+    } else target.scrollIntoView({ behavior, block: "start" });
+  };
+
+  return { active, scrollTo };
+}

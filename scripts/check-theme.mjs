@@ -9,8 +9,13 @@ let checked = 0;
 
 // Shader palettes and fallback images have their own colors. Their UI classes
 // still need to use the same theme as every other component.
-const palette =
-  /\b(?:bg|text|fill|stroke|ring|outline|border|shadow|divide|accent|from|via|to)-(?:black|white|(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|[1-9]00|950))\b/;
+const paletteNames =
+  "slate gray zinc neutral stone red orange amber yellow lime green emerald teal cyan sky blue indigo violet purple fuchsia pink rose".split(
+    " ",
+  );
+const palette = new RegExp(
+  String.raw`\b(?:bg|text|fill|stroke|ring|outline|border|shadow|divide|accent|from|via|to)-(?:black|white|(?:${paletteNames.join("|")})-(?:50|[1-9]00|950))\b`,
+);
 const literal = /#[\da-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab)\(/i;
 for (const root of ["app", "components", "hangry"]) {
   for (const file of readdirSync(root, { recursive: true })) {
@@ -35,9 +40,12 @@ for (const root of ["app", "components", "hangry"]) {
 function declarations(selector) {
   const block = css.split(selector + " {")[1]?.split("}")[0];
   if (!block) throw Error("Missing " + selector);
-  return Object.fromEntries(
-    Array.from(block.matchAll(/--([\w-]+):\s*([^;]+);/g), (match) => [match[1], match[2]]),
-  );
+  const values = {};
+  for (const declaration of block.split(";")) {
+    const match = /^\s*--([\w-]+):/.exec(declaration);
+    if (match) values[match[1]] = declaration.slice(match[0].length).trimStart();
+  }
+  return values;
 }
 const groups = {
   light: declarations(":root"),
@@ -45,15 +53,20 @@ const groups = {
   theme: declarations("@theme"),
 };
 // shadcn supplies its standard palette. Additional colors must travel with each item.
-const customColor =
-  /(?:--|\b(?:text|bg|outline|border|fill|stroke)-)((?:tone|grid|gradient)-[a-z]+|on-media|scrim|info|success|warning|destructive-foreground)(?![\w-])/g;
+const customColor = /(?:--|\b(?:text|bg|outline|border|fill|stroke)-)([\w-]+)/g;
+const portableColor =
+  /^(?:(?:tone|grid|gradient)-[a-z]+|on-media|scrim|info|success|warning|destructive-foreground)$/;
 for (const item of items) {
   const source = item.files
     .filter((file) => file.path.endsWith(".tsx"))
     .map((file) => read(file.path))
     .join("\n");
   for (const [, key] of source.matchAll(customColor)) {
-    if (groups.light[key] && (!item.cssVars?.light?.[key] || !item.cssVars?.dark?.[key]))
+    if (
+      portableColor.test(key) &&
+      groups.light[key] &&
+      (!item.cssVars?.light?.[key] || !item.cssVars?.dark?.[key])
+    )
       problems.push(`${item.name} missing --${key}`);
   }
   for (const [, key] of source.matchAll(/var\(--(color-[\w-]+)\)/g)) {

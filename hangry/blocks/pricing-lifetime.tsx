@@ -77,8 +77,7 @@ export const PricingLifetime = memo(function PricingLifetime({
       <div className="grid gap-4 @2xl:grid-cols-2">
         <Card className="min-h-128 max-w-none! gap-0 rounded-4xl border border-border p-6 text-card-foreground shadow-none [background:var(--card)] @md:p-8">
           <header className="flex flex-wrap items-center justify-between gap-4">
-            <div
-              role="group"
+            <fieldset
               aria-label="Choose a plan to compare"
               className="relative isolate flex rounded-full bg-muted p-1"
             >
@@ -100,7 +99,7 @@ export const PricingLifetime = memo(function PricingLifetime({
                   {option === "free" ? "Free" : "Pro"}
                 </button>
               ))}
-            </div>
+            </fieldset>
             {selected === "free" && (
               <span className="rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground">
                 Your plan

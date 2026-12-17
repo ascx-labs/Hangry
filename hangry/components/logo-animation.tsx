@@ -136,9 +136,8 @@ export const LogoAnimation = memo(function LogoAnimation({
   }, [animate, artwork, onAnimationComplete, reduceMotion, scope]);
 
   return (
-    <div
+    <figure
       ref={scope}
-      role="img"
       aria-label={alt}
       className={[
         "inline-flex [&_img]:h-full [&_img]:w-full [&_img]:object-contain [&_svg]:h-full [&_svg]:w-full",
@@ -149,6 +148,6 @@ export const LogoAnimation = memo(function LogoAnimation({
       style={{ width, height }}
     >
       {artwork}
-    </div>
+    </figure>
   );
 });

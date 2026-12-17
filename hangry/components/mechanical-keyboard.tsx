@@ -119,7 +119,6 @@ export const MechanicalKeyboard = memo(function MechanicalKeyboard({
   return (
     <motion.svg
       viewBox="0 0 540 240"
-      role="img"
       aria-label={label}
       initial="hidden"
       whileInView="visible"
@@ -221,13 +220,13 @@ export const MechanicalKeyboard = memo(function MechanicalKeyboard({
         {rows.map((row, rowIndex) => {
           let offset = 0;
           return (
-            <g key={rowIndex} data-slot="keyboard-row">
-              {row.units.map((units, keyIndex) => {
+            <g key={row.y} data-slot="keyboard-row">
+              {row.units.map((units) => {
                 const x = 12 + offset * 32;
                 offset += units;
                 return (
                   <Keycap
-                    key={keyIndex}
+                    key={x}
                     x={x}
                     y={row.y}
                     width={units * 32 - 4}

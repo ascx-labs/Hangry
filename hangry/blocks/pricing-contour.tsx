@@ -75,35 +75,18 @@ export const PricingContour = memo(function PricingContour({
             key={plan.name}
             className="relative isolate min-h-116 max-w-none! gap-0 overflow-hidden rounded-3xl border border-border p-6 text-card-foreground shadow-none [background:var(--card)] @md:p-8"
           >
-            <div
-              aria-hidden="true"
-              className={
-                plan.featured
-                  ? "pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-primary/60"
-                  : "relative -mx-6 -mt-6 mb-6 h-28 shrink-0 overflow-hidden bg-[radial-gradient(ellipse_at_top_right,var(--muted),var(--card)_75%)] mask-[linear-gradient(to_bottom,black_70%,transparent)] @md:-mx-8 @md:-mt-8"
-              }
-            >
-              <TopographicContourMap
-                colorScheme={plan.featured ? "violet" : "teal"}
-                scale={plan.featured ? 3 : 1.4}
-                density={plan.featured ? 15 : 9}
-                lineWidth={plan.featured ? 2 : 0.65}
-                backgroundColor={plan.featured ? [0.12, 0.045, 0.22] : undefined}
-                showLabels={false}
-                fadeLeft={false}
-                mouseInfluence={false}
-                speed={plan.featured ? 0.08 : 0}
-                className="absolute! inset-0 h-full! min-h-0! border-0!"
-              />
-              {plan.featured ? <div className="absolute inset-[8px] rounded-[calc(var(--radius-3xl)-8px)] bg-[linear-gradient(to_bottom,transparent_4.8rem,var(--card)_7rem)]" /> : null}
-            </div>
-            {plan.featured ? <div aria-hidden="true" className="-mt-6 mb-6 h-28 shrink-0 @md:-mt-8" /> : null}
+            <PlanArtwork featured={Boolean(plan.featured)} />
+            {plan.featured ? (
+              <div aria-hidden="true" className="-mt-6 mb-6 h-28 shrink-0 @md:-mt-8" />
+            ) : null}
             <header>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="typography-section-title">{plan.name}</h3>
-                {plan.featured ? <span className="rounded-full border border-border px-3 py-1 text-xs font-medium">
+                {plan.featured ? (
+                  <span className="rounded-full border border-border px-3 py-1 text-xs font-medium">
                     Popular
-                  </span> : null}
+                  </span>
+                ) : null}
               </div>
               <p className="mt-2 typography-body">{plan.description}</p>
             </header>
@@ -132,5 +115,34 @@ export const PricingContour = memo(function PricingContour({
         ))}
       </div>
     </section>
+  );
+});
+
+const PlanArtwork = memo(function PlanArtwork({ featured }: { featured: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={
+        featured
+          ? "pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-primary/60"
+          : "relative -mx-6 -mt-6 mb-6 h-28 shrink-0 overflow-hidden bg-[radial-gradient(ellipse_at_top_right,var(--muted),var(--card)_75%)] mask-[linear-gradient(to_bottom,black_70%,transparent)] @md:-mx-8 @md:-mt-8"
+      }
+    >
+      <TopographicContourMap
+        colorScheme={featured ? "violet" : "teal"}
+        scale={featured ? 3 : 1.4}
+        density={featured ? 15 : 9}
+        lineWidth={featured ? 2 : 0.65}
+        backgroundColor={featured ? [0.12, 0.045, 0.22] : undefined}
+        showLabels={false}
+        fadeLeft={false}
+        mouseInfluence={false}
+        speed={featured ? 0.08 : 0}
+        className="absolute! inset-0 h-full! min-h-0! border-0!"
+      />
+      {featured ? (
+        <div className="absolute inset-[8px] rounded-[calc(var(--radius-3xl)-8px)] bg-[linear-gradient(to_bottom,transparent_4.8rem,var(--card)_7rem)]" />
+      ) : null}
+    </div>
   );
 });

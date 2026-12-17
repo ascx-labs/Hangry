@@ -50,7 +50,7 @@ export const Toc = memo(function Toc({
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(update);
     };
-    update();
+    schedule();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
@@ -65,7 +65,7 @@ export const Toc = memo(function Toc({
       aria-label={title}
       data-active={active.size > 0}
       className={`group/toc relative flex w-8 justify-center py-2 ${className}`}
-      onMouseLeave={() => setHovered(null)}
+      onPointerLeave={() => setHovered(null)}
     >
       <ul className="flex flex-col items-center gap-2.5" aria-label={title}>
         {items.map((item) => (
@@ -90,7 +90,7 @@ export const Toc = memo(function Toc({
                 setActive(new Set([item.id]));
               }}
               style={{
-                width: item.level === 3 ? 12 : item.level === 2 ? 20 : 32,
+                width: [32, 32, 20, 12][item.level ?? 1],
                 marginLeft: ((item.level ?? 1) - 1) * 6,
               }}
               className="block h-0.5 rounded-full bg-muted-foreground/60 transition-colors hover:bg-primary focus-visible:bg-primary focus-visible:outline-none data-[active=true]:bg-primary dark:h-px"

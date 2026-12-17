@@ -16,9 +16,8 @@ const DocsReveal = memo(function DocsReveal({
   if (stagger) {
     return (
       <div>
-        {Children.toArray(children).map((child, index) => (
+        {Children.map(children, (child) => (
           <motion.div
-            key={index}
             initial={false}
             whileInView={{ y: reducedMotion ? 0 : [12, 0] }}
             viewport={{ once: true, amount: 0.1 }}

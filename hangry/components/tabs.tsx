@@ -40,7 +40,7 @@ export function Tabs({
   orientation = "horizontal",
   children,
   ...props
-}: TabsProps) {
+}: Readonly<TabsProps>) {
   const id = useId();
   const [selected, setSelected] = useState(defaultValue);
   const select = useCallback(
@@ -86,11 +86,13 @@ export function TabsList({
 }: ComponentProps<"div"> & { variant?: "default" | "line" }) {
   const tabs = useTabs();
   const { orientation } = tabs;
+  const context = useMemo(() => ({ ...tabs, variant }), [tabs, variant]);
   return (
-    <TabsContext.Provider value={{ ...tabs, variant }}>
+    <TabsContext.Provider value={context}>
       <div
         {...props}
         role="tablist"
+        tabIndex={-1}
         aria-orientation={orientation}
         data-slot="tabs-list"
         data-variant={variant}
@@ -102,21 +104,18 @@ export function TabsList({
             ...event.currentTarget.querySelectorAll<HTMLButtonElement>(
               '[role="tab"]:not(:disabled)',
             ),
-          ].filter((tab) => tab.closest('[role="tablist"]') === event.currentTarget);
+          ].filter((tab) => tab.closest('[role="tablist" tabIndex={-1}]') === event.currentTarget);
           const index = triggers.indexOf(event.target as HTMLButtonElement);
           if (index < 0) return;
           const forward = orientation === "horizontal" ? "ArrowRight" : "ArrowDown";
           const backward = orientation === "horizontal" ? "ArrowLeft" : "ArrowUp";
-          const next =
-            event.key === "Home"
-              ? triggers[0]
-              : event.key === "End"
-                ? triggers.at(-1)
-                : event.key === forward
-                  ? triggers[(index + 1) % triggers.length]
-                  : event.key === backward
-                    ? triggers[(index - 1 + triggers.length) % triggers.length]
-                    : undefined;
+          const targets: Record<string, HTMLButtonElement | undefined> = {
+            Home: triggers[0],
+            End: triggers.at(-1),
+            [forward]: triggers[(index + 1) % triggers.length],
+            [backward]: triggers[(index - 1 + triggers.length) % triggers.length],
+          };
+          const next = Object.hasOwn(targets, event.key) ? targets[event.key] : undefined;
           if (!next) return;
           event.preventDefault();
           next.focus();

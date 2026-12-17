@@ -33,7 +33,7 @@ export function DotsNav({
   onItemClick,
   className,
   ...props
-}: DotsNavProps) {
+}: Readonly<DotsNavProps>) {
   const reducedMotion = useReducedMotion();
 
   return (
@@ -71,7 +71,7 @@ const DotsNavLink = memo(function DotsNavLink({
   item: DotsNavItem;
   active: boolean;
   expanded?: boolean;
-  onItemClick?: DotsNavProps["onItemClick"];
+  onItemClick?: NonNullable<DotsNavProps["onItemClick"]>;
   reducedMotion: boolean | null;
 }) {
   const [hovered, setHovered] = useState(false);

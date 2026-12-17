@@ -61,11 +61,13 @@ export const NavbarFloating = memo(function NavbarFloating({
       data-layout="floating"
       className={cn("@container w-full text-foreground", "bg-transparent p-4", className)}
     >
-      {announcement ? <Banner
+      {announcement ? (
+        <Banner
           message={announcement}
           dismissible={false}
           className="border-0 border-b border-border"
-        /> : null}
+        />
+      ) : null}
       <div
         className={cn(
           "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 @max-xs:grid-cols-1 @max-xs:gap-2 @max-xs:px-3",
@@ -98,14 +100,17 @@ export const NavbarFloating = memo(function NavbarFloating({
           ))}
         </nav>
         <div className="flex min-w-0 flex-wrap items-center justify-end gap-2 @max-xs:justify-start">
-          {supportHref ? <a
+          {supportHref ? (
+            <a
               href={supportHref}
               aria-label="Support the project"
               className="inline-flex size-9 items-center justify-center hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
             >
               <Heart size={18} aria-hidden="true" />
-            </a> : null}
-          {githubHref ? <a
+            </a>
+          ) : null}
+          {githubHref ? (
+            <a
               href={githubHref}
               aria-label="GitHub repository"
               className="inline-flex size-9 items-center justify-center hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
@@ -116,14 +121,17 @@ export const NavbarFloating = memo(function NavbarFloating({
                 height={18}
                 aria-hidden="true"
               />
-            </a> : null}
-          {account ? <a
+            </a>
+          ) : null}
+          {account ? (
+            <a
               href={account.href}
               aria-label={`${account.name}'s account`}
               className="focus-visible:outline-2 focus-visible:outline-ring"
             >
               <Avatar name={account.name} src={account.src} size={32} />
-            </a> : null}
+            </a>
+          ) : null}
           <Button
             ref={toggle}
             variant="ghost"
@@ -142,15 +150,15 @@ export const NavbarFloating = memo(function NavbarFloating({
         aria-label="Mobile navigation"
         hidden={!open}
         className="border-t border-border px-5 py-3 @4xl:hidden"
-        onKeyDown={(event) => {
-          if (event.key === "Escape") {
-            event.preventDefault();
-            closeMenu();
-          }
-        }}
       >
         {links.map((link) => (
           <a
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                event.preventDefault();
+                closeMenu();
+              }
+            }}
             key={link.href}
             href={link.href}
             aria-current={currentHref === link.href ? "page" : undefined}

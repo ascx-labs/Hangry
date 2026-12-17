@@ -69,25 +69,28 @@ export const LiquidSurfaceBackground = memo(function LiquidSurfaceBackground({
         setPointer({ x: 0.5, y: 0.5, hover: 0 });
       }}
     >
-      <Canvas
+      <figure
+        className="contents"
         aria-label="Animated liquid surface with interactive metallic reflections"
-        role="img"
-        shader={shader}
-        label="liquid-surface-background"
-        lightFallback="radial-gradient(ellipse at 30% 20%, #fff 0%, transparent 30%), linear-gradient(135deg, #b8d4e0, #eff7fa 48%, #a3c3cf)"
-        fallback="radial-gradient(ellipse at 30% 20%, #edf5ff 0%, transparent 18%), radial-gradient(ellipse at 70% 70%, #315c91 0%, transparent 35%), linear-gradient(135deg, #090b12, #33465e 48%, #0b1019)"
-        className="absolute inset-0 h-full min-h-0 border-0 bg-transparent"
-        animated={rate > 0}
-        fps={30}
-        postProcess={liquidSurfaceBloom}
-        uniforms={(time, size) => ({
-          cfg: {
-            metrics: [size[0], size[1], time, brightness],
-            pointer: [pointer.x, pointer.y, trackPointer ? pointer.hover : 0, 0],
-            settings: [rate, warp, 0.3, 0],
-          },
-        })}
-      />
+      >
+        <Canvas
+          shader={shader}
+          label="liquid-surface-background"
+          lightFallback="radial-gradient(ellipse at 30% 20%, #fff 0%, transparent 30%), linear-gradient(135deg, #b8d4e0, #eff7fa 48%, #a3c3cf)"
+          fallback="radial-gradient(ellipse at 30% 20%, #edf5ff 0%, transparent 18%), radial-gradient(ellipse at 70% 70%, #315c91 0%, transparent 35%), linear-gradient(135deg, #090b12, #33465e 48%, #0b1019)"
+          className="absolute inset-0 h-full min-h-0 border-0 bg-transparent"
+          animated={rate > 0}
+          fps={30}
+          postProcess={liquidSurfaceBloom}
+          uniforms={(time, size) => ({
+            cfg: {
+              metrics: [size[0], size[1], time, brightness],
+              pointer: [pointer.x, pointer.y, trackPointer ? pointer.hover : 0, 0],
+              settings: [rate, warp, 0.3, 0],
+            },
+          })}
+        />
+      </figure>
       {children}
     </div>
   );

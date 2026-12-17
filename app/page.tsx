@@ -18,6 +18,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { siteDescription, siteUrl } from "@/lib/seo";
 import { contactEmail } from "@/lib/site-content";
 
+const schemaContext = "https://schema.org";
 export default function Page() {
   return (
     <div className="isolate flex min-h-dvh w-full min-w-0 flex-col">
@@ -25,7 +26,7 @@ export default function Page() {
         <PrimaryNavbar activeHref="/" priorityLogo />
         <JsonLd
           data={{
-            "@context": "https://schema.org",
+            "@context": schemaContext,
             "@type": "WebSite",
             name: "Hangry UI",
             url: siteUrl,
@@ -36,7 +37,7 @@ export default function Page() {
         />
         <JsonLd
           data={{
-            "@context": "https://schema.org",
+            "@context": schemaContext,
             "@type": "SoftwareApplication",
             "@id": `${siteUrl}/#software`,
             name: "Hangry UI",
@@ -58,7 +59,7 @@ export default function Page() {
         />
         <JsonLd
           data={{
-            "@context": "https://schema.org",
+            "@context": schemaContext,
             "@type": "Organization",
             "@id": `${siteUrl}/#project`,
             name: "Hangry UI",

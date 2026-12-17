@@ -15,12 +15,12 @@ export const BillingTabs = memo(function BillingTabs({
   defaultBilling: Period;
   children: (period: Period) => ReactNode;
 }) {
-  const [selected, select] = useState(defaultBilling);
+  const [selected, setSelected] = useState(defaultBilling);
   const reduced = useReducedMotion();
   return (
     <Tabs
       value={selected}
-      onValueChange={(value) => select(value === "monthly" ? "monthly" : "yearly")}
+      onValueChange={(value) => setSelected(value === "monthly" ? "monthly" : "yearly")}
       className="gap-6"
     >
       <TabsList aria-label="Billing period" className="relative isolate mx-auto">

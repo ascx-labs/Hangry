@@ -24,7 +24,7 @@ export const SiteWordmark = memo(function SiteWordmark({
               src="/wordmark.svg"
               width={981}
               height={214}
-              className={"h-auto w-full" + visibility[0]}
+              className={["h-auto w-full", visibility[0]].join(" ")}
             />
           )}
           {tone !== "dark" && (
@@ -33,7 +33,7 @@ export const SiteWordmark = memo(function SiteWordmark({
               src="/wordmark-light.svg"
               width={981}
               height={214}
-              className={"h-auto w-full" + visibility[1]}
+              className={["h-auto w-full", visibility[1]].join(" ")}
             />
           )}
         </>

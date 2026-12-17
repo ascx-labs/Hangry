@@ -41,24 +41,24 @@ export const GradientAsciiBackground = memo(function GradientAsciiBackground({
       }}
       onPointerLeave={() => setPointer({ x: 0.5, y: 0.5, active: 0 })}
     >
-      <Canvas
-        aria-label="Animated gradient ASCII background"
-        role="img"
-        shader={shader}
-        label="gradient-ascii-background"
-        lightFallback="linear-gradient(135deg, #f5f2fa, #c4dce8 48%, #f5e3ef)"
-        fallback="linear-gradient(135deg, #180b3d, #073b68 48%, #062b2e)"
-        className="absolute inset-0 h-full min-h-0 border-0 bg-transparent"
-        animated={rate > 0}
-        fps={30}
-        uniforms={(time, canvasSize) => ({
-          cfg: {
-            metrics: [canvasSize[0], canvasSize[1], time * rate, brightness],
-            pointer: [pointer.x, pointer.y, pointer.active, 0],
-            settings: [size, 0, 0, 0],
-          },
-        })}
-      />
+      <figure className="contents" aria-label="Animated gradient ASCII background">
+        <Canvas
+          shader={shader}
+          label="gradient-ascii-background"
+          lightFallback="linear-gradient(135deg, #f5f2fa, #c4dce8 48%, #f5e3ef)"
+          fallback="linear-gradient(135deg, #180b3d, #073b68 48%, #062b2e)"
+          className="absolute inset-0 h-full min-h-0 border-0 bg-transparent"
+          animated={rate > 0}
+          fps={30}
+          uniforms={(time, canvasSize) => ({
+            cfg: {
+              metrics: [canvasSize[0], canvasSize[1], time * rate, brightness],
+              pointer: [pointer.x, pointer.y, pointer.active, 0],
+              settings: [size, 0, 0, 0],
+            },
+          })}
+        />
+      </figure>
       {children}
     </div>
   );

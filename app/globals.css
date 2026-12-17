@@ -472,7 +472,7 @@ details[data-preview-sidebar] {
   }
 }
 
-.page-entrance {
+@utility page-entrance {
   animation: page-entrance 0.3s ease-out;
 }
 

@@ -32,6 +32,137 @@ export const ShareMenu = memo(function ShareMenu({
   pageContent = "",
   className = "",
 }: ShareMenuProps = {}) {
+  const {
+    open,
+    setOpen,
+    nfcAvailable,
+    setNfcAvailable,
+    writingNfc,
+    root,
+    toggle,
+    reduced,
+    menuId,
+    shareUrl,
+    prompt,
+    copyLink,
+    share,
+    shareNfc,
+    setCurrentUrl,
+  } = useShareActions({ title, url, text, pageUrl, pageContent });
+  const items = [
+    {
+      label: "Share on X",
+      icon: XDark,
+      href: `https://x.com/intent/tweet?text=${encodeURIComponent(title ?? "Check out this page")}&url=${encodeURIComponent(shareUrl)}`,
+    },
+    { label: "Open in ChatGPT", icon: OpenAIDark, href: `https://chatgpt.com/?q=${prompt}` },
+    { label: "Open in Claude", icon: ClaudeAI, href: `https://claude.ai/new?q=${prompt}` },
+    { label: "Open in Grok", icon: GrokDark, href: `https://grok.com/?q=${prompt}` },
+  ];
+  const row =
+    "flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-card-foreground hover:bg-card-foreground/15 focus-visible:bg-card-foreground/15 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
+
+  return (
+    <div ref={root} className={`relative inline-flex items-center font-mono ${className}`}>
+      <motion.button
+        ref={toggle}
+        type="button"
+        onClick={() => {
+          setCurrentUrl(window.location.href);
+          setNfcAvailable(getNfcReader() !== undefined);
+          setOpen((value) => !value);
+        }}
+        whileTap={reduced ? undefined : { scale: 0.97 }}
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-controls={menuId}
+        aria-label="Share"
+        title="Share"
+        className="flex size-9 items-center justify-center rounded-md border border-border bg-card text-card-foreground hover:bg-card-foreground/15 focus-visible:outline-2 focus-visible:outline-ring"
+      >
+        <Share className="size-3.5" aria-hidden="true" />
+      </motion.button>
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            id={menuId}
+            role="menu"
+            tabIndex={-1}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                setOpen(false);
+                toggle.current?.focus();
+                return;
+              }
+              navigateMenu(event);
+            }}
+            aria-label="Share options"
+            {...menuAnimation(reduced)}
+            className="absolute top-[calc(100%+6px)] z-50 min-w-55 rounded-lg border border-border bg-popover py-1.5 text-popover-foreground shadow-lg"
+          >
+            <button
+              ref={focusFirstItem}
+              type="button"
+              role="menuitem"
+              onClick={copyLink}
+              className={row}
+            >
+              <Copy className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              Copy link
+            </button>
+            {items.map(({ label, icon: Icon, href }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                role="menuitem"
+                onClick={() => setOpen(false)}
+                className={row}
+              >
+                <Icon
+                  className={`size-4 shrink-0 text-muted-foreground ${Icon === ClaudeAI ? "" : "invert dark:invert-0"}`}
+                  aria-hidden="true"
+                />
+                {label}
+              </a>
+            ))}
+            {nfcAvailable ? (
+              <button type="button" role="menuitem" onClick={shareNfc} className={row}>
+                <NfcLabel writingNfc={writingNfc} reduced={reduced} />
+              </button>
+            ) : null}
+            <button type="button" role="menuitem" onClick={share} className={row}>
+              <Share className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              Other apps
+            </button>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </div>
+  );
+});
+
+function focusFirstItem(button: HTMLButtonElement | null) {
+  button?.focus();
+}
+function navigateMenu(event: React.KeyboardEvent<HTMLDivElement>) {
+  const entries = Array.from(
+    event.currentTarget.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+  );
+  const index = entries.indexOf(document.activeElement as HTMLElement);
+  if (!entries.length) return;
+  const positions: Record<string, number> = {
+    Home: 0,
+    End: entries.length - 1,
+    ArrowDown: (index + 1) % entries.length,
+    ArrowUp: (index + entries.length - 1) % entries.length,
+  };
+  if (!Object.hasOwn(positions, event.key)) return;
+  event.preventDefault();
+  entries[positions[event.key]].focus();
+}
+function useShareActions({ title, url, text, pageUrl, pageContent = "" }: ShareMenuProps) {
   const [open, setOpen] = useState(false);
   const [nfcAvailable, setNfcAvailable] = useState(false);
   const [writingNfc, setWritingNfc] = useState(false);
@@ -49,7 +180,6 @@ export const ShareMenu = memo(function ShareMenu({
   );
 
   useEffect(() => {
-    setCurrentUrl(window.location.href);
     const outside = (event: PointerEvent) => {
       if (!root.current?.contains(event.target as Node)) setOpen(false);
     };
@@ -59,10 +189,6 @@ export const ShareMenu = memo(function ShareMenu({
       controller.current?.abort();
     };
   }, []);
-
-  useEffect(() => {
-    if (open) root.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
-  }, [open]);
 
   async function copyLink() {
     try {
@@ -122,112 +248,56 @@ export const ShareMenu = memo(function ShareMenu({
     }
   }
 
-  const items = [
-    {
-      label: "Share on X",
-      icon: XDark,
-      href: `https://x.com/intent/tweet?text=${encodeURIComponent(title ?? "Check out this page")}&url=${encodeURIComponent(shareUrl)}`,
-    },
-    { label: "Open in ChatGPT", icon: OpenAIDark, href: `https://chatgpt.com/?q=${prompt}` },
-    { label: "Open in Claude", icon: ClaudeAI, href: `https://claude.ai/new?q=${prompt}` },
-    { label: "Open in Grok", icon: GrokDark, href: `https://grok.com/?q=${prompt}` },
-  ];
-  const row =
-    "flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-card-foreground hover:bg-card-foreground/15 focus-visible:bg-card-foreground/15 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
+  return {
+    open,
+    setOpen,
+    nfcAvailable,
+    setNfcAvailable,
+    writingNfc,
+    root,
+    toggle,
+    reduced,
+    menuId,
+    shareUrl,
+    prompt,
+    copyLink,
+    share,
+    shareNfc,
+    setCurrentUrl,
+  };
+}
 
+const NfcLabel = memo(function NfcLabel({
+  writingNfc,
+  reduced,
+}: {
+  writingNfc: boolean;
+  reduced: boolean | null;
+}) {
   return (
-    <div
-      ref={root}
-      className={`relative inline-flex items-center font-mono ${className}`}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") {
-          setOpen(false);
-          toggle.current?.focus();
-        }
-        if (open && ["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
-          event.preventDefault();
-          const entries = Array.from(
-            root.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [],
-          );
-          const index = entries.indexOf(document.activeElement as HTMLElement);
-          const next =
-            event.key === "Home"
-              ? 0
-              : event.key === "End"
-                ? entries.length - 1
-                : (index + (event.key === "ArrowUp" ? -1 : 1) + entries.length) % entries.length;
-          entries[next]?.focus();
-        }
-      }}
-    >
-      <motion.button
-        ref={toggle}
-        type="button"
-        onClick={() => {
-          setNfcAvailable(getNfcReader() !== undefined);
-          setOpen((value) => !value);
-        }}
-        whileTap={reduced ? undefined : { scale: 0.97 }}
-        aria-expanded={open}
-        aria-haspopup="menu"
-        aria-controls={menuId}
-        aria-label="Share"
-        title="Share"
-        className="flex size-9 items-center justify-center rounded-md border border-border bg-card text-card-foreground hover:bg-card-foreground/15 focus-visible:outline-2 focus-visible:outline-ring"
-      >
-        <Share className="size-3.5" aria-hidden="true" />
-      </motion.button>
-      <AnimatePresence>
-        {open ? <motion.div
-            id={menuId}
-            role="menu"
-            aria-label="Share options"
-            initial={reduced ? false : { opacity: 0, y: -6, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: reduced ? 0 : -6, scale: reduced ? 1 : 0.97 }}
-            transition={{ duration: reduced ? 0 : 0.12 }}
-            className="absolute top-[calc(100%+6px)] z-50 min-w-55 rounded-lg border border-border bg-popover py-1.5 text-popover-foreground shadow-lg"
-          >
-            <button type="button" role="menuitem" onClick={copyLink} className={row}>
-              <Copy className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-              Copy link
-            </button>
-            {items.map(({ label, icon: Icon, href }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                role="menuitem"
-                onClick={() => setOpen(false)}
-                className={row}
-              >
-                <Icon
-                  className={`size-4 shrink-0 text-muted-foreground ${Icon === ClaudeAI ? "" : "invert dark:invert-0"}`}
-                  aria-hidden="true"
-                />
-                {label}
-              </a>
-            ))}
-            {nfcAvailable ? <button type="button" role="menuitem" onClick={shareNfc} className={row}>
-                {writingNfc ? (
-                  <motion.span
-                    animate={reduced ? undefined : { rotate: 360 }}
-                    transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-                  >
-                    <LoaderCircle className="size-4 text-muted-foreground" />
-                  </motion.span>
-                ) : (
-                  <Nfc className="size-4 text-muted-foreground" />
-                )}
-                {writingNfc ? "Cancel NFC sharing" : "Share with NFC"}
-              </button> : null}
-            <button type="button" role="menuitem" onClick={share} className={row}>
-              <Share className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-              Other apps
-            </button>
-          </motion.div> : null}
-      </AnimatePresence>
-    </div>
+    <>
+      {" "}
+      {writingNfc ? (
+        <motion.span
+          animate={reduced ? undefined : { rotate: 360 }}
+          transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+        >
+          <LoaderCircle className="size-4 text-muted-foreground" />
+        </motion.span>
+      ) : (
+        <Nfc className="size-4 text-muted-foreground" />
+      )}
+      {writingNfc ? "Cancel NFC sharing" : "Share with NFC"}
+    </>
   );
 });
+
+function menuAnimation(reduced: boolean | null) {
+  const offset = { opacity: 0, y: -6, scale: 0.97 };
+  return {
+    initial: reduced ? (false as const) : offset,
+    animate: { opacity: 1, y: 0, scale: 1 },
+    exit: reduced ? { opacity: 0 } : offset,
+    transition: { duration: reduced ? 0 : 0.12 },
+  };
+}

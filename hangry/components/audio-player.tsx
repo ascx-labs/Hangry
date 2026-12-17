@@ -21,34 +21,24 @@ export const AudioPlayer = memo(function AudioPlayer(props: AudioPlayerProps) {
 });
 
 const Track = memo(function Track({ src, title, artist, transcript }: AudioPlayerProps) {
-  const ref = useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [duration, setDuration] = useState(0);
-  const attachAudio = useCallback((audio: HTMLAudioElement | null) => {
-    ref.current = audio;
-    // Metadata may already be available by the time React hydrates.
-    if (audio && Number.isFinite(audio.duration)) setDuration(audio.duration);
-  }, []);
-  const [position, setPosition] = useState(0);
-  const [volume, setVolume] = useState(1);
-  const [muted, setMuted] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const silent = muted || volume === 0;
-  async function toggle() {
-    const audio = ref.current;
-    if (!audio) return;
-    if (!audio.paused) {
-      audio.pause();
-      return;
-    }
-    setFailed(false);
-    if (audio.error) audio.load();
-    try {
-      await audio.play();
-    } catch (error) {
-      if (!(error instanceof DOMException && error.name === "AbortError")) setFailed(true);
-    }
-  }
+  const {
+    ref,
+    playing,
+    setPlaying,
+    duration,
+    setDuration,
+    attachAudio,
+    position,
+    setPosition,
+    volume,
+    setVolume,
+    muted,
+    setMuted,
+    failed,
+    setFailed,
+    silent,
+    toggle,
+  } = usePlayback();
   return (
     <figure
       aria-label={title}
@@ -122,7 +112,7 @@ const Track = memo(function Track({ src, title, artist, transcript }: AudioPlaye
           onChange={(e) => {
             if (ref.current) ref.current.currentTime = e.currentTarget.valueAsNumber;
           }}
-          className={rangeStyles + "relative w-full bg-none!"}
+          className={[rangeStyles, "relative w-full bg-none!"].join(" ")}
         />
       </div>
       <div className="flex items-center justify-between gap-2">
@@ -146,7 +136,7 @@ const Track = memo(function Track({ src, title, artist, transcript }: AudioPlaye
           <input
             type="range"
             aria-label="Volume"
-            className={rangeStyles + "w-20"}
+            className={[rangeStyles, "w-20"].join(" ")}
             style={{
               backgroundImage: `linear-gradient(to right,var(--primary) ${muted ? 0 : volume * 100}%,var(--muted) 0)`,
             }}
@@ -161,10 +151,63 @@ const Track = memo(function Track({ src, title, artist, transcript }: AudioPlaye
           />
         </div>
       </div>
-      {failed ? <output className="typography-caption">Playback failed. Press play to retry.</output> : null}
-      {transcript ? <a href={transcript} className="underline">
+      {failed ? (
+        <output className="typography-caption">Playback failed. Press play to retry.</output>
+      ) : null}
+      {transcript ? (
+        <a href={transcript} className="underline">
           Transcript
-        </a> : null}
+        </a>
+      ) : null}
     </figure>
   );
 });
+
+function usePlayback() {
+  const ref = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [duration, setDuration] = useState(0);
+  const attachAudio = useCallback((audio: HTMLAudioElement | null) => {
+    ref.current = audio;
+    // Metadata may already be available by the time React hydrates.
+    if (audio && Number.isFinite(audio.duration)) setDuration(audio.duration);
+  }, []);
+  const [position, setPosition] = useState(0);
+  const [volume, setVolume] = useState(1);
+  const [muted, setMuted] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const silent = muted || volume === 0;
+  async function toggle() {
+    const audio = ref.current;
+    if (!audio) return;
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+    setFailed(false);
+    if (audio.error) audio.load();
+    try {
+      await audio.play();
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === "AbortError")) setFailed(true);
+    }
+  }
+  return {
+    ref,
+    playing,
+    setPlaying,
+    duration,
+    setDuration,
+    attachAudio,
+    position,
+    setPosition,
+    volume,
+    setVolume,
+    muted,
+    setMuted,
+    failed,
+    setFailed,
+    silent,
+    toggle,
+  };
+}

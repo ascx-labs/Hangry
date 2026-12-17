@@ -5,11 +5,11 @@ export function OpenInV0({
   name,
   registryUrl,
   className,
-}: {
+}: Readonly<{
   name: string;
   registryUrl: string;
   className?: string;
-}) {
+}>) {
   const itemUrl = `${registryUrl.replace(/\/$/, "")}/r/${name}.json`;
 
   return (

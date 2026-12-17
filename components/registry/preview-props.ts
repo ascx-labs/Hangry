@@ -7,6 +7,18 @@ export type PreviewProp = {
   options?: string[];
   defaultValue?: string | number | boolean;
 };
+const faqTitle = "A few things you might be wondering.";
+const faqDescription = "The details, without the guesswork.";
+const footerGroups = "{ title: string; links: { label: string; href: string; }[]; }[]";
+const footerCallout = "{ title: string; description: string; label: string; href: string; }";
+const providerHandler = '(provider: "google" | "github") => void';
+const navigationLinks = "{ label: string; href: string; }[]";
+const profileType = "{ name: string; src?: string; href: string; }";
+const pricingTitle = "A plan for every next step";
+const pricingDescription = "Start small. Make room as you grow.";
+const billingPeriod = '"monthly" | "yearly"';
+const pricingPlans =
+  "{ name: string; description: string; monthlyPrice: number; yearlyPrice: number; features: string[]; href: string; label?: string; featured?: boolean; }[]";
 export const previewProps: Record<string, PreviewProp[]> = {
   "plasma-rift-background": [
     { name: "speed", type: "number", required: false, control: "number", defaultValue: 0.2 },
@@ -75,14 +87,14 @@ export const previewProps: Record<string, PreviewProp[]> = {
       type: "string",
       required: false,
       control: "text",
-      defaultValue: "A few things you might be wondering.",
+      defaultValue: faqTitle,
     },
     {
       name: "description",
       type: "string",
       required: false,
       control: "text",
-      defaultValue: "The details, without the guesswork.",
+      defaultValue: faqDescription,
     },
     { name: "multiple", type: "boolean", required: false, control: "boolean", defaultValue: false },
     { name: "defaultOpenId", type: "string", required: false, control: "text" },
@@ -93,14 +105,14 @@ export const previewProps: Record<string, PreviewProp[]> = {
       type: "string",
       required: false,
       control: "text",
-      defaultValue: "A few things you might be wondering.",
+      defaultValue: faqTitle,
     },
     {
       name: "description",
       type: "string",
       required: false,
       control: "text",
-      defaultValue: "The details, without the guesswork.",
+      defaultValue: faqDescription,
     },
     { name: "multiple", type: "boolean", required: false, control: "boolean", defaultValue: false },
     { name: "defaultOpenId", type: "string", required: false, control: "text" },
@@ -111,14 +123,14 @@ export const previewProps: Record<string, PreviewProp[]> = {
       type: "string",
       required: false,
       control: "text",
-      defaultValue: "A few things you might be wondering.",
+      defaultValue: faqTitle,
     },
     {
       name: "description",
       type: "string",
       required: false,
       control: "text",
-      defaultValue: "The details, without the guesswork.",
+      defaultValue: faqDescription,
     },
     { name: "multiple", type: "boolean", required: false, control: "boolean", defaultValue: false },
     { name: "defaultOpenId", type: "string", required: false, control: "text" },
@@ -417,7 +429,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
     },
     {
       name: "groups",
-      type: "{ title: string; links: { label: string; href: string; }[]; }[]",
+      type: footerGroups,
       required: false,
       control: null,
     },
@@ -431,7 +443,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
     { name: "copyright", type: "string", required: false, control: "text" },
     {
       name: "callout",
-      type: "{ title: string; description: string; label: string; href: string; }",
+      type: footerCallout,
       required: false,
       control: null,
     },
@@ -443,7 +455,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
     { name: "description", type: "string", required: false, control: "text" },
     {
       name: "groups",
-      type: "{ title: string; links: { label: string; href: string; }[]; }[]",
+      type: footerGroups,
       required: false,
       control: null,
     },
@@ -457,7 +469,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
     { name: "copyright", type: "string", required: false, control: "text" },
     {
       name: "callout",
-      type: "{ title: string; description: string; label: string; href: string; }",
+      type: footerCallout,
       required: false,
       control: null,
     },
@@ -475,7 +487,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
     },
     {
       name: "groups",
-      type: "{ title: string; links: { label: string; href: string; }[]; }[]",
+      type: footerGroups,
       required: false,
       control: null,
     },
@@ -489,7 +501,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
     { name: "copyright", type: "string", required: false, control: "text" },
     {
       name: "callout",
-      type: "{ title: string; description: string; label: string; href: string; }",
+      type: footerCallout,
       required: false,
       control: null,
     },
@@ -524,7 +536,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
     { name: "showSocial", type: "boolean", required: false, control: "boolean" },
     {
       name: "onProviderLogin",
-      type: '(provider: "google" | "github") => void',
+      type: providerHandler,
       required: false,
       control: null,
     },
@@ -562,7 +574,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
     },
     {
       name: "onProviderLogin",
-      type: '(provider: "google" | "github") => void',
+      type: providerHandler,
       required: false,
       control: null,
     },
@@ -600,7 +612,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
     { name: "showSocial", type: "boolean", required: false, control: "boolean" },
     {
       name: "onProviderLogin",
-      type: '(provider: "google" | "github") => void',
+      type: providerHandler,
       required: false,
       control: null,
     },
@@ -726,7 +738,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
     { name: "brand", type: "string", required: false, control: "text", defaultValue: "Hangry UI" },
     { name: "logo", type: "ReactNode", required: false, control: null },
     { name: "homeHref", type: "string", required: false, control: "text", defaultValue: "#home" },
-    { name: "links", type: "{ label: string; href: string; }[]", required: false, control: null },
+    { name: "links", type: navigationLinks, required: false, control: null },
     { name: "activeHref", type: "string", required: false, control: "text" },
     { name: "announcement", type: "string", required: false, control: "text" },
     { name: "badge", type: "string", required: false, control: "text", defaultValue: "" },
@@ -746,7 +758,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
     },
     {
       name: "account",
-      type: "{ name: string; src?: string; href: string; }",
+      type: profileType,
       required: false,
       control: null,
     },
@@ -755,7 +767,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
     { name: "brand", type: "string", required: false, control: "text", defaultValue: "Hangry UI" },
     { name: "logo", type: "ReactNode", required: false, control: null },
     { name: "homeHref", type: "string", required: false, control: "text", defaultValue: "#home" },
-    { name: "links", type: "{ label: string; href: string; }[]", required: false, control: null },
+    { name: "links", type: navigationLinks, required: false, control: null },
     { name: "activeHref", type: "string", required: false, control: "text" },
     { name: "announcement", type: "string", required: false, control: "text" },
     { name: "badge", type: "string", required: false, control: "text", defaultValue: "" },
@@ -775,7 +787,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
     },
     {
       name: "account",
-      type: "{ name: string; src?: string; href: string; }",
+      type: profileType,
       required: false,
       control: null,
     },
@@ -784,7 +796,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
     { name: "brand", type: "string", required: false, control: "text", defaultValue: "Hangry UI" },
     { name: "logo", type: "ReactNode", required: false, control: null },
     { name: "homeHref", type: "string", required: false, control: "text", defaultValue: "#home" },
-    { name: "links", type: "{ label: string; href: string; }[]", required: false, control: null },
+    { name: "links", type: navigationLinks, required: false, control: null },
     { name: "activeHref", type: "string", required: false, control: "text" },
     { name: "announcement", type: "string", required: false, control: "text" },
     { name: "badge", type: "string", required: false, control: "text", defaultValue: "" },
@@ -804,7 +816,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
     },
     {
       name: "account",
-      type: "{ name: string; src?: string; href: string; }",
+      type: profileType,
       required: false,
       control: null,
     },
@@ -815,18 +827,18 @@ export const previewProps: Record<string, PreviewProp[]> = {
       type: "string",
       required: false,
       control: "text",
-      defaultValue: "A plan for every next step",
+      defaultValue: pricingTitle,
     },
     {
       name: "description",
       type: "string",
       required: false,
       control: "text",
-      defaultValue: "Start small. Make room as you grow.",
+      defaultValue: pricingDescription,
     },
     {
       name: "defaultBilling",
-      type: '"monthly" | "yearly"',
+      type: billingPeriod,
       options: ["monthly", "yearly"],
       required: false,
       control: "select",
@@ -834,7 +846,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
     },
     {
       name: "plans",
-      type: "{ name: string; description: string; monthlyPrice: number; yearlyPrice: number; features: string[]; href: string; label?: string; featured?: boolean; }[]",
+      type: pricingPlans,
       required: false,
       control: null,
     },
@@ -845,18 +857,18 @@ export const previewProps: Record<string, PreviewProp[]> = {
       type: "string",
       required: false,
       control: "text",
-      defaultValue: "A plan for every next step",
+      defaultValue: pricingTitle,
     },
     {
       name: "description",
       type: "string",
       required: false,
       control: "text",
-      defaultValue: "Start small. Make room as you grow.",
+      defaultValue: pricingDescription,
     },
     {
       name: "defaultBilling",
-      type: '"monthly" | "yearly"',
+      type: billingPeriod,
       options: ["monthly", "yearly"],
       required: false,
       control: "select",
@@ -864,7 +876,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
     },
     {
       name: "plans",
-      type: "{ name: string; description: string; monthlyPrice: number; yearlyPrice: number; features: string[]; href: string; label?: string; featured?: boolean; }[]",
+      type: pricingPlans,
       required: false,
       control: null,
     },
@@ -875,18 +887,18 @@ export const previewProps: Record<string, PreviewProp[]> = {
       type: "string",
       required: false,
       control: "text",
-      defaultValue: "A plan for every next step",
+      defaultValue: pricingTitle,
     },
     {
       name: "description",
       type: "string",
       required: false,
       control: "text",
-      defaultValue: "Start small. Make room as you grow.",
+      defaultValue: pricingDescription,
     },
     {
       name: "defaultBilling",
-      type: '"monthly" | "yearly"',
+      type: billingPeriod,
       options: ["monthly", "yearly"],
       required: false,
       control: "select",
@@ -894,7 +906,7 @@ export const previewProps: Record<string, PreviewProp[]> = {
     },
     {
       name: "plans",
-      type: "{ name: string; description: string; monthlyPrice: number; yearlyPrice: number; features: string[]; href: string; label?: string; featured?: boolean; }[]",
+      type: pricingPlans,
       required: false,
       control: null,
     },

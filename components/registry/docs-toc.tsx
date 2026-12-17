@@ -1,27 +1,24 @@
 "use client";
 
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useState } from "react";
 import { Toc, type TocItem } from "@/hangry/components/toc";
 
+const tocClass = "docs-page-toc";
+const previewSelector = "[data-slot=component-preview]";
 const DocsToc = memo(function DocsToc() {
-  const rootRef = useRef<HTMLDivElement>(null);
   const [items, setItems] = useState<TocItem[]>([]);
 
-  useEffect(() => {
-    const article = rootRef.current?.closest("article");
+  const collectSections = useCallback((root: HTMLDivElement | null) => {
+    const article = root?.closest("article");
     if (!article) return;
 
     const ids = new Set<string>();
     const sections = Array.from(
       article.querySelectorAll<HTMLElement>("h1, h2, h3, h4, [data-slot=component-preview]"),
-    ).filter(
-      (section) =>
-        section.matches("[data-slot=component-preview]") ||
-        !section.closest("[data-slot=component-preview]"),
-    );
+    ).filter((section) => section.matches(previewSelector) || !section.closest(previewSelector));
     setItems(
       sections.map((section) => {
-        const isPreview = section.matches("[data-slot=component-preview]");
+        const isPreview = section.matches(previewSelector);
         const base =
           section.id ||
           (isPreview ? "preview" : section.innerText)
@@ -46,12 +43,12 @@ const DocsToc = memo(function DocsToc() {
   }, []);
 
   return (
-    <div ref={rootRef} className="contents">
+    <div ref={collectSections} className="contents">
       {items.length > 0 && (
         <Toc
           items={items}
           title="On this page"
-          className="docs-page-toc fixed! top-1/2 right-6 z-40 flex -translate-y-1/2"
+          className={`${tocClass} fixed! top-1/2 right-6 z-40 flex -translate-y-1/2`}
         />
       )}
     </div>

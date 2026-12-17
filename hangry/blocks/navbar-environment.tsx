@@ -37,7 +37,7 @@ export const EnvironmentNavbar = memo(function EnvironmentNavbar({
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-3">
         <span className="inline-flex min-w-0 items-center gap-2">
-          <span className={"size-2 shrink-0 rounded-full" + current.color} />
+          <span className={["size-2 shrink-0 rounded-full", current.color].join(" ")} />
           <code className="text-sm break-all">{current.url}</code>
         </span>
         <CopyButton text={current.url} label="Copy URL" />

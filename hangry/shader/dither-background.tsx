@@ -10,6 +10,7 @@ type Color = readonly [number, number, number];
 const defaultColor: Color = [0.02, 0.86, 0.5];
 const defaultBackground: Color = [0.02, 0.04, 0.035];
 
+const backgroundClass = "hangry-background";
 export interface DitherBackgroundProps extends Omit<ComponentProps<"div">, "color"> {
   color?: Color;
   themeAware?: boolean;
@@ -37,13 +38,8 @@ export const DitherBackground = memo(function DitherBackground({
   const hoverStrength = useSpring(0, { stiffness: 180, damping: 24 });
   const pixels = Number.isFinite(pixelSize) ? Math.max(1, pixelSize) : 3;
   const rate = Number.isFinite(speed) ? Math.max(0, speed) : 0.4;
-  const [r, g, b] = color.map((channel) =>
-    Math.min(1, Math.max(0, Number.isFinite(channel) ? channel : 0)),
-  );
-  const [br, bg, bb] = backgroundColor.map((channel) =>
-    Math.min(1, Math.max(0, Number.isFinite(channel) ? channel : 0)),
-  );
-
+  const [r, g, b] = channels(color);
+  const [br, bg, bb] = channels(backgroundColor);
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -140,7 +136,8 @@ export const DitherBackground = memo(function DitherBackground({
       {...props}
       data-slot="dither-background"
       className={cn(
-        "hangry-background relative isolate min-h-96 overflow-hidden border border-border",
+        backgroundClass,
+        "relative isolate min-h-96 overflow-hidden border border-border",
         className,
       )}
     >
@@ -158,15 +155,21 @@ export const DitherBackground = memo(function DitherBackground({
             }}
           />
         </div>
-        {themeAware ? <div
+        {themeAware ? (
+          <div
             className="absolute inset-0 dark:hidden"
             style={{
               background: `radial-gradient(rgb(${r * 115} ${g * 115} ${b * 115}) 30%, #ebf5ef 31%) 0 0 / ${pixels * 2}px ${pixels * 2}px`,
             }}
-          /> : null}
+          />
+        ) : null}
         <canvas ref={canvasRef} className="absolute inset-0 block size-full opacity-0" />
       </div>
       {children}
     </div>
   );
 });
+
+function channels(color: Color) {
+  return color.map((channel) => Math.min(1, Math.max(0, Number.isFinite(channel) ? channel : 0)));
+}

@@ -24,6 +24,7 @@ interface FooterMainProps extends Omit<ComponentProps<"footer">, "children"> {
 
 const linkClass =
   "rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+const defaultLogo = "/wordmark.svg";
 export const FooterMain = memo(function FooterMain({
   groups = sampleMainFooterGroups,
   homeHref = "#home",
@@ -31,7 +32,7 @@ export const FooterMain = memo(function FooterMain({
   xHref = "#x",
   sponsorHref = "#sponsor",
   quickLinks = samplePageLinks,
-  logoSrc = "/wordmark.svg",
+  logoSrc = defaultLogo,
   artSrc = "/footerart.svg",
   copyright = "© 2026 Hangry UI.",
   className,
@@ -66,9 +67,9 @@ export const FooterMain = memo(function FooterMain({
                   alt="Hangry UI"
                   width={160}
                   height={40}
-                  className={cn("h-auto w-40", logoSrc === "/wordmark.svg" && "hidden dark:block")}
+                  className={cn("h-auto w-40", logoSrc === defaultLogo && "hidden dark:block")}
                 />
-                {logoSrc === "/wordmark.svg" && (
+                {logoSrc === defaultLogo && (
                   <Image
                     src="/wordmark-light.svg"
                     alt="Hangry UI"

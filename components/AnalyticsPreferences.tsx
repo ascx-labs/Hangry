@@ -22,13 +22,9 @@ export const AnalyticsPreferences = memo(function AnalyticsPreferences() {
     <div>
       <p className="mb-3 text-sm text-muted-foreground" aria-live="polite">
         Analytics:{" "}
-        {consent === "rejected"
-          ? "Rejected"
-          : consent === "accepted"
-            ? "Accepted"
-            : "Enabled by default"}
+        {consent ? { rejected: "Rejected", accepted: "Accepted" }[consent] : "Enabled by default"}
       </p>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Analytics preference">
+      <fieldset className="flex flex-wrap gap-2" aria-label="Analytics preference">
         <Button
           variant="secondary"
           aria-pressed={consent === "rejected"}
@@ -43,7 +39,7 @@ export const AnalyticsPreferences = memo(function AnalyticsPreferences() {
         >
           Accept analytics
         </Button>
-      </div>
+      </fieldset>
     </div>
   );
 });

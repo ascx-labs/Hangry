@@ -28,11 +28,11 @@ interface FooterProps extends ComponentProps<"footer"> {
 }
 
 // Keep accepting the family prop without forwarding it to the DOM.
- 
+
 export const FooterMinimal = memo(function FooterMinimal({
   brand = "Hangry UI",
   homeHref = "#home",
-  description: _description,
+  description,
   groups = sampleFooterGroups,
   githubHref = "#github",
   copyright = `© ${new Date().getFullYear()} Hangry UI`,
@@ -44,12 +44,14 @@ export const FooterMinimal = memo(function FooterMinimal({
 }: FooterProps = {}) {
   return (
     <footer
+      aria-description={description}
       {...props}
       data-slot="footer"
       data-layout="minimal"
       className={cn("w-full border border-border bg-background text-foreground", className)}
     >
-      {callout ? <div className="border-b border-border p-6 sm:p-8">
+      {callout ? (
+        <div className="border-b border-border p-6 sm:p-8">
           <Card
             title={callout.title}
             description={callout.description}
@@ -66,7 +68,8 @@ export const FooterMinimal = memo(function FooterMinimal({
               )
             }
           />
-        </div> : null}
+        </div>
+      ) : null}
       <div className={cn("gap-10 p-6 sm:p-8", "flex flex-wrap items-center justify-between")}>
         <div>
           <a
@@ -99,7 +102,8 @@ export const FooterMinimal = memo(function FooterMinimal({
       </div>
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border px-6 py-4 text-xs text-muted-foreground sm:px-8">
         <span>{copyright}</span>
-        {githubHref ? <a
+        {githubHref ? (
+          <a
             href={githubHref}
             className="inline-flex min-h-9 items-center gap-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
           >
@@ -110,7 +114,8 @@ export const FooterMinimal = memo(function FooterMinimal({
               aria-hidden="true"
             />
             GitHub
-          </a> : null}
+          </a>
+        ) : null}
       </div>
     </footer>
   );

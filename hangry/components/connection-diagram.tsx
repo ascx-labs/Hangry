@@ -101,12 +101,14 @@ const Branch = memo(function Branch({
             })}
           </svg>
         ))}
-        {selected ? <span
+        {selected ? (
+          <span
             role="tooltip"
             className="absolute top-1/2 left-1/2 z-10 w-max max-w-full -translate-1/2 rounded-md border border-border bg-popover px-2 py-1 text-base font-medium wrap-break-word text-popover-foreground"
           >
             {selected}
-          </span> : null}
+          </span>
+        ) : null}
       </div>
     </div>
   );
@@ -127,13 +129,12 @@ export const ConnectionDiagram = memo(function ConnectionDiagram({
     <div className="@container w-full">
       <div className="flex flex-col @sm:h-60 @sm:flex-row">
         <Branch nodes={left} />
-        <div
-          role="img"
+        <figure
           aria-label={center.label}
           className="grid size-16 place-items-center self-center rounded-xl border border-border bg-card text-foreground"
         >
           {center.icon}
-        </div>
+        </figure>
         <Branch nodes={right} reverse />
       </div>
     </div>

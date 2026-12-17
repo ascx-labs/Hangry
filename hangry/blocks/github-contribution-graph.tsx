@@ -27,10 +27,10 @@ export const GitHubContributionGraph = memo(function GitHubContributionGraph({
             title={d.date + " · " + d.count}
             aria-pressed={d === selected}
             onClick={() => setSelected(d)}
-            className={
-              "size-4 rounded-sm aria-pressed:ring-2 aria-pressed:ring-foreground" +
-              colors[Math.min(4, Math.ceil(d.count / 3))]
-            }
+            className={[
+              "size-4 rounded-sm aria-pressed:ring-2 aria-pressed:ring-foreground",
+              colors[Math.min(4, Math.ceil(d.count / 3))],
+            ].join(" ")}
           />
         ))}
       </div>

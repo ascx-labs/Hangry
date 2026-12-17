@@ -38,10 +38,12 @@ const Card = memo(function Card({
   );
   const content = (
     <>
-      {(title || description) ? <CardHeader>
+      {title || description ? (
+        <CardHeader>
           {title ? <CardTitle>{title}</CardTitle> : null}
           {description ? <CardDescription>{description}</CardDescription> : null}
-        </CardHeader> : null}
+        </CardHeader>
+      ) : null}
       {hasLegacyContent ? children && <CardContent>{children}</CardContent> : children}
       {footer ? <CardFooter>{footer}</CardFooter> : null}
     </>
@@ -75,13 +77,15 @@ const CardHeader = memo(function CardHeader({ className, ...props }: ComponentPr
   );
 });
 
-const CardTitle = memo(function CardTitle({ className, ...props }: ComponentProps<"h3">) {
+const CardTitle = memo(function CardTitle({ className, children, ...props }: ComponentProps<"h3">) {
   return (
     <h3
       data-slot="card-title"
       className={cn("typography-section-title text-card-foreground", className)}
       {...props}
-    />
+    >
+      {children}
+    </h3>
   );
 });
 
