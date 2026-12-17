@@ -70,18 +70,39 @@ try {
         trail: [0.4, 0.35, 0, 0],
         tint: [0, 0, 0, 0],
       });
+    const simulation = wgsl.includes("var history:");
+    const grids = simulation
+      ? Array.from({ length: 2 }, () => target(gpu, { size: [320, 180], format: "rgba16float" }))
+      : [];
+    if (simulation) set.history = grids[0];
     const shader = effect(gpu, prepareShader(wgsl), {
       set: { ...set, cfg, theme: { mode: [0, 0, 0, 0] } },
     });
     await shader.compile(out);
+    if (simulation) await shader.compile(grids[0]);
     async function frame(changes = {}, light = 0) {
+      if (simulation) {
+        for (let i = 0; i < 32; i++) {
+          const input = i >= 24 ? changes : {};
+          shader.set({
+            history: grids[i % 2],
+            cfg: { ...cfg, metrics: [...size, 1.75 + i / 30, 1], ...input },
+            theme: { mode: [0, 0, i === 0 ? 2 : 1, i] },
+          });
+          shader.draw(grids[(i + 1) % 2]);
+        }
+        shader.set({ history: grids[0] });
+      }
       shader.set({ cfg: { ...cfg, ...changes }, theme: { mode: [light, 0, 0, 0] } });
       shader.draw(out);
       return Buffer.from(await out.color.read({ mipLevel: 0, region: "all" }));
     }
     const a = await frame();
     assert(a.equals(await frame()), name + " unstable");
-    const b = await frame({ pointer: [0.48, 0.47, 0, 0.74] });
+    const b = await frame({
+      pointer: [0.48, 0.47, 0, 0.97],
+      ...(cfg.controls ? { controls: [1, 0, 1, 1] } : {}),
+    });
     if (a.equals(b)) {
       console.error(name + " unchanged");
       process.exitCode = 1;
@@ -98,6 +119,7 @@ try {
           .toFile("public/previews/" + (light ? "light/" : "") + name + ".png");
       }
     }
+    shader.dispose();
     console.log(name);
   }
 } finally {

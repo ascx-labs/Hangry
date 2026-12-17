@@ -1,0 +1,37 @@
+import { ShaderPlayground } from "@/components/registry/shader-playground";
+import { Spirograph } from "@/hangry/shader/spirograph";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="spirograph" />
+
+<ShaderPlayground name="spirograph" componentName="Spirograph" effect={Spirograph} />
+
+<DocsReveal stagger>
+
+Move to adjust pen offset. Each click changes the gear ratio and starts a new rosette.
+
+## Installation
+
+<InstallationMenu name="spirograph" />
+
+## How to use
+
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input. Set `tint` to a six-digit hex color to customize the palette.
+
+Use `zoom` to adjust scale and `grain` (0–1) to add film texture.
+
+The simulation keeps its state while you resize. Reload to start from the initial seed.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { Spirograph } from "@/components/hangry-ui/shader/spirograph";
+
+<Spirograph speed={0.8} className="min-h-96" />;
+```
+
+<DocsDependencies name="spirograph" />
+
+</DocsReveal>

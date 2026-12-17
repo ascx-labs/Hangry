@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#230454"/><stop offset="1" stop-color="#ff453a"/></linearGradient></defs>
+<rect x="0" y="0" width="1200" height="720" fill="url(#g)"/>
+<circle cx="633" cy="301" r="250" fill="#ffc737"/>
+<circle cx="701" cy="234" r="213" fill="#430061"/>
+<rect x="0" y="438" width="1200" height="9" fill="#170037"/>
+<rect x="0" y="456" width="1200" height="9" fill="#170037"/>
+<rect x="0" y="474" width="1200" height="9" fill="#170037"/>
+<rect x="0" y="492" width="1200" height="9" fill="#170037"/>
+<rect x="0" y="510" width="1200" height="9" fill="#170037"/>
+<rect x="0" y="528" width="1200" height="9" fill="#170037"/>
+<rect x="0" y="546" width="1200" height="9" fill="#170037"/>
+<rect x="0" y="564" width="1200" height="9" fill="#170037"/>
+<rect x="0" y="582" width="1200" height="9" fill="#170037"/>
+<rect x="0" y="600" width="1200" height="9" fill="#170037"/>
+<rect x="0" y="618" width="1200" height="9" fill="#170037"/>
+<rect x="0" y="636" width="1200" height="9" fill="#170037"/>
+<rect x="0" y="654" width="1200" height="9" fill="#170037"/>
+<rect x="0" y="672" width="1200" height="9" fill="#170037"/>
+<rect x="0" y="690" width="1200" height="9" fill="#170037"/>
+<rect x="0" y="708" width="1200" height="9" fill="#170037"/>
+
+</svg>

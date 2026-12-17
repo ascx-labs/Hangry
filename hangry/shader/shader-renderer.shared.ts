@@ -28,6 +28,7 @@ interface ShaderRendererOptions {
     size: readonly [number, number],
     gpu?: Awaited<ReturnType<typeof init>>,
   ) => Bindings;
+  feedback?: () => number;
   animated?: boolean;
   fps?: number;
   surface?: SurfaceOptions;
@@ -184,12 +185,69 @@ async function loadImages(device: Gpu, signal: AbortSignal, imageSrc?: string, s
   return { ...bindings, second: second.photo };
 }
 
+// Two fixed grids preserve simulation state across resizes. The GPU owns both targets.
+function createFeedback(gpu: Gpu, source: ShaderSource, label: string, bindings: Bindings) {
+  const buffers = Array.from({ length: 2 }, () =>
+    target(gpu, { size: [320, 180], format: "rgba16float" }),
+  );
+  const initial = { history: buffers[0] };
+  const stepShader = effect(gpu, source, {
+    label: label + "-step",
+    set: { ...bindings, ...initial },
+  });
+  let iteration = 0;
+  let credit = 0;
+  function updateGrid(current: Frame, bindings: Bindings, rate: number) {
+    credit += rate;
+    if (!iteration || credit >= 1) {
+      credit = Math.max(0, credit - 1);
+      // mode.z selects display (0), simulation (1), or initial state (2).
+      stepShader.set({
+        ...bindings,
+        history: buffers[iteration % 2],
+        theme: { mode: [0, 0, iteration ? 1 : 2, iteration] },
+      });
+      iteration++;
+      current.pass(buffers[iteration % 2], stepShader);
+    }
+    return { history: buffers[iteration % 2] };
+  }
+
+  return {
+    initial,
+    updateGrid,
+    compile: () => stepShader.compile(buffers[1]),
+    dispose: () => stepShader.dispose(),
+  };
+}
+
+function observeTheme(update: (light: boolean) => void) {
+  const node = document.documentElement;
+  const observer = new MutationObserver(() => update(!node.classList.contains("dark")));
+  observer.observe(node, { attributes: true, attributeFilter: ["class"] });
+  return observer;
+}
+
+function trackScene(
+  output: ReturnType<typeof surface>,
+  scene: ReturnType<typeof target>,
+  sceneSampler: ReturnType<typeof sampler>,
+  postShader: ReturnType<typeof effect>,
+  postProcess?: PostProcessOptions,
+) {
+  return output.onResize(({ width, height }) => {
+    scene.resize([width, height]);
+    postShader.set({ scene, sceneSampler, ...postProcess?.uniforms?.(0, [width, height]) });
+  });
+}
+
 function createSession(
   canvas: HTMLCanvasElement,
   source: ShaderSource,
   {
     label,
     uniforms,
+    feedback,
     animated = true,
     fps = 60,
     surface: surfaceOptions = { dpr: 1 },
@@ -204,7 +262,7 @@ function createSession(
   restart: () => void,
 ) {
   let disposed = false;
-  let gpu: Awaited<ReturnType<typeof init>> | undefined;
+  let gpu: Gpu | undefined;
   let output: ReturnType<typeof surface> | undefined;
   let scene: ReturnType<typeof target> | undefined;
   let themeObserver: MutationObserver | undefined;
@@ -212,6 +270,7 @@ function createSession(
   const theme = () => ({ mode: [Number(light), Number(themeMask), 0, 0] });
   let sceneSampler: ReturnType<typeof sampler> | undefined;
   let shader: ReturnType<typeof effect> | undefined;
+  let grid: ReturnType<typeof createFeedback> | undefined;
   let postShader: ReturnType<typeof effect> | undefined;
   const controller = new AbortController();
   let scheduler: ReturnType<typeof schedule> | undefined;
@@ -220,15 +279,20 @@ function createSession(
   // Read the current WebGPU texture before the browser presents and clears it.
   function capture() {
     if (disposed || !gpu || !canvas.isConnected) return;
-    frame(gpu, draw);
+    frame(gpu, (current) => draw(current, true));
     return canvas;
   }
 
-  function draw(currentFrame: Frame) {
+  function draw(currentFrame: Frame, snapshot = false) {
     if (!output || !shader || !gpu || disposed) return;
     const time = animated || interactionMs > 0 ? clock(gpu).time : 0;
     const renderTarget = scene ?? output;
-    shader.set({ ...uniforms(time, renderTarget.size, gpu), theme: theme() });
+    const values = uniforms(time, renderTarget.size, gpu);
+    shader.set({
+      ...values,
+      ...grid?.updateGrid(currentFrame, values, snapshot || !animated ? 0 : (feedback?.() ?? 0)),
+      theme: theme(),
+    });
     if (postShader && scene && sceneSampler) {
       postShader.set({
         theme: theme(),
@@ -256,32 +320,21 @@ function createSession(
 
     unsubscribeResize?.();
     shader?.dispose();
+    grid?.dispose();
     postShader?.dispose();
     output?.dispose();
     gpu?.dispose();
   };
   const render = () => scheduler?.render();
   function observeChanges() {
-    if (output && scene && sceneSampler) {
-      unsubscribeResize = output.onResize(({ width, height }) => {
-        scene?.resize([width, height]);
-        postShader?.set({
-          scene,
-          sceneSampler,
-          ...postProcess?.uniforms?.(0, [width, height]),
-        });
-      });
+    if (output && scene && sceneSampler && postShader) {
+      unsubscribeResize = trackScene(output, scene, sceneSampler, postShader, postProcess);
     }
-    if (themeAware) {
-      themeObserver = new MutationObserver(() => {
-        light = themeAware && !document.documentElement.classList.contains("dark");
+    if (themeAware)
+      themeObserver = observeTheme((next) => {
+        light = next;
         render();
       });
-      themeObserver.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ["class"],
-      });
-    }
   }
   const start = async () => {
     const initialized = await init();
@@ -300,23 +353,23 @@ function createSession(
     sceneSampler = postProcess
       ? sampler(gpu, { minFilter: "linear", magFilter: "linear" })
       : undefined;
-    light = themeAware && !document.documentElement.classList.contains("dark");
-    shader = effect(gpu, source, {
-      label,
-      set: { ...imageBindings, ...uniforms(0, (scene ?? output).size, gpu), theme: theme() },
-    });
-    postShader = postProcess
-      ? effect(gpu, postProcess.source, {
-          label: postProcess.label,
-          set: {
-            theme: theme(),
-            scene: scene,
-            sceneSampler,
-            ...postProcess.uniforms?.(0, output.size),
-          },
-        })
-      : undefined;
-    await shader.compile(scene ?? output);
+    const bindings = {
+      ...imageBindings,
+      ...uniforms(0, (scene ?? output).size, gpu),
+      theme: theme(),
+    };
+    if (feedback !== undefined) grid = createFeedback(gpu, source, label, bindings);
+    shader = effect(gpu, source, { label, set: { ...bindings, ...grid?.initial } });
+    if (postProcess) {
+      const inputs = {
+        scene,
+        sceneSampler,
+        theme: theme(),
+        ...postProcess.uniforms?.(0, output.size),
+      };
+      postShader = effect(gpu, postProcess.source, { label: postProcess.label, set: inputs });
+    }
+    await Promise.all([shader.compile(scene ?? output), grid?.compile()]);
     if (disposed) return;
     await postShader?.compile(output);
     if (disposed) return;

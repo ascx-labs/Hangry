@@ -1,0 +1,35 @@
+import { ShaderPlayground } from "@/components/registry/shader-playground";
+import { FractalZoom } from "@/hangry/shader/fractal-zoom";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="fractal-zoom" />
+
+<ShaderPlayground name="fractal-zoom" componentName="FractalZoom" effect={FractalZoom} />
+
+<DocsReveal stagger>
+
+Click to alternate between the Mandelbrot set and a Julia set. Move to explore the Julia constant and use Scale to zoom.
+
+## Installation
+
+<InstallationMenu name="fractal-zoom" />
+
+## How to use
+
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input. Set `tint` to a six-digit hex color to customize the palette.
+
+Use `zoom` to adjust scale and `grain` (0–1) to add film texture.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { FractalZoom } from "@/components/hangry-ui/shader/fractal-zoom";
+
+<FractalZoom speed={0.8} className="min-h-96" />;
+```
+
+<DocsDependencies name="fractal-zoom" />
+
+</DocsReveal>

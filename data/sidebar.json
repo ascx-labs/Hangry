@@ -2580,6 +2580,186 @@
           "slug": "fabric-wordmark",
           "description": "Tap to send a pleat through a woven wordmark.",
           "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Ferrofluid",
+          "slug": "ferrofluid",
+          "description": "Move the magnetic field across a pool of iron particles. Click to reverse the polarity.",
+          "group": "Simulations"
+        },
+        {
+          "label": "Cloth Physics",
+          "slug": "cloth-physics",
+          "description": "Drag to pull the weave toward you. Release it to let tension and damping settle the fabric.",
+          "group": "Simulations"
+        },
+        {
+          "label": "Sand Dunes",
+          "slug": "sand-dunes",
+          "description": "Draw furrows through windblown sand. Grains slowly slide back into the tracks.",
+          "group": "Simulations"
+        },
+        {
+          "label": "Oil Spill",
+          "slug": "oil-spill",
+          "description": "Drag the film to stretch its interference bands. Tap to deposit another drop.",
+          "group": "Simulations"
+        },
+        {
+          "label": "Watercolor",
+          "slug": "watercolor",
+          "description": "Drag to spread pigment across damp paper. Each press switches pigments.",
+          "group": "Simulations"
+        },
+        {
+          "label": "Magnetic Pendulum",
+          "slug": "magnetic-pendulum",
+          "description": "Click to release the bob at a new position. Three magnets deflect its path and the phosphor trail fades slowly.",
+          "group": "Simulations"
+        },
+        {
+          "label": "Gravity Sandbox",
+          "slug": "gravity-sandbox",
+          "description": "Click to add a satellite with tangential velocity. The central mass bends each orbit. The oldest satellite is replaced after twelve launches.",
+          "group": "Simulations"
+        },
+        {
+          "label": "Gray Scott Simulation",
+          "slug": "gray-scott-simulation",
+          "description": "Paint fresh reagent into a Gray–Scott reaction-diffusion grid. The two concentrations spread at different rates.",
+          "group": "Generative Art"
+        },
+        {
+          "label": "Game of Life",
+          "slug": "game-of-life",
+          "description": "Click to seed a colony or drag to draw living cells. Each generation follows Conway’s eight-neighbor rules.",
+          "group": "Generative Art"
+        },
+        {
+          "label": "Diffusion Limited Aggregation",
+          "slug": "diffusion-limited-aggregation",
+          "description": "Click to place crystal seeds. Random walkers diffuse across the grid and stick to the growing branches.",
+          "group": "Generative Art"
+        },
+        {
+          "label": "Physarum",
+          "slug": "physarum",
+          "description": "Drag a food trail through the colony. A lattice of migrating agents follows stronger chemical signals and deposits new trails.",
+          "group": "Generative Art"
+        },
+        {
+          "label": "Strange Attractor",
+          "slug": "strange-attractor",
+          "description": "Move to rotate a Lorenz attractor. Tap to shift its convection parameter and redraw the chaotic orbit.",
+          "group": "Generative Art"
+        },
+        {
+          "label": "Flow Field",
+          "slug": "flow-field",
+          "description": "Move to steer streams of fine strokes. Drag to release fresh particles into the field.",
+          "group": "Generative Art"
+        },
+        {
+          "label": "Fractal Zoom",
+          "slug": "fractal-zoom",
+          "description": "Click to alternate between the Mandelbrot set and a Julia set. Move to explore the Julia constant and use Scale to zoom.",
+          "group": "Generative Art"
+        },
+        {
+          "label": "Spirograph",
+          "slug": "spirograph",
+          "description": "Move to adjust pen offset. Each click changes the gear ratio and starts a new rosette.",
+          "group": "Generative Art"
+        },
+        {
+          "label": "Black Ice",
+          "slug": "black-ice-background",
+          "description": "Tap to grow a star of branching fractures from the contact point. Older cracks stay etched into the surface.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Light Cathedral",
+          "slug": "light-cathedral-background",
+          "description": "Move the sun behind vaulted arches. Tap to open a second bank of clerestory lights.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Bioluminescence",
+          "slug": "bioluminescence-background",
+          "description": "Sweep through drifting plankton. A tap excites nearby organisms in a spreading ring.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Solar Flare",
+          "slug": "solar-flare-background",
+          "description": "Follow the stellar limb and tap to erupt a looping prominence.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Rainy Neon",
+          "slug": "rainy-neon-background",
+          "description": "Move along a wet street. Tap a puddle to break up the reflected signs.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Deep Ocean",
+          "slug": "deep-ocean-background",
+          "description": "Tilt the sunbeams with the pointer and click to release rising bubbles.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Event Horizon",
+          "slug": "event-horizon-background",
+          "description": "Move the lens through a distorted star field. Click to increase the apparent mass.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Slit Scan",
+          "slug": "slit-scan",
+          "description": "Each column samples a different moment of a moving image. Drag to vary the delay and click to reverse the scan.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Kaleidoscope",
+          "slug": "kaleidoscope",
+          "description": "Move the mirror center and click to change the number of reflections.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Polaroid Development",
+          "slug": "polaroid-development",
+          "description": "Tap to start another exposure. The print develops from milky paper into warm color.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Shattered Mirror",
+          "slug": "shattered-mirror",
+          "description": "Tap to move the fracture origin. The shards reflect different parts of the image as they separate.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Embroidery",
+          "slug": "embroidery",
+          "description": "Short directional stitches rebuild the image. Move to comb the fibers and press to tighten the weave.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Stained Glass",
+          "slug": "stained-glass",
+          "description": "Move the light across the leadwork. Click to cut the image into a new set of colored panes.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Lenticular Depth",
+          "slug": "lenticular-depth",
+          "description": "Move to look around the layers. Click to invert the depth inferred from brightness.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Paper Shredder",
+          "slug": "paper-shredder",
+          "description": "Tap to feed a fresh print through the blades. Move sideways to curl the loose strips.",
+          "group": "Image Effects"
         }
       ]
     },

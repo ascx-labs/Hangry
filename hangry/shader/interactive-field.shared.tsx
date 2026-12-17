@@ -28,12 +28,14 @@ export interface WordmarkStudioProps extends StudioImageProps {
   alt?: string;
 }
 type Props = StudioProps & {
+  simulation?: boolean;
   studio?: boolean;
   secondSrc?: string;
 } & Pick<CanvasProps, "shader" | "fallback" | "lightFallback" | "imageSrc"> & { label: string };
 const spring = { stiffness: 165, damping: 24 };
 export const InteractiveField = memo(function InteractiveField({
   speed = 1,
+  simulation = false,
   studio = false,
   zoom = 1,
   grain = 0,
@@ -43,6 +45,7 @@ export const InteractiveField = memo(function InteractiveField({
   onPointerMove,
   onPointerLeave,
   onPointerCancel,
+  onPointerUp,
   onPointerDown,
   ...props
 }: Props) {
@@ -51,6 +54,8 @@ export const InteractiveField = memo(function InteractiveField({
     strength = useSpring(0, spring);
   const tailX = useSpring(x, { stiffness: 40, damping: 14 });
   const tailY = useSpring(y, { stiffness: 40, damping: 14 });
+  const held = useRef(false);
+  const clicks = useRef(0);
   const taps = useRef([0.5, 0.5, 0.5, 0.5]);
   const previous = useRef(-Infinity);
   const rgb = /^#[0-9a-f]{6}$/i.test(tint)
@@ -61,7 +66,15 @@ export const InteractiveField = memo(function InteractiveField({
   const enabled = interactive && !reduced;
   const rate = Number.isFinite(speed) ? Math.max(0, speed) : 1;
   const gain = Number.isFinite(intensity) ? Math.max(0, Math.min(2, intensity)) : 1;
+  function decay(start: number) {
+    return enabled ? Math.max(0, 1 - (performance.now() - start) / 1100) : 0;
+  }
+  function elapsed() {
+    return enabled && clicks.current ? (performance.now() - pulse.current) / 1000 : 0;
+  }
   function activate(u: number, v: number) {
+    clicks.current++;
+    held.current = true;
     taps.current = [u, v, taps.current[0], taps.current[1]];
     previous.current = pulse.current;
     pulse.current = performance.now();
@@ -85,11 +98,18 @@ export const InteractiveField = memo(function InteractiveField({
     }
   }
   function leave() {
+    held.current = false;
     strength.set(0);
   }
   return (
     <Canvas
       {...props}
+      feedback={simulation ? Math.min(rate / 2, 1) : undefined}
+      fps={simulation ? 60 : 30}
+      onPointerUp={(e) => {
+        held.current = false;
+        onPointerUp?.(e);
+      }}
       animated={rate > 0}
       interactionMs={enabled ? 1400 : 0}
       onPointerMove={(e) => {
@@ -115,23 +135,18 @@ export const InteractiveField = memo(function InteractiveField({
           ...(studio
             ? {
                 tint: rgb ? [...rgb, 1] : [0, 0, 0, 0],
-                controls: [Math.max(0.25, zoom), grain, 0, 0],
-                trail: [
-                  tailX.get(),
-                  tailY.get(),
-                  enabled ? Math.max(0, 1 - (performance.now() - previous.current) / 1100) : 0,
-                  0,
+                controls: [
+                  Math.max(0.25, zoom),
+                  grain,
+                  Number(enabled && held.current),
+                  enabled ? clicks.current : 0,
                 ],
+                trail: [tailX.get(), tailY.get(), decay(previous.current), elapsed()],
               }
             : {}),
           tap: taps.current,
           metrics: [...size, time * rate, gain],
-          pointer: [
-            x.get(),
-            y.get(),
-            enabled ? strength.get() : 0,
-            enabled ? Math.max(0, 1 - (performance.now() - pulse.current) / 1100) : 0,
-          ],
+          pointer: [x.get(), y.get(), enabled ? strength.get() : 0, decay(pulse.current)],
         },
       })}
     />
