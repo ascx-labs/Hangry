@@ -1151,7 +1151,7 @@ export const BinaryFlowerGarden = memo(function BinaryFlowerGarden({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: reduceMotion ? 0 : 0.8, ease: "easeOut" }}
-      className="relative flex-1 w-full h-full flex items-center justify-center cursor-crosshair"
+      className="relative flex size-full flex-1 cursor-crosshair items-center justify-center"
       onPointerMove={handlePointerMove}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
@@ -1169,7 +1169,7 @@ export const BinaryFlowerGarden = memo(function BinaryFlowerGarden({
         uniforms={garden.render}
         fps={60}
         dpr={[1, 2]}
-        className={cn("h-full min-h-0 w-full border-0 [&>div]:z-0", className)}
+        className={cn("size-full min-h-0 border-0 [&>div]:z-0", className)}
       />
     </motion.div>
   );

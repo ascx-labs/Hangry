@@ -13,7 +13,7 @@ export const Search404 = memo(function Search404({
   );
   return (
     <section className="grid w-full min-w-0 justify-items-center gap-5 py-6 text-center">
-      <div className="grid min-w-0 gap-3 w-full max-w-md">
+      <div className="grid w-full max-w-md min-w-0 gap-3">
         <strong className="text-7xl tracking-tight">404</strong>
         <Input
           type="search"

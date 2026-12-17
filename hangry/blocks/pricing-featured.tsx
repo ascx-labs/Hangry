@@ -79,7 +79,7 @@ export const PricingFeatured = memo(function PricingFeatured({
               <div>
                 <div className="flex items-center gap-3">
                   <h3 className="typography-subsection-title">{plan.name}</h3>
-                  {plan.featured && <Badge variant="info">Recommended</Badge>}
+                  {plan.featured ? <Badge variant="info">Recommended</Badge> : null}
                 </div>
                 <p className="mt-2 typography-body">{plan.description}</p>
                 <p className="mt-5">

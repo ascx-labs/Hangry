@@ -20,7 +20,7 @@ export const OffAir404 = memo(function OffAir404({
   const reduced = useReducedMotion();
   const station = stations.find((s) => Math.abs(s.value - frequency) <= 2);
   return (
-    <section className="grid min-w-0 gap-3 w-full max-w-md justify-items-center text-center">
+    <section className="grid w-full max-w-md min-w-0 justify-items-center gap-3 text-center">
       <Card className="w-full max-w-none">
         <div className="grid min-w-0 gap-3">
           <div className="flex flex-wrap items-center justify-between gap-3">

@@ -26,7 +26,7 @@ export const Popover = memo(function Popover({
   const panel = usePanelMotion();
   return (
     <Root>
-      <PopoverTrigger className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-input bg-card shadow-sm px-4 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring">
+      <PopoverTrigger className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-input bg-card px-4 text-sm font-medium shadow-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring">
         {label}
       </PopoverTrigger>
       <PopoverContent
@@ -36,7 +36,7 @@ export const Popover = memo(function Popover({
         <PopoverTitle className="typography-section-title">{title}</PopoverTitle>
         <PopoverDescription className="typography-body">{description}</PopoverDescription>
         {children}
-        <PopoverClose className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-input bg-card shadow-sm px-4 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring">
+        <PopoverClose className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-input bg-card px-4 text-sm font-medium shadow-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring">
           Close
         </PopoverClose>
       </PopoverContent>

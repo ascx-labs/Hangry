@@ -31,7 +31,7 @@ export const AIModelSelector = memo(function AIModelSelector({
       <h2 className="typography-section-title">Choose a model</h2>
       {Array.from(new Set(models.map((m) => m.group))).map((g) => (
         <section key={g}>
-          <h3 className="typography-caption mb-2">{g}</h3>
+          <h3 className="mb-2 typography-caption">{g}</h3>
           {models
             .filter((m) => m.group === g)
             .map((m) => (

@@ -34,13 +34,13 @@ export const SplitFooter = memo(function SplitFooter({
   return (
     <footer className="@container w-full border-t py-8">
       <div className="grid gap-8 @2xl:grid-cols-[2fr_3fr]">
-        <div className="grid min-w-0 gap-3 content-start">
+        <div className="grid min-w-0 content-start gap-3">
           <SiteWordmark brand={brand} />
-          <p className="typography-body max-w-xs">{description}</p>
+          <p className="max-w-xs typography-body">{description}</p>
         </div>
         <div className="grid grid-cols-2 gap-6 @md:grid-cols-3">
           {columns.map((group) => (
-            <div key={group.title} className="grid min-w-0 gap-3 content-start text-sm">
+            <div key={group.title} className="grid min-w-0 content-start gap-3 text-sm">
               <strong>{group.title}</strong>
               {group.links.map(([name, url]) => (
                 <a className="text-muted-foreground hover:text-foreground" key={url} href={url}>

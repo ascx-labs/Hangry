@@ -19,8 +19,8 @@ export default function Page() {
       <div className="relative z-10 min-h-dvh w-full flex-1 bg-background">
         <PrimaryNavbar activeHref="/components" />
         <Container className="max-w-7xl p-4">
-          <h1 className={"typography-page-title"}>Components</h1>
-          <p className={`mt-5 typography-body`}>
+          <h1 className="typography-page-title">Components</h1>
+          <p className="mt-5 typography-body">
             Reusable interface pieces with previews, installation instructions, and source code.
           </p>
           <Catalog category="components" />

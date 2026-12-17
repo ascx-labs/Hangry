@@ -34,7 +34,7 @@ export const BentoGrid = memo(function BentoGrid({
 }: { items?: typeof tiles; title?: string } = {}) {
   return (
     <section className="@container w-full">
-      <h2 className="typography-section-title mb-6">{title}</h2>
+      <h2 className="mb-6 typography-section-title">{title}</h2>
       <div className="grid gap-3 @xl:grid-cols-3">
         {items.map(({ title, text, href, icon: Icon }, i) => (
           <Card
@@ -52,7 +52,7 @@ export const BentoGrid = memo(function BentoGrid({
             </div>
             <div>
               <h3 className="typography-subsection-title">{title}</h3>
-              <p className="typography-body mt-1">{text}</p>
+              <p className="mt-1 typography-body">{text}</p>
             </div>
           </Card>
         ))}

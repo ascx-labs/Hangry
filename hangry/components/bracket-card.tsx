@@ -15,21 +15,20 @@ export const BracketCard = memo(function BracketCard({
   return (
     <div
       data-slot="bracket-card"
-      className={cn("relative min-w-0 w-full p-2", className)}
+      className={cn("relative w-full min-w-0 p-2", className)}
       {...props}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 text-foreground/70">
-        <>
-          <span
+        <span
             className={cn(
-              "absolute left-0 top-0 border-l border-t border-current",
-              variant === "corners" ? "size-8" : "size-6 border-l-2 border-t-2",
+              "absolute top-0 left-0 border-t border-l border-current",
+              variant === "corners" ? "size-8" : "size-6 border-t-2 border-l-2",
             )}
           />
           <span
             className={cn(
-              "absolute right-0 top-0 border-r border-t border-current",
-              variant === "corners" ? "size-8" : "size-6 border-r-2 border-t-2",
+              "absolute top-0 right-0 border-t border-r border-current",
+              variant === "corners" ? "size-8" : "size-6 border-t-2 border-r-2",
             )}
           />
           <span
@@ -40,11 +39,10 @@ export const BracketCard = memo(function BracketCard({
           />
           <span
             className={cn(
-              "absolute bottom-0 right-0 border-b border-r border-current",
-              variant === "corners" ? "size-8" : "size-6 border-b-2 border-r-2",
+              "absolute right-0 bottom-0 border-r border-b border-current",
+              variant === "corners" ? "size-8" : "size-6 border-r-2 border-b-2",
             )}
           />
-        </>
       </div>
       <Card
         title=""

@@ -73,7 +73,7 @@ export const PricingContour = memo(function PricingContour({
         {plans.map((plan) => (
           <Card
             key={plan.name}
-            className="relative isolate min-h-116 max-w-none! gap-0 overflow-hidden rounded-3xl border border-border p-6 text-card-foreground [background:var(--card)] shadow-none @md:p-8"
+            className="relative isolate min-h-116 max-w-none! gap-0 overflow-hidden rounded-3xl border border-border p-6 text-card-foreground shadow-none [background:var(--card)] @md:p-8"
           >
             <div
               aria-hidden="true"
@@ -95,29 +95,23 @@ export const PricingContour = memo(function PricingContour({
                 speed={plan.featured ? 0.08 : 0}
                 className="absolute! inset-0 h-full! min-h-0! border-0!"
               />
-              {plan.featured && (
-                <div className="absolute inset-[8px] rounded-[calc(var(--radius-3xl)-8px)] bg-[linear-gradient(to_bottom,transparent_4.8rem,var(--card)_7rem)]" />
-              )}
+              {plan.featured ? <div className="absolute inset-[8px] rounded-[calc(var(--radius-3xl)-8px)] bg-[linear-gradient(to_bottom,transparent_4.8rem,var(--card)_7rem)]" /> : null}
             </div>
-            {plan.featured && (
-              <div aria-hidden="true" className="-mt-6 mb-6 h-28 shrink-0 @md:-mt-8" />
-            )}
+            {plan.featured ? <div aria-hidden="true" className="-mt-6 mb-6 h-28 shrink-0 @md:-mt-8" /> : null}
             <header>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="typography-section-title">{plan.name}</h3>
-                {plan.featured && (
-                  <span className="rounded-full border border-border px-3 py-1 text-xs font-medium">
+                {plan.featured ? <span className="rounded-full border border-border px-3 py-1 text-xs font-medium">
                     Popular
-                  </span>
-                )}
+                  </span> : null}
               </div>
-              <p className="typography-body mt-2">{plan.description}</p>
+              <p className="mt-2 typography-body">{plan.description}</p>
             </header>
             <p className="mt-8 flex flex-wrap items-baseline gap-2">
               <span className="text-5xl font-semibold tracking-tight">{plan.price}</span>
               <span className="text-sm text-muted-foreground">{plan.period}</span>
             </p>
-            <ul className="mt-8 space-y-4 text-sm leading-6">
+            <ul className="mt-8 space-y-4 text-sm/6">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex items-start gap-3">
                   <Check className="mt-1 size-4 shrink-0" aria-hidden="true" />

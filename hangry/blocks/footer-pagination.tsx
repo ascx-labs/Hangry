@@ -19,7 +19,7 @@ export const ChapterFooter = memo(function ChapterFooter({
   const previous = chapters[current - 1];
   const next = chapters[current + 1];
   return (
-    <footer className="grid min-w-0 gap-3 w-full border-t py-5">
+    <footer className="grid w-full min-w-0 gap-3 border-t py-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <SiteWordmark brand={brand} />
         <span className="typography-caption">

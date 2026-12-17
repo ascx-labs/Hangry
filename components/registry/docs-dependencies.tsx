@@ -25,7 +25,7 @@ const DocsDependencies = memo(function DocsDependencies({ name }: { name: string
   ];
   return dependencies.length ? (
     <section aria-labelledby={`${name}-dependencies`} className="mt-10">
-      <h2 id={`${name}-dependencies`} className="typography-section-title mb-4">
+      <h2 id={`${name}-dependencies`} className="mb-4 typography-section-title">
         Dependencies
       </h2>
       <ul aria-label="Dependencies" className="m-0 flex list-none flex-wrap gap-3 p-0">

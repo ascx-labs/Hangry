@@ -30,7 +30,7 @@ export const LiquidGlassControls = memo(function LiquidGlassControls({
       <div className="flex justify-between text-sm font-medium">
         <label htmlFor={id}>{label}</label>
         <output
-          className="rounded-md bg-foreground/10 px-2 font-mono text-xs leading-5"
+          className="rounded-md bg-foreground/10 px-2 font-mono text-xs/5"
           htmlFor={id}
         >
           <motion.span
@@ -57,7 +57,7 @@ export const LiquidGlassControls = memo(function LiquidGlassControls({
         </Button>
         <input
           id={id}
-          className={rangeStyles + " w-0 flex-1"}
+          className={rangeStyles + "w-0 flex-1"}
           style={{
             backgroundImage: `linear-gradient(to right,var(--primary) ${value}%,var(--muted-foreground) 0)`,
           }}

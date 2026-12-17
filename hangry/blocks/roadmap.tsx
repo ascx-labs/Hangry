@@ -39,7 +39,7 @@ export const Roadmap = memo(function Roadmap({ items = seed }: Readonly<{ items?
                 .map((t) => (
                   <details key={t.title} className="border-t border-border pt-4">
                     <summary className="cursor-pointer text-sm font-medium">{t.title}</summary>
-                    <p className="typography-body mt-2">{t.detail}</p>
+                    <p className="mt-2 typography-body">{t.detail}</p>
                   </details>
                 ))}
             </Card>

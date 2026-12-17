@@ -23,7 +23,7 @@ export const Drawer = memo(function Drawer({ label, title, description, children
   const backdrop = usePanelMotion("backdrop");
   return (
     <Root>
-      <DrawerTrigger className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-input bg-card shadow-sm px-4 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring">
+      <DrawerTrigger className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-input bg-card px-4 text-sm font-medium shadow-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring">
         {label}
       </DrawerTrigger>
       <DrawerBackdrop render={backdrop} className="fixed inset-0 z-40 bg-foreground/20" />
@@ -35,7 +35,7 @@ export const Drawer = memo(function Drawer({ label, title, description, children
         <DrawerTitle className="typography-section-title">{title}</DrawerTitle>
         <DrawerDescription className="typography-body">{description}</DrawerDescription>
         {children}
-        <DrawerClose className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-input bg-card shadow-sm px-4 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring">
+        <DrawerClose className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-input bg-card px-4 text-sm font-medium shadow-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring">
           Close
         </DrawerClose>
       </DrawerContent>

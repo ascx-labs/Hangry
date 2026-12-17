@@ -24,7 +24,7 @@ export const SiteWordmark = memo(function SiteWordmark({
               src="/wordmark.svg"
               width={981}
               height={214}
-              className={"h-auto w-full " + visibility[0]}
+              className={"h-auto w-full" + visibility[0]}
             />
           )}
           {tone !== "dark" && (
@@ -33,13 +33,13 @@ export const SiteWordmark = memo(function SiteWordmark({
               src="/wordmark-light.svg"
               width={981}
               height={214}
-              className={"h-auto w-full " + visibility[1]}
+              className={"h-auto w-full" + visibility[1]}
             />
           )}
         </>
       ) : (
         <span
-          className={large ? "break-all text-6xl font-semibold tracking-tight" : "font-semibold"}
+          className={large ? "text-6xl font-semibold tracking-tight break-all" : "font-semibold"}
         >
           {brand}
         </span>

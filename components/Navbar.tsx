@@ -21,8 +21,8 @@ export default function Navbar() {
     "inline-flex size-10 shrink-0 items-center justify-center border border-border bg-background text-muted-foreground transition-colors hover:border-primary/50 hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring";
 
   return (
-    <header className=" top-0 z-40 w-dvw overflow-x-clip px-2 py-2  sm:px-3 sm:py-3">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 border border-border backdrop-blur  p-2 shadow-sm sm:p-3 lg:grid lg:min-h-16 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center lg:gap-x-6 lg:gap-y-0">
+    <header className="top-0 z-40 w-dvw overflow-x-clip p-2 sm:p-3">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 border border-border p-2 shadow-sm backdrop-blur-sm sm:p-3 lg:grid lg:min-h-16 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center lg:gap-x-6 lg:gap-y-0">
         <div className="flex w-full min-w-0 items-center justify-between gap-3 lg:contents">
           <Link
             href="/"
@@ -44,7 +44,7 @@ export default function Navbar() {
               title="GitHub"
               className={iconLinkClass}
             >
-              <GitHubDark className="invert dark:invert-0 size-5" aria-hidden="true" />
+              <GitHubDark className="size-5 invert dark:invert-0" aria-hidden="true" />
             </a>
             <details className="group relative lg:hidden">
               <summary
@@ -56,7 +56,7 @@ export default function Navbar() {
               </summary>
               <nav
                 aria-label="Main navigation"
-                className="absolute right-0 top-full z-50 mt-2 flex min-w-48 flex-col border border-border bg-card p-2 text-sm shadow-xl"
+                className="absolute top-full right-0 z-50 mt-2 flex min-w-48 flex-col border border-border bg-card p-2 text-sm shadow-xl"
               >
                 {browseSection.links.map((link) => (
                   <Link
@@ -85,7 +85,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
-                className="whitespace-nowrap border border-transparent px-3 py-2 font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:bg-background hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:border-primary/50 aria-[current=page]:bg-background aria-[current=page]:text-foreground"
+                className="border border-transparent px-3 py-2 font-medium whitespace-nowrap text-muted-foreground transition-colors hover:border-primary/40 hover:bg-background hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:border-primary/50 aria-[current=page]:bg-background aria-[current=page]:text-foreground"
               >
                 {link.label}
               </Link>

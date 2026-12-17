@@ -66,7 +66,7 @@ export const SpendingSnapshot = memo(function SpendingSnapshot() {
             onClick={() => setSelected(i)}
           >
             <span className="inline-flex items-center gap-2">
-              <span className={"size-3 rounded-full " + cat.color} />
+              <span className={"size-3 rounded-full" + cat.color} />
               {cat.name}
             </span>
             <strong>{money(cat.amount[month])}</strong>

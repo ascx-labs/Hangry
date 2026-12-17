@@ -92,7 +92,7 @@ function Navigation({
           return (
             <div
               key={section.title}
-              className="absolute left-0 top-1/2 -translate-y-1/2"
+              className="absolute top-1/2 left-0 -translate-y-1/2"
               style={{ height: section.links.length * 18 }}
             >
               <NavLine
@@ -125,7 +125,7 @@ function Navigation({
         return (
           <div
             key={section.title}
-            className="min-h-0 overflow-y-auto scrollbar-none [&::-webkit-scrollbar]:hidden"
+            className="min-h-0 scrollbar-none overflow-y-auto [&::-webkit-scrollbar]:hidden"
           >
             {links.length > 0 && groupTitles.length === 0 && (
               <Outline
@@ -310,8 +310,7 @@ export default function Sidebar({
   const reducedMotion = useReducedMotion();
   return (
     <>
-      {commandLoaded && (
-        <Suspense fallback={<output className="sr-only">Loading command menu…</output>}>
+      {commandLoaded ? <Suspense fallback={<output className="sr-only">Loading command menu…</output>}>
           <CommandDialog
             id={commandId}
             open={commandOpen}
@@ -321,8 +320,7 @@ export default function Sidebar({
             items={commandItems}
             onSelect={(item) => router.push(item.id)}
           />
-        </Suspense>
-      )}
+        </Suspense> : null}
       <LazyMotion features={loadFeatures} strict>
         <AnimatePresence initial={false} mode="wait">
           {desktopOpen ? (
@@ -335,7 +333,7 @@ export default function Sidebar({
               animate={{ opacity: 1 }}
               exit={reducedMotion ? undefined : { opacity: 0 }}
               transition={{ duration: reducedMotion ? 0 : 0.24, ease: "easeOut" }}
-              className={`sticky top-0 hidden h-dvh w-70 shrink-0 flex-col overflow-y-auto scrollbar-none [&::-webkit-scrollbar]:hidden sidebar-surface [--surface-color:var(--sidebar)] px-4 py-6 text-sidebar-foreground md:flex ${className}`}
+              className={`sticky top-0 hidden h-dvh w-70 shrink-0 scrollbar-none flex-col overflow-y-auto sidebar-surface px-4 py-6 text-sidebar-foreground [--surface-color:var(--sidebar)] md:flex [&::-webkit-scrollbar]:hidden ${className}`}
             >
               <m.div
                 initial={reducedMotion ? false : { opacity: 0, y: 4 }}
@@ -371,7 +369,7 @@ export default function Sidebar({
               aria-label="Collapsed sidebar"
               className="sticky top-0 z-40 hidden h-dvh w-16 shrink-0 md:flex"
             >
-              <div className="pointer-events-none absolute inset-y-0 left-0 flex w-16 min-h-0 flex-col gap-2 px-0 py-6">
+              <div className="pointer-events-none absolute inset-y-0 left-0 flex min-h-0 w-16 flex-col gap-2 px-0 py-6">
                 <m.button
                   type="button"
                   whileTap={reducedMotion ? undefined : { scale: 0.96 }}
@@ -379,7 +377,7 @@ export default function Sidebar({
                   tabIndex={0}
                   aria-label="Open sidebar"
                   title="Open sidebar"
-                  className="pointer-events-auto ml-3 group/toggle relative inline-flex size-10 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors duration-200 ease-out hover:bg-sidebar-foreground/10 hover:text-sidebar-foreground focus-visible:outline-2 focus-visible:outline-sidebar-ring motion-reduce:transition-none"
+                  className="group/toggle pointer-events-auto relative ml-3 inline-flex size-10 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors duration-200 ease-out hover:bg-sidebar-foreground/10 hover:text-sidebar-foreground focus-visible:outline-2 focus-visible:outline-sidebar-ring motion-reduce:transition-none"
                 >
                   {!previewRoute && (
                     <span
@@ -410,7 +408,7 @@ export default function Sidebar({
             mobileSidebarOpen = event.currentTarget.open;
           }}
           data-preview-sidebar={previewRoute || undefined}
-          className="group sidebar-surface [--surface-color:var(--sidebar)] text-sidebar-foreground md:hidden"
+          className="group sidebar-surface text-sidebar-foreground [--surface-color:var(--sidebar)] md:hidden"
         >
           <summary className="flex cursor-pointer list-none items-center gap-3 p-4 focus-visible:outline-2 focus-visible:outline-sidebar-ring [&::-webkit-details-marker]:hidden">
             <PanelLeft size={20} aria-hidden="true" />
@@ -427,7 +425,7 @@ export default function Sidebar({
               }
             />
           </summary>
-          <div className="max-h-[75dvh] overflow-y-auto scrollbar-none [&::-webkit-scrollbar]:hidden px-4 pb-6">
+          <div className="max-h-[75dvh] scrollbar-none overflow-y-auto px-4 pb-6 [&::-webkit-scrollbar]:hidden">
             {commandButton(true)}
             <Navigation category={category} />
           </div>

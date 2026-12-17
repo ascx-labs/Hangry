@@ -61,17 +61,16 @@ export const CommandDialog = memo(function CommandDialog({
         onClick={onClose}
         className="absolute inset-0 cursor-default bg-transparent outline-none"
       />
-      <div className="pointer-events-none relative flex h-full w-full items-center justify-center p-4">
+      <div className="pointer-events-none relative flex size-full items-center justify-center p-4">
         <AnimatePresence
           onExitComplete={() => {
             if (!open) dialogRef.current?.close();
           }}
         >
-          {open && (
-            <motion.div
+          {open ? <motion.div
               key="command-panel"
               layoutId={reducedMotion ? undefined : layoutId}
-              className="pointer-events-auto max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto scrollbar-none [&::-webkit-scrollbar]:hidden"
+              className="pointer-events-auto max-h-[calc(100dvh-2rem)] w-full max-w-xl scrollbar-none overflow-y-auto [&::-webkit-scrollbar]:hidden"
               initial={
                 reducedMotion || layoutId
                   ? false
@@ -94,8 +93,7 @@ export const CommandDialog = memo(function CommandDialog({
                   onClose();
                 }}
               />
-            </motion.div>
-          )}
+            </motion.div> : null}
         </AnimatePresence>
       </div>
     </dialog>

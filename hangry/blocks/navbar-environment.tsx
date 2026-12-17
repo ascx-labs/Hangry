@@ -17,7 +17,7 @@ export const EnvironmentNavbar = memo(function EnvironmentNavbar({
   return (
     <nav
       aria-label="Deployments"
-      className="grid min-w-0 gap-3 w-full rounded-xl border bg-card p-4"
+      className="grid w-full min-w-0 gap-3 rounded-xl border bg-card p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <SiteWordmark brand={brand} />
@@ -37,8 +37,8 @@ export const EnvironmentNavbar = memo(function EnvironmentNavbar({
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-3">
         <span className="inline-flex min-w-0 items-center gap-2">
-          <span className={"size-2 shrink-0 rounded-full " + current.color} />
-          <code className="break-all text-sm">{current.url}</code>
+          <span className={"size-2 shrink-0 rounded-full" + current.color} />
+          <code className="text-sm break-all">{current.url}</code>
         </span>
         <CopyButton text={current.url} label="Copy URL" />
       </div>

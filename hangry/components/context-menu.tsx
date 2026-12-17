@@ -53,7 +53,7 @@ export const ContextMenu = memo(function ContextMenu({ label, items, onAction }:
             <MenuItem
               key={item}
               value={item}
-              className="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted data-highlighted:bg-muted data-selected:font-semibold"
+              className="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring data-highlighted:bg-muted data-selected:font-semibold"
             >
               {item}
             </MenuItem>

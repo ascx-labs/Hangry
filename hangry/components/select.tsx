@@ -40,7 +40,7 @@ export const Select = memo(function Select({
         <SelectTrigger
           className={cn(
             fieldStyles,
-            "flex min-h-11 items-center justify-between gap-3 text-start data-placeholder:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-expanded:border-ring",
+            "flex min-h-11 items-center justify-between gap-3 text-start aria-expanded:border-ring data-placeholder:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50",
           )}
         >
           <SelectValue className="truncate" />

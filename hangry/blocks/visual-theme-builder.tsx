@@ -19,7 +19,7 @@ export const VisualThemeBuilder = memo(function VisualThemeBuilder() {
         <div className="@container">
           <div className="grid gap-5 @lg:grid-cols-2">
             <ColorPicker label="Accent" defaultValue="#6366f1" onValueChange={setColor} />
-            <div className="grid min-w-0 gap-3 content-center">
+            <div className="grid min-w-0 content-center gap-3">
               <Card
                 className="overflow-hidden"
                 style={{

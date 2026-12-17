@@ -46,7 +46,7 @@ export const DynamicIslandNavbar = memo(function DynamicIslandNavbar({
         <motion.div
           initial={{ opacity: reduced ? 1 : 0 }}
           animate={{ opacity: 1 }}
-          className="pr-4 pt-4 pb-3"
+          className="pt-4 pr-4 pb-3"
         >
           <div className="flex flex-wrap items-center gap-4 text-sm font-medium">
             <Link href="/components">Components</Link>

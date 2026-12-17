@@ -34,7 +34,7 @@ export function Avatar({ src, name = "Alex Morgan", size = 48, className = "" }:
           width={size}
           height={size}
           onError={() => setFailedSrc(src)}
-          className="h-full w-full object-cover"
+          className="size-full object-cover"
         />
       ) : (
         initials || "?"

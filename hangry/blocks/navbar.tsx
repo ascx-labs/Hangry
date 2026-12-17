@@ -65,13 +65,11 @@ export const Navbar = memo(function Navbar({
         className,
       )}
     >
-      {announcement && (
-        <Banner
+      {announcement ? <Banner
           message={announcement}
           dismissible={false}
           className="border-0 border-b border-border"
-        />
-      )}
+        /> : null}
       <div
         className={cn(
           "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 @max-xs:grid-cols-1 @max-xs:gap-2 @max-xs:px-3",
@@ -80,11 +78,11 @@ export const Navbar = memo(function Navbar({
       >
         <a
           href={homeHref}
-          className="flex w-fit min-w-0 max-w-full flex-wrap items-center gap-2 text-lg font-semibold focus-visible:outline-2 focus-visible:outline-ring"
+          className="flex w-fit max-w-full min-w-0 flex-wrap items-center gap-2 text-lg font-semibold focus-visible:outline-2 focus-visible:outline-ring"
         >
           {logo}
           <span className="min-w-0 wrap-anywhere">{brand}</span>
-          {badge && <Badge variant="neutral">{badge}</Badge>}
+          {badge ? <Badge variant="neutral">{badge}</Badge> : null}
         </a>
         <nav
           aria-label="Primary navigation"
@@ -103,17 +101,14 @@ export const Navbar = memo(function Navbar({
           ))}
         </nav>
         <div className="flex min-w-0 flex-wrap items-center justify-end gap-2 @max-xs:justify-start">
-          {supportHref && (
-            <a
+          {supportHref ? <a
               href={supportHref}
               aria-label="Support the project"
               className="inline-flex size-9 items-center justify-center hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
             >
               <Heart size={18} aria-hidden="true" />
-            </a>
-          )}
-          {githubHref && (
-            <a
+            </a> : null}
+          {githubHref ? <a
               href={githubHref}
               aria-label="GitHub repository"
               className="inline-flex size-9 items-center justify-center hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
@@ -124,17 +119,14 @@ export const Navbar = memo(function Navbar({
                 height={18}
                 aria-hidden="true"
               />
-            </a>
-          )}
-          {account && (
-            <a
+            </a> : null}
+          {account ? <a
               href={account.href}
               aria-label={`${account.name}'s account`}
               className="focus-visible:outline-2 focus-visible:outline-ring"
             >
               <Avatar name={account.name} src={account.src} size={32} />
-            </a>
-          )}
+            </a> : null}
           <Button
             ref={toggle}
             variant="ghost"

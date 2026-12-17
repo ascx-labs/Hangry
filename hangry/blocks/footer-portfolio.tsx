@@ -24,7 +24,7 @@ export const PortfolioFooter = memo(function PortfolioFooter({
     () => "--:--",
   );
   return (
-    <footer className="grid min-w-0 gap-3 w-full border-t py-6">
+    <footer className="grid w-full min-w-0 gap-3 border-t py-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="inline-flex items-center gap-2 text-sm">
           <span className="size-2 rounded-full bg-emerald-500" />
@@ -35,7 +35,7 @@ export const PortfolioFooter = memo(function PortfolioFooter({
         </span>
       </div>
       <a
-        className="my-6 break-all text-3xl font-semibold tracking-tight sm:text-5xl"
+        className="my-6 text-3xl font-semibold tracking-tight break-all sm:text-5xl"
         href={"mailto:" + email}
       >
         {email} ↗

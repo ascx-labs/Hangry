@@ -30,7 +30,7 @@ export const HeroBrowserMockup = memo(function HeroBrowserMockup({
               </Button>
             ))}
           </div>
-          <span className="typography-caption mr-2">studio.example/{tab.toLowerCase()}</span>
+          <span className="mr-2 typography-caption">studio.example/{tab.toLowerCase()}</span>
         </div>
         <div className="max-h-96 overflow-auto p-4">
           {tab === "Overview" ? <ProjectOverview /> : <ActivityFeed />}

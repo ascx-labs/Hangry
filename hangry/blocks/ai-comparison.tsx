@@ -46,7 +46,7 @@ export const AIComparison = memo(function AIComparison({
       <div className="grid gap-4 @xl:grid-cols-2" aria-live="polite">
         {models.map((m, i) => (
           <section key={m} className="rounded-xl bg-muted p-4">
-            <h3 className="typography-subsection-title flex items-center gap-3">
+            <h3 className="flex items-center gap-3 typography-subsection-title">
               {m === "Gemini" ? (
                 <Gemini aria-hidden="true" className="size-6" />
               ) : (
@@ -54,7 +54,7 @@ export const AIComparison = memo(function AIComparison({
               )}
               {m}
             </h3>
-            <p className="typography-body mt-2 whitespace-pre-wrap wrap-anywhere">
+            <p className="mt-2 typography-body wrap-anywhere whitespace-pre-wrap">
               {responses[i] ?? "Waiting for a prompt"}
             </p>
             {Boolean(responses[i]) && <CopyButton text={responses[i]} />}

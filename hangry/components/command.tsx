@@ -111,14 +111,10 @@ export const Command = memo(function Command({
         />
       )}
       <span className="relative min-w-0 flex-1 truncate">{item.label}</span>
-      {!scope && item.group && item.group !== item.label && (
-        <span className="relative truncate text-xs text-muted-foreground">{item.group}</span>
-      )}
-      {item.shortcut && (
-        <span className="relative shrink-0 font-mono text-xs tracking-widest text-muted-foreground">
+      {!scope && item.group && item.group !== item.label ? <span className="relative truncate text-xs text-muted-foreground">{item.group}</span> : null}
+      {item.shortcut ? <span className="relative shrink-0 font-mono text-xs tracking-widest text-muted-foreground">
           {item.shortcut}
-        </span>
-      )}
+        </span> : null}
     </Button>
   );
 
@@ -127,7 +123,7 @@ export const Command = memo(function Command({
       {...props}
       data-slot="command"
       className={cn(
-        "w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-card p-2 shadow-xl text-card-foreground",
+        "w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-card p-2 text-card-foreground shadow-xl",
         className,
       )}
     >
@@ -176,7 +172,7 @@ export const Command = memo(function Command({
         <div
           role="group"
           aria-label="Filter by category"
-          className="flex gap-1 overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden px-1 py-2"
+          className="flex scrollbar-none gap-1 overflow-x-auto px-1 py-2 [&::-webkit-scrollbar]:hidden"
         >
           {["", ...groups].map((group) => (
             <Button
@@ -212,7 +208,7 @@ export const Command = memo(function Command({
           role="listbox"
           aria-label="Commands"
           style={{ height: `${Math.min(items.length, 8) * 2.75 + 0.5}rem` }}
-          className="min-h-28 max-h-[min(22rem,max(7rem,calc(100dvh-15rem)))] overflow-y-auto overscroll-contain p-1 scrollbar-none [&::-webkit-scrollbar]:hidden"
+          className="max-h-[min(22rem,max(7rem,calc(100dvh-15rem)))] min-h-28 scrollbar-none overflow-y-auto overscroll-contain p-1 [&::-webkit-scrollbar]:hidden"
         >
           {filtered.map(renderOption)}
         </motion.div>

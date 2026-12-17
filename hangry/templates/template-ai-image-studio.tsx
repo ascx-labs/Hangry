@@ -19,7 +19,7 @@ export const AIImageStudio = memo(function AIImageStudio({
   const reduced = useReducedMotion();
   const [images, setImages] = useState<{ src: string; prompt: string }[]>([]);
   return (
-    <section className="grid min-w-0 w-full grid-cols-1 gap-6 p-2">
+    <section className="grid w-full min-w-0 grid-cols-1 gap-6 p-2">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
         <h1 className="typography-page-title">{brand}</h1>
         <nav aria-label="Pages" className="flex flex-wrap gap-1">
@@ -41,7 +41,7 @@ export const AIImageStudio = memo(function AIImageStudio({
         transition={{ duration: 0.16 }}
       >
         <div hidden={page !== 0}>
-          <div className="grid min-w-0 gap-3 grid-cols-1 justify-items-center">
+          <div className="grid min-w-0 grid-cols-1 justify-items-center gap-3">
             <AIPromptInput
               placeholder="Describe an image…"
               models={["Editorial", "Abstract"]}
@@ -59,7 +59,7 @@ export const AIImageStudio = memo(function AIImageStudio({
           </div>
         </div>
         <div hidden={page !== 1}>
-          <div className="grid min-w-0 gap-3 grid-cols-1 justify-items-center">
+          <div className="grid min-w-0 grid-cols-1 justify-items-center gap-3">
             {images.length ? (
               <AIGenerationGallery key={images.length} images={images} />
             ) : (
@@ -68,7 +68,7 @@ export const AIImageStudio = memo(function AIImageStudio({
           </div>
         </div>
         <div hidden={page !== 2}>
-          <div className="grid min-w-0 gap-3 grid-cols-1 justify-items-center">
+          <div className="grid min-w-0 grid-cols-1 justify-items-center gap-3">
             <ImageAnnotation key={images.length} src={images[0]?.src ?? samples[0]} />
           </div>
         </div>

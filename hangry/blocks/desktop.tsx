@@ -108,7 +108,7 @@ export const Desktop = memo(function Desktop({
                 width={480}
                 height={270}
                 sizes="(max-width: 520px) 90vw, 420px"
-                className="aspect-video rounded-xl w-full object-cover"
+                className="aspect-video w-full rounded-xl object-cover"
                 src="/1.webp"
                 alt="Flower study"
               />

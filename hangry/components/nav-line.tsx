@@ -47,7 +47,7 @@ const ProximityDash = memo(function ProximityDash({
       aria-hidden="true"
       data-nav-line=""
       className={cn(
-        "block h-0.5 dark:h-px shrink-0 transition-colors group-hover:bg-primary group-focus-visible:bg-primary group-aria-[current=page]:bg-primary group-aria-[current=location]:bg-primary",
+        "block h-0.5 shrink-0 transition-colors group-hover:bg-primary group-focus-visible:bg-primary group-aria-[current=location]:bg-primary group-aria-[current=page]:bg-primary dark:h-px",
         highlighted ? "bg-primary" : "bg-muted-foreground/60",
       )}
       initial={false}
@@ -237,14 +237,12 @@ export const NavLine = memo(function NavLine({
                 reducedMotion={reducedMotion}
                 highlighted={highlighted}
               />
-              {showLabels && (
-                <span
+              {showLabels ? <span
                   data-nav-label=""
-                  className="whitespace-nowrap text-sm text-muted-foreground transition-colors group-hover:text-foreground group-focus-visible:text-foreground group-aria-[current=page]:text-foreground group-aria-[current=location]:text-foreground motion-reduce:transition-none"
+                  className="text-sm whitespace-nowrap text-muted-foreground transition-colors group-hover:text-foreground group-focus-visible:text-foreground group-aria-[current=location]:text-foreground group-aria-[current=page]:text-foreground motion-reduce:transition-none"
                 >
                   {item.label}
-                </span>
-              )}
+                </span> : null}
             </>
           );
           return (

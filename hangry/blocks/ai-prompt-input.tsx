@@ -27,7 +27,7 @@ export const AIPromptInput = memo(function AIPromptInput({
   }
   return (
     <form
-      className="mx-auto grid w-full min-w-0 max-w-2xl gap-3 rounded-2xl border border-border bg-card p-3 shadow-sm focus-within:border-ring"
+      className="mx-auto grid w-full max-w-2xl min-w-0 gap-3 rounded-2xl border border-border bg-card p-3 shadow-sm focus-within:border-ring"
       onSubmit={async (e) => {
         e.preventDefault();
         if (!text.trim() || busy) return;

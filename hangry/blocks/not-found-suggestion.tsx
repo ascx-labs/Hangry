@@ -36,7 +36,7 @@ export const SuggestedRoute404 = memo(function SuggestedRoute404({
   const nearest = candidates[0];
   const match = nearest && nearest.score <= Math.max(2, target.length / 4) ? nearest.route : null;
   return (
-    <section className="grid min-w-0 gap-3 w-full max-w-lg justify-items-center py-6 text-center">
+    <section className="grid w-full max-w-lg min-w-0 justify-items-center gap-3 py-6 text-center">
       <strong className="text-7xl font-bold tracking-tight">404</strong>
       <h2 className="typography-section-title">Page not found</h2>
       <p className="typography-body break-all">

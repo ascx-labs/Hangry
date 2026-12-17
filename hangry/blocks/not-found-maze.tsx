@@ -28,7 +28,7 @@ export const Maze404 = memo(function Maze404({ homeHref = "/" }: Readonly<{ home
   }
   return (
     <section className="grid w-full min-w-0 justify-items-center gap-3 py-2 text-center">
-      <div className="grid min-w-0 gap-3 justify-items-center">
+      <div className="grid min-w-0 justify-items-center gap-3">
         <strong className="text-4xl">404</strong>
         <div aria-hidden className="grid grid-cols-7 overflow-hidden rounded-lg border bg-muted">
           {cells.map(({ id, wall }) => (

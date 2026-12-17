@@ -49,7 +49,7 @@ export const StatusPage = memo(function StatusPage({
       {incidents.map((r) => (
         <details key={r.title}>
           <summary className="cursor-pointer text-sm">{r.title}</summary>
-          <p className="typography-body mt-2">{r.detail}</p>
+          <p className="mt-2 typography-body">{r.detail}</p>
         </details>
       ))}
     </Card>

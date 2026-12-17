@@ -18,10 +18,10 @@ export const LinerNotesFooter = memo(function LinerNotesFooter({
   const [active, setActive] = useState(releases[0]?.title ?? "");
   const reduced = useReducedMotion();
   return (
-    <footer className="grid min-w-0 gap-3 w-full max-w-4xl border-t py-5">
+    <footer className="grid w-full max-w-4xl min-w-0 gap-3 border-t py-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <SiteWordmark brand={brand} />
-        <span className="typography-caption font-mono">
+        <span className="font-mono typography-caption">
           STUDIO ARCHIVE / {releases.length.toString().padStart(2, "0")}
         </span>
       </div>
@@ -41,7 +41,7 @@ export const LinerNotesFooter = memo(function LinerNotesFooter({
               className="size-14 rounded-lg object-cover"
             />
             <span className="grid flex-1 gap-1">
-              <span className="typography-caption font-mono">
+              <span className="font-mono typography-caption">
                 VOL. {String(i + 1).padStart(2, "0")}
               </span>
               <strong>{item.title}</strong>

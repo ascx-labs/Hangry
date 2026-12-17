@@ -16,7 +16,7 @@ export const SocialFooter = memo(function SocialFooter({
 }: Readonly<{ brand?: string; profiles?: Record<string, string> }>) {
   const reduced = useReducedMotion();
   return (
-    <footer className="grid min-w-0 gap-3 w-full border-t py-6">
+    <footer className="grid w-full min-w-0 gap-3 border-t py-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <SiteWordmark brand={brand} />
         <span className="typography-caption">Find us online</span>

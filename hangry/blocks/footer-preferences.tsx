@@ -25,7 +25,7 @@ export const PreferenceFooter = memo(function PreferenceFooter({
     setMessage(onSave ? "Preferences updated" : "Preview settings saved for this session.");
   }
   return (
-    <footer className="grid min-w-0 gap-3 w-full border-t py-5">
+    <footer className="grid w-full min-w-0 gap-3 border-t py-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <SiteWordmark brand={brand} />
         <Button

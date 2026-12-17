@@ -21,7 +21,7 @@ export const Progress = memo(function Progress({ label, className, ...props }: P
     <Root {...props} className={cn("grid min-w-0 gap-3 text-foreground", className)}>
       <div className="flex items-center justify-between gap-3 text-sm font-medium">
         <ProgressLabel>{label}</ProgressLabel>
-        <ProgressValue className="tabular-nums text-muted-foreground" />
+        <ProgressValue className="text-muted-foreground tabular-nums" />
       </div>
       <ProgressTrack className="h-2 overflow-hidden rounded-full bg-muted-foreground/40">
         <ProgressIndicator className="h-full rounded-full bg-primary" />

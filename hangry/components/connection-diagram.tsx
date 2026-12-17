@@ -25,7 +25,7 @@ const Branch = memo(function Branch({
     <div
       className={
         reverse
-          ? "relative flex flex-col-reverse @sm:flex-row-reverse flex-1"
+          ? "relative flex flex-1 flex-col-reverse @sm:flex-row-reverse"
           : "relative flex flex-1 flex-col @sm:flex-row"
       }
     >
@@ -101,14 +101,12 @@ const Branch = memo(function Branch({
             })}
           </svg>
         ))}
-        {selected && (
-          <span
+        {selected ? <span
             role="tooltip"
-            className="absolute left-1/2 top-1/2 z-10 w-max max-w-full -translate-x-1/2 -translate-y-1/2 rounded-md border border-border bg-popover px-2 py-1 text-popover-foreground text-base font-medium wrap-break-word"
+            className="absolute top-1/2 left-1/2 z-10 w-max max-w-full -translate-1/2 rounded-md border border-border bg-popover px-2 py-1 text-base font-medium wrap-break-word text-popover-foreground"
           >
             {selected}
-          </span>
-        )}
+          </span> : null}
       </div>
     </div>
   );

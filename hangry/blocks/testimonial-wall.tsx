@@ -33,7 +33,7 @@ export const TestimonialWall = memo(function TestimonialWall({
 }: { items?: typeof quotes; title?: string } = {}) {
   return (
     <section className="@container w-full">
-      <h2 className="typography-section-title mb-6">{title}</h2>
+      <h2 className="mb-6 typography-section-title">{title}</h2>
       <div className="gap-3 @xl:columns-2 @4xl:columns-3">
         {items.map((q) => (
           <Card key={q.name} className="mb-3 max-w-none break-inside-avoid">

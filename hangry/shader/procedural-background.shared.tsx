@@ -76,7 +76,7 @@ export const ProceduralBackground = memo(function ProceduralBackground({
       fallback={fallback ?? fallbacks[variant]}
       fallbackContent={
         variant === "ascii" ? (
-          <pre className="absolute inset-0 overflow-hidden whitespace-pre-wrap p-4 font-mono text-xs/4 text-success/25">
+          <pre className="absolute inset-0 overflow-hidden p-4 font-mono text-xs/4 whitespace-pre-wrap text-success/25">
             {" .:-=+*#%@   .::--===+++***##%%@@  ".repeat(250)}
           </pre>
         ) : undefined

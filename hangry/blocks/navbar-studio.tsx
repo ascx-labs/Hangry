@@ -33,7 +33,7 @@ export const StudioNavbar = memo(function StudioNavbar({
   return (
     <nav
       aria-label="Studio"
-      className="flex flex-wrap items-center justify-between gap-3 w-full max-w-5xl rounded-2xl border bg-card p-3 pl-5"
+      className="flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card p-3 pl-5"
     >
       <SiteWordmark brand={brand} />
       <div className="flex flex-wrap gap-4 text-sm font-medium">

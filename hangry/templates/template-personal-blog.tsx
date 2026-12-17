@@ -16,7 +16,7 @@ export const PersonalBlog = memo(function PersonalBlog({
   const [message, setMessage] = useState("");
   const reduced = useReducedMotion();
   return (
-    <section className="grid min-w-0 w-full grid-cols-1 gap-6 p-2">
+    <section className="grid w-full min-w-0 grid-cols-1 gap-6 p-2">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
         <h1 className="typography-page-title">{brand}</h1>
         <nav aria-label="Pages" className="flex flex-wrap gap-1">
@@ -38,17 +38,17 @@ export const PersonalBlog = memo(function PersonalBlog({
         transition={{ duration: 0.16 }}
       >
         <div hidden={page !== 0}>
-          <div className="grid min-w-0 gap-3 grid-cols-1 justify-items-center">
+          <div className="grid min-w-0 grid-cols-1 justify-items-center gap-3">
             <BlogGrid />
           </div>
         </div>
         <div hidden={page !== 1}>
-          <div className="grid min-w-0 gap-3 grid-cols-1 justify-items-center">
+          <div className="grid min-w-0 grid-cols-1 justify-items-center gap-3">
             <ArticleLayout />
           </div>
         </div>
         <div hidden={page !== 2}>
-          <div className="grid min-w-0 gap-3 grid-cols-1 justify-items-center">
+          <div className="grid min-w-0 grid-cols-1 justify-items-center gap-3">
             <NewsletterSignup
               title="Letters from the studio"
               description="New essays and project updates."

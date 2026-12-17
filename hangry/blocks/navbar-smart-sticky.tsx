@@ -31,7 +31,7 @@ export const SmartStickyNavbar = memo(function SmartStickyNavbar({
       onFocus={() => setHidden(false)}
       animate={{ y: hidden ? "-110%" : "0%", opacity: hidden ? 0 : 1 }}
       transition={{ duration: reduced ? 0 : 0.2 }}
-      className="flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20 w-full border-b bg-background p-4 focus-within:opacity-100"
+      className="sticky top-0 z-20 flex w-full flex-wrap items-center justify-between gap-3 border-b bg-background p-4 focus-within:opacity-100"
     >
       <SiteWordmark brand={brand} />
       <div className="flex flex-wrap items-center gap-4 text-sm font-medium">

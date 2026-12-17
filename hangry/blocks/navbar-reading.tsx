@@ -77,7 +77,7 @@ export const ReadingNavbar = memo(function ReadingNavbar({
         className="relative h-60 overflow-auto focus-visible:outline-offset-[-3px]"
       >
         {sections.map(({ title, body }) => (
-          <section className="grid min-w-0 gap-3 min-h-60 content-start p-6" key={title}>
+          <section className="grid min-h-60 min-w-0 content-start gap-3 p-6" key={title}>
             <h2 className="typography-section-title">{title}</h2>
             <p className="typography-body">{body}</p>
           </section>

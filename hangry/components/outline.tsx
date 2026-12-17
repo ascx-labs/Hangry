@@ -230,14 +230,12 @@ export const Outline = memo(function Outline({
                   }}
                   className={`relative min-h-8 ${track === "trail" ? (item.indent ? "pl-14" : "pl-8") : "pl-4"}`}
                 >
-                  {active && track !== "trail" && (
-                    <m.span
+                  {active && track !== "trail" ? <m.span
                       layoutId={`outline-indicator-${indicatorId}`}
                       aria-hidden="true"
                       transition={{ duration: reducedMotion ? 0 : 0.22, ease: "easeOut" }}
                       className="absolute inset-y-0 left-0 z-10 w-0.5 bg-primary"
-                    />
-                  )}
+                    /> : null}
                   <Link
                     ref={(element) => {
                       links.current[index] = element;
@@ -271,7 +269,7 @@ export const Outline = memo(function Outline({
                       activate(item);
                     }}
                     onKeyDown={(event) => handleKeyDown(event, index)}
-                    className={`flex min-h-8 items-center text-sm leading-6 focus-visible:outline-2 focus-visible:outline-offset-2 ${variant === "sidebar" ? "focus-visible:outline-sidebar-ring" : "focus-visible:outline-ring"} ${active ? `font-medium ${variant === "sidebar" ? "text-sidebar-foreground" : "text-foreground"}` : `text-muted-foreground ${variant === "sidebar" ? "hover:text-sidebar-foreground" : "hover:text-foreground"}`}`}
+                    className={`flex min-h-8 items-center text-sm/6 focus-visible:outline-2 focus-visible:outline-offset-2 ${variant === "sidebar" ? "focus-visible:outline-sidebar-ring" : "focus-visible:outline-ring"} ${active ? `font-medium ${variant === "sidebar" ? "text-sidebar-foreground" : "text-foreground"}` : `text-muted-foreground ${variant === "sidebar" ? "hover:text-sidebar-foreground" : "hover:text-foreground"}`}`}
                   >
                     {item.label}
                   </Link>

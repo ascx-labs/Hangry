@@ -74,7 +74,7 @@ export const SpotlightReveal = memo(function SpotlightReveal({
           sizes="(max-width: 896px) 100vw, 896px"
           alt={alt}
           className={cn(
-            "select-none object-contain",
+            "object-contain select-none",
             lightArtwork !== artwork && "hidden dark:block",
           )}
         />
@@ -85,7 +85,7 @@ export const SpotlightReveal = memo(function SpotlightReveal({
             unoptimized
             sizes="(max-width: 896px) 100vw, 896px"
             alt={alt}
-            className="select-none object-contain dark:hidden"
+            className="object-contain select-none dark:hidden"
           />
         )}
       </motion.div>
@@ -103,7 +103,7 @@ export const SpotlightReveal = memo(function SpotlightReveal({
           sizes="640px"
           alt=""
           className={cn(
-            "select-none object-contain",
+            "object-contain select-none",
             lightArtwork !== artwork && "hidden dark:block",
           )}
         />
@@ -114,7 +114,7 @@ export const SpotlightReveal = memo(function SpotlightReveal({
             unoptimized
             sizes="(max-width: 896px) 100vw, 896px"
             alt=""
-            className="select-none object-contain dark:hidden"
+            className="object-contain select-none dark:hidden"
           />
         )}
       </motion.div>

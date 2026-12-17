@@ -50,7 +50,7 @@ export const NavigationDropdown = memo(function NavigationDropdown({
             }}
           >
             <span className="font-medium">{title}</span>
-            {description && <span className="typography-body block">{description}</span>}
+            {description ? <span className="block typography-body">{description}</span> : null}
           </a>
         </li>
       ))}

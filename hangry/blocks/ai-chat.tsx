@@ -69,7 +69,7 @@ export const AIChat = memo(function AIChat({
         className="flex h-60 flex-col gap-3 overflow-y-auto"
       >
         {!messages.length && (
-          <p className="typography-body my-auto text-center">
+          <p className="my-auto text-center typography-body">
             {respond === demo
               ? "Try a message to preview a simulated response."
               : "What can I help with?"}
@@ -87,7 +87,7 @@ export const AIChat = memo(function AIChat({
                 : "mr-auto max-w-full"
             }
           >
-            <p className="text-sm/6 whitespace-pre-wrap wrap-anywhere">
+            <p className="text-sm/6 wrap-anywhere whitespace-pre-wrap">
               <span className="sr-only">{m.role} </span>
               {m.text}
             </p>

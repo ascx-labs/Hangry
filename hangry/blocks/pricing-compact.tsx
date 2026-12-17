@@ -71,10 +71,10 @@ export function PricingCompact({
       className={cn("@container w-full space-y-8 text-foreground", className)}
     >
       <div className="text-center">
-        <h2 id={`${id}-title`} className={"typography-section-title"}>
+        <h2 id={`${id}-title`} className="typography-section-title">
           {title}
         </h2>
-        <p className={`mt-3 typography-body`}>{description}</p>
+        <p className="mt-3 typography-body">{description}</p>
       </div>
       <BillingTabs defaultBilling={defaultBilling}>
         {(billing) => (
@@ -84,8 +84,7 @@ export function PricingCompact({
                 ? "Monthly prices shown. Billed once a year."
                 : "Billed monthly. Switch to yearly for lower monthly prices."}
             </p>
-            {
-              <div className={cn("grid gap-4", "grid-cols-1")}>
+            <div className={cn("grid gap-4", "grid-cols-1")}>
                 {plans.map((plan) => (
                   <Card
                     key={plan.name}
@@ -96,10 +95,10 @@ export function PricingCompact({
                     <div className="grid items-center gap-6 @xl:grid-cols-[1fr_1.5fr_auto]">
                       <div>
                         <div className="flex flex-wrap items-center gap-3">
-                          <h3 className={"typography-subsection-title"}>{plan.name}</h3>
-                          {plan.featured && <Badge variant="info">Popular</Badge>}
+                          <h3 className="typography-subsection-title">{plan.name}</h3>
+                          {plan.featured ? <Badge variant="info">Popular</Badge> : null}
                         </div>
-                        <p className={`mt-2 typography-body`}>{plan.description}</p>
+                        <p className="mt-2 typography-body">{plan.description}</p>
                         <p className="mt-5">
                           <span className="text-3xl font-semibold">
                             ${billing === "yearly" ? plan.yearlyPrice : plan.monthlyPrice}
@@ -124,8 +123,7 @@ export function PricingCompact({
                           </li>
                         ))}
                       </ul>
-                      {
-                        <a
+                      <a
                           href={plan.href}
                           aria-label={`${plan.label ?? "Get started"} with ${plan.name}`}
                           className={cn(
@@ -138,12 +136,10 @@ export function PricingCompact({
                         >
                           {plan.label ?? "Get started"}
                         </a>
-                      }
                     </div>
                   </Card>
                 ))}
               </div>
-            }
           </>
         )}
       </BillingTabs>

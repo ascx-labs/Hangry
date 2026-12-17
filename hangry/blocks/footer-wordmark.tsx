@@ -7,7 +7,7 @@ export const GiantWordmarkFooter = memo(function GiantWordmarkFooter({
   brand = "Hangry UI",
 }: Readonly<{ brand?: string }>) {
   return (
-    <footer className="grid min-w-0 gap-3 w-full border-t pt-6">
+    <footer className="grid w-full min-w-0 gap-3 border-t pt-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-4 text-sm font-medium">
           <Link href="/components">Components</Link>

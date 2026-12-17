@@ -99,7 +99,7 @@ export const WordmarkShader = memo(function WordmarkShader({
   }, [shader, label, uniforms, surface, reducedMotion, distort, src]);
 
   return (
-    <div className="relative flex size-full items-center justify-center overflow-hidden bg-background isolate">
+    <div className="relative isolate flex size-full items-center justify-center overflow-hidden bg-background">
       {alt ? <span className="sr-only">{alt}</span> : null}
       <div
         ref={markRef}

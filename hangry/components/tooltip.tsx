@@ -112,8 +112,7 @@ export const Tooltip = memo(function Tooltip({
           className={cn("absolute z-50 w-max max-w-[min(20rem,calc(100vw-2rem))]", positions[side])}
         >
           <AnimatePresence initial={false}>
-            {open && (
-              <m.div
+            {open ? <m.div
                 key="tooltip-panel"
                 initial={reducedMotion ? false : { opacity: 0, scale: 0.98, ...offset }}
                 animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
@@ -127,43 +126,34 @@ export const Tooltip = memo(function Tooltip({
                     "w-max max-w-full",
                     title || description
                       ? "w-64 p-3! text-base"
-                      : "px-3! py-1.5! text-base leading-7",
+                      : "px-3! py-1.5! text-base/7",
                     className,
                   )}
                 >
                   <div className="flex items-start gap-3">
-                    {icon && (
-                      <span
+                    {icon ? <span
                         aria-hidden="true"
                         className="flex size-8 shrink-0 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary"
                       >
                         {icon}
-                      </span>
-                    )}
+                      </span> : null}
                     <div className="min-w-0 text-left">
-                      {title && (
-                        <p className="text-base font-medium leading-6 text-foreground">{title}</p>
-                      )}
-                      {description && (
-                        <p className={cn("typography-caption", title && "mt-1.5")}>{description}</p>
-                      )}
-                      {content && (
-                        <div
-                          className={cn("text-base leading-6", (title || description) && "mt-2")}
+                      {title ? <p className="text-base/6 font-medium text-foreground">{title}</p> : null}
+                      {description ? <p className={cn("typography-caption", title && "mt-1.5")}>{description}</p> : null}
+                      {content ? <div
+                          className={cn("text-base/6", (title || description) && "mt-2")}
                         >
                           {content}
-                        </div>
-                      )}
+                        </div> : null}
                       {!title && !description && !content && (
-                        <span className="text-base leading-6">
+                        <span className="text-base/6">
                           A little extra context, right when you need it.
                         </span>
                       )}
                     </div>
                   </div>
                 </Card>
-              </m.div>
-            )}
+              </m.div> : null}
           </AnimatePresence>
         </div>
       </div>

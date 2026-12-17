@@ -54,12 +54,12 @@ export const LoginMinimal = memo(function LoginMinimal({
           description=""
           className={cn(
             "mx-auto max-w-md! gap-0!",
-            "rounded-md! border-0! [background:transparent]! p-4! @xs:p-6! @sm:p-10! text-foreground shadow-none!",
+            "rounded-md! border-0! p-4! text-foreground shadow-none! [background:transparent]! @xs:p-6! @sm:p-10!",
           )}
         >
-          {logo && <div className="mb-6">{logo}</div>}
-          {title && <h2 className={"typography-section-title"}>{title}</h2>}
-          {description && <p className={`mt-2 typography-body`}>{description}</p>}
+          {logo ? <div className="mb-6">{logo}</div> : null}
+          {title ? <h2 className="typography-section-title">{title}</h2> : null}
+          {description ? <p className="mt-2 typography-body">{description}</p> : null}
           <div className="mt-8">
             <LoginForm
               {...props}
@@ -77,11 +77,10 @@ export const LoginMinimal = memo(function LoginMinimal({
               {children}
             </LoginForm>
           </div>
-          {(helpHref || termsHref || privacyHref) && (
-            <footer className="mt-8">
+          {(helpHref || termsHref || privacyHref) ? <footer className="mt-8">
               <nav
                 aria-label="Login resources"
-                className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs leading-6 text-muted-foreground"
+                className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs/6 text-muted-foreground"
               >
                 {[
                   ["Help", helpHref],
@@ -101,8 +100,7 @@ export const LoginMinimal = memo(function LoginMinimal({
                     </span>
                   ))}
               </nav>
-            </footer>
-          )}
+            </footer> : null}
         </Card>
       </div>
     </div>
@@ -133,13 +131,10 @@ function LoginForm({
         onSubmit?.(event);
       }}
     >
-      {error && (
-        <div role="alert">
+      {error ? <div role="alert">
           <Banner variant="error" dismissible={false} message={error} />
-        </div>
-      )}
-      {showSocial && (
-        <div>
+        </div> : null}
+      {showSocial ? <div>
           <div className={emailFirst ? "grid" : "grid gap-3 @3xs:grid-cols-2"}>
             <Button
               variant="outline"
@@ -172,8 +167,7 @@ function LoginForm({
             Or continue with email
             <span className="h-px flex-1 bg-border" />
           </div>
-        </div>
-      )}
+        </div> : null}
       <div className="space-y-2">
         <label htmlFor={`${id}-email`} className="block text-sm font-medium">
           Email
@@ -207,8 +201,7 @@ function LoginForm({
             ? "Signing in…"
             : "Sign in"}
       </Button>
-      {signupHref && (
-        <p className="text-center text-sm leading-6 text-muted-foreground">
+      {signupHref ? <p className="text-center text-sm/6 text-muted-foreground">
           New here?{" "}
           <a
             href={signupHref}
@@ -216,8 +209,7 @@ function LoginForm({
           >
             Create an account
           </a>
-        </p>
-      )}
+        </p> : null}
     </form>
   );
 }
@@ -237,14 +229,12 @@ function PasswordField({
         <label htmlFor={`${id}-password`} className="text-sm font-medium">
           Password
         </label>
-        {forgotPasswordHref && (
-          <a
+        {forgotPasswordHref ? <a
             href={forgotPasswordHref}
             className="text-xs text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
           >
             Forgot password?
-          </a>
-        )}
+          </a> : null}
       </div>
       <div className="flex items-center rounded-md border border-border bg-background focus-within:outline-2 focus-within:outline-ring">
         <input

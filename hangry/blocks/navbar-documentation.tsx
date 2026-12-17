@@ -22,7 +22,7 @@ export const DocumentationNavbar = memo(function DocumentationNavbar({
     <nav
       aria-label="Documentation"
       className={
-        "grid min-w-0 gap-3 w-full rounded-xl border p-4 " +
+        "grid w-full min-w-0 gap-3 rounded-xl border p-4 " +
         (theme === "dark" ? "bg-zinc-950 text-white" : "bg-white text-zinc-950")
       }
     >

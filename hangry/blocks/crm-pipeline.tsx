@@ -46,7 +46,7 @@ export const CRMPipeline = memo(function CRMPipeline({
                 move(e.dataTransfer.getData("application/x-deal"), i);
               }}
             >
-              <header className="flex flex-wrap items-center justify-between gap-3 mb-3 text-sm font-semibold">
+              <header className="mb-3 flex flex-wrap items-center justify-between gap-3 text-sm font-semibold">
                 {stage}
                 <span className="typography-caption">{money(list)}</span>
               </header>

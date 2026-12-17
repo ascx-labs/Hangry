@@ -34,7 +34,7 @@ export const Inbox = memo(function Inbox({
         </Button>
       </header>
       <div className="grid gap-5 @xl:grid-cols-[2fr_3fr]">
-        <div className="grid min-w-0 gap-3 content-start">
+        <div className="grid min-w-0 content-start gap-3">
           <Input
             aria-label="Search threads"
             type="search"
@@ -66,7 +66,7 @@ export const Inbox = memo(function Inbox({
             ))}
         </div>
         {thread ? (
-          <div className="grid min-w-0 gap-3 content-start">
+          <div className="grid min-w-0 content-start gap-3">
             <h3 className="typography-subsection-title">{thread.subject}</h3>
             <p className="typography-body">{thread.body}</p>
             <div className="max-h-44 overflow-auto">

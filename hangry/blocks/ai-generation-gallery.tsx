@@ -31,7 +31,7 @@ export const AIGenerationGallery = memo(function AIGenerationGallery({
           key={current.src}
           initial={reduced ? false : { opacity: 0.3 }}
           animate={{ opacity: 1 }}
-          className="aspect-square rounded-xl w-full object-cover"
+          className="aspect-square w-full rounded-xl object-cover"
         />
         <div className="grid min-w-0 gap-4">
           <div className="grid grid-cols-3 gap-2">

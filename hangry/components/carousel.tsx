@@ -74,7 +74,7 @@ export const Carousel = memo(function Carousel({
       <section
         aria-roledescription="carousel"
         aria-label={label}
-        className={cn("w-full min-w-0 max-w-sm", className)}
+        className={cn("w-full max-w-sm min-w-0", className)}
         onPointerEnter={() => setPlaying(false)}
         onFocusCapture={() => setPlaying(false)}
       >

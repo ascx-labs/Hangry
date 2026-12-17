@@ -70,10 +70,10 @@ export const Pricing = memo(function Pricing({
       className={cn("@container w-full space-y-8 text-foreground", className)}
     >
       <div className="text-center">
-        <h2 id={`${id}-title`} className={"typography-section-title"}>
+        <h2 id={`${id}-title`} className="typography-section-title">
           {title}
         </h2>
-        <p className={`mt-3 typography-body`}>{description}</p>
+        <p className="mt-3 typography-body">{description}</p>
       </div>
       <BillingTabs defaultBilling={defaultBilling}>
         {(billing) => (
@@ -83,8 +83,7 @@ export const Pricing = memo(function Pricing({
                 ? "Monthly prices shown. Billed once a year."
                 : "Billed monthly. Switch to yearly for lower monthly prices."}
             </p>
-            {
-              <div className={cn("grid gap-4", "@xl:grid-cols-3")}>
+            <div className={cn("grid gap-4", "@xl:grid-cols-3")}>
                 {plans.map((plan) => (
                   <Card
                     key={plan.name}
@@ -105,10 +104,10 @@ export const Pricing = memo(function Pricing({
                     <div>
                       <div>
                         <div className="flex flex-wrap items-center gap-3">
-                          <h3 className={"typography-subsection-title"}>{plan.name}</h3>
-                          {plan.featured && <Badge variant="info">Popular</Badge>}
+                          <h3 className="typography-subsection-title">{plan.name}</h3>
+                          {plan.featured ? <Badge variant="info">Popular</Badge> : null}
                         </div>
-                        <p className={`mt-2 typography-body`}>{plan.description}</p>
+                        <p className="mt-2 typography-body">{plan.description}</p>
                         <p className="mt-5">
                           <span className="text-3xl font-semibold">
                             ${billing === "yearly" ? plan.yearlyPrice : plan.monthlyPrice}
@@ -137,7 +136,6 @@ export const Pricing = memo(function Pricing({
                   </Card>
                 ))}
               </div>
-            }
           </>
         )}
       </BillingTabs>

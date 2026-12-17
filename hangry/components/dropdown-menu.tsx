@@ -30,7 +30,7 @@ export const DropdownMenu = memo(function DropdownMenu({
       >
         <MenuTrigger
           render={<motion.button whileTap={reduced ? undefined : { scale: 0.97 }} />}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-input bg-card shadow-sm px-4 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-input bg-card px-4 text-sm font-medium shadow-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
         >
           {label}
           <ChevronDown size={16} />
@@ -43,7 +43,7 @@ export const DropdownMenu = memo(function DropdownMenu({
             <MenuItem
               key={item}
               value={item}
-              className="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted data-highlighted:bg-muted data-selected:font-semibold"
+              className="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring data-highlighted:bg-muted data-selected:font-semibold"
             >
               {item}
             </MenuItem>

@@ -5,7 +5,7 @@ export const Table = memo(function Table({ className, ...props }: ComponentProps
   return (
     <div
       tabIndex={0}
-      className="focus-visible:outline-2 focus-visible:outline-ring w-full overflow-x-auto rounded-lg border border-border"
+      className="w-full overflow-x-auto rounded-lg border border-border focus-visible:outline-2 focus-visible:outline-ring"
     >
       <table
         {...props}

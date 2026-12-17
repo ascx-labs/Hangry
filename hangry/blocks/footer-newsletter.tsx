@@ -13,14 +13,14 @@ export const NewsletterFooter = memo(function NewsletterFooter({
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   return (
-    <footer className="grid min-w-0 gap-3 w-full gap-y-6 border-t py-6">
+    <footer className="grid w-full min-w-0 gap-3 gap-y-6 border-t py-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="typography-section-title">Studio letters</h2>
           <p className="typography-body">Monthly releases and design notes from {brand}.</p>
         </div>
         <form
-          className="grid min-w-0 gap-3 max-w-full"
+          className="grid max-w-full min-w-0 gap-3"
           onSubmit={async (e) => {
             e.preventDefault();
             if (busy) return;

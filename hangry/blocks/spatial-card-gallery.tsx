@@ -38,7 +38,7 @@ export const SpatialCardGallery = memo(function SpatialCardGallery({
               onDragEnd={(_, info) => {
                 if (Math.abs(info.offset.x) > 40) move(info.offset.x > 0 ? -1 : 1);
               }}
-              className="absolute grid h-64 w-3/5 touch-pan-y cursor-grab items-end rounded-2xl border border-white/20 bg-zinc-800 bg-cover bg-center p-4 shadow-xl"
+              className="absolute grid h-64 w-3/5 cursor-grab touch-pan-y items-end rounded-2xl border border-white/20 bg-zinc-800 bg-cover bg-center p-4 shadow-xl"
               style={{
                 backgroundImage: 'linear-gradient(transparent 50%, #000c),url("' + item.src + '")',
                 zIndex: items.length - Math.abs(offset),

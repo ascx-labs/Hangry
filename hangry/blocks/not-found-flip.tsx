@@ -42,7 +42,7 @@ export const MemoryMatch404 = memo(function MemoryMatch404({
     } else setTurn([...turn, id]);
   }
   return (
-    <section className="grid min-w-0 gap-3 w-full max-w-sm justify-items-center text-center">
+    <section className="grid w-full max-w-sm min-w-0 justify-items-center gap-3 text-center">
       <h2 className="typography-section-title">404 · Lost and found</h2>
       <p className="typography-body">This page is missing. Can you find all three pairs?</p>
       <div className="grid w-full grid-cols-3 gap-2">

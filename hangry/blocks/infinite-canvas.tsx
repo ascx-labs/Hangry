@@ -20,7 +20,7 @@ export const InfiniteCanvas = memo(function InfiniteCanvas() {
             <motion.div
               animate={{ scale: zoom / 100 }}
               transition={{ duration: reduced ? 0 : 0.15 }}
-              className="absolute inset-0 pointer-events-none"
+              className="pointer-events-none absolute inset-0"
             >
               {["Research", "Prototype", "Review"].map((name, i) => (
                 <motion.div
@@ -28,7 +28,7 @@ export const InfiniteCanvas = memo(function InfiniteCanvas() {
                   drag
                   dragMomentum={false}
                   onPointerDown={(e) => e.stopPropagation()}
-                  className="absolute pointer-events-auto touch-none"
+                  className="pointer-events-auto absolute touch-none"
                   style={{ left: 5 + i * 25 + "%", top: 15 + i * 80 }}
                 >
                   <Card className="p-4 shadow-sm">

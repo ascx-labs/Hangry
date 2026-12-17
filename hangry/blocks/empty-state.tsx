@@ -26,11 +26,9 @@ export const EmptyState = memo(function EmptyState({
       </div>
       <h2 className="mt-5 typography-section-title">{title}</h2>
       <p className="mt-2 max-w-md typography-body">{description}</p>
-      {action && (
-        <Button className="mt-6" href={action.href}>
+      {action ? <Button className="mt-6" href={action.href}>
           {action.label}
-        </Button>
-      )}
+        </Button> : null}
       {children}
     </section>
   );

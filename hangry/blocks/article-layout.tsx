@@ -49,7 +49,7 @@ export const ArticleLayout = memo(function ArticleLayout({
       {sections.map((s, i) => (
         <section key={s.title} id={id + i}>
           <h2 className="typography-section-title">{s.title}</h2>
-          <p className="typography-body mt-3 whitespace-pre-line">{s.text}</p>
+          <p className="mt-3 typography-body whitespace-pre-line">{s.text}</p>
         </section>
       ))}
     </article>

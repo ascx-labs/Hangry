@@ -23,7 +23,7 @@ const PrimaryNavbar = memo(function PrimaryNavbar({
   return (
     <header
       data-primary-navbar
-      className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-4 py-4 sm:px-6 md:px-10"
+      className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 p-4 sm:px-6 md:px-10"
     >
       <MobileNavbarMenu links={browseLinks} activeHref={activeHref} />
       <nav
@@ -36,7 +36,7 @@ const PrimaryNavbar = memo(function PrimaryNavbar({
               <Link
                 href={link.href}
                 aria-current={activeHref === link.href ? "page" : undefined}
-                className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:bg-muted aria-[current=page]:text-foreground"
+                className="rounded-lg p-2 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:bg-muted aria-[current=page]:text-foreground"
               >
                 {link.label}
               </Link>

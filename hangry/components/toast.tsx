@@ -77,8 +77,7 @@ export const Toast = memo(function Toast({
 
   return (
     <AnimatePresence initial={false}>
-      {isOpen && (
-        <motion.div
+      {isOpen ? <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 16, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: reducedMotion ? 0 : 12, scale: reducedMotion ? 1 : 0.98 }}
@@ -111,22 +110,21 @@ export const Toast = memo(function Toast({
                 role={variant === "error" ? "alert" : "status"}
                 aria-atomic="true"
               >
-                <p className="text-base font-medium leading-6 text-foreground">{message}</p>
-                {description && <p className={`mt-1 typography-body`}>{description}</p>}
+                <p className="text-base/6 font-medium text-foreground">{message}</p>
+                {description ? <p className="mt-1 typography-body">{description}</p> : null}
               </div>
               <Button
                 variant="ghost"
                 aria-label="Dismiss notification"
                 onClick={dismiss}
-                className="-mr-1 -mt-1 size-9 min-h-0! shrink-0 p-0!"
+                className="-mt-1 -mr-1 size-9 min-h-0! shrink-0 p-0!"
               >
                 <X aria-hidden="true" className="size-4" />
               </Button>
             </div>
-            {action && <div className="mt-3 pl-8">{action}</div>}
+            {action ? <div className="mt-3 pl-8">{action}</div> : null}
           </Card>
-        </motion.div>
-      )}
+        </motion.div> : null}
     </AnimatePresence>
   );
 });

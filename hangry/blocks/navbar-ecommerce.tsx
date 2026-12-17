@@ -29,7 +29,7 @@ export const EcommerceNavbar = memo(function EcommerceNavbar({
   return (
     <nav
       aria-label="Shop"
-      className="grid min-w-0 gap-3 w-full max-w-5xl rounded-xl border bg-card p-4"
+      className="grid w-full max-w-5xl min-w-0 gap-3 rounded-xl border bg-card p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <SiteWordmark brand={brand} />

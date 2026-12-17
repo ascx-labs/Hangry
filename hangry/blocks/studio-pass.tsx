@@ -39,7 +39,7 @@ export const StudioPass = memo(function StudioPass({
           ) : (
             <div className="grid justify-items-center gap-4">
               <Avatar name={name} size={88} className="rounded-full text-2xl!" />
-              <strong className="wrap-break-word text-3xl font-semibold tracking-tight">
+              <strong className="text-3xl font-semibold tracking-tight wrap-break-word">
                 {name}
               </strong>
               <span>{event}</span>

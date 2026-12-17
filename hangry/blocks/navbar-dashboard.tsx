@@ -16,7 +16,7 @@ export const DashboardNavbar = memo(function DashboardNavbar({
   const unread = !read.includes(team);
   const [open, setOpen] = useState(false);
   return (
-    <nav aria-label="Workspace" className="grid min-w-0 gap-3 w-full rounded-xl border bg-card p-4">
+    <nav aria-label="Workspace" className="grid w-full min-w-0 gap-3 rounded-xl border bg-card p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <SiteWordmark brand={brand} />
         <div className="w-44">

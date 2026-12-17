@@ -27,7 +27,7 @@ export const NotFound = memo(function NotFound({
     >
       <div className="px-4 py-8 @lg:px-6 @lg:py-16 @2xl:px-12 @2xl:py-24">
         <div aria-hidden="true" className="mb-5 text-center @lg:mb-8">
-          <span className="select-none font-mono text-[clamp(3rem,18cqw,10rem)] leading-none font-semibold tracking-tighter text-foreground">
+          <span className="font-mono text-[clamp(3rem,18cqw,10rem)] leading-none font-semibold tracking-tighter text-foreground select-none">
             404<span className="text-primary">.</span>
           </span>
         </div>
@@ -37,13 +37,11 @@ export const NotFound = memo(function NotFound({
           </p>
           <h2 className="typography-section-title">{title}</h2>
           <p className="mt-4 typography-body">{description}</p>
-          <div className="mt-8 flex flex-wrap gap-3 justify-center">
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button href={homeHref}>{homeLabel}</Button>
-            {secondaryHref && (
-              <Button href={secondaryHref} variant="ghost">
+            {secondaryHref ? <Button href={secondaryHref} variant="ghost">
                 {secondaryLabel}
-              </Button>
-            )}
+              </Button> : null}
           </div>
         </div>
       </div>

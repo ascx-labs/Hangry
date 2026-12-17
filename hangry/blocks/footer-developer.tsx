@@ -10,7 +10,7 @@ export const DeveloperFooter = memo(function DeveloperFooter({
   repo = "https://github.com/razeevascx/uilib",
 }: Readonly<{ brand?: string; version?: string; healthy?: boolean; repo?: string }>) {
   return (
-    <footer className="grid min-w-0 gap-3 w-full border-t pt-5">
+    <footer className="grid w-full min-w-0 gap-3 border-t pt-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <SiteWordmark brand={brand} />

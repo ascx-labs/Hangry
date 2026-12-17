@@ -115,7 +115,7 @@ export const Canvas = memo(function Canvas({
           <div className="absolute inset-0" style={{ backgroundImage: fallback }} />
           {fallbackContent}
         </div>
-        <canvas ref={canvasRef} className="absolute inset-0 block size-full  opacity-0" />
+        <canvas ref={canvasRef} className="absolute inset-0 block size-full opacity-0" />
       </div>
       {children}
     </div>

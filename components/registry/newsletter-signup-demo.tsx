@@ -9,7 +9,7 @@ export const NewsletterSignupDemo = memo(function NewsletterSignupDemo() {
   return (
     <NewsletterSignup action={() => setSubmitted(true)}>
       <output className="mt-3 block min-h-5 text-sm text-muted-foreground">
-        {submitted && "Preview complete. No email was sent."}
+        {submitted ? "Preview complete. No email was sent." : null}
       </output>
     </NewsletterSignup>
   );

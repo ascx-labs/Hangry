@@ -178,8 +178,7 @@ export const ShareMenu = memo(function ShareMenu({
         <Share className="size-3.5" aria-hidden="true" />
       </motion.button>
       <AnimatePresence>
-        {open && (
-          <motion.div
+        {open ? <motion.div
             id={menuId}
             role="menu"
             aria-label="Share options"
@@ -210,8 +209,7 @@ export const ShareMenu = memo(function ShareMenu({
                 {label}
               </a>
             ))}
-            {nfcAvailable && (
-              <button type="button" role="menuitem" onClick={shareNfc} className={row}>
+            {nfcAvailable ? <button type="button" role="menuitem" onClick={shareNfc} className={row}>
                 {writingNfc ? (
                   <motion.span
                     animate={reduced ? undefined : { rotate: 360 }}
@@ -223,14 +221,12 @@ export const ShareMenu = memo(function ShareMenu({
                   <Nfc className="size-4 text-muted-foreground" />
                 )}
                 {writingNfc ? "Cancel NFC sharing" : "Share with NFC"}
-              </button>
-            )}
+              </button> : null}
             <button type="button" role="menuitem" onClick={share} className={row}>
               <Share className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
               Other apps
             </button>
-          </motion.div>
-        )}
+          </motion.div> : null}
       </AnimatePresence>
     </div>
   );

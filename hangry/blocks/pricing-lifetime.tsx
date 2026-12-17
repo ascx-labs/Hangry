@@ -75,7 +75,7 @@ export const PricingLifetime = memo(function PricingLifetime({
       className={cn("@container w-full", className)}
     >
       <div className="grid gap-4 @2xl:grid-cols-2">
-        <Card className="min-h-128 max-w-none! gap-0 rounded-4xl border border-border p-6 text-card-foreground [background:var(--card)] shadow-none @md:p-8">
+        <Card className="min-h-128 max-w-none! gap-0 rounded-4xl border border-border p-6 text-card-foreground shadow-none [background:var(--card)] @md:p-8">
           <header className="flex flex-wrap items-center justify-between gap-4">
             <div
               role="group"
@@ -117,7 +117,7 @@ export const PricingLifetime = memo(function PricingLifetime({
               <span className="text-5xl font-semibold tracking-tight">{plan.price}</span>
               <span className="text-sm text-muted-foreground">{plan.period}</span>
             </p>
-            <ul className="mt-8 space-y-4 text-sm leading-6">
+            <ul className="mt-8 space-y-4 text-sm/6">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex items-start gap-3">
                   <Check className="mt-1 size-4 shrink-0" aria-hidden="true" />
@@ -136,14 +136,14 @@ export const PricingLifetime = memo(function PricingLifetime({
             </Button>
           )}
         </Card>
-        <Card className="relative isolate min-h-128 max-w-none! gap-0 overflow-hidden rounded-4xl border-0 p-6 text-card-foreground shadow-none @md:p-8 pricing-featured-surface">
+        <Card className="relative isolate min-h-128 max-w-none! gap-0 overflow-hidden rounded-4xl border-0 p-6 text-card-foreground shadow-none pricing-featured-surface @md:p-8">
           <LinearGradientBackground
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10 min-h-0 border-0 bg-pricing-lifetime!"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle,var(--border)_1px,transparent_1.5px)] bg-size-[12px_12px] mask-[linear-gradient(to_bottom,black,transparent_48%)]"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle,var(--border)_1px,transparent_1.5px)] mask-[linear-gradient(to_bottom,black,transparent_48%)] bg-size-[12px_12px]"
           />
           <header className="flex flex-wrap items-center gap-3">
             <h3 className="typography-section-title">Forever</h3>
@@ -159,7 +159,7 @@ export const PricingLifetime = memo(function PricingLifetime({
             <span className="text-5xl font-semibold tracking-tight">{lifetimePlan.price}</span>
             <span className="text-sm text-card-foreground">{lifetimePlan.period}</span>
           </p>
-          <ul className="mt-8 space-y-4 text-sm leading-6">
+          <ul className="mt-8 space-y-4 text-sm/6">
             {lifetimePlan.features.map((feature) => (
               <li key={feature} className="flex items-start gap-3">
                 <Check className="mt-1 size-4 shrink-0" aria-hidden="true" />

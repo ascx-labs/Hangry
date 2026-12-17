@@ -26,7 +26,7 @@ export const PricingCarousel = memo(function PricingCarousel({
     if (el) el.scrollTo({ left: el.clientWidth * i, behavior: reduced ? "instant" : "smooth" });
   }
   return (
-    <section aria-label="Plans" className="grid min-w-0 gap-3 w-full max-w-lg">
+    <section aria-label="Plans" className="grid w-full max-w-lg min-w-0 gap-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="typography-section-title">Choose a plan</h2>
         <div className="flex gap-2">
@@ -87,7 +87,7 @@ export const PricingCarousel = memo(function PricingCarousel({
           </div>
         ))}
       </div>
-      <output className="typography-caption text-center">
+      <output className="text-center typography-caption">
         {active + 1} / {plans.length}
       </output>
     </section>

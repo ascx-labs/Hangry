@@ -15,7 +15,7 @@ export const CRMDashboard = memo(function CRMDashboard({
   const [page, setPage] = useState(0);
   const reduced = useReducedMotion();
   return (
-    <section className="grid min-w-0 w-full grid-cols-1 gap-6 p-2">
+    <section className="grid w-full min-w-0 grid-cols-1 gap-6 p-2">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
         <h1 className="typography-page-title">{brand}</h1>
         <nav aria-label="Pages" className="flex flex-wrap gap-1">
@@ -37,22 +37,22 @@ export const CRMDashboard = memo(function CRMDashboard({
         transition={{ duration: 0.16 }}
       >
         <div hidden={page !== 0}>
-          <div className="grid min-w-0 gap-3 grid-cols-1 justify-items-center">
+          <div className="grid min-w-0 grid-cols-1 justify-items-center gap-3">
             <CRMPipeline />
           </div>
         </div>
         <div hidden={page !== 1}>
-          <div className="grid min-w-0 gap-3 grid-cols-1 justify-items-center">
+          <div className="grid min-w-0 grid-cols-1 justify-items-center gap-3">
             <BookingScheduler />
           </div>
         </div>
         <div hidden={page !== 2}>
-          <div className="grid min-w-0 gap-3 grid-cols-1 justify-items-center">
+          <div className="grid min-w-0 grid-cols-1 justify-items-center gap-3">
             <ActivityFeed />
           </div>
         </div>
         <div hidden={page !== 3}>
-          <div className="grid min-w-0 gap-3 grid-cols-1 justify-items-center">
+          <div className="grid min-w-0 grid-cols-1 justify-items-center gap-3">
             <TeamMembers />
           </div>
         </div>

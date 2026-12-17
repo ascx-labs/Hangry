@@ -79,7 +79,7 @@ export const DatePicker = memo(function DatePicker({
       <DatePickerContent
         render={panel}
         sideOffset={6}
-        className="z-50 max-h-[var(--available-height)] w-[min(20rem,calc(100vw-2rem))] overflow-auto rounded-2xl border border-border bg-popover p-3 text-popover-foreground shadow-xl"
+        className="z-50 max-h-(--available-height) w-[min(20rem,calc(100vw-2rem))] overflow-auto rounded-2xl border border-border bg-popover p-3 text-popover-foreground shadow-xl"
       >
         <div className="mb-2 flex items-center justify-between">
           <CalendarPrevious className={stepStyle}>
@@ -96,7 +96,7 @@ export const DatePicker = memo(function DatePicker({
             {(cell) => (
               <CalendarDay
                 value={cell.date}
-                className="h-9 cursor-pointer rounded-lg hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring aria-disabled:cursor-default aria-disabled:opacity-30 aria-selected:bg-primary aria-selected:text-primary-foreground aria-selected:hover:bg-primary data-today:ring-1 data-today:ring-inset data-today:ring-ring"
+                className="h-9 cursor-pointer rounded-lg hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring aria-disabled:cursor-default aria-disabled:opacity-30 aria-selected:bg-primary aria-selected:text-primary-foreground aria-selected:hover:bg-primary data-today:ring-1 data-today:ring-ring data-today:ring-inset"
               />
             )}
           </CalendarWeeks>

@@ -21,13 +21,13 @@ export const PricingAccordion = memo(function PricingAccordion({
   const reduced = useReducedMotion();
   const [active, setActive] = useState("Studio");
   return (
-    <section className="grid min-w-0 gap-3 w-full max-w-2xl">
+    <section className="grid w-full max-w-2xl min-w-0 gap-3">
       <h2 className="typography-section-title">Compare subscriptions</h2>
       {plans.map((plan) => (
         <div key={plan.name} className="rounded-xl border bg-card p-4">
           <button
             type="button"
-            className="flex flex-wrap items-center justify-between gap-3 w-full font-medium"
+            className="flex w-full flex-wrap items-center justify-between gap-3 font-medium"
             aria-expanded={active === plan.name}
             onClick={() => setActive(active === plan.name ? "" : plan.name)}
           >

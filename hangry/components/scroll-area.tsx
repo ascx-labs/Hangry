@@ -17,7 +17,7 @@ export const ScrollArea = memo(function ScrollArea({ label, children, height }: 
         render={<section />}
         aria-label={label}
         style={{ height: height ?? 220 }}
-        className="overflow-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        className="scrollbar-none overflow-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-scrollbar]:hidden"
       >
         <ScrollAreaContent className="p-4">{children}</ScrollAreaContent>
       </ScrollAreaViewport>

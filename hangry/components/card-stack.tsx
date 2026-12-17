@@ -94,12 +94,10 @@ export const CardStack = memo(function CardStack({
                   className="p-5 sm:p-8"
                 >
                   <div className="mb-6 h-0.5 w-16 bg-primary" />
-                  <h3 className={`typography-section-title text-card-foreground!`}>{item.title}</h3>
-                  {item.description && (
-                    <p className={`mt-3 typography-body text-muted-foreground!`}>
+                  <h3 className="typography-section-title text-card-foreground!">{item.title}</h3>
+                  {item.description ? <p className="mt-3 typography-body text-muted-foreground!">
                       {item.description}
-                    </p>
-                  )}
+                    </p> : null}
                   {item.children ??
                     (item.src && (
                       // A native image keeps the registry component framework-independent.

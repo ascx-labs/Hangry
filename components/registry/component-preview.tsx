@@ -87,7 +87,7 @@ const ComponentPreview = memo(function ComponentPreview({
       containerRef={previewRef}
       layoutId={layoutId}
       dataSlot="component-preview"
-      className="relative mx-auto mb-10 w-full min-w-0 max-w-7xl rounded-3xl p-4"
+      className="relative mx-auto mb-10 w-full max-w-7xl min-w-0 rounded-3xl p-4"
     >
       <motion.section
         aria-label="Component preview"
@@ -112,9 +112,9 @@ const ComponentPreview = memo(function ComponentPreview({
         layout={!reducedMotion}
         transition={{ layout: { duration: 0.45, ease: "easeInOut" } }}
         className={cn(
-          "bg-preview relative isolate mx-auto min-h-[max(24rem,calc(100dvh-8rem))] w-full min-w-0 rounded-2xl outline-2 outline-border scrollbar-none [&::-webkit-scrollbar]:hidden",
+          "relative isolate mx-auto min-h-[max(24rem,calc(100dvh-8rem))] w-full min-w-0 scrollbar-none rounded-2xl bg-preview outline-2 outline-border [&::-webkit-scrollbar]:hidden",
           fullBleed
-            ? "overflow-hidden *:absolute *:inset-0 *:h-full *:w-full *:border-0!"
+            ? "overflow-hidden *:absolute *:inset-0 *:size-full *:border-0!"
             : "grid place-items-center overflow-auto *:m-4 *:min-w-0",
           contentClassName,
           className,

@@ -28,7 +28,7 @@ export const OnboardingWizard = memo(function OnboardingWizard({
         initial={reduced ? false : { opacity: 0, x: 8 }}
         animate={{ opacity: 1, x: 0 }}
       >
-        <h2 className="typography-section-title mb-4">{titles[step]}</h2>
+        <h2 className="mb-4 typography-section-title">{titles[step]}</h2>
         <form
           className="grid gap-4"
           onSubmit={async (e) => {

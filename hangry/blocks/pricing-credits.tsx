@@ -13,7 +13,7 @@ export const CreditPackages = memo(function CreditPackages({
 }: Readonly<{ onBuy?: (credits: number, priceUSD: number) => void }>) {
   const [selected, setSelected] = useState(0);
   return (
-    <section className="grid min-w-0 gap-3 @container w-full max-w-4xl">
+    <section className="@container grid w-full max-w-4xl min-w-0 gap-3">
       <h2 className="typography-section-title">Top up your credits</h2>
       <p className="typography-body">One payment. Credits never expire.</p>
       <div className="grid gap-4 @2xl:grid-cols-3">

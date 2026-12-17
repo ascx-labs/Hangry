@@ -31,7 +31,7 @@ export const RegionalPricing = memo(function RegionalPricing({
     maximumFractionDigits: 0,
   });
   return (
-    <section className="grid min-w-0 gap-3 @container w-full max-w-4xl">
+    <section className="@container grid w-full max-w-4xl min-w-0 gap-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="typography-section-title">Local pricing</h2>
         <div className="w-48">

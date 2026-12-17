@@ -25,7 +25,7 @@ export const Slider = memo(function Slider({ label, className, ...props }: Slide
     >
       <div className="flex items-center justify-between gap-3 text-sm font-medium">
         <span>{label}</span>
-        <SliderValue className="tabular-nums text-muted-foreground" />
+        <SliderValue className="text-muted-foreground tabular-nums" />
       </div>
       <SliderControl className="flex h-11 w-full touch-none items-center px-2">
         <SliderTrack className="relative h-1.5 w-full rounded-full bg-muted-foreground/40">

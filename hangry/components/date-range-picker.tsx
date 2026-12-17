@@ -33,7 +33,7 @@ export const DateRangePicker = memo(function DateRangePicker({
           onChange={(e) => update(from, e.currentTarget.value)}
         />
       </div>
-      <output className="typography-caption mt-3 block">
+      <output className="mt-3 block typography-caption">
         {from && to && from <= to
           ? Math.round((Date.parse(to) - Date.parse(from)) / 86400000) + 1 + " days inclusive"
           : "Choose a valid range"}

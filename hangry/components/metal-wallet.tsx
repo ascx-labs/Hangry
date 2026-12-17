@@ -104,7 +104,7 @@ export const MetalWallet = memo(function MetalWallet({
       data-color={color}
       data-size={size}
       className={cn(
-        "relative block! h-auto max-w-full select-none p-0! hover:bg-transparent focus-visible:outline-ring",
+        "relative block! h-auto max-w-full p-0! select-none hover:bg-transparent focus-visible:outline-ring",
         className,
       )}
       style={{

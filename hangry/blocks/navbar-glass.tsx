@@ -10,7 +10,7 @@ export const GlassNavbar = memo(function GlassNavbar({
   return (
     <nav
       aria-label="Main"
-      className="flex flex-wrap items-center justify-between gap-3 w-full max-w-5xl rounded-2xl border border-foreground/15 bg-background/80 p-4 text-foreground shadow-sm backdrop-blur-xl"
+      className="flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-foreground/15 bg-background/80 p-4 text-foreground shadow-sm backdrop-blur-xl"
     >
       <SiteWordmark brand={brand} />
       <div className="flex flex-wrap items-center gap-4 text-sm font-medium">

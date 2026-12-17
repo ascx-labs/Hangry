@@ -64,7 +64,7 @@ export const FormBuilder = memo(function FormBuilder({
                 e.preventDefault();
                 reorder(e.dataTransfer.getData("application/x-field"), i);
               }}
-              className="flex flex-wrap items-center justify-between gap-3 cursor-grab text-sm"
+              className="flex cursor-grab flex-wrap items-center justify-between gap-3 text-sm"
             >
               <span className="wrap-anywhere">{f.label}</span>
               <div>

@@ -158,15 +158,13 @@ export const DitherBackground = memo(function DitherBackground({
             }}
           />
         </div>
-        {themeAware && (
-          <div
+        {themeAware ? <div
             className="absolute inset-0 dark:hidden"
             style={{
               background: `radial-gradient(rgb(${r * 115} ${g * 115} ${b * 115}) 30%, #ebf5ef 31%) 0 0 / ${pixels * 2}px ${pixels * 2}px`,
             }}
-          />
-        )}
-        <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full opacity-0" />
+          /> : null}
+        <canvas ref={canvasRef} className="absolute inset-0 block size-full opacity-0" />
       </div>
       {children}
     </div>

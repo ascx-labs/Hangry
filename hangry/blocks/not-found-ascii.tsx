@@ -20,7 +20,7 @@ export const ASCII404 = memo(function ASCII404({
   return (
     <section className="grid w-full min-w-0 justify-items-center gap-5 py-6 text-center">
       <pre
-        className="max-w-full font-mono text-xs/tight  font-bold text-emerald-600 sm:text-2xl dark:text-emerald-400"
+        className="max-w-full font-mono text-xs/tight font-bold text-emerald-600 sm:text-2xl dark:text-emerald-400"
         aria-label="404"
       >
         {rows.map((row, i) => (

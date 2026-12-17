@@ -52,11 +52,11 @@ export const CareersListing = memo(function CareersListing({
           <details className="rounded-xl border border-border bg-card p-5" key={r.title}>
             <summary className="cursor-pointer font-medium">
               {r.title}
-              <span className="typography-caption mt-1 block">
+              <span className="mt-1 block typography-caption">
                 {r.team} · {r.location}
               </span>
             </summary>
-            <p className="typography-body my-4">{r.description}</p>
+            <p className="my-4 typography-body">{r.description}</p>
             <Button href={"mailto:" + email + "?subject=" + encodeURIComponent(r.title)}>
               Apply by email
             </Button>

@@ -60,7 +60,7 @@ const Track = memo(function Track({ src, title, artist, transcript }: AudioPlaye
         </span>
         <span className="grid min-w-0 flex-1">
           <strong className="truncate">{title}</strong>
-          {artist && <span className="typography-caption truncate">{artist}</span>}
+          {artist ? <span className="truncate typography-caption">{artist}</span> : null}
         </span>
         <Button
           size="icon"
@@ -122,7 +122,7 @@ const Track = memo(function Track({ src, title, artist, transcript }: AudioPlaye
           onChange={(e) => {
             if (ref.current) ref.current.currentTime = e.currentTarget.valueAsNumber;
           }}
-          className={rangeStyles + " relative w-full bg-none!"}
+          className={rangeStyles + "relative w-full bg-none!"}
         />
       </div>
       <div className="flex items-center justify-between gap-2">
@@ -146,7 +146,7 @@ const Track = memo(function Track({ src, title, artist, transcript }: AudioPlaye
           <input
             type="range"
             aria-label="Volume"
-            className={rangeStyles + " w-20"}
+            className={rangeStyles + "w-20"}
             style={{
               backgroundImage: `linear-gradient(to right,var(--primary) ${muted ? 0 : volume * 100}%,var(--muted) 0)`,
             }}
@@ -161,14 +161,10 @@ const Track = memo(function Track({ src, title, artist, transcript }: AudioPlaye
           />
         </div>
       </div>
-      {failed && (
-        <output className="typography-caption">Playback failed. Press play to retry.</output>
-      )}
-      {transcript && (
-        <a href={transcript} className="underline">
+      {failed ? <output className="typography-caption">Playback failed. Press play to retry.</output> : null}
+      {transcript ? <a href={transcript} className="underline">
           Transcript
-        </a>
-      )}
+        </a> : null}
     </figure>
   );
 });

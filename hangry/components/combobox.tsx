@@ -36,7 +36,7 @@ export const Combobox = memo(function Combobox({
     <div className="grid w-full gap-2">
       <Root name={name} defaultValue={defaultValue} onValueChange={onValueChange}>
         <ComboboxLabel className="typography-label">{label}</ComboboxLabel>
-        <div className="flex items-center gap-2 rounded-xl border border-input bg-card shadow-sm px-3 py-2 text-foreground focus-within:ring-2 focus-within:ring-ring">
+        <div className="flex items-center gap-2 rounded-xl border border-input bg-card px-3 py-2 text-foreground shadow-sm focus-within:ring-2 focus-within:ring-ring">
           <ComboboxInput
             className="w-24 min-w-0 flex-1 appearance-none bg-transparent text-sm outline-none"
             placeholder="Search…"
@@ -60,7 +60,7 @@ export const Combobox = memo(function Combobox({
                 key={option}
                 value={option}
                 label={option}
-                className="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted data-highlighted:bg-muted data-selected:font-semibold"
+                className="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring data-highlighted:bg-muted data-selected:font-semibold"
               >
                 {option}
                 <ComboboxItemIndicator>

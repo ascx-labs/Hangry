@@ -46,7 +46,7 @@ const mdxComponents = {
   ),
   Steps: ({ ...props }: React.ComponentProps<"div">) => (
     <div
-      className="steps [counter-reset:step] md:ml-4 md:border-l md:pl-8 [&>h3]:step"
+      className="steps [&>h3]:step [counter-reset:step] md:ml-4 md:border-l md:pl-8"
       {...props}
     />
   ),
@@ -64,13 +64,13 @@ const mdxComponents = {
   figure: ({ className, ...props }: React.ComponentProps<"figure">) => (
     <figure className={cn(className)} {...props} />
   ),
-  h1: (props) => <h1 {...props} className={`mb-8 typography-page-title`} />,
-  h2: (props) => <h2 {...props} className={`mb-4 mt-10 typography-section-title`} />,
-  h3: (props) => <h3 {...props} className={`mb-3 mt-8 typography-subsection-title`} />,
+  h1: (props) => <h1 {...props} className="mb-8 typography-page-title" />,
+  h2: (props) => <h2 {...props} className="mt-10 mb-4 typography-section-title" />,
+  h3: (props) => <h3 {...props} className="mt-8 mb-3 typography-subsection-title" />,
   h4: ({ className, children, ...props }: React.ComponentProps<"h4">) => (
     <h4
       className={cn(
-        "font-heading mt-6 scroll-m-28 text-base font-medium tracking-tight",
+        "mt-6 scroll-m-28 font-heading text-base font-medium tracking-tight",
         className,
       )}
       {...props}
@@ -105,7 +105,7 @@ const mdxComponents = {
   ol: ({ className, ...props }: React.ComponentProps<"ol">) => (
     <ol className={cn("my-4 ml-6 list-decimal", className)} {...props} />
   ),
-  p: (props) => <p {...props} className={`my-4 typography-body`} />,
+  p: (props) => <p {...props} className="my-4 typography-body" />,
   pre: ({ children, ...props }: ComponentProps<"pre">) => {
     if (
       isValidElement<ComponentProps<"code">>(children) &&

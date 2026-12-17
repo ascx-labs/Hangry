@@ -19,13 +19,13 @@ export default function PrivacyPage() {
           >
             ← Hangry UI
           </Link>
-          <h1 className={"typography-page-title"}>{page.title}</h1>
-          <p className={`mt-6 typography-body`}>{page.description}</p>
+          <h1 className="typography-page-title">{page.title}</h1>
+          <p className="mt-6 typography-body">{page.description}</p>
           <div className="mt-12 space-y-10">
             {page.sections.map((section) => (
               <section key={section.title}>
-                <h2 className={"typography-section-title"}>{section.title}</h2>
-                <p className={`mt-4 typography-body`}>{section.text}</p>
+                <h2 className="typography-section-title">{section.title}</h2>
+                <p className="mt-4 typography-body">{section.text}</p>
                 {section.title === "Analytics and session replay" && (
                   <div className="mt-5">
                     <AnalyticsPreferences />

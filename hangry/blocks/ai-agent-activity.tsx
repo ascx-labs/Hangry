@@ -52,7 +52,7 @@ export const AIAgentActivity = memo(function AIAgentActivity({
           <summary className="cursor-pointer text-sm font-medium">
             {s.name} · {phase(i)}
           </summary>
-          <p className="typography-body mt-2">{i < count ? s.detail : "Waiting for result"}</p>
+          <p className="mt-2 typography-body">{i < count ? s.detail : "Waiting for result"}</p>
         </motion.details>
       ))}
     </Card>

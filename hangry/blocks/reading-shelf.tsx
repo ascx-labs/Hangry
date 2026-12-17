@@ -40,11 +40,11 @@ export const ReadingShelf = memo(function ReadingShelf() {
               aria-pressed={b === current}
               onClick={() => setActive(b.name)}
               className={
-                "relative grid aspect-3/4 content-between rounded-r-lg border-l-4 border-black/20 p-3 text-left text-zinc-950 aria-pressed:ring-2 aria-pressed:ring-foreground aria-pressed:ring-offset-2 aria-pressed:ring-offset-background " +
+                "relative grid aspect-3/4 content-between rounded-r-lg border-l-4 border-black/20 p-3 text-left text-zinc-950 aria-pressed:ring-2 aria-pressed:ring-foreground aria-pressed:ring-offset-2 aria-pressed:ring-offset-background" +
                 b.color
               }
             >
-              <strong className="text-lg/tight  tracking-tight">{b.name}</strong>
+              <strong className="text-lg/tight tracking-tight">{b.name}</strong>
               <span className="font-mono text-xs">{b.pages} pp.</span>
             </motion.button>
           ))}

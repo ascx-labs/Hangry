@@ -20,7 +20,7 @@ export const LiquidGlassDock = memo(function LiquidGlassDock({
   const audio = useRef<HTMLAudioElement>(null);
   return (
     <div
-      className="grid min-h-80 w-full content-end justify-items-center gap-3 rounded-3xl bg-zinc-800 bg-cover bg-center p-4 pb-8 [&_nav]:border-white/30 [&_nav]:bg-white/15 [&_nav]:backdrop-blur-xl [&_nav]:backdrop-saturate-150 [&_a]:bg-background/80"
+      className="grid min-h-80 w-full content-end justify-items-center gap-3 rounded-3xl bg-zinc-800 bg-cover bg-center p-4 pb-8 [&_a]:bg-background/80 [&_nav]:border-white/30 [&_nav]:bg-white/15 [&_nav]:backdrop-blur-xl [&_nav]:backdrop-saturate-150"
       style={{ backgroundImage: 'url("' + wallpaper + '")' }}
     >
       <div className="flex max-w-full items-center gap-4 rounded-2xl border border-white/25 bg-black/40 p-3 text-white backdrop-blur-xl">

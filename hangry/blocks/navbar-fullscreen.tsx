@@ -16,7 +16,7 @@ export const FullscreenNavbar = memo(function FullscreenNavbar({
   return (
     <nav
       aria-label="Main"
-      className="flex flex-wrap items-center justify-between gap-3 w-full border-b p-4"
+      className="flex w-full flex-wrap items-center justify-between gap-3 border-b p-4"
     >
       <SiteWordmark brand={brand} />
       <Button

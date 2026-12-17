@@ -51,7 +51,7 @@ export const TearOffPoster = memo(function TearOffPoster({
         </div>
         {taken.length > 0 && (
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="break-all text-sm">{email}</span>
+            <span className="text-sm break-all">{email}</span>
             <CopyButton text={email} label="Copy email" />
             <Button variant="ghost" onClick={() => setTaken([])}>
               Reset

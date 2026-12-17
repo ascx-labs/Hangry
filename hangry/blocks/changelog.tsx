@@ -33,7 +33,7 @@ export const Changelog = memo(function Changelog({
             <span className="mr-3 font-mono text-sm text-muted-foreground">{r.version}</span>
             {r.title}
           </summary>
-          <p className="typography-caption mt-3">{r.date}</p>
+          <p className="mt-3 typography-caption">{r.date}</p>
           <ul className="mt-3 list-disc pl-5">
             {r.changes.map((c) => (
               <li key={c} className="typography-body">

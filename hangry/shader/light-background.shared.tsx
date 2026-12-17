@@ -153,7 +153,7 @@ export const LightBackground = memo(function LightBackground({
                 : "repeating-conic-gradient(from 12deg, #edf5fa 0deg 5deg, #57758c 5.2deg 5.5deg, #edf5fa 5.8deg 12deg)",
           }}
         />
-        <canvas ref={canvasRef} className="absolute inset-0 block size-full  opacity-0" />
+        <canvas ref={canvasRef} className="absolute inset-0 block size-full opacity-0" />
       </div>
       {children}
     </div>

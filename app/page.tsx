@@ -76,7 +76,7 @@ export default function Page() {
         />
         <Container className="max-w-7xl flex-1 items-center justify-center py-20 sm:py-24">
           <motion.div
-            className="motion-reduce:opacity-100! motion-reduce:transform-none! w-full max-w-6xl"
+            className="w-full max-w-6xl motion-reduce:transform-none! motion-reduce:opacity-100!"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0, ease: [0.22, 1, 0.36, 1] }}
@@ -89,28 +89,28 @@ export default function Page() {
           </motion.div>
           <div className="relative -mt-4 flex w-full flex-col items-start text-left sm:-mt-8 lg:-mt-12">
             <motion.div
-              className="motion-reduce:opacity-100! motion-reduce:transform-none! "
+              className="motion-reduce:transform-none! motion-reduce:opacity-100!"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
             >
-              <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-foreground  md:text-6xl">
+              <h1 className="max-w-3xl text-4xl/tight font-bold tracking-tight text-foreground md:text-6xl">
                 Interfaces that move, Details that delight.
               </h1>
             </motion.div>
             <motion.div
-              className="motion-reduce:opacity-100! motion-reduce:transform-none! "
+              className="motion-reduce:transform-none! motion-reduce:opacity-100!"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
             >
-              <p className={`mt-7 max-w-xl text-balance typography-body`}>
+              <p className="mt-7 max-w-xl typography-body text-balance">
                 React components, blocks, and shaders crafted with Motion. Build expressive
                 interfaces with details worth slowing down for.
               </p>
             </motion.div>
             <motion.div
-              className="motion-reduce:opacity-100! motion-reduce:transform-none! mt-10 flex flex-col items-start gap-4 sm:flex-row sm:gap-6"
+              className="mt-10 flex flex-col items-start gap-4 motion-reduce:transform-none! motion-reduce:opacity-100! sm:flex-row sm:gap-6"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -129,7 +129,7 @@ export default function Page() {
               </Button>
             </motion.div>
             <motion.div
-              className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 font-mono text-sm motion-reduce:opacity-100! motion-reduce:transform-none!"
+              className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 font-mono text-sm motion-reduce:transform-none! motion-reduce:opacity-100!"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}

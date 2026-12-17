@@ -24,7 +24,7 @@ export const BottomTabNavbar = memo(function BottomTabNavbar({
       aria-label="Mobile destinations"
       className="sticky bottom-0 z-10 w-full max-w-lg rounded-2xl border bg-card p-2 pb-[max(.5rem,env(safe-area-inset-bottom))] shadow-sm"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b px-2 pb-3 pt-1">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b px-2 pt-1 pb-3">
         <SiteWordmark brand={brand} />
         <output className="typography-caption">{active}</output>
       </div>

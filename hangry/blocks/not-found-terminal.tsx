@@ -69,11 +69,9 @@ export const NotFoundTerminal = memo(function NotFoundTerminal({
             <p className="mt-4 typography-body">{description}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href={homeHref}>{homeLabel}</Button>
-              {secondaryHref && (
-                <Button href={secondaryHref} variant="secondary">
+              {secondaryHref ? <Button href={secondaryHref} variant="secondary">
                   {secondaryLabel}
-                </Button>
-              )}
+                </Button> : null}
             </div>
           </div>
         </div>

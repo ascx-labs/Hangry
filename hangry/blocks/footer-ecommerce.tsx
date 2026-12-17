@@ -15,13 +15,13 @@ export const EcommerceFooter = memo(function EcommerceFooter({
 }: Readonly<{ brand?: string; onRegion?: (currency: string) => void }>) {
   const [region, setRegion] = useState("GBP");
   return (
-    <footer className="grid min-w-0 gap-3 w-full border-t py-6">
+    <footer className="grid w-full min-w-0 gap-3 border-t py-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <SiteWordmark brand={brand} />
         <Link href="/blocks/order-tracking">Track order</Link>
         <Link href="/blocks/support-ticket">Returns</Link>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3 mt-4 border-t pt-5">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-5">
         <div className="w-48">
           <Select
             label="Ship to"

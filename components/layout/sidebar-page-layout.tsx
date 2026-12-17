@@ -25,7 +25,7 @@ const SidebarPageLayout = memo(function SidebarPageLayout({
   return (
     <LayoutGroup id="documentation-sidebar-layout">
       <div data-sidebar-layout className={className}>
-        {showSidebar && <Sidebar category={category} className={sidebarClassName} />}
+        {showSidebar ? <Sidebar category={category} className={sidebarClassName} /> : null}
         <div className={contentClassName}>{children}</div>
       </div>
     </LayoutGroup>

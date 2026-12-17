@@ -26,7 +26,7 @@ export const MusicPlayer = memo(function MusicPlayer({
           alt={track.title + " cover"}
           className="aspect-square max-h-80 w-full rounded-2xl object-cover"
         />
-        <div className="grid min-w-0 gap-3 grid-cols-1">
+        <div className="grid min-w-0 grid-cols-1 gap-3">
           <AudioPlayer key={track.src} src={track.src} artist={track.artist} title={track.title} />
           {tracks.map((t, i) => (
             <Button

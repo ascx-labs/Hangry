@@ -6,7 +6,7 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
       <main
         id="docs-content"
         tabIndex={-1}
-        className="min-w-0 py-6 focus:outline-none md:py-8 has-data-sidebar-layout:py-0"
+        className="min-w-0 py-6 focus:outline-none has-data-sidebar-layout:py-0 md:py-8"
       >
         {children}
       </main>

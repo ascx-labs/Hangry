@@ -70,7 +70,7 @@ export const BlogGrid = memo(function BlogGrid({
                 <p className="typography-caption">
                   {p.topic} · {p.date}
                 </p>
-                <h3 className="typography-subsection-title mt-2">{p.title}</h3>
+                <h3 className="mt-2 typography-subsection-title">{p.title}</h3>
               </div>
             </Card>
           ))}

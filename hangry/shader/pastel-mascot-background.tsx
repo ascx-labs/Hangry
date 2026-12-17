@@ -87,7 +87,7 @@ export const PastelMascotBackground = memo(function PastelMascotBackground({
           <svg
             aria-hidden="true"
             viewBox="0 0 231 289"
-            className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+            className="pointer-events-none absolute inset-0 size-full overflow-visible"
           >
             {[80, 150].map((cx) => (
               <ellipse

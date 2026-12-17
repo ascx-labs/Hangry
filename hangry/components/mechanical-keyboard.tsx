@@ -62,7 +62,7 @@ const Keycap = memo(function Keycap({
   return (
     <motion.g
       data-slot="keyboard-key"
-      className="motion-reduce:opacity-100! motion-reduce:transform-none!"
+      className="motion-reduce:transform-none! motion-reduce:opacity-100!"
       variants={{
         hidden: { opacity: 0 },
         visible: { opacity: 1, transition: { duration: 0.3, delay, ease: "easeOut" } },

@@ -25,7 +25,7 @@ export const OTPInput = memo(function OTPInput({
             <OTPInputSlot
               key={i}
               index={i}
-              className="grid h-12 w-10 min-w-0 place-items-center rounded-xl border border-input bg-card shadow-sm text-xl font-medium data-active:bg-muted tabular-nums data-active:ring-2 data-active:ring-ring"
+              className="grid h-12 w-10 min-w-0 place-items-center rounded-xl border border-input bg-card text-xl font-medium tabular-nums shadow-sm data-active:bg-muted data-active:ring-2 data-active:ring-ring"
             />
           ))}
         </OTPInputGroup>

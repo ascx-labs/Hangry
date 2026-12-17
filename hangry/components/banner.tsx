@@ -52,23 +52,21 @@ export const Banner = memo(function Banner({
       viewport={{ once: true, amount: 0.2 }}
       whileHover={reducedMotion ? undefined : { y: -2, scale: 1.005 }}
       transition={{ duration: reducedMotion ? 0 : 0.2, ease: "easeOut" }}
-      className={`flex items-start gap-4 rounded-xl surface-raised surface-status px-5 py-4 text-base leading-7 ${statusStyles[variant]} ${className}`}
+      className={`flex items-start gap-4 rounded-xl surface-raised px-5 py-4 text-base/7 surface-status ${statusStyles[variant]} ${className}`}
     >
-      {Icon && <Icon aria-hidden="true" className="mt-0.5 size-6 shrink-0" strokeWidth={2} />}
+      {Icon ? <Icon aria-hidden="true" className="mt-0.5 size-6 shrink-0" strokeWidth={2} /> : null}
       <div className="min-w-0 flex-1">
         <div className="font-semibold">{children ?? message}</div>
-        {description && <p className="mt-1 text-sm leading-6 opacity-90">{description}</p>}
+        {description ? <p className="mt-1 text-sm/6 opacity-90">{description}</p> : null}
       </div>
-      {dismissible && (
-        <button
+      {dismissible ? <button
           type="button"
           aria-label="Dismiss banner"
           onClick={() => setDismissed(true)}
           className="flex size-9 shrink-0 items-center justify-center hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-current"
         >
           <span aria-hidden="true">×</span>
-        </button>
-      )}
+        </button> : null}
     </motion.div>
   );
 });

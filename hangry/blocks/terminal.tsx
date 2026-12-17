@@ -36,7 +36,7 @@ export const Terminal = memo(function Terminal({
             animate={{ opacity: 1, y: 0 }}
           >
             <div className="text-emerald-300">$ {l.command}</div>
-            <pre className="whitespace-pre-wrap wrap-anywhere">{l.result}</pre>
+            <pre className="wrap-anywhere whitespace-pre-wrap">{l.result}</pre>
           </motion.div>
         ))}
       </div>

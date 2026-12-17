@@ -29,7 +29,7 @@ export const EcommerceStorefront = memo(function EcommerceStorefront({
   >([]);
   const total = cart.reduce((sum, x) => sum + x.price * x.quantity, 0);
   return (
-    <section className="grid min-w-0 w-full grid-cols-1 gap-6 p-2">
+    <section className="grid w-full min-w-0 grid-cols-1 gap-6 p-2">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
         <h1 className="typography-page-title">{brand}</h1>
         <nav aria-label="Pages" className="flex flex-wrap gap-1">
@@ -51,7 +51,7 @@ export const EcommerceStorefront = memo(function EcommerceStorefront({
         transition={{ duration: 0.16 }}
       >
         <div hidden={page !== 0}>
-          <div className="grid min-w-0 gap-3 grid-cols-1 justify-items-center">
+          <div className="grid min-w-0 grid-cols-1 justify-items-center gap-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               {catalog.map(([title], i) => (
                 <Button
@@ -87,7 +87,7 @@ export const EcommerceStorefront = memo(function EcommerceStorefront({
           </div>
         </div>
         <div hidden={page !== 1}>
-          <div className="grid min-w-0 gap-3 grid-cols-1 justify-items-center">
+          <div className="grid min-w-0 grid-cols-1 justify-items-center gap-3">
             <Card className="max-w-xl">
               <h2 className="typography-section-title">Basket · ${total}</h2>
               {cart.map((item, i) => (
@@ -104,7 +104,7 @@ export const EcommerceStorefront = memo(function EcommerceStorefront({
           </div>
         </div>
         <div hidden={page !== 2}>
-          <div className="grid min-w-0 gap-3 grid-cols-1 justify-items-center">
+          <div className="grid min-w-0 grid-cols-1 justify-items-center gap-3">
             <OrderTracking />
           </div>
         </div>

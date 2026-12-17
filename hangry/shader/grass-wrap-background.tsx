@@ -40,7 +40,7 @@ export const GrassWrapBackground = memo(function GrassWrapBackground({
         animated={rate > 0}
         uniforms={(time, size) => ({ cfg: { scene: [size[0], size[1], time * rate, 0] } })}
       />
-      <h2 className="pointer-events-none relative z-10 max-w-[90%] wrap-anywhere text-center font-serif text-[clamp(2rem,11cqw,9rem)] leading-[0.92] font-bold tracking-tight text-on-media">
+      <h2 className="pointer-events-none relative z-10 max-w-[90%] text-center font-serif text-[clamp(2rem,11cqw,9rem)] leading-[0.92] font-bold tracking-tight wrap-anywhere text-on-media">
         {text}
       </h2>
       <Canvas
@@ -53,7 +53,7 @@ export const GrassWrapBackground = memo(function GrassWrapBackground({
         animated={rate > 0}
         uniforms={(time, size) => ({ cfg: { scene: [size[0], size[1], time * rate, 1] } })}
       />
-      {children && <div className="relative z-30">{children}</div>}
+      {children ? <div className="relative z-30">{children}</div> : null}
     </div>
   );
 });

@@ -52,8 +52,7 @@ const CommandDemo = memo(function CommandDemo() {
         <Kbd label="+" className="min-h-10 min-w-10 text-base" />
         <Kbd label="K" className="min-h-10 min-w-10 text-base" />
       </Button>
-      {loaded && (
-        <Suspense fallback={<output className="sr-only">Loading command menu…</output>}>
+      {loaded ? <Suspense fallback={<output className="sr-only">Loading command menu…</output>}>
           <CommandDialog
             id={id}
             open={open}
@@ -61,13 +60,10 @@ const CommandDemo = memo(function CommandDemo() {
             onClosed={() => triggerRef.current?.focus()}
             onSelect={(item) => setSelected(item.label)}
           />
-        </Suspense>
-      )}
-      {selected && (
-        <output className="block text-center text-sm text-muted-foreground">
+        </Suspense> : null}
+      {selected ? <output className="block text-center text-sm text-muted-foreground">
           Selected: {selected}
-        </output>
-      )}
+        </output> : null}
     </div>
   );
 });

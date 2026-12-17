@@ -33,7 +33,7 @@ export const ProductDetails = memo(function ProductDetails({
           sizes="(max-width: 520px) 90vw, 420px"
           src={image}
           alt={title + " print"}
-          className="aspect-square rounded-xl bg-muted w-full object-cover"
+          className="aspect-square w-full rounded-xl bg-muted object-cover"
         />
         <div className="grid gap-5">
           <p className="typography-caption">Fine art print · Unframed</p>

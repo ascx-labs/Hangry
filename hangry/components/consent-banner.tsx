@@ -41,8 +41,7 @@ export const ConsentBanner = memo(function ConsentBanner({
         <CardHeader>
           <CardTitle id={`${id}-title`}>{title}</CardTitle>
           <CardDescription id={`${id}-description`}>{description}</CardDescription>
-          {onDismiss && (
-            <CardAction>
+          {onDismiss ? <CardAction>
               <button
                 type="button"
                 aria-label="Dismiss analytics notice"
@@ -51,8 +50,7 @@ export const ConsentBanner = memo(function ConsentBanner({
               >
                 <X size={20} strokeWidth={2} aria-hidden="true" />
               </button>
-            </CardAction>
-          )}
+            </CardAction> : null}
         </CardHeader>
         <CardFooter className="flex-wrap gap-2 border-0 pt-0">
           <Button variant="secondary" className="flex-auto" onClick={onReject}>

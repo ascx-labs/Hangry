@@ -70,7 +70,7 @@ const PerformanceReadout = memo(function PerformanceReadout({
     return () => clearInterval(timer);
   }, [frames]);
   return (
-    <span className="text-xs tabular-nums text-muted-foreground">
+    <span className="text-xs text-muted-foreground tabular-nums">
       {fps === null ? "Waiting for GPU" : fps + " FPS"}
     </span>
   );

@@ -21,7 +21,7 @@ export const HeroCentered = memo(function HeroCentered({
         {announcement}
       </span>
       <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">{title}</h1>
-      <p className="typography-body max-w-md text-balance">{description}</p>
+      <p className="max-w-md typography-body text-balance">{description}</p>
       <div className="flex flex-wrap justify-center gap-3">
         <Button href={primary}>
           Get started <ArrowUpRight size={16} />

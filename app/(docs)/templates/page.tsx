@@ -19,8 +19,8 @@ export default function Page() {
       <div className="relative z-10 min-h-dvh w-full flex-1 bg-background">
         <PrimaryNavbar activeHref="/templates" />
         <Container className="max-w-7xl p-4">
-          <h1 className={"typography-page-title"}>Templates</h1>
-          <p className={`mt-5 typography-body`}>
+          <h1 className="typography-page-title">Templates</h1>
+          <p className="mt-5 typography-body">
             Start with a complete page built from reusable blocks. Explore their previews and adapt
             the details to your project.
           </p>

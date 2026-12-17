@@ -17,7 +17,7 @@ export const Glitch404 = memo(function Glitch404({
           <motion.span
             aria-hidden
             key={color}
-            className={"absolute inset-0 " + color}
+            className={"absolute inset-0" + color}
             style={{ clipPath: i ? "inset(25% 0 55%)" : "inset(63% 0 22%)" }}
             animate={{ x: reduced ? 4 : [0, 0, 9, -6, 3, 0] }}
             transition={{

@@ -98,7 +98,7 @@ const DotsNavLink = memo(function DotsNavLink({
           active: { scale: 1 },
           hover: { scale: reducedMotion ? 1 : 1.06 },
         }}
-        className="pointer-events-auto flex h-10 w-fit origin-left items-center rounded-md text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+        className="pointer-events-auto flex h-10 w-fit origin-left items-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:text-foreground"
       >
         <span className="flex size-10 shrink-0 items-center justify-center">
           <m.span
@@ -122,7 +122,7 @@ const DotsNavLink = memo(function DotsNavLink({
           data-dot-label=""
           aria-hidden="true"
           hidden={expanded === false || !(hovered || focused)}
-          className="overflow-hidden whitespace-nowrap text-sm"
+          className="overflow-hidden text-sm whitespace-nowrap"
         >
           {item.title}
         </span>

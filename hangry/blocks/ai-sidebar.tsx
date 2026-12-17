@@ -46,7 +46,7 @@ export const AISidebar = memo(function AISidebar({
       <nav aria-label="Conversation history" className="max-h-80 overflow-auto">
         {Array.from(new Set(visible.map((r) => r.folder))).map((folder) => (
           <details open key={folder} className="mb-4">
-            <summary className="typography-caption mb-2 cursor-pointer">{folder}</summary>
+            <summary className="mb-2 cursor-pointer typography-caption">{folder}</summary>
             {visible
               .filter((r) => r.folder === folder)
               .map((r) => (

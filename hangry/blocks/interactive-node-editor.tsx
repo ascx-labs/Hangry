@@ -47,7 +47,7 @@ export const InteractiveNodeEditor = memo(function InteractiveNodeEditor() {
           {nodes.map(({ x, y, name }, i) => (
             <Button
               key={name}
-              className="absolute -translate-1/2 "
+              className="absolute -translate-1/2"
               style={{ left: x + "%", top: y + "%" }}
               variant={source === i ? "primary" : "outline"}
               aria-pressed={source === i}

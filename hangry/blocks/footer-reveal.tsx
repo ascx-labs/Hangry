@@ -17,7 +17,7 @@ export const RevealFooter = memo(function RevealFooter({
           </div>
         )}
       </div>
-      <footer className="flex flex-wrap items-center justify-between gap-3 sticky bottom-0 bg-muted p-8">
+      <footer className="sticky bottom-0 flex flex-wrap items-center justify-between gap-3 bg-muted p-8">
         <SiteWordmark brand={brand} />
         <div className="flex flex-wrap items-center gap-4 text-sm font-medium">
           <Link href="/components">Components</Link>

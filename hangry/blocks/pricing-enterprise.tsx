@@ -17,7 +17,7 @@ export const EnterprisePricing = memo(function EnterprisePricing({
   return (
     <Card className="@container w-full max-w-3xl">
       <div className="grid gap-8 @xl:grid-cols-2">
-        <div className="grid min-w-0 gap-3 content-start">
+        <div className="grid min-w-0 content-start gap-3">
           <h2 className="typography-section-title">Enterprise</h2>
           <p className="typography-body">
             Custom pricing for teams with dedicated infrastructure and support needs.

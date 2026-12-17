@@ -51,7 +51,7 @@ const DocsToc = memo(function DocsToc() {
         <Toc
           items={items}
           title="On this page"
-          className="docs-page-toc fixed! right-6 top-1/2 z-40 flex -translate-y-1/2"
+          className="docs-page-toc fixed! top-1/2 right-6 z-40 flex -translate-y-1/2"
         />
       )}
     </div>

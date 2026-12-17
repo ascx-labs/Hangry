@@ -28,7 +28,7 @@ export const LoginSplit = memo(function LoginSplit({
       <div className="grid grid-cols-1 overflow-hidden rounded-md bg-card @xl:min-h-144 @xl:grid-cols-2">
         <aside
           aria-hidden="true"
-          className="relative isolate hidden min-w-0 @xl:flex flex-col justify-between gap-4 overflow-hidden border-b border-border bg-cover bg-center bg-no-repeat p-4 text-on-media @xl:border-r @xl:border-b-0"
+          className="relative isolate hidden min-w-0 flex-col justify-between gap-4 overflow-hidden border-b border-border bg-cover bg-center bg-no-repeat p-4 text-on-media @xl:flex @xl:border-r @xl:border-b-0"
           style={{ backgroundImage: `url("/2.webp")` }}
         >
           <div

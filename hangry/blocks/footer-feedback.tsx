@@ -20,7 +20,7 @@ export const FeedbackFooter = memo(function FeedbackFooter({
   const [status, setStatus] = useState("");
   const reduced = useReducedMotion();
   return (
-    <footer className="grid min-w-0 gap-3 w-full max-w-3xl border-t py-5">
+    <footer className="grid w-full max-w-3xl min-w-0 gap-3 border-t py-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <SiteWordmark brand={brand} />
         <span className="font-medium">Was this page helpful?</span>

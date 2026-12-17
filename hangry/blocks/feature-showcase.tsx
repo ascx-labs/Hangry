@@ -56,7 +56,7 @@ export const FeatureShowcase = memo(function FeatureShowcase({
       >
         <div aria-live="polite">
           <h2 className="typography-section-title">{current.title}</h2>
-          <p className="typography-body mt-2">{current.text}</p>
+          <p className="mt-2 typography-body">{current.text}</p>
         </div>
         <Card className="max-w-none">
           {current.tasks.map((t, i) => (

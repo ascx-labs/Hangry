@@ -47,7 +47,7 @@ export const TeamShowcase = memo(function TeamShowcase({
               </div>
               <details>
                 <summary className="cursor-pointer text-sm">About</summary>
-                <p className="typography-body mt-2">{p.bio}</p>
+                <p className="mt-2 typography-body">{p.bio}</p>
               </details>
             </Card>
           ))}

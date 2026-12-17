@@ -58,7 +58,7 @@ const FaqEntry = memo(function FaqEntry({
 }) {
   const content = (
     <details name={name} open={defaultOpen || undefined} className="group/faq">
-      <summary className="cursor-pointer list-none px-5 py-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+      <summary className="cursor-pointer list-none p-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
         <h3 className={cn("typography-subsection-title", "flex items-start justify-between gap-5")}>
           <span>{item.question}</span>
           <Plus
@@ -109,10 +109,10 @@ export const FaqLayout = memo(function FaqLayout({
             split || headerAlign === "left" ? "max-w-2xl" : "mx-auto max-w-xl text-center",
           )}
         >
-          <h2 id={`${id}-title`} className={"typography-section-title"}>
+          <h2 id={`${id}-title`} className="typography-section-title">
             {title}
           </h2>
-          {description && <p className={"typography-body"}>{description}</p>}
+          {description ? <p className="typography-body">{description}</p> : null}
         </header>
         <div
           className={

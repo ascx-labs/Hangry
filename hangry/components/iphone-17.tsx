@@ -165,7 +165,7 @@ export const IPhone17 = memo(function IPhone17({
             <foreignObject x="11" y="11" width="258" height="564">
               <div
                 data-slot="iphone-screen"
-                className="h-full w-full overflow-y-auto bg-background text-foreground scrollbar-none"
+                className="size-full scrollbar-none overflow-y-auto bg-background text-foreground"
               >
                 {children}
               </div>

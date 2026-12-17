@@ -20,7 +20,7 @@ export const AstralAbyssDemo = memo(function AstralAbyssDemo() {
   const [settings, setSettings] = useState(astralAbyssDefaults);
 
   return (
-    <div className="relative h-full w-full">
+    <div className="relative size-full">
       <AstralAbyss {...settings} className="absolute inset-0 min-h-0 border-0" />
       <details className="absolute right-4 bottom-4 z-10 max-h-[calc(100%-5rem)] w-fit max-w-[calc(100%-2rem)] overflow-y-auto rounded-md border border-border bg-card text-foreground">
         <summary className="cursor-pointer px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">

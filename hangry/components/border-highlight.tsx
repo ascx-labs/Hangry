@@ -47,7 +47,7 @@ export const BorderHighlight = memo(function BorderHighlight({
       onPointerEnter={trackPointer}
       onPointerMove={trackPointer}
       className={cn(
-        "relative w-96 max-w-full min-w-0 border border-border bg-card p-3 text-card-foreground transition-colors hover:border-border/20 focus-within:border-primary/50 motion-reduce:transition-none md:p-4",
+        "relative w-96 max-w-full min-w-0 border border-border bg-card p-3 text-card-foreground transition-colors focus-within:border-primary/50 hover:border-border/20 motion-reduce:transition-none md:p-4",
         className,
       )}
     >

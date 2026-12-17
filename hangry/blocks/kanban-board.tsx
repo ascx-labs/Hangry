@@ -29,7 +29,7 @@ export const KanbanBoard = memo(function KanbanBoard({
   }
   return (
     <section className="@container w-full">
-      <h2 className="typography-section-title mb-5">Launch board</h2>
+      <h2 className="mb-5 typography-section-title">Launch board</h2>
       <div className="grid gap-4 @2xl:grid-cols-3">
         {columns.map((name, i) => (
           <section

@@ -29,23 +29,21 @@ const Card = memo(function Card({
 }: CardProps) {
   const hasLegacyContent = Boolean(title || description || footer);
   const classes = cn(
-    "group/card flex w-full flex-col text-base leading-7 text-card-foreground",
+    "group/card flex w-full flex-col text-base/7 text-card-foreground",
     "outline-ring focus-visible:outline-(length:--focus-ring-width,2px) focus-visible:outline-offset-(--focus-ring-offset,2px)",
-    "[a&]:transition-colors [a&]:duration-(--duration-fast,150ms) [a&]:ease-out [a&]:hover:[--surface-bottom:var(--muted)] motion-reduce:transition-none",
+    "motion-reduce:transition-none [a&]:transition-colors [a&]:duration-(--duration-fast,150ms) [a&]:ease-out [a&]:hover:[--surface-bottom:var(--muted)]",
     size !== "flush" && "max-w-sm rounded-lg surface-raised",
     cardSizes[size],
     className,
   );
   const content = (
     <>
-      {(title || description) && (
-        <CardHeader>
-          {title && <CardTitle>{title}</CardTitle>}
-          {description && <CardDescription>{description}</CardDescription>}
-        </CardHeader>
-      )}
+      {(title || description) ? <CardHeader>
+          {title ? <CardTitle>{title}</CardTitle> : null}
+          {description ? <CardDescription>{description}</CardDescription> : null}
+        </CardHeader> : null}
       {hasLegacyContent ? children && <CardContent>{children}</CardContent> : children}
-      {footer && <CardFooter>{footer}</CardFooter>}
+      {footer ? <CardFooter>{footer}</CardFooter> : null}
     </>
   );
   if (props.as === "a") {

@@ -62,7 +62,7 @@ export const DitheredLogo = memo(function DitheredLogo({
           backgroundColor={backgroundColor}
           pixelSize={pixelSize}
           speed={speed}
-          className={cn("h-full min-h-0 w-full border-0", !color && "mix-blend-multiply")}
+          className={cn("size-full min-h-0 border-0", !color && "mix-blend-multiply")}
         />
       </div>
     </AspectRatio>

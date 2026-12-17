@@ -21,7 +21,7 @@ export const BrokenLink404 = memo(function BrokenLink404({
   const [message, setMessage] = useState("");
   const reduced = useReducedMotion();
   return (
-    <section className="grid min-w-0 gap-3 w-full max-w-md justify-items-center text-center">
+    <section className="grid w-full max-w-md min-w-0 justify-items-center gap-3 text-center">
       <Unlink size={36} />
       <h2 className="typography-section-title">404 · Broken link</h2>
       <p className="typography-body">
@@ -43,7 +43,7 @@ export const BrokenLink404 = memo(function BrokenLink404({
       </div>
       {open ? (
         <motion.form
-          className="grid min-w-0 gap-3 w-full text-left"
+          className="grid w-full min-w-0 gap-3 text-left"
           initial={reduced ? false : { opacity: 0, y: -5 }}
           animate={{ opacity: 1, y: 0 }}
           onSubmit={async (e) => {
@@ -63,7 +63,7 @@ export const BrokenLink404 = memo(function BrokenLink404({
             }
           }}
         >
-          <code className="break-all rounded-lg bg-muted p-3">{path}</code>
+          <code className="rounded-lg bg-muted p-3 break-all">{path}</code>
           <Textarea
             name="note"
             aria-label="Where did you find this link?"

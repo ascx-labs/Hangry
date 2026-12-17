@@ -34,7 +34,7 @@ export const AccordionFooter = memo(function AccordionFooter({
     <footer className="@container w-full border-t py-6">
       <div className="hidden grid-cols-3 gap-8 @lg:grid">
         {columns.map((group) => (
-          <div key={group.title} className="grid min-w-0 gap-3 content-start text-sm">
+          <div key={group.title} className="grid min-w-0 content-start gap-3 text-sm">
             <strong>{group.title}</strong>
             {group.links.map(([name, url]) => (
               <a className="text-muted-foreground hover:text-foreground" key={url} href={url}>
@@ -58,7 +58,7 @@ export const AccordionFooter = memo(function AccordionFooter({
           </details>
         ))}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3 mt-8">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <SiteWordmark brand={brand} />
         <span className="typography-caption">© {brand}</span>
       </div>

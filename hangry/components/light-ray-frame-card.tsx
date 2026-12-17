@@ -28,7 +28,7 @@ export const LightRayFrameCard = memo(function LightRayFrameCard({
         <RayFieldBackground
           speed={speed}
           interactive={false}
-          className="absolute inset-0 h-full min-h-0! w-full border-0"
+          className="absolute inset-0 size-full min-h-0! border-0"
         />
       }
     >

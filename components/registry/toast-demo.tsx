@@ -31,7 +31,7 @@ export const ToastDemo = memo(function ToastDemo() {
           </Button>
         ))}
       </div>
-      <p className={`text-center typography-body`}>
+      <p className="text-center typography-body">
         Click a status to show a notification. Click again to stack more in the bottom corner.
       </p>
     </div>

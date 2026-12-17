@@ -259,7 +259,7 @@ export const VoiceNotebook = memo(function VoiceNotebook() {
             </Button>
           </>
         ) : null}
-        <output className="typography-caption text-center">{message}</output>
+        <output className="text-center typography-caption">{message}</output>
       </div>
     </Card>
   );

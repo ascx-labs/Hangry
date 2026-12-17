@@ -93,7 +93,7 @@ export const Toc = memo(function Toc({
                 width: item.level === 3 ? 12 : item.level === 2 ? 20 : 32,
                 marginLeft: ((item.level ?? 1) - 1) * 6,
               }}
-              className="block h-0.5 dark:h-px rounded-full bg-muted-foreground/60 transition-colors hover:bg-primary focus-visible:bg-primary focus-visible:outline-none data-[active=true]:bg-primary"
+              className="block h-0.5 rounded-full bg-muted-foreground/60 transition-colors hover:bg-primary focus-visible:bg-primary focus-visible:outline-none data-[active=true]:bg-primary dark:h-px"
             >
               <span className="sr-only">{item.label}</span>
             </motion.a>
@@ -101,7 +101,7 @@ export const Toc = memo(function Toc({
         ))}
       </ul>
 
-      <div className="pointer-events-none absolute right-0 top-1/2 z-50 w-80 max-w-[calc(100vw-2rem)] -translate-y-1/2 opacity-0 transition-opacity duration-150 group-hover/toc:pointer-events-auto group-hover/toc:opacity-100 group-focus-within/toc:pointer-events-auto group-focus-within/toc:opacity-100">
+      <div className="pointer-events-none absolute top-1/2 right-0 z-50 w-80 max-w-[calc(100vw-2rem)] -translate-y-1/2 opacity-0 transition-opacity duration-150 group-focus-within/toc:pointer-events-auto group-focus-within/toc:opacity-100 group-hover/toc:pointer-events-auto group-hover/toc:opacity-100">
         <Card size="sm" className="w-80 max-w-[calc(100vw-2rem)] p-3">
           <p className="sr-only">{title}</p>
           <ul className="max-h-[70vh] space-y-0.5 overflow-y-auto">
@@ -124,7 +124,7 @@ export const Toc = memo(function Toc({
                     });
                     setActive(new Set([item.id]));
                   }}
-                  className={`block rounded-md px-2 py-1.5 text-sm leading-5 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground focus-visible:outline-none data-[active=true]:bg-muted data-[active=true]:text-foreground ${hovered === item.id ? "bg-muted text-foreground" : ""}`}
+                  className={`block rounded-md px-2 py-1.5 text-sm/5 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground focus-visible:outline-none data-[active=true]:bg-muted data-[active=true]:text-foreground ${hovered === item.id ? "bg-muted text-foreground" : ""}`}
                 >
                   {item.label}
                 </a>

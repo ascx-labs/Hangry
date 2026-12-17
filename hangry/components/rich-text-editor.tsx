@@ -91,7 +91,7 @@ export const RichTextEditor = memo(function RichTextEditor({
           selection.collapse(node, node.length);
           report();
         }}
-        className="min-h-48 p-4 leading-7 whitespace-pre-wrap wrap-anywhere focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        className="min-h-48 p-4 leading-7 wrap-anywhere whitespace-pre-wrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       >
         {original.current}
       </div>
