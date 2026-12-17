@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { FileManager } from "@/hangry/blocks/file-manager";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="file-manager" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <FileManager />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Browse files in a grid or list, add local files and manage them from a context menu.
+
+## Installation
+
+<InstallationMenu name="file-manager" />
+
+## How to use
+
+The demo stores names in memory. Use onUpload to pass selected files to your storage service.
+
+Optional props include `initial`, `onUpload`. Pass event handlers from a client component.
+
+```tsx
+import { FileManager } from "@/components/hangry-ui/blocks/file-manager";
+
+<FileManager />;
+```
+
+<DocsDependencies name="file-manager" />
+
+</DocsReveal>

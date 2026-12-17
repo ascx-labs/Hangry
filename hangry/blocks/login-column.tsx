@@ -40,10 +40,15 @@ export const LoginColumn = memo(function LoginColumn({
           <a className="underline underline-offset-4" href={privacyHref}>
             Privacy Policy
           </a>{" "}
-          and{" "}
-          <a className="underline underline-offset-4" href={termsHref}>
-            Terms of Service
-          </a>
+          {termsHref && (
+            <>
+              {" "}
+              and{" "}
+              <a className="underline underline-offset-4" href={termsHref}>
+                Terms of Service
+              </a>
+            </>
+          )}
         </footer>
       </div>
     </div>

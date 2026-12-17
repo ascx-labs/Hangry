@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { VisualThemeBuilder } from "@/hangry/blocks/visual-theme-builder";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="visual-theme-builder" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <VisualThemeBuilder />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Preview a color, corner radius, typeface and shadow.
+
+## Installation
+
+<InstallationMenu name="visual-theme-builder" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+```tsx
+import { VisualThemeBuilder } from "@/components/hangry-ui/blocks/visual-theme-builder";
+
+<VisualThemeBuilder />;
+```
+
+<DocsDependencies name="visual-theme-builder" />
+
+</DocsReveal>

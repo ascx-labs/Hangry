@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { ProjectOverview } from "@/hangry/blocks/project-overview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="project-overview" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <ProjectOverview />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Track milestones, owners, due dates and completion.
+
+## Installation
+
+<InstallationMenu name="project-overview" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `title`, `tasks`.
+
+```tsx
+import { ProjectOverview } from "@/components/hangry-ui/blocks/project-overview";
+
+<ProjectOverview />;
+```
+
+<DocsDependencies name="project-overview" />
+
+</DocsReveal>

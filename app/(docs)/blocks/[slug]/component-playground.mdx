@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { ComponentPlayground } from "@/hangry/blocks/component-playground";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="component-playground" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <ComponentPlayground />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Edit button properties and copy the generated JSX.
+
+## Installation
+
+<InstallationMenu name="component-playground" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+```tsx
+import { ComponentPlayground } from "@/components/hangry-ui/blocks/component-playground";
+
+<ComponentPlayground />;
+```
+
+<DocsDependencies name="component-playground" />
+
+</DocsReveal>

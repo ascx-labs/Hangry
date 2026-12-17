@@ -23,7 +23,7 @@ const defaultPlans: PricingContourPlan[] = [
     price: "$0",
     period: "/ month",
     features: ["One project", "Core components", "Community support"],
-    href: "/signup",
+    href: "/blocks/signup",
     label: "Start for free",
   },
   {
@@ -37,7 +37,7 @@ const defaultPlans: PricingContourPlan[] = [
       "New releases included",
       "Priority support",
     ],
-    href: "/signup?plan=pro",
+    href: "/blocks/signup?plan=pro",
     label: "Choose Pro",
     featured: true,
   },
@@ -52,7 +52,7 @@ const defaultPlans: PricingContourPlan[] = [
       "Shared design library",
       "Dedicated support",
     ],
-    href: "/signup?plan=studio",
+    href: "/blocks/signup?plan=studio",
     label: "Choose Studio",
   },
 ];

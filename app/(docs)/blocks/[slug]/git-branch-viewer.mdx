@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { GitBranchViewer } from "@/hangry/blocks/git-branch-viewer";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="git-branch-viewer" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <GitBranchViewer />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Follow branch history back to a shared commit.
+
+## Installation
+
+<InstallationMenu name="git-branch-viewer" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+```tsx
+import { GitBranchViewer } from "@/components/hangry-ui/blocks/git-branch-viewer";
+
+<GitBranchViewer />;
+```
+
+<DocsDependencies name="git-branch-viewer" />
+
+</DocsReveal>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type ComponentProps, type ReactNode } from "react";
+import { memo, useId, useState, type ComponentProps, type ReactNode } from "react";
 import Image from "next/image";
 import { Eye, EyeOff } from "lucide-react";
 import { Google, GitHubDark } from "@ridemountainpig/svgl-react";
@@ -26,7 +26,7 @@ interface LoginProps extends Omit<ComponentProps<"form">, "title" | "action"> {
   privacyHref?: string;
 }
 
-export function LoginMinimal({
+export const LoginMinimal = memo(function LoginMinimal({
   title = "Welcome back",
   description = "Sign in to pick up where you left off.",
   brand = "Studio",
@@ -37,7 +37,7 @@ export function LoginMinimal({
   loading = false,
   error,
   forgotPasswordHref = "/forgot-password",
-  signupHref = "/signup",
+  signupHref = "/blocks/signup",
   helpHref = "/help",
   termsHref = "/terms",
   privacyHref = "/privacy",
@@ -107,7 +107,7 @@ export function LoginMinimal({
       </div>
     </div>
   );
-}
+});
 function LoginForm({
   title,
   emailFirst,

@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { ShortcutRecorder } from "@/hangry/components/shortcut-recorder";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="shortcut-recorder" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <ShortcutRecorder />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Record a keyboard combination without registering a global shortcut.
+
+## Installation
+
+<InstallationMenu name="shortcut-recorder" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `initial`, `onChange`. Pass event handlers from a client component.
+
+```tsx
+import { ShortcutRecorder } from "@/components/hangry-ui/components/shortcut-recorder";
+
+<ShortcutRecorder />;
+```
+
+<DocsDependencies name="shortcut-recorder" />
+
+</DocsReveal>

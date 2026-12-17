@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentProps, ReactNode } from "react";
+import { memo, type ComponentProps, type ReactNode } from "react";
 import { LoginMinimal } from "@/hangry/blocks/login-minimal";
 
 interface LoginProps extends Omit<ComponentProps<"form">, "title" | "action"> {
@@ -19,7 +19,10 @@ interface LoginProps extends Omit<ComponentProps<"form">, "title" | "action"> {
   privacyHref?: string;
 }
 
-export function LoginSplit({ brand = "Studio", ...props }: LoginProps = {}) {
+export const LoginSplit = memo(function LoginSplit({
+  brand = "Studio",
+  ...props
+}: LoginProps = {}) {
   return (
     <div data-slot="login" data-layout="split" className="@container w-full">
       <div className="grid grid-cols-1 overflow-hidden rounded-md bg-card @xl:min-h-144 @xl:grid-cols-2">
@@ -39,4 +42,4 @@ export function LoginSplit({ brand = "Studio", ...props }: LoginProps = {}) {
       </div>
     </div>
   );
-}
+});

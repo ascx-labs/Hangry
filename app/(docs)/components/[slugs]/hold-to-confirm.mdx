@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { HoldToConfirm } from "@/hangry/components/hold-to-confirm";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="hold-to-confirm" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <HoldToConfirm />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Hold with a pointer, Space or Enter and release early to cancel.
+
+## Installation
+
+<InstallationMenu name="hold-to-confirm" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `label`, `duration`, `onConfirm`. Pass event handlers from a client component.
+
+```tsx
+import { HoldToConfirm } from "@/components/hangry-ui/components/hold-to-confirm";
+
+<HoldToConfirm />;
+```
+
+<DocsDependencies name="hold-to-confirm" />
+
+</DocsReveal>

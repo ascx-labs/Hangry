@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { CRMPipeline } from "@/hangry/blocks/crm-pipeline";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="crm-pipeline" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <CRMPipeline />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Track opportunities and revenue by stage. Drag a deal or move it with the arrow buttons.
+
+## Installation
+
+<InstallationMenu name="crm-pipeline" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `deals`, `onChange`. Pass event handlers from a client component.
+
+```tsx
+import { CRMPipeline } from "@/components/hangry-ui/blocks/crm-pipeline";
+
+<CRMPipeline />;
+```
+
+<DocsDependencies name="crm-pipeline" />
+
+</DocsReveal>

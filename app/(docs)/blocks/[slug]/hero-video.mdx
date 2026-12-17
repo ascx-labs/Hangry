@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { HeroVideo } from "@/hangry/blocks/hero-video";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="hero-video" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <HeroVideo />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A video introduction with an explicit play control and a call to action.
+
+## Installation
+
+<InstallationMenu name="hero-video" />
+
+## How to use
+
+Provide a silent video and replace the poster with your own cover.
+
+Optional props include `title`, `src`, `href`.
+
+```tsx
+import { HeroVideo } from "@/components/hangry-ui/blocks/hero-video";
+
+<HeroVideo />;
+```
+
+<DocsDependencies name="hero-video" />
+
+</DocsReveal>

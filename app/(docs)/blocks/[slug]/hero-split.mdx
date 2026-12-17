@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { HeroSplit } from "@/hangry/blocks/hero-split";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="hero-split" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 place-items-center">
+    <HeroSplit />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A split hero with an interactive release checklist.
+
+## Installation
+
+<InstallationMenu name="hero-split" />
+
+## How to use
+
+Supply unique task names. Completion stays local to this checklist.
+
+```tsx
+import { HeroSplit } from "@/components/hangry-ui/blocks/hero-split";
+
+<HeroSplit tasks={["Review copy", "Approve design", "Publish"]} href="/projects" />;
+```
+
+<DocsDependencies name="hero-split" />
+
+</DocsReveal>

@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { Desktop } from "@/hangry/blocks/desktop";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="desktop" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <Desktop />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Launch, switch and close draggable windows from a desktop dock.
+
+## Installation
+
+<InstallationMenu name="desktop" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `wallpaper`.
+
+```tsx
+import { Desktop } from "@/components/hangry-ui/blocks/desktop";
+
+<Desktop />;
+```
+
+<DocsDependencies name="desktop" />
+
+</DocsReveal>

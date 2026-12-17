@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { WorkspaceCreation } from "@/hangry/blocks/workspace-creation";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="workspace-creation" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <WorkspaceCreation />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Create a workspace name, preview its URL and select visibility.
+
+## Installation
+
+<InstallationMenu name="workspace-creation" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `domain`, `onCreate`. Pass event handlers from a client component.
+
+```tsx
+import { WorkspaceCreation } from "@/components/hangry-ui/blocks/workspace-creation";
+
+<WorkspaceCreation />;
+```
+
+<DocsDependencies name="workspace-creation" />
+
+</DocsReveal>

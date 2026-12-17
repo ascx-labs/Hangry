@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { Roadmap } from "@/hangry/blocks/roadmap";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="roadmap" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <Roadmap />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Browse planned, active and shipped features and inspect their milestones.
+
+## Installation
+
+<InstallationMenu name="roadmap" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `items`.
+
+```tsx
+import { Roadmap } from "@/components/hangry-ui/blocks/roadmap";
+
+<Roadmap />;
+```
+
+<DocsDependencies name="roadmap" />
+
+</DocsReveal>

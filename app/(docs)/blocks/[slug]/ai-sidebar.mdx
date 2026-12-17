@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { AISidebar } from "@/hangry/blocks/ai-sidebar";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="ai-sidebar" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <AISidebar />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Search saved conversations, browse folders and start a new thread.
+
+## Installation
+
+<InstallationMenu name="ai-sidebar" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `threads`, `onOpen`. Pass event handlers from a client component.
+
+```tsx
+import { AISidebar } from "@/components/hangry-ui/blocks/ai-sidebar";
+
+<AISidebar />;
+```
+
+<DocsDependencies name="ai-sidebar" />
+
+</DocsReveal>

@@ -42,7 +42,11 @@ export const PricingBracket = memo(function PricingBracket({
                 </li>
               ))}
             </ul>
-            <Button href="/signup" variant="outline" className="mt-8 w-full">
+            <Button
+              href={`/blocks/signup?plan=${plan.name.toLowerCase()}`}
+              variant="outline"
+              className="mt-8 w-full"
+            >
               Choose {plan.name}
             </Button>
           </BracketCard>

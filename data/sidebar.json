@@ -536,6 +536,114 @@
           "slug": "interactive-globe",
           "description": "Rotate a projected globe to explore city locations.",
           "group": "Visual Effects"
+        },
+        {
+          "label": "Date Range Picker",
+          "slug": "date-range-picker",
+          "description": "Select a start and end date with linked limits and a range summary.",
+          "group": "Forms"
+        },
+        {
+          "label": "Time Picker",
+          "slug": "time-picker",
+          "description": "Choose hours and minutes using a 24-hour clock.",
+          "group": "Forms"
+        },
+        {
+          "label": "Tree Select",
+          "slug": "tree-select",
+          "description": "Expand nested groups and select a destination.",
+          "group": "Forms"
+        },
+        {
+          "label": "Transfer List",
+          "slug": "transfer-list",
+          "description": "Move selected items between two lists using checkboxes and buttons.",
+          "group": "Forms"
+        },
+        {
+          "label": "Editable Text",
+          "slug": "editable-text",
+          "description": "Edit a label in place, save with Enter or cancel with Escape.",
+          "group": "Forms"
+        },
+        {
+          "label": "Mention Input",
+          "slug": "mention-input",
+          "description": "Type @ to search for a teammate and insert a mention.",
+          "group": "Forms"
+        },
+        {
+          "label": "Rich Text Editor",
+          "slug": "rich-text-editor",
+          "description": "Format a selection with bold, italics or underline using the browser selection API.",
+          "group": "Forms"
+        },
+        {
+          "label": "Shortcut Recorder",
+          "slug": "shortcut-recorder",
+          "description": "Record a keyboard combination without registering a global shortcut.",
+          "group": "Forms"
+        },
+        {
+          "label": "Virtualized List",
+          "slug": "virtualized-list",
+          "description": "Render only visible rows and a small buffer when scrolling long lists.",
+          "group": "Data Display"
+        },
+        {
+          "label": "Marquee",
+          "slug": "marquee",
+          "description": "Scroll a repeating strip of labels with pause and reduced-motion support.",
+          "group": "Data Display"
+        },
+        {
+          "label": "Image Comparison Slider",
+          "slug": "image-comparison-slider",
+          "description": "Reveal two images with a draggable divider or the arrow keys.",
+          "group": "Data Display"
+        },
+        {
+          "label": "Floating Toolbar",
+          "slug": "floating-toolbar",
+          "description": "Select a tool and undo or redo changes in a floating control bar.",
+          "group": "Actions"
+        },
+        {
+          "label": "Split Button",
+          "slug": "split-button",
+          "description": "Run the primary action or choose an alternative from a menu.",
+          "group": "Actions"
+        },
+        {
+          "label": "Speed Dial",
+          "slug": "speed-dial",
+          "description": "Expand a quick-action launcher with staggered controls.",
+          "group": "Actions"
+        },
+        {
+          "label": "Tour",
+          "slug": "tour",
+          "description": "Guide users through a set of highlighted interface controls.",
+          "group": "Actions"
+        },
+        {
+          "label": "Pattern Lock",
+          "slug": "pattern-lock",
+          "description": "Draw or tap a sequence of points and reset it for another attempt.",
+          "group": "Actions"
+        },
+        {
+          "label": "Hold To Confirm",
+          "slug": "hold-to-confirm",
+          "description": "Hold with a pointer, Space or Enter and release early to cancel.",
+          "group": "Actions"
+        },
+        {
+          "label": "QR Code",
+          "slug": "qr-code",
+          "description": "Render a scannable SVG from a short link or text without network requests.",
+          "group": "Data Display"
         }
       ]
     },
@@ -727,6 +835,612 @@
           "slug": "error-page",
           "description": "The Hangry 404 page with its mascot illustration and recovery links.",
           "group": "Error Pages"
+        },
+        {
+          "label": "Hero Centered",
+          "slug": "hero-centered",
+          "description": "A centered headline with an announcement and two calls to action.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Hero Split",
+          "slug": "hero-split",
+          "description": "A split hero with an interactive release checklist.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Hero Shader",
+          "slug": "hero-shader",
+          "description": "A headline over a pointer-responsive mesh gradient.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Logo Cloud",
+          "slug": "logo-cloud",
+          "description": "A wrapping row of company marks and names.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Bento Grid",
+          "slug": "bento-grid",
+          "description": "A responsive grid of linked feature cards in alternating widths.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Feature Showcase",
+          "slug": "feature-showcase",
+          "description": "An interactive walkthrough with a task list for each stage.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Testimonial Wall",
+          "slug": "testimonial-wall",
+          "description": "A responsive wall of short quotes with author initials and roles.",
+          "group": "Marketing"
+        },
+        {
+          "label": "App Sidebar",
+          "slug": "app-sidebar",
+          "description": "A collapsible navigation rail with a workspace selector and profile.",
+          "group": "Application"
+        },
+        {
+          "label": "Dashboard",
+          "slug": "dashboard",
+          "description": "A traffic chart with a date range selector and recent activity.",
+          "group": "Application"
+        },
+        {
+          "label": "Account Settings",
+          "slug": "account-settings",
+          "description": "A profile form with a local photo preview and email preferences.",
+          "group": "Application"
+        },
+        {
+          "label": "Team Members",
+          "slug": "team-members",
+          "description": "A searchable membership list with role changes and removal confirmation.",
+          "group": "Application"
+        },
+        {
+          "label": "Signup",
+          "slug": "signup",
+          "description": "An account creation form with password visibility and submission feedback.",
+          "group": "Forms"
+        },
+        {
+          "label": "OTP Verification",
+          "slug": "otp-verification",
+          "description": "A six-digit code form with verification and resend actions.",
+          "group": "Forms"
+        },
+        {
+          "label": "AI Prompt Input",
+          "slug": "ai-prompt-input",
+          "description": "An expanding composer with file selection, model choice and keyboard submission.",
+          "group": "AI"
+        },
+        {
+          "label": "AI Chat",
+          "slug": "ai-chat",
+          "description": "A chat panel with streamed replies, attachments and copy actions.",
+          "group": "AI"
+        },
+        {
+          "label": "Kanban Board",
+          "slug": "kanban-board",
+          "description": "Move tasks between columns by dragging or using the task controls.",
+          "group": "Workspace"
+        },
+        {
+          "label": "File Manager",
+          "slug": "file-manager",
+          "description": "Browse files in a grid or list, add local files and manage them from a context menu.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Inbox",
+          "slug": "inbox",
+          "description": "Read conversations, filter unread threads and reply inline.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Notification Center",
+          "slug": "notification-center",
+          "description": "Review grouped alerts, show unread items and mark them as read.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Activity Feed",
+          "slug": "activity-feed",
+          "description": "Filter a chronological feed by activity type.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Project Overview",
+          "slug": "project-overview",
+          "description": "Track milestones, owners, due dates and completion.",
+          "group": "Workspace"
+        },
+        {
+          "label": "API Keys",
+          "slug": "api-keys",
+          "description": "Create, copy, mask and revoke local example tokens.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Deployment Status",
+          "slug": "deployment-status",
+          "description": "Filter releases by environment and inspect build logs.",
+          "group": "Workspace"
+        },
+        {
+          "label": "GitHub Contribution Graph",
+          "slug": "github-contribution-graph",
+          "description": "Inspect daily contributions in a keyboard-accessible weekly heatmap.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Terminal",
+          "slug": "terminal",
+          "description": "Try a simulated terminal with command history and animated output.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Code Playground",
+          "slug": "code-playground",
+          "description": "Edit HTML and CSS with an isolated live preview.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Integration Hub",
+          "slug": "integration-hub",
+          "description": "Manage connected services and filter available integrations.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Changelog",
+          "slug": "changelog",
+          "description": "Browse release notes and expand version details.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Status Page",
+          "slug": "status-page",
+          "description": "Inspect service history and expand past incident reports.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Product Details",
+          "slug": "product-details",
+          "description": "Preview a print, choose a size and add it to a basket.",
+          "group": "Commerce"
+        },
+        {
+          "label": "Shopping Cart",
+          "slug": "shopping-cart",
+          "description": "Adjust quantities, remove products and review a cart in a drawer.",
+          "group": "Commerce"
+        },
+        {
+          "label": "Checkout",
+          "slug": "checkout",
+          "description": "Collect shipping details and review delivery costs before confirming a demo order.",
+          "group": "Commerce"
+        },
+        {
+          "label": "Payment Methods",
+          "slug": "payment-methods",
+          "description": "Select a default payment method and remove saved methods.",
+          "group": "Commerce"
+        },
+        {
+          "label": "Invoice History",
+          "slug": "invoice-history",
+          "description": "Search invoices by reference and download an itemised text receipt.",
+          "group": "Commerce"
+        },
+        {
+          "label": "Subscription Management",
+          "slug": "subscription-management",
+          "description": "Compare plans and confirm a subscription change.",
+          "group": "Commerce"
+        },
+        {
+          "label": "Billing Settings",
+          "slug": "billing-settings",
+          "description": "Review a billing profile, payment methods, subscription and invoices.",
+          "group": "Commerce"
+        },
+        {
+          "label": "Order Tracking",
+          "slug": "order-tracking",
+          "description": "Track a delivery through dated milestones and copy its reference.",
+          "group": "Commerce"
+        },
+        {
+          "label": "AI Sidebar",
+          "slug": "ai-sidebar",
+          "description": "Search saved conversations, browse folders and start a new thread.",
+          "group": "AI"
+        },
+        {
+          "label": "AI Model Selector",
+          "slug": "ai-model-selector",
+          "description": "Pick a model by task, capability and availability.",
+          "group": "AI"
+        },
+        {
+          "label": "AI Generation Gallery",
+          "slug": "ai-generation-gallery",
+          "description": "Browse example artwork, inspect its prompt and download the selected image.",
+          "group": "AI"
+        },
+        {
+          "label": "AI Agent Activity",
+          "slug": "ai-agent-activity",
+          "description": "Follow an agent run and expand individual tool results.",
+          "group": "AI"
+        },
+        {
+          "label": "AI Voice Assistant",
+          "slug": "ai-voice-assistant",
+          "description": "Visualise live microphone levels, stop recording and play back audio locally.",
+          "group": "AI"
+        },
+        {
+          "label": "AI Comparison",
+          "slug": "ai-comparison",
+          "description": "Send one prompt to two response handlers and compare their output.",
+          "group": "AI"
+        },
+        {
+          "label": "Interactive Globe Hero",
+          "slug": "interactive-globe-hero",
+          "description": "Rotate a globe by dragging or jump to a city from the location controls.",
+          "group": "Signature"
+        },
+        {
+          "label": "Liquid Glass Dock",
+          "slug": "liquid-glass-dock",
+          "description": "Control playback and launch apps from a translucent dock with magnifying icons.",
+          "group": "Signature"
+        },
+        {
+          "label": "Desktop",
+          "slug": "desktop",
+          "description": "Launch, switch and close draggable windows from a desktop dock.",
+          "group": "Signature"
+        },
+        {
+          "label": "Music Player",
+          "slug": "music-player",
+          "description": "Select a track, seek through its waveform and adjust playback volume.",
+          "group": "Signature"
+        },
+        {
+          "label": "Animated Credit Card",
+          "slug": "animated-credit-card",
+          "description": "Preview a flipping payment card and edit its display details.",
+          "group": "Signature"
+        },
+        {
+          "label": "Shader Gallery",
+          "slug": "shader-gallery",
+          "description": "Switch between WebGPU backgrounds and pause the selected effect.",
+          "group": "Signature"
+        },
+        {
+          "label": "Portfolio Hero",
+          "slug": "portfolio-hero",
+          "description": "Introduce a developer with responsive typography and subtle pointer movement.",
+          "group": "Signature"
+        },
+        {
+          "label": "Spatial Card Gallery",
+          "slug": "spatial-card-gallery",
+          "description": "Swipe through a layered gallery or move with previous and next controls.",
+          "group": "Signature"
+        },
+        {
+          "label": "Forgot Password",
+          "slug": "forgot-password",
+          "description": "Request a password reset and show a neutral confirmation.",
+          "group": "Authentication"
+        },
+        {
+          "label": "Reset Password",
+          "slug": "reset-password",
+          "description": "Validate a new password and confirmation before submission.",
+          "group": "Authentication"
+        },
+        {
+          "label": "Two Factor Auth",
+          "slug": "two-factor-auth",
+          "description": "Switch between a six-digit authenticator code and a backup code.",
+          "group": "Authentication"
+        },
+        {
+          "label": "Passkey Login",
+          "slug": "passkey-login",
+          "description": "Start a passkey sign-in flow with an email alternative.",
+          "group": "Authentication"
+        },
+        {
+          "label": "Onboarding Wizard",
+          "slug": "onboarding-wizard",
+          "description": "Collect profile and workspace settings across a three-step flow.",
+          "group": "Onboarding"
+        },
+        {
+          "label": "Workspace Creation",
+          "slug": "workspace-creation",
+          "description": "Create a workspace name, preview its URL and select visibility.",
+          "group": "Onboarding"
+        },
+        {
+          "label": "Invite Members",
+          "slug": "invite-members",
+          "description": "Prepare a batch of invitations and choose a shared access level.",
+          "group": "Onboarding"
+        },
+        {
+          "label": "Session Management",
+          "slug": "session-management",
+          "description": "Inspect active devices and confirm sign-out on another device.",
+          "group": "Authentication"
+        },
+        {
+          "label": "CRM Pipeline",
+          "slug": "crm-pipeline",
+          "description": "Track opportunities and revenue by stage. Drag a deal or move it with the arrow buttons.",
+          "group": "Business"
+        },
+        {
+          "label": "Analytics Overview",
+          "slug": "analytics-overview",
+          "description": "Compare a selected period with the previous period and inspect daily values.",
+          "group": "Business"
+        },
+        {
+          "label": "Booking Scheduler",
+          "slug": "booking-scheduler",
+          "description": "Choose an available appointment, convert time zones and confirm the selected slot.",
+          "group": "Business"
+        },
+        {
+          "label": "Document Editor",
+          "slug": "document-editor",
+          "description": "Edit a document with inline formatting, a word count and local autosave.",
+          "group": "Business"
+        },
+        {
+          "label": "Form Builder",
+          "slug": "form-builder",
+          "description": "Build and reorder form fields with a live preview and copyable JSON.",
+          "group": "Business"
+        },
+        {
+          "label": "Roadmap",
+          "slug": "roadmap",
+          "description": "Browse planned, active and shipped features and inspect their milestones.",
+          "group": "Business"
+        },
+        {
+          "label": "Feedback Board",
+          "slug": "feedback-board",
+          "description": "Submit requests and vote on ideas with a searchable ranked list.",
+          "group": "Business"
+        },
+        {
+          "label": "Time Tracker",
+          "slug": "time-tracker",
+          "description": "Start and stop a timer and keep a project history.",
+          "group": "Business"
+        },
+        {
+          "label": "Expense Tracker",
+          "slug": "expense-tracker",
+          "description": "Record individual expenses and see how spending breaks down by category.",
+          "group": "Business"
+        },
+        {
+          "label": "Support Ticket",
+          "slug": "support-ticket",
+          "description": "Change ticket priority, reply to a customer and resolve or reopen the conversation.",
+          "group": "Business"
+        },
+        {
+          "label": "Hero Video",
+          "slug": "hero-video",
+          "description": "A video introduction with an explicit play control and a call to action.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Hero Browser Mockup",
+          "slug": "hero-browser-mockup",
+          "description": "A product hero with an interactive browser frame that switches between views.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Feature Comparison",
+          "slug": "feature-comparison",
+          "description": "Compare features side by side and hide matching rows.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Before After Showcase",
+          "slug": "before-after-showcase",
+          "description": "Browse visual studies and drag the divider to compare each pair.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Testimonials Carousel",
+          "slug": "testimonials-carousel",
+          "description": "Move between attributed customer quotes with previous and next buttons.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Team Showcase",
+          "slug": "team-showcase",
+          "description": "Filter a team directory by discipline and open individual biographies.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Blog Grid",
+          "slug": "blog-grid",
+          "description": "Filter an editorial grid by topic and follow article links.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Article Layout",
+          "slug": "article-layout",
+          "description": "A readable article with section links, an author byline and a copy action.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Case Study",
+          "slug": "case-study",
+          "description": "Present a project story with a cover image, outcome metrics and a process summary.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Waitlist",
+          "slug": "waitlist",
+          "description": "Collect an early access request with validation, retry and confirmation states.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Product Launch Countdown",
+          "slug": "product-launch-countdown",
+          "description": "Count down to a launch date and reveal a new destination when the timer ends.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Careers Listing",
+          "slug": "careers-listing",
+          "description": "Filter open roles by team and read each job description before applying.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Database Explorer",
+          "slug": "database-explorer",
+          "description": "Browse and sort records by table.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "API Playground",
+          "slug": "api-playground",
+          "description": "Inspect JSON requests and responses using a local example endpoint.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "Webhook Manager",
+          "slug": "webhook-manager",
+          "description": "Manage local test endpoints and simulate event delivery.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "Domain Settings",
+          "slug": "domain-settings",
+          "description": "Add and remove sample DNS records for a domain.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "Environment Variables",
+          "slug": "environment-variables",
+          "description": "Inspect and edit masked example configuration values.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "Feature Flags",
+          "slug": "feature-flags",
+          "description": "Control staged rollouts for individual features.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "Log Explorer",
+          "slug": "log-explorer",
+          "description": "Search events by severity and message.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "Dependency Viewer",
+          "slug": "dependency-viewer",
+          "description": "Compare package versions and filter by dependency type.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "Git Branch Viewer",
+          "slug": "git-branch-viewer",
+          "description": "Follow branch history back to a shared commit.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "Usage Limits",
+          "slug": "usage-limits",
+          "description": "Review monthly quotas and highlight resources near capacity.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "Infinite Canvas",
+          "slug": "infinite-canvas",
+          "description": "Pan the workspace, move notes and zoom around the center.",
+          "group": "Signature"
+        },
+        {
+          "label": "Dockable Workspace",
+          "slug": "dockable-workspace",
+          "description": "Resize and swap an outline and a document panel.",
+          "group": "Signature"
+        },
+        {
+          "label": "Interactive Node Editor",
+          "slug": "interactive-node-editor",
+          "description": "Select two steps to draw or remove a connection.",
+          "group": "Signature"
+        },
+        {
+          "label": "Image Annotation",
+          "slug": "image-annotation",
+          "description": "Mark an image with numbered notes or freehand strokes.",
+          "group": "Signature"
+        },
+        {
+          "label": "3D Product Showcase",
+          "slug": "3d-product-showcase",
+          "description": "Rotate a package and compare finishes.",
+          "group": "Signature"
+        },
+        {
+          "label": "Shader Playground",
+          "slug": "shader-playground",
+          "description": "Tune motion and brightness on a mesh gradient.",
+          "group": "Signature"
+        },
+        {
+          "label": "Interactive Resume",
+          "slug": "interactive-resume",
+          "description": "Explore roles and selected projects by year.",
+          "group": "Signature"
+        },
+        {
+          "label": "Browser Workspace",
+          "slug": "browser-workspace",
+          "description": "Open local pages in tabs and bookmark favorites.",
+          "group": "Signature"
+        },
+        {
+          "label": "Visual Theme Builder",
+          "slug": "visual-theme-builder",
+          "description": "Preview a color, corner radius, typeface and shadow.",
+          "group": "Signature"
+        },
+        {
+          "label": "Component Playground",
+          "slug": "component-playground",
+          "description": "Edit button properties and copy the generated JSX.",
+          "group": "Signature"
         }
       ]
     },
@@ -912,6 +1626,95 @@
           "slug": "liquid-surface-background",
           "description": "An interactive liquid surface with metallic reflections, ripples, and iridescent highlights.",
           "group": "Backgrounds"
+        }
+      ]
+    },
+    "templates": {
+      "title": "Templates",
+      "items": [
+        {
+          "label": "SaaS Dashboard",
+          "slug": "template-saas-dashboard",
+          "description": "A workspace dashboard with traffic metrics, project progress, team activity and billing.",
+          "group": "Templates"
+        },
+        {
+          "label": "AI Workspace",
+          "slug": "template-ai-workspace",
+          "description": "An assistant workspace with conversation history, new threads and model comparison.",
+          "group": "Templates"
+        },
+        {
+          "label": "Developer Portfolio",
+          "slug": "template-developer-portfolio",
+          "description": "A personal site with an animated introduction, selected work, contribution history and contact link.",
+          "group": "Templates"
+        },
+        {
+          "label": "Landing Page",
+          "slug": "template-landing-page",
+          "description": "A product landing page with feature navigation, customer quotes, FAQs and signup links.",
+          "group": "Templates"
+        },
+        {
+          "label": "Ecommerce Storefront",
+          "slug": "template-ecommerce-storefront",
+          "description": "Select a print, review a basket and preview checkout.",
+          "group": "Templates"
+        },
+        {
+          "label": "CRM Dashboard",
+          "slug": "template-crm-dashboard",
+          "description": "Track deals, book calls and review team activity.",
+          "group": "Templates"
+        },
+        {
+          "label": "Project Management App",
+          "slug": "template-project-management",
+          "description": "Organize tasks, plan releases and record time.",
+          "group": "Templates"
+        },
+        {
+          "label": "Developer Documentation",
+          "slug": "template-developer-documentation",
+          "description": "Read a quickstart and try the local project endpoints.",
+          "group": "Templates"
+        },
+        {
+          "label": "Personal Blog",
+          "slug": "template-personal-blog",
+          "description": "Browse essays, read a featured article and join the newsletter.",
+          "group": "Templates"
+        },
+        {
+          "label": "Agency Website",
+          "slug": "template-agency-website",
+          "description": "Explore studio work, meet the team and book a call.",
+          "group": "Templates"
+        },
+        {
+          "label": "Analytics Dashboard",
+          "slug": "template-analytics-dashboard",
+          "description": "Explore sales trends, filter source records and track costs.",
+          "group": "Templates"
+        },
+        {
+          "label": "Customer Support Portal",
+          "slug": "template-customer-support",
+          "description": "Find answers, manage a ticket and check service health.",
+          "group": "Templates"
+        },
+        {
+          "label": "AI Image Studio",
+          "slug": "template-ai-image-studio",
+          "description": "Compose prompts, compare image previews and annotate a result.",
+          "group": "Templates"
+        },
+        {
+          "label": "SaaS Settings Portal",
+          "slug": "template-saas-settings",
+          "description": "Manage profile, membership, billing, sessions and access keys.",
+          "group": "Templates"
         }
       ]
     }

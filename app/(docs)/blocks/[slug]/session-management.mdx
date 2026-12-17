@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { SessionManagement } from "@/hangry/blocks/session-management";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="session-management" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <SessionManagement />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Inspect active devices and confirm sign-out on another device.
+
+## Installation
+
+<InstallationMenu name="session-management" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `sessions`, `onRevoke`. Pass event handlers from a client component.
+
+```tsx
+import { SessionManagement } from "@/components/hangry-ui/blocks/session-management";
+
+<SessionManagement />;
+```
+
+<DocsDependencies name="session-management" />
+
+</DocsReveal>

@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { InteractiveResume } from "@/hangry/blocks/interactive-resume";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="interactive-resume" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <InteractiveResume />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Explore roles and selected projects by year.
+
+## Installation
+
+<InstallationMenu name="interactive-resume" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `name`, `roles`.
+
+```tsx
+import { InteractiveResume } from "@/components/hangry-ui/blocks/interactive-resume";
+
+<InteractiveResume />;
+```
+
+<DocsDependencies name="interactive-resume" />
+
+</DocsReveal>

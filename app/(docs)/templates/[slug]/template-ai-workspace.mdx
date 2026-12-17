@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { AIWorkspace } from "@/hangry/templates/template-ai-workspace";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="template-ai-workspace" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <AIWorkspace />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+An assistant workspace with conversation history, new threads and model comparison.
+
+## Installation
+
+<InstallationMenu name="template-ai-workspace" />
+
+## How to use
+
+Each open conversation keeps its own local history. Responses are simulated until you supply model handlers to the chat and comparison blocks.
+
+Optional props include `title`.
+
+```tsx
+import { AIWorkspace } from "@/components/hangry-ui/templates/template-ai-workspace";
+
+<AIWorkspace />;
+```
+
+<DocsDependencies name="template-ai-workspace" />
+
+</DocsReveal>

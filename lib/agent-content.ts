@@ -87,7 +87,7 @@ export function markdownPage(pathname: string): string | undefined {
     ].join("\n");
   }
   const [, category, name, ...extra] = path.split("/");
-  if (!["components", "blocks", "shader"].includes(category) || extra.length) return undefined;
+  if (!["components", "blocks", "templates", "shader"].includes(category) || extra.length) return undefined;
   const items: RegistryItem[] = registry.items.filter((item) => item.meta?.category === category);
   if (!name) {
     return [

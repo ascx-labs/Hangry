@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { InvoiceHistory } from "@/hangry/blocks/invoice-history";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="invoice-history" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <InvoiceHistory />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Search invoices by reference and download an itemised text receipt.
+
+## Installation
+
+<InstallationMenu name="invoice-history" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `invoices`.
+
+```tsx
+import { InvoiceHistory } from "@/components/hangry-ui/blocks/invoice-history";
+
+<InvoiceHistory />;
+```
+
+<DocsDependencies name="invoice-history" />
+
+</DocsReveal>

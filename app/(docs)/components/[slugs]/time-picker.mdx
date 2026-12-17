@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { TimePicker } from "@/hangry/components/time-picker";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="time-picker" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <TimePicker />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Choose hours and minutes using a 24-hour clock.
+
+## Installation
+
+<InstallationMenu name="time-picker" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `label`, `initial`, `name`, `onChange`. Pass event handlers from a client component.
+
+```tsx
+import { TimePicker } from "@/components/hangry-ui/components/time-picker";
+
+<TimePicker />;
+```
+
+<DocsDependencies name="time-picker" />
+
+</DocsReveal>

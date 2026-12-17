@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { InfiniteCanvas } from "@/hangry/blocks/infinite-canvas";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="infinite-canvas" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <InfiniteCanvas />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Pan the workspace, move notes and zoom around the center.
+
+## Installation
+
+<InstallationMenu name="infinite-canvas" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+```tsx
+import { InfiniteCanvas } from "@/components/hangry-ui/blocks/infinite-canvas";
+
+<InfiniteCanvas />;
+```
+
+<DocsDependencies name="infinite-canvas" />
+
+</DocsReveal>

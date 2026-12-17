@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { AIModelSelector } from "@/hangry/blocks/ai-model-selector";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="ai-model-selector" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <AIModelSelector />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Pick a model by task, capability and availability.
+
+## Installation
+
+<InstallationMenu name="ai-model-selector" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `models`, `onSelect`. Pass event handlers from a client component.
+
+```tsx
+import { AIModelSelector } from "@/components/hangry-ui/blocks/ai-model-selector";
+
+<AIModelSelector />;
+```
+
+<DocsDependencies name="ai-model-selector" />
+
+</DocsReveal>

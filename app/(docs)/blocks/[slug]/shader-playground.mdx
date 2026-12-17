@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { ShaderPlayground } from "@/hangry/blocks/shader-playground";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="shader-playground" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <ShaderPlayground />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Tune motion and brightness on a mesh gradient.
+
+## Installation
+
+<InstallationMenu name="shader-playground" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+```tsx
+import { ShaderPlayground } from "@/components/hangry-ui/blocks/shader-playground";
+
+<ShaderPlayground />;
+```
+
+<DocsDependencies name="shader-playground" />
+
+</DocsReveal>

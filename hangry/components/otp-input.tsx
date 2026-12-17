@@ -17,10 +17,10 @@ export const OTPInput = memo(function OTPInput({
 }: OTPInputProps) {
   const count = length && Number.isInteger(length) ? Math.max(4, Math.min(8, length)) : 6;
   return (
-    <Field className="grid gap-3">
+    <Field className="grid min-w-0 grid-cols-1 gap-3">
       <FieldLabel className="typography-label">{label}</FieldLabel>
       <Root name={name} maxLength={count} onValueChange={onValueChange}>
-        <OTPInputGroup className="flex gap-2">
+        <OTPInputGroup className="flex min-w-0 gap-2">
           {Array.from({ length: count }, (_, i) => (
             <OTPInputSlot
               key={i}

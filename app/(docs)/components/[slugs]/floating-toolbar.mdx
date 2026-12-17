@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { FloatingToolbar } from "@/hangry/components/floating-toolbar";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="floating-toolbar" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <FloatingToolbar />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Select a tool and undo or redo changes in a floating control bar.
+
+## Installation
+
+<InstallationMenu name="floating-toolbar" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `onTool`. Pass event handlers from a client component.
+
+```tsx
+import { FloatingToolbar } from "@/components/hangry-ui/components/floating-toolbar";
+
+<FloatingToolbar />;
+```
+
+<DocsDependencies name="floating-toolbar" />
+
+</DocsReveal>

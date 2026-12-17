@@ -7,6 +7,7 @@ import MobileNavbarMenu from "@/components/layout/MobileNavbarMenu";
 const browseLinks = [
   { label: "Blocks", href: "/blocks" },
   { label: "Components", href: "/components" },
+  { label: "Templates", href: "/templates" },
   { label: "Shaders", href: "/shader" },
 ] as const;
 
@@ -27,7 +28,7 @@ const PrimaryNavbar = memo(function PrimaryNavbar({
       <MobileNavbarMenu links={browseLinks} activeHref={activeHref} />
       <nav
         aria-label="Main navigation"
-        className="col-start-1 row-start-1 hidden justify-self-start sm:block"
+        className="col-start-1 row-start-1 hidden justify-self-start md:block"
       >
         <ul className="flex items-center gap-1">
           {browseLinks.map((link) => (

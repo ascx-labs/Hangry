@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { AccountSettings } from "@/hangry/blocks/account-settings";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="account-settings" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 place-items-center">
+    <AccountSettings />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A profile form with a local photo preview and email preferences.
+
+## Installation
+
+<InstallationMenu name="account-settings" />
+
+## How to use
+
+Pass an async onSave callback in a client component to persist the name, email, photo and weekly preference. The demo keeps changes local.
+
+```tsx
+import { AccountSettings } from "@/components/hangry-ui/blocks/account-settings";
+
+<AccountSettings name="Ada Lee" email="ada@example.com" />;
+```
+
+<DocsDependencies name="account-settings" />
+
+</DocsReveal>

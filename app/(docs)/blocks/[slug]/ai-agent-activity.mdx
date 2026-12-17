@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { AIAgentActivity } from "@/hangry/blocks/ai-agent-activity";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="ai-agent-activity" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <AIAgentActivity />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Follow an agent run and expand individual tool results.
+
+## Installation
+
+<InstallationMenu name="ai-agent-activity" />
+
+## How to use
+
+Replay illustrates the order of sample events. It does not execute tools.
+
+Optional props include `steps`.
+
+```tsx
+import { AIAgentActivity } from "@/components/hangry-ui/blocks/ai-agent-activity";
+
+<AIAgentActivity />;
+```
+
+<DocsDependencies name="ai-agent-activity" />
+
+</DocsReveal>

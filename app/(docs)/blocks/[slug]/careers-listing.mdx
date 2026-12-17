@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { CareersListing } from "@/hangry/blocks/careers-listing";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="careers-listing" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <CareersListing />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Filter open roles by team and read each job description before applying.
+
+## Installation
+
+<InstallationMenu name="careers-listing" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `roles`, `email`.
+
+```tsx
+import { CareersListing } from "@/components/hangry-ui/blocks/careers-listing";
+
+<CareersListing />;
+```
+
+<DocsDependencies name="careers-listing" />
+
+</DocsReveal>

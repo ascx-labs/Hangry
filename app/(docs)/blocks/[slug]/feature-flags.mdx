@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { FeatureFlags } from "@/hangry/blocks/feature-flags";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="feature-flags" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <FeatureFlags />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Control staged rollouts for individual features.
+
+## Installation
+
+<InstallationMenu name="feature-flags" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `initial`, `onUpdate`. Pass event handlers from a client component.
+
+```tsx
+import { FeatureFlags } from "@/components/hangry-ui/blocks/feature-flags";
+
+<FeatureFlags />;
+```
+
+<DocsDependencies name="feature-flags" />
+
+</DocsReveal>

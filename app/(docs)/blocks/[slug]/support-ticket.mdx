@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { SupportTicket } from "@/hangry/blocks/support-ticket";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="support-ticket" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <SupportTicket />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Change ticket priority, reply to a customer and resolve or reopen the conversation.
+
+## Installation
+
+<InstallationMenu name="support-ticket" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `subject`, `message`, `onReply`. Pass event handlers from a client component.
+
+```tsx
+import { SupportTicket } from "@/components/hangry-ui/blocks/support-ticket";
+
+<SupportTicket />;
+```
+
+<DocsDependencies name="support-ticket" />
+
+</DocsReveal>

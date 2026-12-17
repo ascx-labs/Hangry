@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { Inbox } from "@/hangry/blocks/inbox";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="inbox" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <Inbox />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Read conversations, filter unread threads and reply inline.
+
+## Installation
+
+<InstallationMenu name="inbox" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `threads`, `onReply`. Pass event handlers from a client component.
+
+```tsx
+import { Inbox } from "@/components/hangry-ui/blocks/inbox";
+
+<Inbox />;
+```
+
+<DocsDependencies name="inbox" />
+
+</DocsReveal>

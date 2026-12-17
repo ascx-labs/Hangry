@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { TestimonialWall } from "@/hangry/blocks/testimonial-wall";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="testimonial-wall" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 place-items-center">
+    <TestimonialWall />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A responsive wall of short quotes with author initials and roles.
+
+## Installation
+
+<InstallationMenu name="testimonial-wall" />
+
+## How to use
+
+Replace the fictional examples with quotes you have permission to publish.
+
+```tsx
+import { TestimonialWall } from "@/components/hangry-ui/blocks/testimonial-wall";
+
+<TestimonialWall items={[{ name: "Ada Lee", role: "Designer", quote: "Reviews take half the time." }]} />;
+```
+
+<DocsDependencies name="testimonial-wall" />
+
+</DocsReveal>

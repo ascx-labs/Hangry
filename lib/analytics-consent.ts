@@ -85,7 +85,7 @@ function initializeAnalytics(client: typeof posthogClient, key: string) {
         ...event.properties,
         project_name: "Hangry UI",
         site_section: section || "home",
-        catalog_item: ["components", "blocks", "shader"].includes(section) ? slug : undefined,
+        catalog_item: ["components", "blocks", "templates", "shader"].includes(section) ? slug : undefined,
       };
       return event;
     },

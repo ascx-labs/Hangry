@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { AgencyWebsite } from "@/hangry/templates/template-agency-website";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="template-agency-website" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <AgencyWebsite />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Explore studio work, meet the team and book a call.
+
+## Installation
+
+<InstallationMenu name="template-agency-website" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `brand`.
+
+```tsx
+import { AgencyWebsite } from "@/components/hangry-ui/templates/template-agency-website";
+
+<AgencyWebsite />;
+```
+
+<DocsDependencies name="template-agency-website" />
+
+</DocsReveal>

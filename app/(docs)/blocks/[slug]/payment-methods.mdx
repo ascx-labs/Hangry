@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { PaymentMethods } from "@/hangry/blocks/payment-methods";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="payment-methods" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <PaymentMethods />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Select a default payment method and remove saved methods.
+
+## Installation
+
+<InstallationMenu name="payment-methods" />
+
+## How to use
+
+The first entry is the default. Pass display metadata only, never full card numbers.
+
+Optional props include `methods`, `onChange`. Pass event handlers from a client component.
+
+```tsx
+import { PaymentMethods } from "@/components/hangry-ui/blocks/payment-methods";
+
+<PaymentMethods />;
+```
+
+<DocsDependencies name="payment-methods" />
+
+</DocsReveal>

@@ -50,6 +50,9 @@ export function registrySeo(
   item: { title: string; description: string; dependencies?: string[] },
   category: string,
 ) {
+  if (category === "templates") {
+    return { title: `${item.title} – React Template`, description: item.description };
+  }
   if (category === "shader") {
     const technology = usesVgpu(item)
       ? "vgpu WebGPU shader for React"

@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { BeforeAfterShowcase } from "@/hangry/blocks/before-after-showcase";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="before-after-showcase" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <BeforeAfterShowcase />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Browse visual studies and drag the divider to compare each pair.
+
+## Installation
+
+<InstallationMenu name="before-after-showcase" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `studies`.
+
+```tsx
+import { BeforeAfterShowcase } from "@/components/hangry-ui/blocks/before-after-showcase";
+
+<BeforeAfterShowcase />;
+```
+
+<DocsDependencies name="before-after-showcase" />
+
+</DocsReveal>

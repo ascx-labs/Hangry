@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { HeroBrowserMockup } from "@/hangry/blocks/hero-browser-mockup";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="hero-browser-mockup" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <HeroBrowserMockup />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A product hero with an interactive browser frame that switches between views.
+
+## Installation
+
+<InstallationMenu name="hero-browser-mockup" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `title`, `href`.
+
+```tsx
+import { HeroBrowserMockup } from "@/components/hangry-ui/blocks/hero-browser-mockup";
+
+<HeroBrowserMockup />;
+```
+
+<DocsDependencies name="hero-browser-mockup" />
+
+</DocsReveal>

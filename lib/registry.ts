@@ -1,7 +1,7 @@
 import registry from "@/registry.json";
 import packageJson from "@/package.json";
 
-export type RegistryCategory = "components" | "blocks" | "shader" | "utils";
+export type RegistryCategory = "components" | "blocks" | "templates" | "shader" | "utils";
 
 export type RegistryFile = {
   path: string;
@@ -42,7 +42,7 @@ const unavailablePaths = new Set(
 const items: RegistryItem[] = registry.items.filter(
   (item) => !unavailablePaths.has(item.files[0]?.path),
 );
-const categories: RegistryCategory[] = ["components", "blocks", "shader", "utils"];
+const categories: RegistryCategory[] = ["components", "blocks", "templates", "shader", "utils"];
 
 export function getRegistryCategory(item: RegistryItem): RegistryCategory {
   if (categories.includes(item.meta?.category as RegistryCategory)) {

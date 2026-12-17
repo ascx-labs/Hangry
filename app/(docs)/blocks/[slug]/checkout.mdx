@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { Checkout } from "@/hangry/blocks/checkout";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="checkout" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <Checkout />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Collect shipping details and review delivery costs before confirming a demo order.
+
+## Installation
+
+<InstallationMenu name="checkout" />
+
+## How to use
+
+Connect onCheckout to a server-backed checkout. Recalculate item prices and delivery there.
+
+Optional props include `subtotal`, `onCheckout`. Pass event handlers from a client component.
+
+```tsx
+import { Checkout } from "@/components/hangry-ui/blocks/checkout";
+
+<Checkout />;
+```
+
+<DocsDependencies name="checkout" />
+
+</DocsReveal>

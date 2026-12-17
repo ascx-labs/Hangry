@@ -17,6 +17,7 @@ export default function Catalog({ category }: Readonly<{ category: RegistryCateg
   const groupLabel = {
     shader: "Shaders",
     blocks: "Blocks",
+    templates: "Templates",
     components: "Components",
     utils: "Utilities",
   }[category];

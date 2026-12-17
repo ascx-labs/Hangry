@@ -1,4 +1,4 @@
-import { House, Boxes, PanelsTopLeft, Waves } from "lucide-react";
+import { Figma, Linear, Spotify, Slack } from "@ridemountainpig/svgl-react";
 import { MagneticDock } from "@/components/registry/catalog-previews";
 import ComponentPreview from "@/components/registry/component-preview";
 import DocsHeader from "@/components/registry/docs-header";
@@ -12,10 +12,10 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
     <div className="grid w-full max-w-sm gap-3">
       <MagneticDock
         links={[
-          { label: "Home", href: "/", icon: <House /> },
-          { label: "Components", href: "/components", icon: <Boxes /> },
-          { label: "Blocks", href: "/blocks", icon: <PanelsTopLeft /> },
-          { label: "Shaders", href: "/shader", icon: <Waves /> },
+          { label: "Figma", href: "https://www.figma.com", icon: <Figma className="size-6" /> },
+          { label: "Linear", href: "https://linear.app", icon: <Linear className="size-6" /> },
+          { label: "Spotify", href: "https://open.spotify.com", icon: <Spotify className="size-6" /> },
+          { label: "Slack", href: "https://slack.com", icon: <Slack className="size-6" /> },
         ]}
       />
     </div>
@@ -35,15 +35,15 @@ Magnify nearby navigation icons as the pointer moves across the dock.
 Supply unique links and visible names for the icon hints. Keyboard focus also magnifies each link.
 
 ```tsx
-import { House, Boxes, PanelsTopLeft, Waves } from "lucide-react";
+import { Figma, Linear, Spotify, Slack } from "@ridemountainpig/svgl-react";
 import { MagneticDock } from "@/components/hangry-ui/components/magnetic-dock";
 
 <MagneticDock
   links={[
-    { label: "Home", href: "/", icon: <House /> },
-    { label: "Components", href: "/components", icon: <Boxes /> },
-    { label: "Blocks", href: "/blocks", icon: <PanelsTopLeft /> },
-    { label: "Shaders", href: "/shader", icon: <Waves /> },
+    { label: "Figma", href: "https://www.figma.com", icon: <Figma className="size-6" /> },
+    { label: "Linear", href: "https://linear.app", icon: <Linear className="size-6" /> },
+    { label: "Spotify", href: "https://open.spotify.com", icon: <Spotify className="size-6" /> },
+    { label: "Slack", href: "https://slack.com", icon: <Slack className="size-6" /> },
   ]}
 />;
 ```

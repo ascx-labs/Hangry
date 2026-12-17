@@ -30,7 +30,7 @@ export const PricingFeatured = memo(function PricingFeatured({
       description: "For trying the essentials.",
       price: "$0",
       features: ["Core components", "One project", "Community support"],
-      href: "/signup",
+      href: "/blocks/signup",
       label: "Start free",
     },
     {
@@ -38,7 +38,7 @@ export const PricingFeatured = memo(function PricingFeatured({
       description: "For teams ready to move faster.",
       price: "$24",
       features: ["Everything in Free", "Unlimited projects", "Priority support"],
-      href: "/signup?plan=pro",
+      href: "/blocks/signup?plan=pro",
       label: "Choose Pro",
       featured: true,
     },

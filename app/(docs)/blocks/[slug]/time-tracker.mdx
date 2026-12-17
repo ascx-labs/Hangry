@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { TimeTracker } from "@/hangry/blocks/time-tracker";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="time-tracker" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <TimeTracker />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Start and stop a timer and keep a project history.
+
+## Installation
+
+<InstallationMenu name="time-tracker" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `projects`.
+
+```tsx
+import { TimeTracker } from "@/components/hangry-ui/blocks/time-tracker";
+
+<TimeTracker />;
+```
+
+<DocsDependencies name="time-tracker" />
+
+</DocsReveal>

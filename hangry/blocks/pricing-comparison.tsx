@@ -42,7 +42,7 @@ export function PricingComparison({
       monthlyPrice: 0,
       yearlyPrice: 0,
       features: ["1 workspace", "Core components", "Community support"],
-      href: "/signup",
+      href: "/blocks/signup",
       label: "Start for free",
     },
     {
@@ -51,7 +51,7 @@ export function PricingComparison({
       monthlyPrice: 19,
       yearlyPrice: 15,
       features: ["Unlimited workspaces", "All components and blocks", "Priority support"],
-      href: "/signup?plan=pro",
+      href: "/blocks/signup?plan=pro",
       featured: true,
     },
     {
@@ -60,7 +60,7 @@ export function PricingComparison({
       monthlyPrice: 49,
       yearlyPrice: 39,
       features: ["Everything in Pro", "Team collaboration", "Dedicated support"],
-      href: "/signup?plan=team",
+      href: "/blocks/signup?plan=team",
     },
   ],
   className,

@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { BentoGrid } from "@/hangry/blocks/bento-grid";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="bento-grid" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 place-items-center">
+    <BentoGrid />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A responsive grid of linked feature cards in alternating widths.
+
+## Installation
+
+<InstallationMenu name="bento-grid" />
+
+## How to use
+
+Each item takes a title, text, href and Lucide icon component. Replace the example links with your routes.
+
+```tsx
+import { BentoGrid } from "@/components/hangry-ui/blocks/bento-grid";
+
+<BentoGrid title="Explore your workspace" />;
+```
+
+<DocsDependencies name="bento-grid" />
+
+</DocsReveal>

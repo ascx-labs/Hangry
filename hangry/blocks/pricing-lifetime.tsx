@@ -53,13 +53,13 @@ const defaultLifetime = {
     "Every future block and sound",
     "Nothing ever renews",
   ],
-  href: "/signup?plan=lifetime",
+  href: "/blocks/signup?plan=lifetime",
 };
 export const PricingLifetime = memo(function PricingLifetime({
   freePlan = defaultFree,
   proPlan = defaultPro,
   lifetimePlan = defaultLifetime,
-  proHref = "/signup?plan=pro",
+  proHref = "/blocks/signup?plan=pro",
   className,
   ...props
 }: PricingLifetimeProps = {}) {

@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { LogoCloud } from "@/hangry/blocks/logo-cloud";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="logo-cloud" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 place-items-center">
+    <LogoCloud />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A wrapping row of company marks and names.
+
+## Installation
+
+<InstallationMenu name="logo-cloud" />
+
+## How to use
+
+Pass your own logo elements. Each name appears alongside its mark.
+
+```tsx
+import { LogoCloud } from "@/components/hangry-ui/blocks/logo-cloud";
+
+<LogoCloud logos={[{ name: "Studio", mark: <span>✳</span> }]} />;
+```
+
+<DocsDependencies name="logo-cloud" />
+
+</DocsReveal>

@@ -50,7 +50,7 @@ const ComponentPreview = memo(function ComponentPreview({
     category === "components" && name ? `catalog-preview-${category}-${name}` : undefined;
   let contentClassName = "";
 
-  if (category === "components" || category === "blocks") {
+  if (category === "components" || category === "blocks" || category === "templates") {
     contentClassName = fullBleed
       ? "*:mx-auto *:max-w-5xl"
       : "*:max-w-[min(var(--container-5xl),calc(100%-2rem))]";

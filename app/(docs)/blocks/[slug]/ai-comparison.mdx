@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { AIComparison } from "@/hangry/blocks/ai-comparison";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="ai-comparison" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <AIComparison />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Send one prompt to two response handlers and compare their output.
+
+## Installation
+
+<InstallationMenu name="ai-comparison" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `compare`.
+
+```tsx
+import { AIComparison } from "@/components/hangry-ui/blocks/ai-comparison";
+
+<AIComparison />;
+```
+
+<DocsDependencies name="ai-comparison" />
+
+</DocsReveal>
