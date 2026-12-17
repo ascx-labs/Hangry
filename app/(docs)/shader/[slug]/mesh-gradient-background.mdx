@@ -1,26 +1,16 @@
-import {
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
-} from "@/hangry/components/table";
+import { ShaderPlayground } from "@/components/registry/shader-playground";
 import { MeshGradientBackground } from "@/hangry/shader/mesh-gradient-background";
-import ComponentPreview from "@/components/registry/dither-component-preview";
 import DocsHeader from "@/components/registry/docs-header";
 import InstallationMenu from "@/components/registry/installation-menu";
 import DocsDependencies from "@/components/registry/docs-dependencies";
 
 <DocsHeader name="mesh-gradient-background" />
 
-<ComponentPreview id="mesh-gradient-background" fullBleed>
-  <MeshGradientBackground />
-</ComponentPreview>
+<ShaderPlayground name="mesh-gradient-background" componentName="MeshGradientBackground" effect={MeshGradientBackground} />
 
 <DocsReveal stagger>
 
-A layered SVG mesh gradient with blurred color pools, a curved foreground, and a dot texture.
+A pastel mesh of blue, pink and violet pools bends around the pointer.
 
 ## Installation
 
@@ -28,36 +18,15 @@ A layered SVG mesh gradient with blurred color pools, a curved foreground, and a
 
 ## How to use
 
-Import the component and add it to your page.
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input. Set `tint` to a six-digit hex color to customize the palette.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
 
 ```tsx
 import { MeshGradientBackground } from "@/components/hangry-ui/shader/mesh-gradient-background";
 
-<MeshGradientBackground />;
+<MeshGradientBackground speed={0.8} className="min-h-96" />;
 ```
-
-## Props
-
-<Table className="min-w-160">
-  <TableHeader>
-    <TableRow>
-      <TableHead>Prop</TableHead>
-      <TableHead>Type</TableHead>
-      <TableHead>Default</TableHead>
-      <TableHead>Description</TableHead>
-    </TableRow>
-  </TableHeader>
-  <TableBody>
-    <TableRow>
-      <TableCell>Native props</TableCell>
-      <TableCell>
-        <code>{"ComponentProps"}</code>
-      </TableCell>
-      <TableCell>—</TableCell>
-      <TableCell>Accepts the native props documented by the component source.</TableCell>
-    </TableRow>
-  </TableBody>
-</Table>
 
 <DocsDependencies name="mesh-gradient-background" />
 

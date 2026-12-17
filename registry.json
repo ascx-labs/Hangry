@@ -988,7 +988,7 @@
     {
       "name": "svg-gradient-background",
       "title": "SVG Gradient Background",
-      "description": "A neon SVG gradient card with blurred magenta bands, a white glow, and a tilted tile texture.",
+      "description": "A blue and cyan SVG gradient with soft highlights and a pattern of stars.",
       "type": "registry:component",
       "files": [
         {
@@ -998,43 +998,6 @@
         }
       ],
       "dependencies": ["cn@^0.2.6"],
-      "meta": {
-        "category": "shader"
-      }
-    },
-    {
-      "name": "mesh-gradient-background",
-      "title": "Mesh Gradient Background",
-      "description": "An animated pastel mesh gradient with pointer interaction and reduced-motion support.",
-      "type": "registry:component",
-      "files": [
-        {
-          "path": "hangry/shader/mesh-gradient-background.tsx",
-          "type": "registry:component",
-          "target": "@components/hangry-ui/shader/mesh-gradient-background.tsx"
-        },
-        {
-          "path": "hangry/shader/pastel-mascot-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/pastel-mascot-background.wgsl"
-        },
-        {
-          "path": "hangry/shader/canvas.tsx",
-          "type": "registry:component",
-          "target": "@components/hangry-ui/shader/canvas.tsx"
-        },
-        {
-          "path": "hangry/shader/shader-renderer.shared.ts",
-          "type": "registry:component",
-          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
-        },
-        {
-          "path": "hangry/shader/light-palette.shared.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/light-palette.shared.wgsl"
-        }
-      ],
-      "dependencies": ["cn@^0.2.6", "motion@^14.3.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
       "meta": {
         "category": "shader"
       }
@@ -3443,29 +3406,34 @@
           "target": "@components/hangry-ui/components/card.tsx"
         },
         {
-          "path": "hangry/shader/mesh-gradient-background.tsx",
           "type": "registry:component",
+          "path": "hangry/shader/mesh-gradient-background.tsx",
           "target": "@components/hangry-ui/shader/mesh-gradient-background.tsx"
         },
         {
-          "path": "hangry/shader/pastel-mascot-background.wgsl",
           "type": "registry:file",
-          "target": "@components/hangry-ui/shader/pastel-mascot-background.wgsl"
+          "path": "hangry/shader/mesh-gradient-background.wgsl",
+          "target": "@components/hangry-ui/shader/mesh-gradient-background.wgsl"
         },
         {
-          "path": "hangry/shader/canvas.tsx",
-          "type": "registry:component",
-          "target": "@components/hangry-ui/shader/canvas.tsx"
-        },
-        {
+          "type": "registry:lib",
           "path": "hangry/shader/shader-renderer.shared.ts",
-          "type": "registry:component",
           "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
         },
         {
-          "path": "hangry/shader/light-palette.shared.wgsl",
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "path": "hangry/shader/gradient.shared.wgsl",
           "type": "registry:file",
-          "target": "@components/hangry-ui/shader/light-palette.shared.wgsl"
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
         }
       ],
       "meta": {
@@ -8712,34 +8680,39 @@
           "target": "@components/hangry-ui/blocks/hero-shader.tsx"
         },
         {
-          "path": "hangry/shader/mesh-gradient-background.tsx",
-          "type": "registry:component",
-          "target": "@components/hangry-ui/shader/mesh-gradient-background.tsx"
-        },
-        {
-          "path": "hangry/shader/pastel-mascot-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/pastel-mascot-background.wgsl"
-        },
-        {
-          "path": "hangry/shader/canvas.tsx",
-          "type": "registry:component",
-          "target": "@components/hangry-ui/shader/canvas.tsx"
-        },
-        {
-          "path": "hangry/shader/shader-renderer.shared.ts",
-          "type": "registry:component",
-          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
-        },
-        {
-          "path": "hangry/shader/light-palette.shared.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/light-palette.shared.wgsl"
-        },
-        {
           "path": "hangry/components/button.tsx",
           "type": "registry:component",
           "target": "@components/hangry-ui/components/button.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/mesh-gradient-background.tsx",
+          "target": "@components/hangry-ui/shader/mesh-gradient-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/mesh-gradient-background.wgsl",
+          "target": "@components/hangry-ui/shader/mesh-gradient-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "path": "hangry/shader/gradient.shared.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
         }
       ],
       "meta": {
@@ -12456,26 +12429,6 @@
           "target": "@components/hangry-ui/blocks/shader-gallery.tsx"
         },
         {
-          "path": "hangry/shader/mesh-gradient-background.tsx",
-          "type": "registry:component",
-          "target": "@components/hangry-ui/shader/mesh-gradient-background.tsx"
-        },
-        {
-          "path": "hangry/shader/pastel-mascot-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/pastel-mascot-background.wgsl"
-        },
-        {
-          "path": "hangry/shader/canvas.tsx",
-          "type": "registry:component",
-          "target": "@components/hangry-ui/shader/canvas.tsx"
-        },
-        {
-          "path": "hangry/shader/shader-renderer.shared.ts",
-          "type": "registry:component",
-          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
-        },
-        {
           "path": "hangry/shader/light-palette.shared.wgsl",
           "type": "registry:file",
           "target": "@components/hangry-ui/shader/light-palette.shared.wgsl"
@@ -12509,6 +12462,36 @@
           "path": "hangry/components/button.tsx",
           "type": "registry:component",
           "target": "@components/hangry-ui/components/button.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/mesh-gradient-background.tsx",
+          "target": "@components/hangry-ui/shader/mesh-gradient-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/mesh-gradient-background.wgsl",
+          "target": "@components/hangry-ui/shader/mesh-gradient-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "path": "hangry/shader/gradient.shared.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
         }
       ],
       "meta": {
@@ -17515,31 +17498,6 @@
           "target": "@components/hangry-ui/blocks/shader-playground.tsx"
         },
         {
-          "path": "hangry/shader/mesh-gradient-background.tsx",
-          "type": "registry:component",
-          "target": "@components/hangry-ui/shader/mesh-gradient-background.tsx"
-        },
-        {
-          "path": "hangry/shader/pastel-mascot-background.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/pastel-mascot-background.wgsl"
-        },
-        {
-          "path": "hangry/shader/canvas.tsx",
-          "type": "registry:component",
-          "target": "@components/hangry-ui/shader/canvas.tsx"
-        },
-        {
-          "path": "hangry/shader/shader-renderer.shared.ts",
-          "type": "registry:component",
-          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
-        },
-        {
-          "path": "hangry/shader/light-palette.shared.wgsl",
-          "type": "registry:file",
-          "target": "@components/hangry-ui/shader/light-palette.shared.wgsl"
-        },
-        {
           "path": "hangry/components/card.tsx",
           "type": "registry:component",
           "target": "@components/hangry-ui/components/card.tsx"
@@ -17553,6 +17511,36 @@
           "path": "hangry/components/slider.tsx",
           "type": "registry:component",
           "target": "@components/hangry-ui/components/slider.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/mesh-gradient-background.tsx",
+          "target": "@components/hangry-ui/shader/mesh-gradient-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/mesh-gradient-background.wgsl",
+          "target": "@components/hangry-ui/shader/mesh-gradient-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "path": "hangry/shader/gradient.shared.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
         }
       ],
       "meta": {
@@ -26234,9 +26222,9 @@
           "target": "@components/hangry-ui/shader/canvas.tsx"
         },
         {
+          "path": "hangry/shader/gradient.shared.wgsl",
           "type": "registry:file",
-          "path": "hangry/shader/field.shared.wgsl",
-          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -26276,9 +26264,9 @@
           "target": "@components/hangry-ui/shader/canvas.tsx"
         },
         {
+          "path": "hangry/shader/gradient.shared.wgsl",
           "type": "registry:file",
-          "path": "hangry/shader/field.shared.wgsl",
-          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -26318,9 +26306,9 @@
           "target": "@components/hangry-ui/shader/canvas.tsx"
         },
         {
+          "path": "hangry/shader/gradient.shared.wgsl",
           "type": "registry:file",
-          "path": "hangry/shader/field.shared.wgsl",
-          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -26360,9 +26348,9 @@
           "target": "@components/hangry-ui/shader/canvas.tsx"
         },
         {
+          "path": "hangry/shader/gradient.shared.wgsl",
           "type": "registry:file",
-          "path": "hangry/shader/field.shared.wgsl",
-          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -26405,6 +26393,11 @@
           "type": "registry:file",
           "path": "hangry/shader/field.shared.wgsl",
           "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "path": "hangry/shader/gradient.shared.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -26447,6 +26440,409 @@
           "type": "registry:file",
           "path": "hangry/shader/field.shared.wgsl",
           "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "path": "hangry/shader/gradient.shared.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "mesh-gradient-background",
+      "title": "Mesh Gradient",
+      "description": "A pastel mesh of blue, pink and violet pools bends around the pointer.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/mesh-gradient-background.tsx",
+          "target": "@components/hangry-ui/shader/mesh-gradient-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/mesh-gradient-background.wgsl",
+          "target": "@components/hangry-ui/shader/mesh-gradient-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "path": "hangry/shader/gradient.shared.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "halo-gradient",
+      "title": "Halo Gradient",
+      "description": "A warm ring of light breathes against a deep plum sky.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/halo-gradient.tsx",
+          "target": "@components/hangry-ui/shader/halo-gradient.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/halo-gradient.wgsl",
+          "target": "@components/hangry-ui/shader/halo-gradient.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "path": "hangry/shader/gradient.shared.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "prism-gradient",
+      "title": "Prism Gradient",
+      "description": "A drifting spectrum refracts through a fan of narrow glass fins.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/prism-gradient.tsx",
+          "target": "@components/hangry-ui/shader/prism-gradient.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/prism-gradient.wgsl",
+          "target": "@components/hangry-ui/shader/prism-gradient.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "path": "hangry/shader/gradient.shared.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "contour-gradient",
+      "title": "Contour Gradient",
+      "description": "Rounded terraces follow the contours of a shifting jade field.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/contour-gradient.tsx",
+          "target": "@components/hangry-ui/shader/contour-gradient.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/contour-gradient.wgsl",
+          "target": "@components/hangry-ui/shader/contour-gradient.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "path": "hangry/shader/gradient.shared.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "horizon-gradient",
+      "title": "Horizon Gradient",
+      "description": "A fine line of sunlight separates rose skies from a cobalt reflection.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/horizon-gradient.tsx",
+          "target": "@components/hangry-ui/shader/horizon-gradient.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/horizon-gradient.wgsl",
+          "target": "@components/hangry-ui/shader/horizon-gradient.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "path": "hangry/shader/gradient.shared.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "bloom-gradient",
+      "title": "Bloom Gradient",
+      "description": "A scalloped gradient blossoms in layers of watermelon and peach.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/bloom-gradient.tsx",
+          "target": "@components/hangry-ui/shader/bloom-gradient.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/bloom-gradient.wgsl",
+          "target": "@components/hangry-ui/shader/bloom-gradient.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "path": "hangry/shader/gradient.shared.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "folded-gradient",
+      "title": "Folded Gradient",
+      "description": "Broad lavender folds roll across a softly lit diagonal plane.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/folded-gradient.tsx",
+          "target": "@components/hangry-ui/shader/folded-gradient.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/folded-gradient.wgsl",
+          "target": "@components/hangry-ui/shader/folded-gradient.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "path": "hangry/shader/gradient.shared.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "grain-gradient",
+      "title": "Grain Gradient",
+      "description": "Fine stationary grain softens a slowly moving wash of chartreuse and teal.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/grain-gradient.tsx",
+          "target": "@components/hangry-ui/shader/grain-gradient.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/grain-gradient.wgsl",
+          "target": "@components/hangry-ui/shader/grain-gradient.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "path": "hangry/shader/gradient.shared.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "eclipse-gradient",
+      "title": "Eclipse Gradient",
+      "description": "Offset crescents of peach and ice blue drift around a shadowed disc.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/eclipse-gradient.tsx",
+          "target": "@components/hangry-ui/shader/eclipse-gradient.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/eclipse-gradient.wgsl",
+          "target": "@components/hangry-ui/shader/eclipse-gradient.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "path": "hangry/shader/gradient.shared.wgsl",
+          "type": "registry:file",
+          "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],

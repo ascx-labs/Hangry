@@ -1936,13 +1936,7 @@
         {
           "label": "SVG Gradient",
           "slug": "svg-gradient-background",
-          "description": "A neon SVG gradient card with blurred magenta bands, a white glow, and a tilted tile texture.",
-          "group": "Gradient"
-        },
-        {
-          "label": "Mesh Gradient",
-          "slug": "mesh-gradient-background",
-          "description": "An animated pastel mesh gradient with pointer interaction and reduced-motion support.",
+          "description": "A blue and cyan SVG gradient with soft highlights and a pattern of stars.",
           "group": "Gradient"
         },
         {
@@ -2387,6 +2381,60 @@
           "label": "Pearl Gradient",
           "slug": "pearl-gradient",
           "description": "Muted opal hues bend around a drifting pearlescent highlight.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Mesh Gradient",
+          "slug": "mesh-gradient-background",
+          "description": "A pastel mesh of blue, pink and violet pools bends around the pointer.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Halo Gradient",
+          "slug": "halo-gradient",
+          "description": "A warm ring of light breathes against a deep plum sky.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Prism Gradient",
+          "slug": "prism-gradient",
+          "description": "A drifting spectrum refracts through a fan of narrow glass fins.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Contour Gradient",
+          "slug": "contour-gradient",
+          "description": "Rounded terraces follow the contours of a shifting jade field.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Horizon Gradient",
+          "slug": "horizon-gradient",
+          "description": "A fine line of sunlight separates rose skies from a cobalt reflection.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Bloom Gradient",
+          "slug": "bloom-gradient",
+          "description": "A scalloped gradient blossoms in layers of watermelon and peach.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Folded Gradient",
+          "slug": "folded-gradient",
+          "description": "Broad lavender folds roll across a softly lit diagonal plane.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Grain Gradient",
+          "slug": "grain-gradient",
+          "description": "Fine stationary grain softens a slowly moving wash of chartreuse and teal.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Eclipse Gradient",
+          "slug": "eclipse-gradient",
+          "description": "Offset crescents of peach and ice blue drift around a shadowed disc.",
           "group": "Gradient"
         }
       ]

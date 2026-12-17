@@ -19,11 +19,11 @@ export const GradientGridBackground = memo(function GradientGridBackground({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-line)_1px,transparent_1px)] bg-size-[28px_28px]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-line)_1px,transparent_1px)] bg-size-[28px_28px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,var(--grid-shade))] dark:bg-[radial-gradient(ellipse_at_center,transparent_28%,var(--grid-shade))]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_35%,var(--grid-shade))] dark:bg-[radial-gradient(ellipse_at_center,transparent_28%,var(--grid-shade))]"
       />
       {children}
     </div>
