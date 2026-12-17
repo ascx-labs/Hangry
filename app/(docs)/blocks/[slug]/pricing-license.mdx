@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { LicensePricing } from "@/hangry/blocks/pricing-license";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="pricing-license" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <LicensePricing />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Choose a one-time design license based on project scope.
+
+## Installation
+
+<InstallationMenu name="pricing-license" />
+
+## How to use
+
+Replace the example prices and usage rights with your license terms. Selecting a license sends its name and price to the callback.
+
+Optional props include `onChoose`. Pass event handlers from a client component.
+
+```tsx
+import { LicensePricing } from "@/components/hangry-ui/blocks/pricing-license";
+
+<LicensePricing />;
+```
+
+<DocsDependencies name="pricing-license" />
+
+</DocsReveal>

@@ -21604,6 +21604,788 @@
           "color": "var(--muted-foreground)"
         }
       }
+    },
+    {
+      "name": "navbar-reading",
+      "title": "Reading Navbar",
+      "type": "registry:block",
+      "description": "Track reading progress and jump between article sections.",
+      "files": [
+        {
+          "path": "hangry/blocks/navbar-reading.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/navbar-reading.tsx"
+        },
+        {
+          "path": "hangry/blocks/site-wordmark.shared.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/site-wordmark.shared.tsx"
+        },
+        {
+          "path": "public/wordmark.svg",
+          "type": "registry:file",
+          "target": "public/wordmark.svg"
+        },
+        {
+          "path": "public/wordmark-light.svg",
+          "type": "registry:file",
+          "target": "public/wordmark-light.svg"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "dependencies": ["lucide-react@^1.94.0", "motion@^14.14.0"],
+      "css": {
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "navbar-bottom",
+      "title": "Bottom Tab Navbar",
+      "type": "registry:block",
+      "description": "Keep primary destinations within thumb reach and show unread counts.",
+      "files": [
+        {
+          "path": "hangry/blocks/navbar-bottom.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/navbar-bottom.tsx"
+        },
+        {
+          "path": "hangry/blocks/site-wordmark.shared.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/site-wordmark.shared.tsx"
+        },
+        {
+          "path": "public/wordmark.svg",
+          "type": "registry:file",
+          "target": "public/wordmark.svg"
+        },
+        {
+          "path": "public/wordmark-light.svg",
+          "type": "registry:file",
+          "target": "public/wordmark-light.svg"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "dependencies": ["lucide-react@^1.94.0", "motion@^14.14.0"],
+      "css": {
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "navbar-environment",
+      "title": "Environment Navbar",
+      "type": "registry:block",
+      "description": "Switch deployment environments and copy the corresponding preview address.",
+      "files": [
+        {
+          "path": "hangry/blocks/navbar-environment.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/navbar-environment.tsx"
+        },
+        {
+          "path": "hangry/blocks/site-wordmark.shared.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/site-wordmark.shared.tsx"
+        },
+        {
+          "path": "public/wordmark.svg",
+          "type": "registry:file",
+          "target": "public/wordmark.svg"
+        },
+        {
+          "path": "public/wordmark-light.svg",
+          "type": "registry:file",
+          "target": "public/wordmark-light.svg"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        },
+        {
+          "path": "hangry/components/copy-button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/copy-button.tsx"
+        },
+        {
+          "path": "hangry/components/copy-feedback.shared.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/copy-feedback.shared.tsx"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "dependencies": ["motion@^14.14.0"],
+      "css": {
+        "@utility typography-page-title": {
+          "font-size": "2.25rem",
+          "line-height": "2.5rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)",
+          "@media (width >= 40rem)": {
+            "font-size": "3rem",
+            "line-height": "1"
+          }
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-subsection-title": {
+          "font-size": "1.25rem",
+          "line-height": "1.75rem",
+          "font-weight": "600"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility typography-label": {
+          "font-size": "0.875rem",
+          "line-height": "1.25rem",
+          "font-weight": "500"
+        },
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "footer-pagination",
+      "title": "Chapter Footer",
+      "type": "registry:block",
+      "description": "Navigate to adjacent chapters and see progress through a guide.",
+      "files": [
+        {
+          "path": "hangry/blocks/footer-pagination.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/footer-pagination.tsx"
+        },
+        {
+          "path": "hangry/blocks/site-wordmark.shared.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/site-wordmark.shared.tsx"
+        },
+        {
+          "path": "public/wordmark.svg",
+          "type": "registry:file",
+          "target": "public/wordmark.svg"
+        },
+        {
+          "path": "public/wordmark-light.svg",
+          "type": "registry:file",
+          "target": "public/wordmark-light.svg"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "dependencies": ["lucide-react@^1.94.0"],
+      "css": {
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "footer-feedback",
+      "title": "Feedback Footer",
+      "type": "registry:block",
+      "description": "Collect a helpfulness rating with an optional comment and retry on failure.",
+      "files": [
+        {
+          "path": "hangry/blocks/footer-feedback.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/footer-feedback.tsx"
+        },
+        {
+          "path": "hangry/blocks/site-wordmark.shared.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/site-wordmark.shared.tsx"
+        },
+        {
+          "path": "public/wordmark.svg",
+          "type": "registry:file",
+          "target": "public/wordmark.svg"
+        },
+        {
+          "path": "public/wordmark-light.svg",
+          "type": "registry:file",
+          "target": "public/wordmark-light.svg"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        },
+        {
+          "path": "hangry/components/textarea.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/textarea.tsx"
+        },
+        {
+          "path": "hangry/lib/form-control-styles.ts",
+          "type": "registry:lib",
+          "target": "@components/hangry-ui/lib/form-control-styles.ts"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "dependencies": ["cn@^0.2.6", "lucide-react@^1.94.0", "motion@^14.14.0"],
+      "css": {
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "footer-preferences",
+      "title": "Preference Footer",
+      "type": "registry:block",
+      "description": "Review and save optional analytics and personalization choices.",
+      "files": [
+        {
+          "path": "hangry/blocks/footer-preferences.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/footer-preferences.tsx"
+        },
+        {
+          "path": "hangry/blocks/site-wordmark.shared.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/site-wordmark.shared.tsx"
+        },
+        {
+          "path": "public/wordmark.svg",
+          "type": "registry:file",
+          "target": "public/wordmark.svg"
+        },
+        {
+          "path": "public/wordmark-light.svg",
+          "type": "registry:file",
+          "target": "public/wordmark-light.svg"
+        },
+        {
+          "path": "hangry/components/card.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/card.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        },
+        {
+          "path": "hangry/components/switch.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/switch.tsx"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "dependencies": ["cn@^0.2.6", "lucide-react@^1.94.0"],
+      "css": {
+        "@utility surface-raised": {
+          "border-width": "1px",
+          "border-color": "transparent",
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
+        },
+        "@utility typography-page-title": {
+          "font-size": "2.25rem",
+          "line-height": "2.5rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)",
+          "@media (width >= 40rem)": {
+            "font-size": "3rem",
+            "line-height": "1"
+          }
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-subsection-title": {
+          "font-size": "1.25rem",
+          "line-height": "1.75rem",
+          "font-weight": "600"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility typography-label": {
+          "font-size": "0.875rem",
+          "line-height": "1.25rem",
+          "font-weight": "500"
+        },
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "pricing-break-even",
+      "title": "Break Even Pricing",
+      "type": "registry:block",
+      "description": "Find when a flat subscription beats metered usage.",
+      "files": [
+        {
+          "path": "hangry/blocks/pricing-break-even.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/pricing-break-even.tsx"
+        },
+        {
+          "path": "hangry/components/card.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/card.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        },
+        {
+          "path": "hangry/components/slider.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/slider.tsx"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "dependencies": [
+        "cn@^0.2.6",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "motion@^14.14.0"
+      ],
+      "css": {
+        "@utility surface-raised": {
+          "border-width": "1px",
+          "border-color": "transparent",
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
+        },
+        "@utility typography-page-title": {
+          "font-size": "2.25rem",
+          "line-height": "2.5rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)",
+          "@media (width >= 40rem)": {
+            "font-size": "3rem",
+            "line-height": "1"
+          }
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-subsection-title": {
+          "font-size": "1.25rem",
+          "line-height": "1.75rem",
+          "font-weight": "600"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility typography-label": {
+          "font-size": "0.875rem",
+          "line-height": "1.25rem",
+          "font-weight": "500"
+        },
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "pricing-license",
+      "title": "License Pricing",
+      "type": "registry:block",
+      "description": "Choose a one-time design license based on project scope.",
+      "files": [
+        {
+          "path": "hangry/blocks/pricing-license.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/pricing-license.tsx"
+        },
+        {
+          "path": "hangry/components/card.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/card.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        },
+        {
+          "path": "hangry/components/number-ticker.tsx",
+          "target": "@components/hangry-ui/components/number-ticker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "lucide-react@^1.94.0"],
+      "css": {
+        "@utility surface-raised": {
+          "border-width": "1px",
+          "border-color": "transparent",
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
+        },
+        "@utility typography-page-title": {
+          "font-size": "2.25rem",
+          "line-height": "2.5rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)",
+          "@media (width >= 40rem)": {
+            "font-size": "3rem",
+            "line-height": "1"
+          }
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-subsection-title": {
+          "font-size": "1.25rem",
+          "line-height": "1.75rem",
+          "font-weight": "600"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility typography-label": {
+          "font-size": "0.875rem",
+          "line-height": "1.25rem",
+          "font-weight": "500"
+        },
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "pricing-sponsor",
+      "title": "Sponsorship Pricing",
+      "type": "registry:block",
+      "description": "Pick a recurring contribution or enter a custom monthly amount.",
+      "files": [
+        {
+          "path": "hangry/blocks/pricing-sponsor.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/pricing-sponsor.tsx"
+        },
+        {
+          "path": "hangry/components/card.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/card.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        },
+        {
+          "path": "hangry/components/number-input.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/number-input.tsx"
+        },
+        {
+          "path": "hangry/lib/form-control-styles.ts",
+          "type": "registry:lib",
+          "target": "@components/hangry-ui/lib/form-control-styles.ts"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "dependencies": [
+        "cn@^0.2.6",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "lucide-react@^1.94.0"
+      ],
+      "css": {
+        "@utility surface-raised": {
+          "border-width": "1px",
+          "border-color": "transparent",
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
+        },
+        "@utility typography-page-title": {
+          "font-size": "2.25rem",
+          "line-height": "2.5rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)",
+          "@media (width >= 40rem)": {
+            "font-size": "3rem",
+            "line-height": "1"
+          }
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-subsection-title": {
+          "font-size": "1.25rem",
+          "line-height": "1.75rem",
+          "font-weight": "600"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility typography-label": {
+          "font-size": "0.875rem",
+          "line-height": "1.25rem",
+          "font-weight": "500"
+        },
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "not-found-suggestion",
+      "title": "Suggested Route 404",
+      "type": "registry:block",
+      "description": "Offer a nearby known route for a mistyped address.",
+      "files": [
+        {
+          "path": "hangry/blocks/not-found-suggestion.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/not-found-suggestion.tsx"
+        },
+        {
+          "path": "hangry/components/card.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/card.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "dependencies": ["cn@^0.2.6", "lucide-react@^1.94.0"],
+      "css": {
+        "@utility surface-raised": {
+          "border-width": "1px",
+          "border-color": "transparent",
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, var(--foreground)), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "var(--shadow-md)"
+        },
+        "@utility typography-page-title": {
+          "font-size": "2.25rem",
+          "line-height": "2.5rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)",
+          "@media (width >= 40rem)": {
+            "font-size": "3rem",
+            "line-height": "1"
+          }
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-subsection-title": {
+          "font-size": "1.25rem",
+          "line-height": "1.75rem",
+          "font-weight": "600"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility typography-label": {
+          "font-size": "0.875rem",
+          "line-height": "1.25rem",
+          "font-weight": "500"
+        },
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "not-found-report",
+      "title": "Broken Link 404",
+      "type": "registry:block",
+      "description": "Report a broken link with an optional note and a direct way home.",
+      "files": [
+        {
+          "path": "hangry/blocks/not-found-report.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/not-found-report.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        },
+        {
+          "path": "hangry/components/textarea.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/textarea.tsx"
+        },
+        {
+          "path": "hangry/lib/form-control-styles.ts",
+          "type": "registry:lib",
+          "target": "@components/hangry-ui/lib/form-control-styles.ts"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "dependencies": ["cn@^0.2.6", "lucide-react@^1.94.0", "motion@^14.14.0"],
+      "css": {
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "not-found-flip",
+      "title": "Memory Match 404",
+      "type": "registry:block",
+      "description": "Turn over six tiles to find three pairs while keeping the home link in reach.",
+      "files": [
+        {
+          "path": "hangry/blocks/not-found-flip.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/blocks/not-found-flip.tsx"
+        },
+        {
+          "path": "hangry/components/button.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/button.tsx"
+        }
+      ],
+      "meta": {
+        "category": "blocks"
+      },
+      "dependencies": ["lucide-react@^1.94.0", "motion@^14.14.0"],
+      "css": {
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
     }
   ]
 }

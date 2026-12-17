@@ -1681,6 +1681,78 @@
           "slug": "not-found-maze",
           "description": "Guide a marker through a small maze using the arrow keys or directional buttons.",
           "group": "Error Pages"
+        },
+        {
+          "label": "Reading Navbar",
+          "slug": "navbar-reading",
+          "description": "Track reading progress and jump between article sections.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Bottom Tab Navbar",
+          "slug": "navbar-bottom",
+          "description": "Keep primary destinations within thumb reach and show unread counts.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Environment Navbar",
+          "slug": "navbar-environment",
+          "description": "Switch deployment environments and copy the corresponding preview address.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Chapter Footer",
+          "slug": "footer-pagination",
+          "description": "Navigate to adjacent chapters and see progress through a guide.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Feedback Footer",
+          "slug": "footer-feedback",
+          "description": "Collect a helpfulness rating with an optional comment and retry on failure.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Preference Footer",
+          "slug": "footer-preferences",
+          "description": "Review and save optional analytics and personalization choices.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Break Even Pricing",
+          "slug": "pricing-break-even",
+          "description": "Find when a flat subscription beats metered usage.",
+          "group": "Pricing"
+        },
+        {
+          "label": "License Pricing",
+          "slug": "pricing-license",
+          "description": "Choose a one-time design license based on project scope.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Sponsorship Pricing",
+          "slug": "pricing-sponsor",
+          "description": "Pick a recurring contribution or enter a custom monthly amount.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Suggested Route 404",
+          "slug": "not-found-suggestion",
+          "description": "Offer a nearby known route for a mistyped address.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Broken Link 404",
+          "slug": "not-found-report",
+          "description": "Report a broken link with an optional note and a direct way home.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Memory Match 404",
+          "slug": "not-found-flip",
+          "description": "Turn over six tiles to find three pairs while keeping the home link in reach.",
+          "group": "Error Pages"
         }
       ]
     },

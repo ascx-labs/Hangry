@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { BottomTabNavbar } from "@/hangry/blocks/navbar-bottom";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="navbar-bottom" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <BottomTabNavbar />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Keep primary destinations within thumb reach and show unread counts.
+
+## Installation
+
+<InstallationMenu name="navbar-bottom" />
+
+## How to use
+
+Place this bar after the content in a scrolling layout. Opening Inbox clears the sample unread count.
+
+Optional props include `brand`, `onNavigate`. Pass event handlers from a client component.
+
+```tsx
+import { BottomTabNavbar } from "@/components/hangry-ui/blocks/navbar-bottom";
+
+<BottomTabNavbar />;
+```
+
+<DocsDependencies name="navbar-bottom" />
+
+</DocsReveal>

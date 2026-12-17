@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { SponsorshipPricing } from "@/hangry/blocks/pricing-sponsor";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="pricing-sponsor" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <SponsorshipPricing />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Pick a recurring contribution or enter a custom monthly amount.
+
+## Installation
+
+<InstallationMenu name="pricing-sponsor" />
+
+## How to use
+
+The yearly figure is twelve monthly contributions. Connect the callback to your checkout flow to accept payments.
+
+Optional props include `onSponsor`. Pass event handlers from a client component.
+
+```tsx
+import { SponsorshipPricing } from "@/components/hangry-ui/blocks/pricing-sponsor";
+
+<SponsorshipPricing />;
+```
+
+<DocsDependencies name="pricing-sponsor" />
+
+</DocsReveal>

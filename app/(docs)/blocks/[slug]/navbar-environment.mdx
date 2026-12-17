@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { EnvironmentNavbar } from "@/hangry/blocks/navbar-environment";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="navbar-environment" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <EnvironmentNavbar />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Switch deployment environments and copy the corresponding preview address.
+
+## Installation
+
+<InstallationMenu name="navbar-environment" />
+
+## How to use
+
+Replace the sample addresses with your public project URLs. Switching environments only changes the displayed address.
+
+Optional props include `brand`.
+
+```tsx
+import { EnvironmentNavbar } from "@/components/hangry-ui/blocks/navbar-environment";
+
+<EnvironmentNavbar />;
+```
+
+<DocsDependencies name="navbar-environment" />
+
+</DocsReveal>

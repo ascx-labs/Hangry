@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { ReadingNavbar } from "@/hangry/blocks/navbar-reading";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="navbar-reading" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <ReadingNavbar />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Track reading progress and jump between article sections.
+
+## Installation
+
+<InstallationMenu name="navbar-reading" />
+
+## How to use
+
+Pass an ordered list of sections with unique titles. The progress indicator follows the article’s own scroll position.
+
+Optional props include `brand`, `sections`.
+
+```tsx
+import { ReadingNavbar } from "@/components/hangry-ui/blocks/navbar-reading";
+
+<ReadingNavbar />;
+```
+
+<DocsDependencies name="navbar-reading" />
+
+</DocsReveal>

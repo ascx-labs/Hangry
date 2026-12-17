@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { PreferenceFooter } from "@/hangry/blocks/footer-preferences";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="footer-preferences" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <PreferenceFooter />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Review and save optional analytics and personalization choices.
+
+## Installation
+
+<InstallationMenu name="footer-preferences" />
+
+## How to use
+
+Connect your own consent storage and script controls through the callback. The preview only changes local UI state.
+
+Optional props include `brand`, `initial`, `onSave`. Pass event handlers from a client component.
+
+```tsx
+import { PreferenceFooter } from "@/components/hangry-ui/blocks/footer-preferences";
+
+<PreferenceFooter />;
+```
+
+<DocsDependencies name="footer-preferences" />
+
+</DocsReveal>

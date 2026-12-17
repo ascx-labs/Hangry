@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { MemoryMatch404 } from "@/hangry/blocks/not-found-flip";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="not-found-flip" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <MemoryMatch404 />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Turn over six tiles to find three pairs while keeping the home link in reach.
+
+## Installation
+
+<InstallationMenu name="not-found-flip" />
+
+## How to use
+
+The first board has a stable order for server rendering. Shuffle resets progress and deals a new board. The home link remains available throughout.
+
+Optional props include `homeHref`.
+
+```tsx
+import { MemoryMatch404 } from "@/components/hangry-ui/blocks/not-found-flip";
+
+<MemoryMatch404 />;
+```
+
+<DocsDependencies name="not-found-flip" />
+
+</DocsReveal>
