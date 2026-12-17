@@ -1,7 +1,6 @@
 "use client";
 
 import { memo, useRef, type ComponentProps } from "react";
-import * as motion from "motion/react-client";
 import { useReducedMotion, useSpring } from "motion/react";
 import { Canvas } from "@/hangry/shader/canvas";
 import chromaShader from "@/hangry/shader/chroma-background.wgsl";
@@ -86,24 +85,6 @@ export const ProceduralBackground = memo(function ProceduralBackground({
           <pre className="absolute inset-0 overflow-hidden whitespace-pre-wrap p-4 font-mono text-xs leading-4 text-success/25">
             {" .:-=+*#%@   .::--===+++***##%%@@  ".repeat(250)}
           </pre>
-        ) : variant === "chroma" ? (
-          <motion.div
-            aria-hidden="true"
-            className="absolute inset-[-20%]"
-            style={{
-              backgroundImage:
-                "radial-gradient(ellipse at 18% 30%, #e73cff 0%, transparent 42%), radial-gradient(ellipse at 78% 24%, #00d9ff 0%, transparent 45%), radial-gradient(ellipse at 72% 78%, #00ff9d 0%, transparent 42%), linear-gradient(135deg, #160d25, #0c1533)",
-              backgroundSize: "145% 145%",
-            }}
-            animate={
-              reducedMotion
-                ? undefined
-                : { x: ["-8%", "8%", "-8%"], y: ["5%", "-5%", "5%"], rotate: [0, 4, 0] }
-            }
-            transition={
-              reducedMotion ? undefined : { duration: 7, repeat: Infinity, ease: "easeInOut" }
-            }
-          />
         ) : undefined
       }
       animated={rate > 0 || interactive}
@@ -114,12 +95,8 @@ export const ProceduralBackground = memo(function ProceduralBackground({
         cfg: {
           metrics: [size[0], size[1], time * rate, brightness],
           pointer: [
-            variant === "heatmap" || variant === "liquid-chrome"
-              ? pointerRef.current[0]
-              : x.get(),
-            variant === "heatmap" || variant === "liquid-chrome"
-              ? pointerRef.current[1]
-              : y.get(),
+            variant === "heatmap" || variant === "liquid-chrome" ? pointerRef.current[0] : x.get(),
+            variant === "heatmap" || variant === "liquid-chrome" ? pointerRef.current[1] : y.get(),
             interactive && !reducedMotion
               ? variant === "liquid-chrome"
                 ? hoverRef.current

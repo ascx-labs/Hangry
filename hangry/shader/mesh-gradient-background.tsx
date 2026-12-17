@@ -1,7 +1,6 @@
 "use client";
 
 import { memo, useState, type ComponentProps } from "react";
-import * as motion from "motion/react-client";
 import { useReducedMotion } from "motion/react";
 import { cn } from "cn";
 import { Canvas } from "@/hangry/shader/canvas";
@@ -38,8 +37,15 @@ export const MeshGradientBackground = memo(function MeshGradientBackground({
       )}
       onPointerMove={(event) => {
         onPointerMove?.(event);
-        if (!interactive || reducedMotion || event.pointerType === "touch") return;
+        if (
+          event.defaultPrevented ||
+          !interactive ||
+          reducedMotion ||
+          event.pointerType === "touch"
+        )
+          return;
         const bounds = event.currentTarget.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
         setPointer({
           x: (event.clientX - bounds.left) / bounds.width,
           y: (event.clientY - bounds.top) / bounds.height,
@@ -48,6 +54,7 @@ export const MeshGradientBackground = memo(function MeshGradientBackground({
       }}
       onPointerLeave={(event) => {
         onPointerLeave?.(event);
+        if (!pointer.active) return;
         setPointer({ x: 0.5, y: 0.5, active: 0 });
       }}
     >
@@ -58,29 +65,6 @@ export const MeshGradientBackground = memo(function MeshGradientBackground({
         label="mesh-gradient-background"
         lightFallback="radial-gradient(ellipse at 28% 25%, #ffd4e5, transparent 44%), radial-gradient(ellipse at 72% 30%, #b8e5f7, transparent 48%), linear-gradient(135deg, #d4e5f0, #f5edf9)"
         fallback="radial-gradient(ellipse at 28% 25%, #ffb3d9, transparent 44%), radial-gradient(ellipse at 72% 30%, #87ceeb, transparent 48%), radial-gradient(ellipse at 55% 75%, #4a90e2, transparent 58%), radial-gradient(ellipse at 20% 72%, #2c3e50, #1a1a2e 72%)"
-        fallbackContent={
-          <motion.div
-            aria-hidden="true"
-            className="absolute inset-[-18%]"
-            style={{
-              backgroundImage:
-                "radial-gradient(ellipse at 28% 25%, #ffb3d9 0%, transparent 44%), radial-gradient(ellipse at 72% 30%, #87ceeb 0%, transparent 48%), radial-gradient(ellipse at 55% 75%, #4a90e2 0%, transparent 58%), radial-gradient(ellipse at 20% 72%, #2c3e50 0%, #1a1a2e 72%)",
-              backgroundSize: "140% 140%",
-            }}
-            animate={
-              reducedMotion
-                ? undefined
-                : {
-                    x: ["-6%", "6%", "-6%"],
-                    y: ["-4%", "5%", "-4%"],
-                    scale: [1, 1.08, 1],
-                  }
-            }
-            transition={
-              reducedMotion ? undefined : { duration: 5, repeat: Infinity, ease: "easeInOut" }
-            }
-          />
-        }
         className="absolute inset-0 h-full min-h-0 border-0 bg-transparent"
         animated={rate > 0}
         fps={30}

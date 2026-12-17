@@ -47,12 +47,16 @@ export const DitherBackground = memo(function DitherBackground({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    const animated = !reducedMotion && rate > 0;
     let pointer = [0.5, 0.5, 0, 0];
     let ripple = [0.5, 0.5, 0, 0];
     let rippleStarted = -Infinity;
-    const host = interactionRef?.current ?? canvas.parentElement?.parentElement;
+    const host =
+      animated && interactive
+        ? (interactionRef?.current ?? canvas.parentElement?.parentElement)
+        : null;
     const trackPointer = (event: PointerEvent) => {
-      if (!interactive || reducedMotion || event.pointerType === "touch" || !host) return;
+      if (event.pointerType === "touch" || !host) return;
       const bounds = host.getBoundingClientRect();
       if (!bounds.width || !bounds.height) return;
       pointer = [
@@ -67,7 +71,7 @@ export const DitherBackground = memo(function DitherBackground({
       hoverStrength.set(0);
     };
     const triggerRipple = (event: PointerEvent) => {
-      if (!interactive || reducedMotion || !host || event.button !== 0) return;
+      if (!host || event.button !== 0) return;
       const bounds = host.getBoundingClientRect();
       if (!bounds.width || !bounds.height) return;
       ripple = [
@@ -97,7 +101,7 @@ export const DitherBackground = memo(function DitherBackground({
       label: "dither-background",
       themeAware,
       fps: 30,
-      animated: !reducedMotion && (rate > 0 || interactive),
+      animated,
       uniforms: (time, size) => {
         pointer[2] = reducedMotion ? 0 : hoverStrength.get();
         const age = (performance.now() - rippleStarted) / 1000;

@@ -52,6 +52,7 @@ export const WordmarkShader = memo(function WordmarkShader({
       animated: !reducedMotion,
       uniforms: (time) => uniforms(time, x, y, hovering),
     });
+    if (reducedMotion) return renderer.dispose;
     const move = (event: PointerEvent) => {
       const bounds = mark.getBoundingClientRect();
       if (!bounds.width || !bounds.height) return;

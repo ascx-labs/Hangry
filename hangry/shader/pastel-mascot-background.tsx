@@ -38,8 +38,15 @@ export const PastelMascotBackground = memo(function PastelMascotBackground({
       style={props.style}
       onPointerMove={(event) => {
         onPointerMove?.(event);
-        if (!interactive || reducedMotion || event.pointerType === "touch") return;
+        if (
+          event.defaultPrevented ||
+          !interactive ||
+          reducedMotion ||
+          event.pointerType === "touch"
+        )
+          return;
         const bounds = event.currentTarget.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
         const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 0.08;
         const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 0.08;
         setEyeOffset({
@@ -66,18 +73,6 @@ export const PastelMascotBackground = memo(function PastelMascotBackground({
           label="pastel-mascot-gradient"
           lightFallback="radial-gradient(ellipse at 28% 25%, #ffd4e5, transparent 44%), radial-gradient(ellipse at 72% 30%, #b8e5f7, transparent 48%), linear-gradient(135deg, #d4e5f0, #f5edf9)"
           fallback="radial-gradient(ellipse at 28% 25%, #ff7bb8, transparent 44%), radial-gradient(ellipse at 72% 30%, #58bff5, transparent 48%), radial-gradient(ellipse at 55% 75%, #315bb5, #15142b 70%)"
-          fallbackContent={
-            <motion.div
-              aria-hidden="true"
-              className="absolute inset-[-18%] bg-[radial-gradient(ellipse_at_28%_25%,#ffb3d9_0%,transparent_44%),radial-gradient(ellipse_at_72%_30%,#87ceeb_0%,transparent_48%),radial-gradient(ellipse_at_55%_75%,#4a90e2_0%,transparent_58%),radial-gradient(ellipse_at_20%_72%,#2c3e50_0%,#1a1a2e_72%)] bg-[length:140%_140%]"
-              animate={
-                reducedMotion ? undefined : { backgroundPosition: ["0% 0%", "100% 100%", "0% 0%"] }
-              }
-              transition={
-                reducedMotion ? undefined : { duration: 5, repeat: Infinity, ease: "easeInOut" }
-              }
-            />
-          }
           className="aspect-[231/289] min-h-0 overflow-visible border-0 bg-transparent"
           style={{ maskImage: mask, WebkitMaskImage: mask }}
           animated={rate > 0}

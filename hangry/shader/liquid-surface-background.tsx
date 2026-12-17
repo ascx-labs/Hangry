@@ -1,6 +1,7 @@
 "use client";
 
 import { memo, useState, type ComponentProps } from "react";
+import { useReducedMotion } from "motion/react";
 import { cn } from "cn";
 import { Canvas } from "@/hangry/shader/canvas";
 import shader from "@/hangry/shader/liquid-surface-background.wgsl";
@@ -40,6 +41,7 @@ export const LiquidSurfaceBackground = memo(function LiquidSurfaceBackground({
   onPointerLeave,
   ...props
 }: LiquidSurfaceBackgroundProps = {}) {
+  const trackPointer = !useReducedMotion() && interactive;
   const [pointer, setPointer] = useState({ x: 0.5, y: 0.5, hover: 0 });
   const rate = Number.isFinite(speed) ? Math.max(0, speed) : 0.35;
   const warp = Number.isFinite(distortion) ? Math.max(0, Math.min(2, distortion)) : 0.8;
@@ -52,7 +54,7 @@ export const LiquidSurfaceBackground = memo(function LiquidSurfaceBackground({
       className={cn("relative isolate min-h-96 overflow-hidden bg-background", className)}
       onPointerMove={(event) => {
         onPointerMove?.(event);
-        if (!interactive || event.pointerType === "touch") return;
+        if (event.defaultPrevented || !trackPointer || event.pointerType === "touch") return;
         const bounds = event.currentTarget.getBoundingClientRect();
         if (!bounds.width || !bounds.height) return;
         setPointer({
@@ -63,6 +65,7 @@ export const LiquidSurfaceBackground = memo(function LiquidSurfaceBackground({
       }}
       onPointerLeave={(event) => {
         onPointerLeave?.(event);
+        if (!pointer.hover) return;
         setPointer({ x: 0.5, y: 0.5, hover: 0 });
       }}
     >
@@ -80,7 +83,7 @@ export const LiquidSurfaceBackground = memo(function LiquidSurfaceBackground({
         uniforms={(time, size) => ({
           cfg: {
             metrics: [size[0], size[1], time, brightness],
-            pointer: [pointer.x, pointer.y, interactive ? pointer.hover : 0, 0],
+            pointer: [pointer.x, pointer.y, trackPointer ? pointer.hover : 0, 0],
             settings: [rate, warp, 0.3, 0],
           },
         })}
