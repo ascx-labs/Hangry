@@ -33,7 +33,10 @@ export const RadioGroup = memo(function RadioGroup({
         >
           <input
             type="radio"
-            className={choiceStyles}
+            className={cn(
+              choiceStyles,
+              "rounded-full checked:before:size-2 checked:before:rounded-full checked:before:bg-current",
+            )}
             name={name}
             value={option.value}
             required={required}

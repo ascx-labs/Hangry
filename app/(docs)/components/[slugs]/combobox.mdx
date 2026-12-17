@@ -1,0 +1,47 @@
+import { Combobox } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="combobox" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-sm gap-3">
+      <Combobox
+        label="Destination"
+        name="city"
+        options={["Amsterdam", "Berlin", "Lisbon", "London", "Madrid", "Paris", "Tokyo"]}
+      />
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Filter options as you type and choose a match with Enter.
+
+## Installation
+
+<InstallationMenu name="combobox" />
+
+Import `@ui-sdk/core/layer.css` before Tailwind in your global stylesheet.
+
+## How to use
+
+Pass unique strings in `options`. Use `name` for form submission and `onValueChange` to respond to changes. Arrow keys move through the results.
+
+```tsx
+import { Combobox } from "@/components/hangry-ui/components/combobox";
+
+<Combobox
+  label="Destination"
+  name="city"
+  options={["Amsterdam", "Berlin", "Lisbon", "London", "Madrid", "Paris", "Tokyo"]}
+/>;
+```
+
+<DocsDependencies name="combobox" />
+
+</DocsReveal>

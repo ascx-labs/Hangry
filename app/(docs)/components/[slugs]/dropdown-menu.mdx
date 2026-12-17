@@ -1,0 +1,39 @@
+import { DropdownMenu } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="dropdown-menu" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-sm gap-3">
+      <DropdownMenu label="Project actions" items={["Rename", "Duplicate", "Archive"]} />
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Choose an action from a keyboard-accessible menu.
+
+## Installation
+
+<InstallationMenu name="dropdown-menu" />
+
+Import `@ui-sdk/core/layer.css` before Tailwind in your global stylesheet.
+
+## How to use
+
+Pass unique action labels in `items`. Handle the chosen string with `onAction`. This example displays the selection locally.
+
+```tsx
+import { DropdownMenu } from "@/components/hangry-ui/components/dropdown-menu";
+
+<DropdownMenu label="Project actions" items={["Rename", "Duplicate", "Archive"]} />;
+```
+
+<DocsDependencies name="dropdown-menu" />
+
+</DocsReveal>

@@ -56,7 +56,7 @@ const InstallationMenu = memo(function InstallationMenu({ name }: { name: string
       ))}
       <TabsContent value="prompt">
         {selected === "prompt" && (
-          <motion.div key="prompt" {...animation}>
+          <motion.div key="prompt" {...animation} initial={false}>
             <CodeBlock
               language="text"
               code={`Add the ${name} component from Hangry UI to this project.

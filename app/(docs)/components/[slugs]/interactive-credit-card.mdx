@@ -1,0 +1,37 @@
+import { InteractiveCreditCard } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="interactive-credit-card" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-sm gap-3">
+      <InteractiveCreditCard holder="Alex Morgan" lastFour="4829" expiry="09/29" />
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Flip a card to inspect the reverse.
+
+## Installation
+
+<InstallationMenu name="interactive-credit-card" />
+
+## How to use
+
+Use display-only details. Pass only the last four digits to `lastFour`. This preview does not collect or store payment information.
+
+```tsx
+import { InteractiveCreditCard } from "@/components/hangry-ui/components/interactive-credit-card";
+
+<InteractiveCreditCard holder="Alex Morgan" lastFour="4829" expiry="09/29" />;
+```
+
+<DocsDependencies name="interactive-credit-card" />
+
+</DocsReveal>

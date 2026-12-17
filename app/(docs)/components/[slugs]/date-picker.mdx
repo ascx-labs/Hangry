@@ -1,0 +1,37 @@
+import { DatePicker } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="date-picker" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-sm gap-3">
+      <DatePicker label="Departure date" name="departure" defaultValue="2027-04-12" />
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Type a date or choose one from a month grid.
+
+## Installation
+
+<InstallationMenu name="date-picker" />
+
+## How to use
+
+Use ISO dates for `min`, `max`, and `defaultValue`. The browser displays the field in the visitor’s locale.
+
+```tsx
+import { DatePicker } from "@/components/hangry-ui/components/date-picker";
+
+<DatePicker label="Departure date" name="departure" defaultValue="2027-04-12" />;
+```
+
+<DocsDependencies name="date-picker" />
+
+</DocsReveal>

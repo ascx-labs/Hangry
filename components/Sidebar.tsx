@@ -376,6 +376,7 @@ export default function Sidebar({
                   type="button"
                   whileTap={reducedMotion ? undefined : { scale: 0.96 }}
                   onClick={() => setSidebarOpen(true)}
+                  tabIndex={0}
                   aria-label="Open sidebar"
                   title="Open sidebar"
                   className="pointer-events-auto ml-3 group/toggle relative inline-flex size-10 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors duration-200 ease-out hover:bg-sidebar-foreground/10 hover:text-sidebar-foreground focus-visible:outline-2 focus-visible:outline-sidebar-ring motion-reduce:transition-none"

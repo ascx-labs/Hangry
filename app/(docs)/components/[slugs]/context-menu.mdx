@@ -1,0 +1,39 @@
+import { ContextMenu } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="context-menu" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-sm gap-3">
+      <ContextMenu label="Right-click this area" items={["Open", "Duplicate", "Move to folder"]} />
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Open actions with a right-click, long press, or Shift + F10.
+
+## Installation
+
+<InstallationMenu name="context-menu" />
+
+Import `@ui-sdk/core/layer.css` before Tailwind in your global stylesheet.
+
+## How to use
+
+Pass unique action labels in `items`. Handle the chosen string with `onAction`. This example displays the selection locally.
+
+```tsx
+import { ContextMenu } from "@/components/hangry-ui/components/context-menu";
+
+<ContextMenu label="Right-click this area" items={["Open", "Duplicate", "Move to folder"]} />;
+```
+
+<DocsDependencies name="context-menu" />
+
+</DocsReveal>

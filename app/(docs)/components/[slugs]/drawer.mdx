@@ -1,0 +1,47 @@
+import { Drawer } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="drawer" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-sm gap-3">
+      <Drawer
+        label="View delivery"
+        title="Standard delivery"
+        description="Your order arrives in three to five business days."
+      />
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Slide a task panel up from the bottom of the screen.
+
+## Installation
+
+<InstallationMenu name="drawer" />
+
+Import `@ui-sdk/core/layer.css` before Tailwind in your global stylesheet.
+
+## How to use
+
+Set a trigger label and title. Supply optional content as children. Escape and the close button dismiss the panel.
+
+```tsx
+import { Drawer } from "@/components/hangry-ui/components/drawer";
+
+<Drawer
+  label="View delivery"
+  title="Standard delivery"
+  description="Your order arrives in three to five business days."
+/>;
+```
+
+<DocsDependencies name="drawer" />
+
+</DocsReveal>

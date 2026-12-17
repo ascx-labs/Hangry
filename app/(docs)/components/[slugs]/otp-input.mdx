@@ -1,0 +1,39 @@
+import { OTPInput } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="otp-input" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-sm gap-3">
+      <OTPInput label="Verification code" name="code" length={6} />
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Enter or paste a one-time verification code.
+
+## Installation
+
+<InstallationMenu name="otp-input" />
+
+Import `@ui-sdk/core/layer.css` before Tailwind in your global stylesheet.
+
+## How to use
+
+Set `length` between four and eight. Pass `name` to submit the code as a string so leading zeroes survive. Verify it on your server.
+
+```tsx
+import { OTPInput } from "@/components/hangry-ui/components/otp-input";
+
+<OTPInput label="Verification code" name="code" length={6} />;
+```
+
+<DocsDependencies name="otp-input" />
+
+</DocsReveal>

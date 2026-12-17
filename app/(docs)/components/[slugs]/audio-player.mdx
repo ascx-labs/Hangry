@@ -1,0 +1,37 @@
+import { AudioPlayer } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="audio-player" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-sm gap-3">
+      <AudioPlayer src="/daybreak.wav" title="Daybreak" artist="Hangry UI" />
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Play, pause, seek, and adjust the volume of an audio track.
+
+## Installation
+
+<InstallationMenu name="audio-player" />
+
+## How to use
+
+Supply an audio URL and track title. Playback starts only when requested. Provide a transcript link for spoken audio.
+
+```tsx
+import { AudioPlayer } from "@/components/hangry-ui/components/audio-player";
+
+<AudioPlayer src="/daybreak.wav" title="Daybreak" artist="Hangry UI" />;
+```
+
+<DocsDependencies name="audio-player" />
+
+</DocsReveal>

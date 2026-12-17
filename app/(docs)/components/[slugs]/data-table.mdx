@@ -1,0 +1,57 @@
+import { DataTable } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="data-table" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-xl gap-3">
+      <DataTable
+        label="Projects"
+        columns={["Project", "Members"]}
+        pageSize={2}
+        rows={[
+          { id: "a", Project: "Studio", Members: 12 },
+          { id: "b", Project: "Library", Members: 4 },
+          { id: "c", Project: "Atlas", Members: 7 },
+          { id: "d", Project: "Orbit", Members: 2 },
+        ]}
+      />
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Search, sort, and page through a local dataset.
+
+## Installation
+
+<InstallationMenu name="data-table" />
+
+## How to use
+
+Pass column keys and rows with unique IDs. Select a column heading to change the sort order. Search matches only displayed columns.
+
+```tsx
+import { DataTable } from "@/components/hangry-ui/components/data-table";
+
+<DataTable
+  label="Projects"
+  columns={["Project", "Members"]}
+  pageSize={2}
+  rows={[
+    { id: "a", Project: "Studio", Members: 12 },
+    { id: "b", Project: "Library", Members: 4 },
+    { id: "c", Project: "Atlas", Members: 7 },
+    { id: "d", Project: "Orbit", Members: 2 },
+  ]}
+/>;
+```
+
+<DocsDependencies name="data-table" />
+
+</DocsReveal>

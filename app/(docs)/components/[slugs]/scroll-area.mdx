@@ -1,0 +1,55 @@
+import { ScrollArea } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="scroll-area" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-sm gap-3">
+      <ScrollArea label="Versions">
+        <ol>
+          {Array.from({ length: 20 }, (_, i) => (
+            <li key={i} className="border-b border-border py-2 text-sm">
+              Release 2.{20 - i}
+            </li>
+          ))}
+        </ol>
+      </ScrollArea>
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Keep a long list inside a bounded viewport.
+
+## Installation
+
+<InstallationMenu name="scroll-area" />
+
+Import `@ui-sdk/core/layer.css` before Tailwind in your global stylesheet.
+
+## How to use
+
+Pass a descriptive `label` and set the viewport height in pixels with `height`.
+
+```tsx
+import { ScrollArea } from "@/components/hangry-ui/components/scroll-area";
+
+<ScrollArea label="Versions">
+  <ol>
+    {Array.from({ length: 20 }, (_, i) => (
+      <li key={i} className="border-b border-border py-2 text-sm">
+        Release 2.{20 - i}
+      </li>
+    ))}
+  </ol>
+</ScrollArea>;
+```
+
+<DocsDependencies name="scroll-area" />
+
+</DocsReveal>

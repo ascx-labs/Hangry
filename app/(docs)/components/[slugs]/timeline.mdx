@@ -1,0 +1,53 @@
+import { Timeline } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="timeline" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-sm gap-3">
+      <Timeline
+        label="Shipment"
+        events={[
+          { id: "1", title: "Order received", time: "Monday, 9 am" },
+          { id: "2", title: "Packed", time: "Tuesday, 2 pm" },
+          { id: "3", title: "Out for delivery", time: "Wednesday, 8 am" },
+        ]}
+      />
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Present activity in chronological order.
+
+## Installation
+
+<InstallationMenu name="timeline" />
+
+Import `@ui-sdk/core/layer.css` before Tailwind in your global stylesheet.
+
+## How to use
+
+Provide each entry with a unique ID, a title, and a readable time. Use `dateTime` for the machine-readable timestamp.
+
+```tsx
+import { Timeline } from "@/components/hangry-ui/components/timeline";
+
+<Timeline
+  label="Shipment"
+  events={[
+    { id: "1", title: "Order received", time: "Monday, 9 am" },
+    { id: "2", title: "Packed", time: "Tuesday, 2 pm" },
+    { id: "3", title: "Out for delivery", time: "Wednesday, 8 am" },
+  ]}
+/>;
+```
+
+<DocsDependencies name="timeline" />
+
+</DocsReveal>

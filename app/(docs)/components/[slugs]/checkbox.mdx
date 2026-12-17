@@ -10,10 +10,12 @@ import InstallationMenu from "@/components/registry/installation-menu";
     <fieldset className="w-fit">
       <legend className="mb-2 text-sm font-medium">Email preferences</legend>
       <label className="flex min-h-10 cursor-pointer items-center gap-3 text-sm">
-        <Checkbox name="updates" defaultChecked /> Product updates
+        <Checkbox name="updates" defaultChecked />
+        <span>Product updates</span>
       </label>
       <label className="flex min-h-10 cursor-pointer items-center gap-3 text-sm">
-        <Checkbox name="events" /> Upcoming events
+        <Checkbox name="events" />
+        <span>Upcoming events</span>
       </label>
     </fieldset>
   </div>
@@ -37,10 +39,12 @@ import { Checkbox } from "@/components/hangry-ui/components/checkbox";
 <fieldset className="w-full max-w-xs">
   <legend className="mb-2 text-sm font-medium">Email preferences</legend>
   <label className="flex min-h-10 cursor-pointer items-center gap-3 text-sm">
-    <Checkbox name="updates" defaultChecked /> Product updates
+    <Checkbox name="updates" defaultChecked />
+    <span>Product updates</span>
   </label>
   <label className="flex min-h-10 cursor-pointer items-center gap-3 text-sm">
-    <Checkbox name="events" /> Upcoming events
+    <Checkbox name="events" />
+    <span>Upcoming events</span>
   </label>
 </fieldset>;
 ```

@@ -13,6 +13,7 @@ import {
 } from "@ui-sdk/react/select";
 import { Check, ChevronDown } from "lucide-react";
 import { cn } from "cn";
+import { usePanelMotion } from "../lib/use-panel-motion";
 import { fieldStyles } from "../lib/form-control-styles";
 
 type SelectProps = Omit<
@@ -31,6 +32,7 @@ export const Select = memo(function Select({
   placeholder = "Choose an option",
   ...props
 }: SelectProps) {
+  const panel = usePanelMotion();
   return (
     <div className={cn("grid min-w-0 gap-2", className)}>
       <SelectRoot {...props} items={[...options]} placeholder={placeholder}>
@@ -45,17 +47,18 @@ export const Select = memo(function Select({
           <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
         </SelectTrigger>
         <SelectContent
+          render={panel}
           sideOffset={6}
           collisionPadding={8}
           align="start"
-          className="z-50 max-h-[min(18rem,var(--available-height))] w-(--anchor-width) overflow-y-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg"
+          className="z-50 max-h-[min(18rem,var(--available-height))] w-(--anchor-width) overflow-y-auto rounded-2xl border border-border bg-popover p-1 text-popover-foreground shadow-lg"
         >
           {options.map((option) => (
             <SelectItem
               key={option.value}
               value={option.value}
               disabled={option.disabled}
-              className="flex min-h-10 cursor-pointer items-center justify-between gap-2 rounded-md px-3 py-2 text-sm wrap-break-word outline-none data-highlighted:bg-muted data-highlighted:text-foreground data-selected:font-medium data-disabled:cursor-not-allowed data-disabled:opacity-50"
+              className="flex min-h-10 cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm wrap-break-word outline-none data-highlighted:bg-muted data-highlighted:text-foreground data-selected:font-medium data-disabled:cursor-not-allowed data-disabled:opacity-50"
             >
               {option.label}
               <SelectItemIndicator>

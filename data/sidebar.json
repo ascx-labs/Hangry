@@ -374,6 +374,168 @@
           "slug": "tag-input",
           "description": "Add and remove tags with the keyboard or pointer and submit each tag as a form value.",
           "group": "Forms"
+        },
+        {
+          "label": "Combobox",
+          "slug": "combobox",
+          "description": "Filter options as you type and choose a match with Enter.",
+          "group": "Forms"
+        },
+        {
+          "label": "Multi Select",
+          "slug": "multi-select",
+          "description": "Search a list and remove selections individually.",
+          "group": "Forms"
+        },
+        {
+          "label": "Date Picker",
+          "slug": "date-picker",
+          "description": "Choose a date using the device’s built-in picker.",
+          "group": "Forms"
+        },
+        {
+          "label": "OTP Input",
+          "slug": "otp-input",
+          "description": "Enter or paste a one-time verification code.",
+          "group": "Forms"
+        },
+        {
+          "label": "Context Menu",
+          "slug": "context-menu",
+          "description": "Open actions with a right-click, long press, or Shift + F10.",
+          "group": "Controls"
+        },
+        {
+          "label": "Dropdown Menu",
+          "slug": "dropdown-menu",
+          "description": "Choose an action from a keyboard-accessible menu.",
+          "group": "Controls"
+        },
+        {
+          "label": "Popover",
+          "slug": "popover",
+          "description": "Keep supporting details beside the control that opens them.",
+          "group": "Feedback & Overlays"
+        },
+        {
+          "label": "Drawer",
+          "slug": "drawer",
+          "description": "Slide a task panel up from the bottom of the screen.",
+          "group": "Feedback & Overlays"
+        },
+        {
+          "label": "Hover Card",
+          "slug": "hover-card",
+          "description": "Preview a link before opening it.",
+          "group": "Feedback & Overlays"
+        },
+        {
+          "label": "Separator",
+          "slug": "separator",
+          "description": "Divide adjacent sections or controls.",
+          "group": "Layout"
+        },
+        {
+          "label": "Resizable Panels",
+          "slug": "resizable-panels",
+          "description": "Adjust the space between two panes with the pointer or arrow keys.",
+          "group": "Layout"
+        },
+        {
+          "label": "Scroll Area",
+          "slug": "scroll-area",
+          "description": "Keep a long list inside a bounded viewport.",
+          "group": "Layout"
+        },
+        {
+          "label": "Tree View",
+          "slug": "tree-view",
+          "description": "Explore nested folders with arrow keys.",
+          "group": "Navigation"
+        },
+        {
+          "label": "Color Picker",
+          "slug": "color-picker",
+          "description": "Pick a color visually or type a CSS color.",
+          "group": "Forms"
+        },
+        {
+          "label": "Timeline",
+          "slug": "timeline",
+          "description": "Present activity in chronological order.",
+          "group": "Data Display"
+        },
+        {
+          "label": "Image Cropper",
+          "slug": "image-cropper",
+          "description": "Pan and zoom an image, then download a square crop.",
+          "group": "Media"
+        },
+        {
+          "label": "Spinner",
+          "slug": "spinner",
+          "description": "Indicate an operation with an unknown duration.",
+          "group": "Feedback & Overlays"
+        },
+        {
+          "label": "Audio Player",
+          "slug": "audio-player",
+          "description": "Play, pause, seek, and adjust the volume of an audio track.",
+          "group": "Media"
+        },
+        {
+          "label": "Data Table",
+          "slug": "data-table",
+          "description": "Search, sort, and page through a local dataset.",
+          "group": "Data Display"
+        },
+        {
+          "label": "Interactive Credit Card",
+          "slug": "interactive-credit-card",
+          "description": "Flip a card to inspect the reverse.",
+          "group": "Visual Effects"
+        },
+        {
+          "label": "Notification Stack",
+          "slug": "notification-stack",
+          "description": "Expand a deck of updates and dismiss individual messages.",
+          "group": "Feedback & Overlays"
+        },
+        {
+          "label": "Morphing Search",
+          "slug": "morphing-search",
+          "description": "Expand a search button into a focused filter field.",
+          "group": "Controls"
+        },
+        {
+          "label": "Dynamic Island",
+          "slug": "dynamic-island",
+          "description": "Expand a compact activity indicator to read details.",
+          "group": "Visual Effects"
+        },
+        {
+          "label": "Magnetic Dock",
+          "slug": "magnetic-dock",
+          "description": "Magnify nearby navigation icons as the pointer moves across the dock.",
+          "group": "Navigation"
+        },
+        {
+          "label": "Liquid Glass Controls",
+          "slug": "liquid-glass-controls",
+          "description": "Adjust a value through a translucent control strip.",
+          "group": "Controls"
+        },
+        {
+          "label": "Number Ticker",
+          "slug": "number-ticker",
+          "description": "Animate a numeric total when its value changes.",
+          "group": "Data Display"
+        },
+        {
+          "label": "Interactive Globe",
+          "slug": "interactive-globe",
+          "description": "Rotate a projected globe to explore city locations.",
+          "group": "Visual Effects"
         }
       ]
     },
