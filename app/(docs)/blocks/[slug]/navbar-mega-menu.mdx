@@ -1,0 +1,39 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { MegaMenuNavbar } from "@/hangry/blocks/navbar-mega-menu";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="navbar-mega-menu" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <MegaMenuNavbar />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Open a categorized menu with shortcuts and a featured collection.
+
+## Installation
+
+<InstallationMenu name="navbar-mega-menu" />
+
+## How to use
+
+The default brand uses the included Hangry UI wordmark. Set `brand` to display another name as text.
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `brand`, `defaultOpen`.
+
+```tsx
+import { MegaMenuNavbar } from "@/components/hangry-ui/blocks/navbar-mega-menu";
+
+<MegaMenuNavbar />;
+```
+
+<DocsDependencies name="navbar-mega-menu" />
+
+</DocsReveal>

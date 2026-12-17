@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { Maze404 } from "@/hangry/blocks/not-found-maze";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="not-found-maze" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <Maze404 />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Guide a marker through a small maze using the arrow keys or directional buttons.
+
+## Installation
+
+<InstallationMenu name="not-found-maze" />
+
+## How to use
+
+Render this block in `app/not-found.tsx` and set `homeHref` to your recovery route.
+
+Optional props include `homeHref`.
+
+```tsx
+import { Maze404 } from "@/components/hangry-ui/blocks/not-found-maze";
+
+<Maze404 />;
+```
+
+<DocsDependencies name="not-found-maze" />
+
+</DocsReveal>

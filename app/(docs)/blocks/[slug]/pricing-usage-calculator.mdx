@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { UsageCalculator } from "@/hangry/blocks/pricing-usage-calculator";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="pricing-usage-calculator" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <UsageCalculator />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Estimate the monthly bill as request volume increases.
+
+## Installation
+
+<InstallationMenu name="pricing-usage-calculator" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `onChoose`. Pass event handlers from a client component.
+
+```tsx
+import { UsageCalculator } from "@/components/hangry-ui/blocks/pricing-usage-calculator";
+
+<UsageCalculator />;
+```
+
+<DocsDependencies name="pricing-usage-calculator" />
+
+</DocsReveal>

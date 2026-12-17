@@ -1,0 +1,39 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { DocumentationNavbar } from "@/hangry/blocks/navbar-documentation";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="navbar-documentation" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <DocumentationNavbar />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Search versioned guides with GitHub and light or dark theme controls.
+
+## Installation
+
+<InstallationMenu name="navbar-documentation" />
+
+## How to use
+
+The default brand uses the included Hangry UI wordmark. Set `brand` to display another name as text.
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `brand`, `github`.
+
+```tsx
+import { DocumentationNavbar } from "@/components/hangry-ui/blocks/navbar-documentation";
+
+<DocumentationNavbar />;
+```
+
+<DocsDependencies name="navbar-documentation" />
+
+</DocsReveal>

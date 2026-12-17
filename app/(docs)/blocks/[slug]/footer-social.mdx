@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { SocialFooter } from "@/hangry/blocks/footer-social";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="footer-social" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <SocialFooter />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Highlight branded profile links with responsive hover and focus feedback.
+
+## Installation
+
+<InstallationMenu name="footer-social" />
+
+## How to use
+
+The default brand uses the included Hangry UI wordmark. Set `brand` to display another name as text.
+
+Optional props include `brand`, `profiles`.
+
+```tsx
+import { SocialFooter } from "@/components/hangry-ui/blocks/footer-social";
+
+<SocialFooter />;
+```
+
+<DocsDependencies name="footer-social" />
+
+</DocsReveal>

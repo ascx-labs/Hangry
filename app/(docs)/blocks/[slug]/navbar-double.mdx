@@ -1,0 +1,39 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { DoubleNavbar } from "@/hangry/blocks/navbar-double";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="navbar-double" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <DoubleNavbar />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Pair a dismissible announcement with a second row of navigation.
+
+## Installation
+
+<InstallationMenu name="navbar-double" />
+
+## How to use
+
+The default brand uses the included Hangry UI wordmark. Set `brand` to display another name as text.
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `brand`, `announcement`.
+
+```tsx
+import { DoubleNavbar } from "@/components/hangry-ui/blocks/navbar-double";
+
+<DoubleNavbar />;
+```
+
+<DocsDependencies name="navbar-double" />
+
+</DocsReveal>

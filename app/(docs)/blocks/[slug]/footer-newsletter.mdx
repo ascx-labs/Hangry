@@ -1,0 +1,39 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { NewsletterFooter } from "@/hangry/blocks/footer-newsletter";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="footer-newsletter" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <NewsletterFooter />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Collect newsletter signups with pending, success and error feedback.
+
+## Installation
+
+<InstallationMenu name="footer-newsletter" />
+
+## How to use
+
+The default brand uses the included Hangry UI wordmark. Set `brand` to display another name as text.
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `brand`, `subscribe`.
+
+```tsx
+import { NewsletterFooter } from "@/components/hangry-ui/blocks/footer-newsletter";
+
+<NewsletterFooter />;
+```
+
+<DocsDependencies name="footer-newsletter" />
+
+</DocsReveal>

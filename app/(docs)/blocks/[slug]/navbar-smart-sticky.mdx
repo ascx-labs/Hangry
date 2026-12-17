@@ -1,0 +1,39 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { SmartStickyNavbar } from "@/hangry/blocks/navbar-smart-sticky";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="navbar-smart-sticky" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <SmartStickyNavbar />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Hide on downward scrolling and return on upward scrolling or keyboard focus.
+
+## Installation
+
+<InstallationMenu name="navbar-smart-sticky" />
+
+## How to use
+
+The default brand uses the included Hangry UI wordmark. Set `brand` to display another name as text.
+
+Place the navbar at the top of a scrolling page. The document scroll direction controls visibility.
+
+Optional props include `brand`.
+
+```tsx
+import { SmartStickyNavbar } from "@/components/hangry-ui/blocks/navbar-smart-sticky";
+
+<SmartStickyNavbar />;
+```
+
+<DocsDependencies name="navbar-smart-sticky" />
+
+</DocsReveal>

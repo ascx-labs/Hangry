@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { InteractivePhysics404 } from "@/hangry/blocks/not-found-physics";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="not-found-physics" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <InteractivePhysics404 />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Drag, toss or tap the three digits to bounce them around.
+
+## Installation
+
+<InstallationMenu name="not-found-physics" />
+
+## How to use
+
+Optional props include `homeHref`.
+
+```tsx
+import { InteractivePhysics404 } from "@/components/hangry-ui/blocks/not-found-physics";
+
+<InteractivePhysics404 />;
+```
+
+<DocsDependencies name="not-found-physics" />
+
+</DocsReveal>

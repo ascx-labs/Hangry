@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { Blueprint404 } from "@/hangry/blocks/not-found-blueprint";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="not-found-blueprint" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <Blueprint404 />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Plot outlined digits against a technical grid with dimension lines.
+
+## Installation
+
+<InstallationMenu name="not-found-blueprint" />
+
+## How to use
+
+Optional props include `homeHref`.
+
+```tsx
+import { Blueprint404 } from "@/components/hangry-ui/blocks/not-found-blueprint";
+
+<Blueprint404 />;
+```
+
+<DocsDependencies name="not-found-blueprint" />
+
+</DocsReveal>

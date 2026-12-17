@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { PricingSlider } from "@/hangry/blocks/pricing-slider";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="pricing-slider" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <PricingSlider />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Move between tiers with animated prices and benefit lists.
+
+## Installation
+
+<InstallationMenu name="pricing-slider" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `onChoose`. Pass event handlers from a client component.
+
+```tsx
+import { PricingSlider } from "@/components/hangry-ui/blocks/pricing-slider";
+
+<PricingSlider />;
+```
+
+<DocsDependencies name="pricing-slider" />
+
+</DocsReveal>

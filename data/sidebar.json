@@ -1441,6 +1441,246 @@
           "slug": "component-playground",
           "description": "Edit button properties and copy the generated JSX.",
           "group": "Signature"
+        },
+        {
+          "label": "Mega Menu Navbar",
+          "slug": "navbar-mega-menu",
+          "description": "Open a categorized menu with shortcuts and a featured collection.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Dynamic Island Navbar",
+          "slug": "navbar-dynamic-island",
+          "description": "Expand a compact floating menu that folds away on scroll.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Glass Navbar",
+          "slug": "navbar-glass",
+          "description": "Layer a translucent, theme-aware navigation bar over page artwork.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Smart Sticky Navbar",
+          "slug": "navbar-smart-sticky",
+          "description": "Hide on downward scrolling and return on upward scrolling or keyboard focus.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Fullscreen Navbar",
+          "slug": "navbar-fullscreen",
+          "description": "Open a full-screen navigation overlay with animated links and Escape support.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Ecommerce Navbar",
+          "slug": "navbar-ecommerce",
+          "description": "Search product categories and switch between saved items and a basket preview.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Dashboard Navbar",
+          "slug": "navbar-dashboard",
+          "description": "Switch workspace, follow breadcrumbs and review unread alerts.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Documentation Navbar",
+          "slug": "navbar-documentation",
+          "description": "Search versioned guides with GitHub and light or dark theme controls.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Pill Navbar",
+          "slug": "navbar-pill",
+          "description": "Move a shared pill between active navigation items.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Double Navbar",
+          "slug": "navbar-double",
+          "description": "Pair a dismissible announcement with a second row of navigation.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Reveal Footer",
+          "slug": "footer-reveal",
+          "description": "Scroll past the last section to uncover the footer underneath.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Giant Wordmark Footer",
+          "slug": "footer-wordmark",
+          "description": "Scale an oversized wordmark to the full footer width.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Newsletter Footer",
+          "slug": "footer-newsletter",
+          "description": "Collect newsletter signups with pending, success and error feedback.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Accordion Footer",
+          "slug": "footer-accordion",
+          "description": "Collapse link groups into disclosures on small screens.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "CTA Footer",
+          "slug": "footer-cta",
+          "description": "Lead into site links with a prominent invitation to start a project.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Developer Footer",
+          "slug": "footer-developer",
+          "description": "Show a release number, service health and source links.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Ecommerce Footer",
+          "slug": "footer-ecommerce",
+          "description": "Select a shipping region and display local delivery prices alongside payment brands.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Portfolio Footer",
+          "slug": "footer-portfolio",
+          "description": "Show live local time, project availability and a direct email link.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Social Footer",
+          "slug": "footer-social",
+          "description": "Highlight branded profile links with responsive hover and focus feedback.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Split Footer",
+          "slug": "footer-split",
+          "description": "Balance a studio introduction with grouped destinations.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Usage Calculator",
+          "slug": "pricing-usage-calculator",
+          "description": "Estimate the monthly bill as request volume increases.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Build Your Plan",
+          "slug": "pricing-build-your-plan",
+          "description": "Combine seats and optional features in one monthly subscription.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Pay As You Go",
+          "slug": "pricing-pay-as-you-go",
+          "description": "Estimate metered compute, storage and transfer charges with no base fee.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Credit Packages",
+          "slug": "pricing-credits",
+          "description": "Compare one-time bundles and see the savings for larger purchases.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Team Pricing",
+          "slug": "pricing-team",
+          "description": "Calculate per-seat billing with a volume discount and an annual option.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Enterprise Pricing",
+          "slug": "pricing-enterprise",
+          "description": "Request a tailored quote with team size, contact email and deployment needs.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Pricing Accordion",
+          "slug": "pricing-accordion",
+          "description": "Expand a plan to compare storage, projects and support.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Pricing Carousel",
+          "slug": "pricing-carousel",
+          "description": "Swipe through snapping plan cards or use the previous and next buttons.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Pricing Slider",
+          "slug": "pricing-slider",
+          "description": "Move between tiers with animated prices and benefit lists.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Regional Pricing",
+          "slug": "pricing-regional",
+          "description": "Switch markets to compare fixed local subscription prices.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Interactive Physics 404",
+          "slug": "not-found-physics",
+          "description": "Drag, toss or tap the three digits to bounce them around.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Lost Cursor 404",
+          "slug": "not-found-lost-cursor",
+          "description": "Two illustrated eyes follow the pointer across the missing page.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Glitch 404",
+          "slug": "not-found-glitch",
+          "description": "Offset clipped color channels to distort the error number.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Search 404",
+          "slug": "not-found-search",
+          "description": "Filter suggested destinations while recovering from a missing link.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "ASCII 404",
+          "slug": "not-found-ascii",
+          "description": "Animate a terminal-style error number drawn with text characters.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Blueprint 404",
+          "slug": "not-found-blueprint",
+          "description": "Plot outlined digits against a technical grid with dimension lines.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Missing Puzzle 404",
+          "slug": "not-found-puzzle",
+          "description": "Fit the missing piece back into the center of the illustration.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Space 404",
+          "slug": "not-found-space",
+          "description": "Float a small astronaut over a pointer-responsive star field.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Light Switch 404",
+          "slug": "not-found-light-switch",
+          "description": "Toggle a light and move its spotlight across the hidden number.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Maze 404",
+          "slug": "not-found-maze",
+          "description": "Guide a marker through a small maze using the arrow keys or directional buttons.",
+          "group": "Error Pages"
         }
       ]
     },

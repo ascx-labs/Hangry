@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { CTAFooter } from "@/hangry/blocks/footer-cta";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="footer-cta" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <CTAFooter />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Lead into site links with a prominent invitation to start a project.
+
+## Installation
+
+<InstallationMenu name="footer-cta" />
+
+## How to use
+
+The default brand uses the included Hangry UI wordmark. Set `brand` to display another name as text.
+
+Optional props include `brand`, `href`.
+
+```tsx
+import { CTAFooter } from "@/components/hangry-ui/blocks/footer-cta";
+
+<CTAFooter />;
+```
+
+<DocsDependencies name="footer-cta" />
+
+</DocsReveal>

@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { LostCursor404 } from "@/hangry/blocks/not-found-lost-cursor";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="not-found-lost-cursor" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <LostCursor404 />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Two illustrated eyes follow the pointer across the missing page.
+
+## Installation
+
+<InstallationMenu name="not-found-lost-cursor" />
+
+## How to use
+
+Render this block in `app/not-found.tsx` and set `homeHref` to your recovery route.
+
+Optional props include `homeHref`.
+
+```tsx
+import { LostCursor404 } from "@/components/hangry-ui/blocks/not-found-lost-cursor";
+
+<LostCursor404 />;
+```
+
+<DocsDependencies name="not-found-lost-cursor" />
+
+</DocsReveal>

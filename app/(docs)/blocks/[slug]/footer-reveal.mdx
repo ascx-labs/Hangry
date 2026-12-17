@@ -1,0 +1,39 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { RevealFooter } from "@/hangry/blocks/footer-reveal";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="footer-reveal" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <RevealFooter />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Scroll past the last section to uncover the footer underneath.
+
+## Installation
+
+<InstallationMenu name="footer-reveal" />
+
+## How to use
+
+The default brand uses the included Hangry UI wordmark. Set `brand` to display another name as text.
+
+Place this block at the end of the page and pass your last section as children. Keep the parent free of overflow clipping so the footer can stick to the viewport.
+
+Optional props include `brand`, `children`.
+
+```tsx
+import { RevealFooter } from "@/components/hangry-ui/blocks/footer-reveal";
+
+<RevealFooter />;
+```
+
+<DocsDependencies name="footer-reveal" />
+
+</DocsReveal>

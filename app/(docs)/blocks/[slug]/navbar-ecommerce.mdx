@@ -1,0 +1,39 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { EcommerceNavbar } from "@/hangry/blocks/navbar-ecommerce";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="navbar-ecommerce" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <EcommerceNavbar />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Search product categories and switch between saved items and a basket preview.
+
+## Installation
+
+<InstallationMenu name="navbar-ecommerce" />
+
+## How to use
+
+The default brand uses the included Hangry UI wordmark. Set `brand` to display another name as text.
+
+The preview uses local sample data. State resets when you reload the page.
+
+Pass `onCheckout` from a client component to show a checkout action. It receives the names of the selected prints.
+
+```tsx
+import { EcommerceNavbar } from "@/components/hangry-ui/blocks/navbar-ecommerce";
+
+<EcommerceNavbar />;
+```
+
+<DocsDependencies name="navbar-ecommerce" />
+
+</DocsReveal>

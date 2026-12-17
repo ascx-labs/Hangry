@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { MissingPuzzle404 } from "@/hangry/blocks/not-found-puzzle";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="not-found-puzzle" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <MissingPuzzle404 />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Fit the missing piece back into the center of the illustration.
+
+## Installation
+
+<InstallationMenu name="not-found-puzzle" />
+
+## How to use
+
+Render this block in `app/not-found.tsx` and set `homeHref` to your recovery route.
+
+Optional props include `homeHref`.
+
+```tsx
+import { MissingPuzzle404 } from "@/components/hangry-ui/blocks/not-found-puzzle";
+
+<MissingPuzzle404 />;
+```
+
+<DocsDependencies name="not-found-puzzle" />
+
+</DocsReveal>
