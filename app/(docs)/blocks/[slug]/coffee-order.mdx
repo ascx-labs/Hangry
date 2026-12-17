@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { CoffeeOrder } from "@/hangry/blocks/coffee-order";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="coffee-order" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <CoffeeOrder />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Configure a drink, choose add-ons and calculate a local order total.
+
+## Installation
+
+<InstallationMenu name="coffee-order" />
+
+## How to use
+
+Prices use integer US cents. Pass the callback to add a selection to your cart.
+
+Optional props include `onAdd`. Pass event handlers from a client component.
+
+```tsx
+import { CoffeeOrder } from "@/components/hangry-ui/blocks/coffee-order";
+
+<CoffeeOrder />;
+```
+
+<DocsDependencies name="coffee-order" />
+
+</DocsReveal>

@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { SceneController } from "@/hangry/blocks/scene-controller";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="scene-controller" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <SceneController />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Adjust a room’s brightness and warmth, then save a custom lighting scene.
+
+## Installation
+
+<InstallationMenu name="scene-controller" />
+
+## How to use
+
+Saving replaces the Custom preset for this session. Both values range from zero to one hundred.
+
+Optional props include `onSave`. Pass event handlers from a client component.
+
+```tsx
+import { SceneController } from "@/components/hangry-ui/blocks/scene-controller";
+
+<SceneController />;
+```
+
+<DocsDependencies name="scene-controller" />
+
+</DocsReveal>

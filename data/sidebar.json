@@ -1753,6 +1753,150 @@
           "slug": "not-found-flip",
           "description": "Turn over six tiles to find three pairs while keeping the home link in reach.",
           "group": "Error Pages"
+        },
+        {
+          "label": "Studio Navbar",
+          "slug": "navbar-studio",
+          "description": "Browse the studio and play a short soundtrack without leaving the page.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Liner Notes Footer",
+          "slug": "footer-liner-notes",
+          "description": "Expand a release index to read credits and copy a shareable attribution.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Studio Minutes Pricing",
+          "slug": "pricing-studio",
+          "description": "Estimate production minutes and compare prepaid studio passes.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Off Air 404",
+          "slug": "not-found-radio",
+          "description": "Tune a radio dial to recover a destination from a missing page.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Focus Console",
+          "slug": "focus-console",
+          "description": "Run a pausable focus session with a segmented countdown and a quiet finish.",
+          "group": "Signature"
+        },
+        {
+          "label": "Voice Notebook",
+          "slug": "voice-notebook",
+          "description": "Record a short voice note, monitor its input level and download the take locally.",
+          "group": "Signature"
+        },
+        {
+          "label": "Audio Mixer",
+          "slug": "audio-mixer",
+          "description": "Loop two local tracks, mute either channel and crossfade between them.",
+          "group": "Signature"
+        },
+        {
+          "label": "Tactile Switch Bank",
+          "slug": "switch-bank",
+          "description": "Set individual studio inputs or switch the entire bank off.",
+          "group": "Signature"
+        },
+        {
+          "label": "Weather Outlook",
+          "slug": "weather-outlook",
+          "description": "Inspect an hourly forecast and change temperature units.",
+          "group": "Signature"
+        },
+        {
+          "label": "Digital World Clock",
+          "slug": "world-clock",
+          "description": "Compare live local times across cities with a selectable primary display.",
+          "group": "Signature"
+        },
+        {
+          "label": "Scene Controller",
+          "slug": "scene-controller",
+          "description": "Adjust a room’s brightness and warmth, then save a custom lighting scene.",
+          "group": "Signature"
+        },
+        {
+          "label": "Photo Adjustments",
+          "slug": "photo-adjustments",
+          "description": "Tune a local photograph and compare the result with the original.",
+          "group": "Signature"
+        },
+        {
+          "label": "Folder Organizer",
+          "slug": "folder-organizer",
+          "description": "Select multiple files, move them between folders and undo the last move.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Weekly Planner",
+          "slug": "weekly-planner",
+          "description": "Plan a week of tasks and track completion by weekday.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Release Checklist",
+          "slug": "release-checklist",
+          "description": "Group review checks by discipline and unlock approval once all checks pass.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Activity Dashboard",
+          "slug": "activity-dashboard",
+          "description": "Compare daily steps, active minutes and distance against personal targets.",
+          "group": "Application"
+        },
+        {
+          "label": "Habit Journal",
+          "slug": "habit-journal",
+          "description": "Mark daily habits and inspect a week of progress for each routine.",
+          "group": "Application"
+        },
+        {
+          "label": "Plant Care",
+          "slug": "plant-care",
+          "description": "Filter plants by watering status and log or undo today’s care.",
+          "group": "Application"
+        },
+        {
+          "label": "Signature Pad",
+          "slug": "signature-pad",
+          "description": "Draw or type a signature, undo strokes and download a transparent PNG.",
+          "group": "Signature"
+        },
+        {
+          "label": "Studio Pass",
+          "slug": "studio-pass",
+          "description": "Flip a digital conference badge to reveal its QR code and session details.",
+          "group": "Signature"
+        },
+        {
+          "label": "Tear Off Poster",
+          "slug": "tear-off-poster",
+          "description": "Peel a contact tab from a typographic poster and copy its details.",
+          "group": "Signature"
+        },
+        {
+          "label": "Coffee Order",
+          "slug": "coffee-order",
+          "description": "Configure a drink, choose add-ons and calculate a local order total.",
+          "group": "Commerce"
+        },
+        {
+          "label": "Spending Snapshot",
+          "slug": "spending-snapshot",
+          "description": "Compare category spending across two months and hide balances.",
+          "group": "Business"
+        },
+        {
+          "label": "Reading Shelf",
+          "slug": "reading-shelf",
+          "description": "Filter a personal library and update progress for the selected title.",
+          "group": "Content"
         }
       ]
     },

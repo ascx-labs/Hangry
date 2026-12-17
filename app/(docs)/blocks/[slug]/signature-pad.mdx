@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { SignaturePad } from "@/hangry/blocks/signature-pad";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="signature-pad" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <SignaturePad />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Draw or type a signature, undo strokes and download a transparent PNG.
+
+## Installation
+
+<InstallationMenu name="signature-pad" />
+
+## How to use
+
+Use a pointer or the keyboard-accessible Type option. Export runs in the browser. No signature data is uploaded.
+
+```tsx
+import { SignaturePad } from "@/components/hangry-ui/blocks/signature-pad";
+
+<SignaturePad />;
+```
+
+<DocsDependencies name="signature-pad" />
+
+</DocsReveal>

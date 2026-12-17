@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { DigitalWorldClock } from "@/hangry/blocks/world-clock";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="world-clock" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <DigitalWorldClock />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Compare live local times across cities with a selectable primary display.
+
+## Installation
+
+<InstallationMenu name="world-clock" />
+
+## How to use
+
+The display follows the device clock. Change the city list to use other IANA time zones.
+
+```tsx
+import { DigitalWorldClock } from "@/components/hangry-ui/blocks/world-clock";
+
+<DigitalWorldClock />;
+```
+
+<DocsDependencies name="world-clock" />
+
+</DocsReveal>

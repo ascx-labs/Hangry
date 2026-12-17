@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { ReadingShelf } from "@/hangry/blocks/reading-shelf";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="reading-shelf" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <ReadingShelf />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Filter a personal library and update progress for the selected title.
+
+## Installation
+
+<InstallationMenu name="reading-shelf" />
+
+## How to use
+
+Each sample title has independent page progress. Search preserves that progress until reload.
+
+```tsx
+import { ReadingShelf } from "@/components/hangry-ui/blocks/reading-shelf";
+
+<ReadingShelf />;
+```
+
+<DocsDependencies name="reading-shelf" />
+
+</DocsReveal>

@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { ReleaseChecklist } from "@/hangry/blocks/release-checklist";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="release-checklist" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <ReleaseChecklist />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Group review checks by discipline and unlock approval once all checks pass.
+
+## Installation
+
+<InstallationMenu name="release-checklist" />
+
+## How to use
+
+Clearing a check revokes local approval. The callback fires only when a reviewer confirms all items.
+
+Optional props include `onApprove`. Pass event handlers from a client component.
+
+```tsx
+import { ReleaseChecklist } from "@/components/hangry-ui/blocks/release-checklist";
+
+<ReleaseChecklist />;
+```
+
+<DocsDependencies name="release-checklist" />
+
+</DocsReveal>

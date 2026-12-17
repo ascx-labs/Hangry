@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { VoiceNotebook } from "@/hangry/blocks/voice-notebook";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="voice-notebook" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <VoiceNotebook />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Record a short voice note, monitor its input level and download the take locally.
+
+## Installation
+
+<InstallationMenu name="voice-notebook" />
+
+## How to use
+
+Requires HTTPS or localhost and microphone permission. Each new successful recording replaces the previous take. Audio stays in memory until downloaded or discarded. The output format depends on the browser.
+
+```tsx
+import { VoiceNotebook } from "@/components/hangry-ui/blocks/voice-notebook";
+
+<VoiceNotebook />;
+```
+
+<DocsDependencies name="voice-notebook" />
+
+</DocsReveal>

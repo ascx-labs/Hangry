@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { HabitJournal } from "@/hangry/blocks/habit-journal";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="habit-journal" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <HabitJournal />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Mark daily habits and inspect a week of progress for each routine.
+
+## Installation
+
+<InstallationMenu name="habit-journal" />
+
+## How to use
+
+Each check-in is reversible. The weekly totals update locally and reset on reload.
+
+```tsx
+import { HabitJournal } from "@/components/hangry-ui/blocks/habit-journal";
+
+<HabitJournal />;
+```
+
+<DocsDependencies name="habit-journal" />
+
+</DocsReveal>

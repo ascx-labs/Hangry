@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { StudioPass } from "@/hangry/blocks/studio-pass";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="studio-pass" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <StudioPass />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Flip a digital conference badge to reveal its QR code and session details.
+
+## Installation
+
+<InstallationMenu name="studio-pass" />
+
+## How to use
+
+Supply a non-sensitive session code of up to 52 UTF-8 bytes. The example badge is for display and does not grant access.
+
+Optional props include `name`, `event`, `room`, `code`.
+
+```tsx
+import { StudioPass } from "@/components/hangry-ui/blocks/studio-pass";
+
+<StudioPass />;
+```
+
+<DocsDependencies name="studio-pass" />
+
+</DocsReveal>

@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { TearOffPoster } from "@/hangry/blocks/tear-off-poster";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="tear-off-poster" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <TearOffPoster />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Peel a contact tab from a typographic poster and copy its details.
+
+## Installation
+
+<InstallationMenu name="tear-off-poster" />
+
+## How to use
+
+Taking any tab reveals the shared contact address. The paper tabs reset when the block remounts.
+
+Optional props include `email`.
+
+```tsx
+import { TearOffPoster } from "@/components/hangry-ui/blocks/tear-off-poster";
+
+<TearOffPoster />;
+```
+
+<DocsDependencies name="tear-off-poster" />
+
+</DocsReveal>

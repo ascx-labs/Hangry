@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { LinerNotesFooter } from "@/hangry/blocks/footer-liner-notes";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="footer-liner-notes" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <LinerNotesFooter />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Expand a release index to read credits and copy a shareable attribution.
+
+## Installation
+
+<InstallationMenu name="footer-liner-notes" />
+
+## How to use
+
+Use unique release titles, square cover art and a credit line. The example credits are fictional.
+
+Optional props include `brand`, `releases`.
+
+```tsx
+import { LinerNotesFooter } from "@/components/hangry-ui/blocks/footer-liner-notes";
+
+<LinerNotesFooter />;
+```
+
+<DocsDependencies name="footer-liner-notes" />
+
+</DocsReveal>

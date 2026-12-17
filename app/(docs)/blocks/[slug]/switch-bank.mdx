@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { TactileSwitchBank } from "@/hangry/blocks/switch-bank";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="switch-bank" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <TactileSwitchBank />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Set individual studio inputs or switch the entire bank off.
+
+## Installation
+
+<InstallationMenu name="switch-bank" />
+
+## How to use
+
+The switches control local state. Connect the callback to your own devices or application settings.
+
+Optional props include `onChange`. Pass event handlers from a client component.
+
+```tsx
+import { TactileSwitchBank } from "@/components/hangry-ui/blocks/switch-bank";
+
+<TactileSwitchBank />;
+```
+
+<DocsDependencies name="switch-bank" />
+
+</DocsReveal>

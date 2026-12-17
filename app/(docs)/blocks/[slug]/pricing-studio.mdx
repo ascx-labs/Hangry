@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { StudioMinutesPricing } from "@/hangry/blocks/pricing-studio";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="pricing-studio" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <StudioMinutesPricing />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Estimate production minutes and compare prepaid studio passes.
+
+## Installation
+
+<InstallationMenu name="pricing-studio" />
+
+## How to use
+
+The first pass that covers the requested recording time is recommended. Connect onChoose to your billing flow.
+
+Optional props include `onChoose`. Pass event handlers from a client component.
+
+```tsx
+import { StudioMinutesPricing } from "@/components/hangry-ui/blocks/pricing-studio";
+
+<StudioMinutesPricing />;
+```
+
+<DocsDependencies name="pricing-studio" />
+
+</DocsReveal>

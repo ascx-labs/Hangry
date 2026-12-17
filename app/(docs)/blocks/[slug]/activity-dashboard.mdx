@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { ActivityDashboard } from "@/hangry/blocks/activity-dashboard";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="activity-dashboard" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <ActivityDashboard />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Compare daily steps, active minutes and distance against personal targets.
+
+## Installation
+
+<InstallationMenu name="activity-dashboard" />
+
+## How to use
+
+Choose a metric to update the chart, then a weekday to inspect its totals. The week and personal goals are sample data.
+
+```tsx
+import { ActivityDashboard } from "@/components/hangry-ui/blocks/activity-dashboard";
+
+<ActivityDashboard />;
+```
+
+<DocsDependencies name="activity-dashboard" />
+
+</DocsReveal>

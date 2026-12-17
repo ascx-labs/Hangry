@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { FolderOrganizer } from "@/hangry/blocks/folder-organizer";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="folder-organizer" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <FolderOrganizer />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Select multiple files, move them between folders and undo the last move.
+
+## Installation
+
+<InstallationMenu name="folder-organizer" />
+
+## How to use
+
+Supply unique names and an Inbox, Studio or Archive folder for each file. Moves update metadata only and leave disk files untouched.
+
+Optional props include `initial`, `onChange`. Pass event handlers from a client component.
+
+```tsx
+import { FolderOrganizer } from "@/components/hangry-ui/blocks/folder-organizer";
+
+<FolderOrganizer />;
+```
+
+<DocsDependencies name="folder-organizer" />
+
+</DocsReveal>
