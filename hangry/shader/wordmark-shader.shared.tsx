@@ -2,7 +2,7 @@
 
 import { memo, useEffect, useRef } from "react";
 import { InteractiveField, type WordmarkStudioProps } from "./interactive-field.shared";
-import { useReducedMotion } from "motion/react";
+import { useShaderReducedMotion } from "./canvas";
 import { createShaderRenderer } from "@/hangry/shader/shader-renderer.shared";
 
 const defaultWordmark = "/wordmark.svg";
@@ -37,10 +37,11 @@ export const WordmarkShader = memo(function WordmarkShader({
   alt = "Hangry UI",
 }: WordmarkShaderProps) {
   const image = `url(${JSON.stringify(src)})`;
-  const lightImage = src === defaultWordmark ? 'url("/wordmark-light.svg")' : image;
+  const customLight = distort ? image : "linear-gradient(black,black)";
+  const lightImage = src === defaultWordmark ? 'url("/wordmark-light.svg")' : customLight;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const markRef = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useShaderReducedMotion();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -50,6 +51,7 @@ export const WordmarkShader = memo(function WordmarkShader({
     let y = 0.5;
     let hovering = false;
     let pressed = -Infinity;
+    let tap = [0.5, 0.5, 0, 0];
     const renderer = createShaderRenderer(canvas, shader, {
       label,
       themeMask: !distort,
@@ -62,6 +64,7 @@ export const WordmarkShader = memo(function WordmarkShader({
           : {
               cfg: {
                 metrics: [...size, time, 1],
+                tap,
                 pointer: [
                   x,
                   y,
@@ -78,7 +81,10 @@ export const WordmarkShader = memo(function WordmarkShader({
       x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
       y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
       hovering = true;
-      if (event.type === "pointerdown") pressed = performance.now();
+      if (event.type === "pointerdown" && event.button === 0) {
+        pressed = performance.now();
+        tap = [x, y, 0, 0];
+      }
       renderer.render();
     };
     const leave = () => {

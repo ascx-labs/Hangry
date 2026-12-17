@@ -4096,16 +4096,6 @@
           "target": "@components/hangry-ui/shader/wordmark-led.wgsl"
         },
         {
-          "path": "public/wordmark.svg",
-          "type": "registry:file",
-          "target": "public/wordmark.svg"
-        },
-        {
-          "path": "public/wordmark-light.svg",
-          "type": "registry:file",
-          "target": "public/wordmark-light.svg"
-        },
-        {
           "path": "hangry/shader/shader-renderer.shared.ts",
           "type": "registry:component",
           "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
@@ -4129,6 +4119,11 @@
           "type": "registry:component",
           "path": "hangry/shader/canvas.tsx",
           "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "path": "public/shader-art/live.svg",
+          "target": "public/shader-art/live.svg",
+          "type": "registry:file"
         }
       ],
       "dependencies": ["vgpu@^0.6.0", "@vgpu/wgsl@^0.6.0", "motion@^14.3.0", "cn@^0.2.6"],
@@ -24586,7 +24581,7 @@
     {
       "name": "ripple-typography",
       "title": "Ripple Typography",
-      "description": "Refraction waves travel through the Hangry wordmark and follow the pointer.",
+      "description": "Refraction waves travel through the Tide wordmark and follow the pointer.",
       "type": "registry:component",
       "files": [
         {
@@ -24610,16 +24605,6 @@
           "target": "@components/hangry-ui/shader/wordmark-shader.shared.tsx"
         },
         {
-          "type": "registry:file",
-          "path": "public/wordmark-light.svg",
-          "target": "public/wordmark-light.svg"
-        },
-        {
-          "type": "registry:file",
-          "path": "public/wordmark.svg",
-          "target": "public/wordmark.svg"
-        },
-        {
           "type": "registry:component",
           "path": "hangry/shader/interactive-field.shared.tsx",
           "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
@@ -24628,6 +24613,11 @@
           "type": "registry:component",
           "path": "hangry/shader/canvas.tsx",
           "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "path": "public/shader-art/tide.svg",
+          "target": "public/shader-art/tide.svg",
+          "type": "registry:file"
         }
       ],
       "dependencies": ["motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0", "cn@^0.2.6"],
@@ -25051,8 +25041,8 @@
         },
         {
           "type": "registry:file",
-          "path": "public/2.webp",
-          "target": "public/2.webp"
+          "path": "public/3.webp",
+          "target": "public/3.webp"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -25728,8 +25718,8 @@
         },
         {
           "type": "registry:file",
-          "path": "public/print-study.svg",
-          "target": "public/print-study.svg"
+          "path": "public/4.webp",
+          "target": "public/4.webp"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -25775,8 +25765,8 @@
         },
         {
           "type": "registry:file",
-          "path": "public/2.webp",
-          "target": "public/2.webp"
+          "path": "public/shader-art/broadcast.svg",
+          "target": "public/shader-art/broadcast.svg"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -25822,8 +25812,8 @@
         },
         {
           "type": "registry:file",
-          "path": "public/print-study.svg",
-          "target": "public/print-study.svg"
+          "path": "public/Ditter.webp",
+          "target": "public/Ditter.webp"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -25869,8 +25859,8 @@
         },
         {
           "type": "registry:file",
-          "path": "public/1.webp",
-          "target": "public/1.webp"
+          "path": "public/5.webp",
+          "target": "public/5.webp"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -25916,13 +25906,13 @@
         },
         {
           "type": "registry:file",
-          "path": "public/2.webp",
-          "target": "public/2.webp"
+          "path": "public/shader-art/arches.svg",
+          "target": "public/shader-art/arches.svg"
         },
         {
           "type": "registry:file",
-          "path": "public/1.webp",
-          "target": "public/1.webp"
+          "path": "public/shader-art/staircase.svg",
+          "target": "public/shader-art/staircase.svg"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -25973,8 +25963,8 @@
         },
         {
           "type": "registry:file",
-          "path": "public/wordmark.svg",
-          "target": "public/wordmark.svg"
+          "path": "public/shader-art/melting.svg",
+          "target": "public/shader-art/melting.svg"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -26025,8 +26015,8 @@
         },
         {
           "type": "registry:file",
-          "path": "public/wordmark.svg",
-          "target": "public/wordmark.svg"
+          "path": "public/shader-art/glass.svg",
+          "target": "public/shader-art/glass.svg"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -26077,8 +26067,8 @@
         },
         {
           "type": "registry:file",
-          "path": "public/wordmark.svg",
-          "target": "public/wordmark.svg"
+          "path": "public/shader-art/particle-assembly.svg",
+          "target": "public/shader-art/particle-assembly.svg"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -26129,8 +26119,8 @@
         },
         {
           "type": "registry:file",
-          "path": "public/wordmark.svg",
-          "target": "public/wordmark.svg"
+          "path": "public/shader-art/chromatic.svg",
+          "target": "public/shader-art/chromatic.svg"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -26181,8 +26171,8 @@
         },
         {
           "type": "registry:file",
-          "path": "public/wordmark.svg",
-          "target": "public/wordmark.svg"
+          "path": "public/shader-art/laser-scan.svg",
+          "target": "public/shader-art/laser-scan.svg"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
@@ -26843,6 +26833,1129 @@
           "path": "hangry/shader/gradient.shared.wgsl",
           "type": "registry:file",
           "target": "@components/hangry-ui/shader/gradient.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "fluted-glass",
+      "title": "Fluted Glass",
+      "description": "Move across the ribs to bend the image. Press to flatten the glass locally.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/fluted-glass.tsx",
+          "target": "@components/hangry-ui/shader/fluted-glass.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/fluted-glass.wgsl",
+          "target": "@components/hangry-ui/shader/fluted-glass.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/shader-art/tangerine.svg",
+          "target": "public/shader-art/tangerine.svg"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "liquid-image-transition",
+      "title": "Liquid Image Transition",
+      "description": "Scrub between two photos or press to send a liquid front across them.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/liquid-image-transition.tsx",
+          "target": "@components/hangry-ui/shader/liquid-image-transition.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/liquid-image-transition.wgsl",
+          "target": "@components/hangry-ui/shader/liquid-image-transition.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/shader-art/highlands.svg",
+          "target": "public/shader-art/highlands.svg"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/shader-art/glacier.svg",
+          "target": "public/shader-art/glacier.svg"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "metallic-logo",
+      "title": "Metallic Logo",
+      "description": "Use a transparent SVG or PNG. Press to sweep a reflection over the logo.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/metallic-logo.tsx",
+          "target": "@components/hangry-ui/shader/metallic-logo.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/metallic-logo.wgsl",
+          "target": "@components/hangry-ui/shader/metallic-logo.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/shader-art/loop-mark.svg",
+          "target": "public/shader-art/loop-mark.svg"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "riso-print",
+      "title": "Riso Print",
+      "description": "Press to shift the pink ink plate away from the blue one.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/riso-print.tsx",
+          "target": "@components/hangry-ui/shader/riso-print.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/riso-print.wgsl",
+          "target": "@components/hangry-ui/shader/riso-print.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/shader-art/stems.svg",
+          "target": "public/shader-art/stems.svg"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "pixel-sorting",
+      "title": "Pixel Sorting",
+      "description": "Vertical strips sort by luminance. Hold the pointer over a strip and tap to lengthen it.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/pixel-sorting.tsx",
+          "target": "@components/hangry-ui/shader/pixel-sorting.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/pixel-sorting.wgsl",
+          "target": "@components/hangry-ui/shader/pixel-sorting.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/shader-art/downtown.svg",
+          "target": "public/shader-art/downtown.svg"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "magnifying-lens",
+      "title": "Magnifying Lens",
+      "description": "Move the lens and click to increase magnification.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/magnifying-lens.tsx",
+          "target": "@components/hangry-ui/shader/magnifying-lens.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/magnifying-lens.wgsl",
+          "target": "@components/hangry-ui/shader/magnifying-lens.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/shader-art/radial-proof.svg",
+          "target": "public/shader-art/radial-proof.svg"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "cyanotype",
+      "title": "Cyanotype",
+      "description": "Tap to expose a brighter patch of the blue print.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/cyanotype.tsx",
+          "target": "@components/hangry-ui/shader/cyanotype.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/cyanotype.wgsl",
+          "target": "@components/hangry-ui/shader/cyanotype.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/6.webp",
+          "target": "public/6.webp"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "ink-reveal",
+      "title": "Ink Reveal",
+      "description": "Tap to start a fresh ink bloom at the contact point.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/ink-reveal.tsx",
+          "target": "@components/hangry-ui/shader/ink-reveal.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/ink-reveal.wgsl",
+          "target": "@components/hangry-ui/shader/ink-reveal.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/shader-art/cranes.svg",
+          "target": "public/shader-art/cranes.svg"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "frosted-window",
+      "title": "Frosted Window",
+      "description": "Drag to clear condensation. Tap to leave a fading clear spot.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/frosted-window.tsx",
+          "target": "@components/hangry-ui/shader/frosted-window.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/frosted-window.wgsl",
+          "target": "@components/hangry-ui/shader/frosted-window.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/shader-art/after-dark.svg",
+          "target": "public/shader-art/after-dark.svg"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "point-cloud-image",
+      "title": "Point Cloud Image",
+      "description": "Move to shift depth layers and click to scatter the points.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/point-cloud-image.tsx",
+          "target": "@components/hangry-ui/shader/point-cloud-image.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/point-cloud-image.wgsl",
+          "target": "@components/hangry-ui/shader/point-cloud-image.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/2.webp",
+          "target": "public/2.webp"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "light-leak-background",
+      "title": "Light Leak",
+      "description": "Press to open a warm second exposure.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/light-leak-background.tsx",
+          "target": "@components/hangry-ui/shader/light-leak-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/light-leak-background.wgsl",
+          "target": "@components/hangry-ui/shader/light-leak-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "iridescent-silk-background",
+      "title": "Iridescent Silk",
+      "description": "Pull the folds sideways and press to twist the silk.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/iridescent-silk-background.tsx",
+          "target": "@components/hangry-ui/shader/iridescent-silk-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/iridescent-silk-background.wgsl",
+          "target": "@components/hangry-ui/shader/iridescent-silk-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "voronoi-glass-background",
+      "title": "Voronoi Glass",
+      "description": "Press to fracture and reorient the facets.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/voronoi-glass-background.tsx",
+          "target": "@components/hangry-ui/shader/voronoi-glass-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/voronoi-glass-background.wgsl",
+          "target": "@components/hangry-ui/shader/voronoi-glass-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "reaction-diffusion-background",
+      "title": "Reaction Diffusion",
+      "description": "A procedural reaction-diffusion pattern grows around the pointer. Tap to seed a colony.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/reaction-diffusion-background.tsx",
+          "target": "@components/hangry-ui/shader/reaction-diffusion-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/reaction-diffusion-background.wgsl",
+          "target": "@components/hangry-ui/shader/reaction-diffusion-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "anisotropic-gold-background",
+      "title": "Anisotropic Gold",
+      "description": "Move the specular highlight and tap to spin it across concentric machining marks.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/anisotropic-gold-background.tsx",
+          "target": "@components/hangry-ui/shader/anisotropic-gold-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/anisotropic-gold-background.wgsl",
+          "target": "@components/hangry-ui/shader/anisotropic-gold-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "smoked-glass-background",
+      "title": "Smoked Glass",
+      "description": "Tap to slide overlapping tinted panes apart.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/smoked-glass-background.tsx",
+          "target": "@components/hangry-ui/shader/smoked-glass-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/smoked-glass-background.wgsl",
+          "target": "@components/hangry-ui/shader/smoked-glass-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "moire-waves-background",
+      "title": "Moire Waves",
+      "description": "Click to shift the phase of two interfering line screens.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/moire-waves-background.tsx",
+          "target": "@components/hangry-ui/shader/moire-waves-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/moire-waves-background.wgsl",
+          "target": "@components/hangry-ui/shader/moire-waves-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "volumetric-smoke-background",
+      "title": "Volumetric Smoke",
+      "description": "Move through the plume and tap to blow a pocket of clear air.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/volumetric-smoke-background.tsx",
+          "target": "@components/hangry-ui/shader/volumetric-smoke-background.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/volumetric-smoke-background.wgsl",
+          "target": "@components/hangry-ui/shader/volumetric-smoke-background.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "mercury-wordmark",
+      "title": "Mercury Wordmark",
+      "description": "Tap to send a liquid silver crest through the lettering.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/mercury-wordmark.tsx",
+          "target": "@components/hangry-ui/shader/mercury-wordmark.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/mercury-wordmark.wgsl",
+          "target": "@components/hangry-ui/shader/mercury-wordmark.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/wordmark-shader.shared.tsx",
+          "target": "@components/hangry-ui/shader/wordmark-shader.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/shader-art/mercury.svg",
+          "target": "public/shader-art/mercury.svg"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "embossed-wordmark",
+      "title": "Embossed Wordmark",
+      "description": "Move the light over the raised edges. Tap to reverse the relief.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/embossed-wordmark.tsx",
+          "target": "@components/hangry-ui/shader/embossed-wordmark.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/embossed-wordmark.wgsl",
+          "target": "@components/hangry-ui/shader/embossed-wordmark.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/wordmark-shader.shared.tsx",
+          "target": "@components/hangry-ui/shader/wordmark-shader.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/shader-art/embossed.svg",
+          "target": "public/shader-art/embossed.svg"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "sand-wordmark",
+      "title": "Sand Wordmark",
+      "description": "A tap lifts grains from the letters into the wind.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/sand-wordmark.tsx",
+          "target": "@components/hangry-ui/shader/sand-wordmark.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/sand-wordmark.wgsl",
+          "target": "@components/hangry-ui/shader/sand-wordmark.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/wordmark-shader.shared.tsx",
+          "target": "@components/hangry-ui/shader/wordmark-shader.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/shader-art/sand.svg",
+          "target": "public/shader-art/sand.svg"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "smoke-wordmark",
+      "title": "Smoke Wordmark",
+      "description": "Tap to release a curl of smoke from the text.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/smoke-wordmark.tsx",
+          "target": "@components/hangry-ui/shader/smoke-wordmark.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/smoke-wordmark.wgsl",
+          "target": "@components/hangry-ui/shader/smoke-wordmark.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/wordmark-shader.shared.tsx",
+          "target": "@components/hangry-ui/shader/wordmark-shader.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/shader-art/smoke.svg",
+          "target": "public/shader-art/smoke.svg"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "x-ray-wordmark",
+      "title": "X Ray Wordmark",
+      "description": "Move the inspection window and click to expand the scan.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/x-ray-wordmark.tsx",
+          "target": "@components/hangry-ui/shader/x-ray-wordmark.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/x-ray-wordmark.wgsl",
+          "target": "@components/hangry-ui/shader/x-ray-wordmark.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/wordmark-shader.shared.tsx",
+          "target": "@components/hangry-ui/shader/wordmark-shader.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/shader-art/x-ray.svg",
+          "target": "public/shader-art/x-ray.svg"
+        }
+      ],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "meta": {
+        "category": "shader"
+      }
+    },
+    {
+      "name": "fabric-wordmark",
+      "title": "Fabric Wordmark",
+      "description": "Tap to send a pleat through a woven wordmark.",
+      "type": "registry:component",
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/fabric-wordmark.tsx",
+          "target": "@components/hangry-ui/shader/fabric-wordmark.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/fabric-wordmark.wgsl",
+          "target": "@components/hangry-ui/shader/fabric-wordmark.wgsl"
+        },
+        {
+          "type": "registry:lib",
+          "path": "hangry/shader/shader-renderer.shared.ts",
+          "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/wordmark-shader.shared.tsx",
+          "target": "@components/hangry-ui/shader/wordmark-shader.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/interactive-field.shared.tsx",
+          "target": "@components/hangry-ui/shader/interactive-field.shared.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "hangry/shader/canvas.tsx",
+          "target": "@components/hangry-ui/shader/canvas.tsx"
+        },
+        {
+          "type": "registry:file",
+          "path": "hangry/shader/field.shared.wgsl",
+          "target": "@components/hangry-ui/shader/field.shared.wgsl"
+        },
+        {
+          "type": "registry:file",
+          "path": "public/shader-art/fabric.svg",
+          "target": "public/shader-art/fabric.svg"
         }
       ],
       "dependencies": ["cn@^0.2.6", "motion@^14.14.0", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],

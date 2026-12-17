@@ -3,7 +3,7 @@ import { memo } from "react";
 import { InteractiveField, type StudioImageProps } from "./interactive-field.shared";
 import shader from "./ascii-portrait.wgsl";
 export const AsciiPortrait = memo(function AsciiPortrait({
-  src = "/print-study.svg",
+  src = "/4.webp",
   ...props
 }: StudioImageProps = {}) {
   return (

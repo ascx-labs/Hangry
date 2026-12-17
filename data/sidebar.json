@@ -2134,7 +2134,7 @@
         {
           "label": "Ripple Typography",
           "slug": "ripple-typography",
-          "description": "Refraction waves travel through the Hangry wordmark and follow the pointer.",
+          "description": "Refraction waves travel through the Tide wordmark and follow the pointer.",
           "group": "Logos & Wordmarks"
         },
         {
@@ -2436,6 +2436,150 @@
           "slug": "eclipse-gradient",
           "description": "Offset crescents of peach and ice blue drift around a shadowed disc.",
           "group": "Gradient"
+        },
+        {
+          "label": "Fluted Glass",
+          "slug": "fluted-glass",
+          "description": "Move across the ribs to bend the image. Press to flatten the glass locally.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Liquid Image Transition",
+          "slug": "liquid-image-transition",
+          "description": "Scrub between two photos or press to send a liquid front across them.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Metallic Logo",
+          "slug": "metallic-logo",
+          "description": "Use a transparent SVG or PNG. Press to sweep a reflection over the logo.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Riso Print",
+          "slug": "riso-print",
+          "description": "Press to shift the pink ink plate away from the blue one.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Pixel Sorting",
+          "slug": "pixel-sorting",
+          "description": "Vertical strips sort by luminance. Hold the pointer over a strip and tap to lengthen it.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Magnifying Lens",
+          "slug": "magnifying-lens",
+          "description": "Move the lens and click to increase magnification.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Cyanotype",
+          "slug": "cyanotype",
+          "description": "Tap to expose a brighter patch of the blue print.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Ink Reveal",
+          "slug": "ink-reveal",
+          "description": "Tap to start a fresh ink bloom at the contact point.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Frosted Window",
+          "slug": "frosted-window",
+          "description": "Drag to clear condensation. Tap to leave a fading clear spot.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Point Cloud Image",
+          "slug": "point-cloud-image",
+          "description": "Move to shift depth layers and click to scatter the points.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Light Leak",
+          "slug": "light-leak-background",
+          "description": "Press to open a warm second exposure.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Iridescent Silk",
+          "slug": "iridescent-silk-background",
+          "description": "Pull the folds sideways and press to twist the silk.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Voronoi Glass",
+          "slug": "voronoi-glass-background",
+          "description": "Press to fracture and reorient the facets.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Reaction Diffusion",
+          "slug": "reaction-diffusion-background",
+          "description": "A procedural reaction-diffusion pattern grows around the pointer. Tap to seed a colony.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Anisotropic Gold",
+          "slug": "anisotropic-gold-background",
+          "description": "Move the specular highlight and tap to spin it across concentric machining marks.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Smoked Glass",
+          "slug": "smoked-glass-background",
+          "description": "Tap to slide overlapping tinted panes apart.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Moire Waves",
+          "slug": "moire-waves-background",
+          "description": "Click to shift the phase of two interfering line screens.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Volumetric Smoke",
+          "slug": "volumetric-smoke-background",
+          "description": "Move through the plume and tap to blow a pocket of clear air.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Mercury Wordmark",
+          "slug": "mercury-wordmark",
+          "description": "Tap to send a liquid silver crest through the lettering.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Embossed Wordmark",
+          "slug": "embossed-wordmark",
+          "description": "Move the light over the raised edges. Tap to reverse the relief.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Sand Wordmark",
+          "slug": "sand-wordmark",
+          "description": "A tap lifts grains from the letters into the wind.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Smoke Wordmark",
+          "slug": "smoke-wordmark",
+          "description": "Tap to release a curl of smoke from the text.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "X Ray Wordmark",
+          "slug": "x-ray-wordmark",
+          "description": "Move the inspection window and click to expand the scan.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Fabric Wordmark",
+          "slug": "fabric-wordmark",
+          "description": "Tap to send a pleat through a woven wordmark.",
+          "group": "Logos & Wordmarks"
         }
       ]
     },

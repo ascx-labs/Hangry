@@ -4,8 +4,8 @@ import { StudioWordmark } from "./wordmark-shader.shared";
 import { type WordmarkStudioProps } from "./interactive-field.shared";
 import shader from "./particle-assembly-wordmark.wgsl";
 export const ParticleAssemblyWordmark = memo(function ParticleAssemblyWordmark({
-  src = "/wordmark.svg",
-  alt = "Hangry UI",
+  src = "/shader-art/particle-assembly.svg",
+  alt = "Orbit",
   ...props
 }: WordmarkStudioProps = {}) {
   return (

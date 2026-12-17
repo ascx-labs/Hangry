@@ -1,7 +1,7 @@
 "use client";
 import { memo, useRef, type ComponentProps } from "react";
-import { useReducedMotion, useSpring } from "motion/react";
-import { Canvas, type CanvasProps } from "./canvas";
+import { useSpring } from "motion/react";
+import { Canvas, useShaderReducedMotion, type CanvasProps } from "./canvas";
 
 export interface FieldProps extends ComponentProps<"div"> {
   speed?: number;
@@ -12,6 +12,9 @@ export interface ImageFieldProps extends FieldProps {
   src?: string;
 }
 export interface StudioProps extends FieldProps {
+  zoom?: number;
+  grain?: number;
+
   tint?: string;
   onDraw?: (capture: () => HTMLCanvasElement | undefined) => void;
 }
@@ -24,14 +27,16 @@ export interface DoubleImageProps extends StudioImageProps {
 export interface WordmarkStudioProps extends StudioImageProps {
   alt?: string;
 }
-type Props = StudioProps & { studio?: boolean; secondSrc?: string } & Pick<
-    CanvasProps,
-    "shader" | "fallback" | "lightFallback" | "imageSrc"
-  > & { label: string };
+type Props = StudioProps & {
+  studio?: boolean;
+  secondSrc?: string;
+} & Pick<CanvasProps, "shader" | "fallback" | "lightFallback" | "imageSrc"> & { label: string };
 const spring = { stiffness: 165, damping: 24 };
 export const InteractiveField = memo(function InteractiveField({
   speed = 1,
   studio = false,
+  zoom = 1,
+  grain = 0,
   tint = "",
   intensity = 1,
   interactive = true,
@@ -52,10 +57,15 @@ export const InteractiveField = memo(function InteractiveField({
     ? [1, 3, 5].map((i) => Number.parseInt(tint.slice(i, i + 2), 16) / 255)
     : null;
   const pulse = useRef(-Infinity);
-  const reduced = useReducedMotion();
+  const reduced = useShaderReducedMotion();
   const enabled = interactive && !reduced;
   const rate = Number.isFinite(speed) ? Math.max(0, speed) : 1;
   const gain = Number.isFinite(intensity) ? Math.max(0, Math.min(2, intensity)) : 1;
+  function activate(u: number, v: number) {
+    taps.current = [u, v, taps.current[0], taps.current[1]];
+    previous.current = pulse.current;
+    pulse.current = performance.now();
+  }
   function track(e: React.PointerEvent<HTMLDivElement>) {
     if (!enabled || e.defaultPrevented) return;
     const box = e.currentTarget.getBoundingClientRect();
@@ -71,9 +81,7 @@ export const InteractiveField = memo(function InteractiveField({
     }
     strength.set(1);
     if (e.type === "pointerdown") {
-      taps.current = [u, v, taps.current[0], taps.current[1]];
-      previous.current = pulse.current;
-      pulse.current = performance.now();
+      activate(u, v);
     }
   }
   function leave() {
@@ -86,7 +94,7 @@ export const InteractiveField = memo(function InteractiveField({
       interactionMs={enabled ? 1400 : 0}
       onPointerMove={(e) => {
         onPointerMove?.(e);
-        if (e.pointerType !== "touch") track(e);
+        if (e.pointerType !== "touch" || e.buttons !== 0) track(e);
       }}
       onPointerDown={(e) => {
         onPointerDown?.(e);
@@ -107,7 +115,7 @@ export const InteractiveField = memo(function InteractiveField({
           ...(studio
             ? {
                 tint: rgb ? [...rgb, 1] : [0, 0, 0, 0],
-                tap: taps.current,
+                controls: [Math.max(0.25, zoom), grain, 0, 0],
                 trail: [
                   tailX.get(),
                   tailY.get(),
@@ -116,6 +124,7 @@ export const InteractiveField = memo(function InteractiveField({
                 ],
               }
             : {}),
+          tap: taps.current,
           metrics: [...size, time * rate, gain],
           pointer: [
             x.get(),

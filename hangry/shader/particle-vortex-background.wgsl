@@ -1,7 +1,7 @@
 import { hash2 } from "./field.shared.wgsl";
 
 struct Theme {mode: vec4f};
-struct Config {metrics: vec4f, pointer: vec4f};
+struct Config {metrics: vec4f, pointer: vec4f, tap: vec4f};
 @group(1) @binding(0) var<uniform> theme: Theme;
 @group(0) @binding(0) var<uniform> cfg: Config;
 
@@ -12,8 +12,10 @@ struct Config {metrics: vec4f, pointer: vec4f};
   let delta = (uv-cfg.pointer.xy)*aspect;
   let radius = length(delta);
   let hover = cfg.pointer.z * exp(-10.0*radius*radius);
-  let pulse = cfg.pointer.w * sin(32.0*radius + 12.0*cfg.pointer.w) * exp(-3.0*radius);
-  let p = (uv-0.5)*aspect + delta*(0.38*hover+0.32*pulse);
+  let hit = (uv - cfg.tap.xy) * aspect;
+  let impact = cfg.pointer.w * exp(-9.0 * dot(hit, hit));
+  let rest = (uv-0.5)*aspect + delta*(0.38*hover);
+  let p = rest + impact * (vec2f(hit.y,-hit.x)*2.7);
   let base = select(vec3f(5.0,8.0,29.0)/255.0,vec3f(25.0,23.0,57.0)/255.0,light);
   let mid = select(vec3f(63.0,92.0,240.0)/255.0,vec3f(151.0,122.0,222.0)/255.0,light);
   let peak = select(vec3f(255.0,246.0,209.0)/255.0,vec3f(255.0,163.0,74.0)/255.0,light);

@@ -4,8 +4,8 @@ import { StudioWordmark } from "./wordmark-shader.shared";
 import { type WordmarkStudioProps } from "./interactive-field.shared";
 import shader from "./laser-scan-wordmark.wgsl";
 export const LaserScanWordmark = memo(function LaserScanWordmark({
-  src = "/wordmark.svg",
-  alt = "Hangry UI",
+  src = "/shader-art/laser-scan.svg",
+  alt = "SCAN",
   ...props
 }: WordmarkStudioProps = {}) {
   return (

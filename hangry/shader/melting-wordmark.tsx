@@ -4,8 +4,8 @@ import { StudioWordmark } from "./wordmark-shader.shared";
 import { type WordmarkStudioProps } from "./interactive-field.shared";
 import shader from "./melting-wordmark.wgsl";
 export const MeltingWordmark = memo(function MeltingWordmark({
-  src = "/wordmark.svg",
-  alt = "Hangry UI",
+  src = "/shader-art/melting.svg",
+  alt = "Melt",
   ...props
 }: WordmarkStudioProps = {}) {
   return (

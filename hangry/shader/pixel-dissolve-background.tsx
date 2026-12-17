@@ -4,7 +4,7 @@ import shader from "./pixel-dissolve-background.wgsl";
 
 export type PixelDissolveBackgroundProps = ImageFieldProps;
 export const PixelDissolveBackground = memo(function PixelDissolveBackground({
-  src = "/2.webp",
+  src = "/3.webp",
   ...props
 }: PixelDissolveBackgroundProps = {}) {
   return (

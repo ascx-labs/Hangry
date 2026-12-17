@@ -1,0 +1,35 @@
+import { ShaderPlayground } from "@/components/registry/shader-playground";
+import { SandWordmark } from "@/hangry/shader/sand-wordmark";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="sand-wordmark" />
+
+<ShaderPlayground images={1} name="sand-wordmark" componentName="SandWordmark" effect={SandWordmark} />
+
+<DocsReveal stagger>
+
+A tap lifts grains from the letters into the wind.
+
+## Installation
+
+<InstallationMenu name="sand-wordmark" />
+
+## How to use
+
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input. Replace the bundled image with `src`. Use a same-origin image or one that permits cross-origin access. Set `tint` to a six-digit hex color to customize the palette.
+
+Use `zoom` to adjust scale and `grain` (0–1) to add film texture.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { SandWordmark } from "@/components/hangry-ui/shader/sand-wordmark";
+
+<SandWordmark speed={0.8} className="min-h-96" />;
+```
+
+<DocsDependencies name="sand-wordmark" />
+
+</DocsReveal>

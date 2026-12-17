@@ -8,19 +8,26 @@ import { toast } from "@/hangry/components/toast";
 import type { StudioProps } from "@/hangry/shader/interactive-field.shared";
 import ComponentPreview from "./component-preview";
 
-const initial = { speed: 1, intensity: 1, tint: "" };
+const initial = { speed: 1, intensity: 1, zoom: 1, grain: 0, tint: "" };
 type Settings = typeof initial;
-type Props = { name: string; componentName: string; effect: ComponentType<StudioProps> };
+type Props = {
+  images?: 1 | 2;
+  name: string;
+  componentName: string;
+  effect: ComponentType<StudioProps>;
+};
 const hex = /^#[a-f0-9]{6}$/i;
 
 function readSettings() {
   const query = new URLSearchParams(location.search);
-  function number(key: string) {
-    const value = Number(query.get(key) ?? 1);
-    return Number.isFinite(value) ? Math.min(2, Math.max(0, value)) : 1;
+  function number(key: string, fallback = 1) {
+    const value = Number(query.get(key) ?? fallback);
+    return Number.isFinite(value) ? Math.min(2, Math.max(0, value)) : fallback;
   }
   const tint = query.get("tint") ?? "";
   return {
+    zoom: Math.max(0.25, number("zoom")),
+    grain: Math.min(1, number("grain", 0)),
     speed: number("speed"),
     intensity: number("intensity"),
     tint: hex.test(tint) ? tint : "",
@@ -76,7 +83,103 @@ const PerformanceReadout = memo(function PerformanceReadout({
   );
 });
 
+function useUpload() {
+  const [upload, setUpload] = useState<{ url: string; name: string }>();
+  useEffect(
+    () => () => {
+      if (upload) URL.revokeObjectURL(upload.url);
+    },
+    [upload],
+  );
+  function select(file?: File) {
+    setUpload(file ? { url: URL.createObjectURL(file), name: file.name } : undefined);
+  }
+  return { upload, select };
+}
+const StudioControls = memo(function StudioControls({
+  settings,
+  setSettings,
+  images,
+  select,
+}: {
+  settings: Settings;
+  setSettings: React.Dispatch<React.SetStateAction<Settings>>;
+  images?: 1 | 2;
+  select: ((file?: File) => void)[];
+}) {
+  const { speed, intensity, zoom, grain } = settings;
+  return (
+    <>
+      {" "}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Slider
+          label="Speed"
+          value={speed}
+          min={0}
+          max={2}
+          step={0.01}
+          onValueChange={(value) => setSettings((s) => ({ ...s, speed: value }))}
+        />
+        <Slider
+          label="Intensity"
+          value={intensity}
+          min={0}
+          max={2}
+          step={0.01}
+          onValueChange={(value) => setSettings((s) => ({ ...s, intensity: value }))}
+        />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Slider
+          label="Scale"
+          value={zoom}
+          min={0.25}
+          max={2}
+          step={0.01}
+          onValueChange={(zoom) => setSettings((s) => ({ ...s, zoom }))}
+        />
+        <Slider
+          label="Grain"
+          value={grain}
+          min={0}
+          max={1}
+          step={0.01}
+          onValueChange={(grain) => setSettings((s) => ({ ...s, grain }))}
+        />
+        {Array.from({ length: images ?? 0 }, (_, i) => (
+          <label key={i} className="text-sm font-medium">
+            {i ? "Second image" : "Image or SVG"}
+            <input
+              className="mt-2 block w-full text-sm"
+              type="file"
+              accept="image/*"
+              onChange={(e) => {
+                select[i](e.target.files?.[0]);
+              }}
+            />
+          </label>
+        ))}
+      </div>
+    </>
+  );
+});
+function randomSettings(): Settings {
+  const random = () => Math.round((0.35 + Math.random() * 1.35) * 100) / 100;
+  return {
+    zoom: random(),
+    grain: random() / 2,
+    speed: random(),
+    intensity: random(),
+    tint:
+      "#" +
+      Math.floor(Math.random() * 16777216)
+        .toString(16)
+        .padStart(6, "0"),
+  };
+}
+
 export const ShaderPlayground = memo(function ShaderPlayground({
+  images,
   effect: Effect,
   name,
   componentName,
@@ -102,24 +205,26 @@ export const ShaderPlayground = memo(function ShaderPlayground({
     setSettings(next);
     setPickerKey((k) => k + 1);
   }
-  function randomize() {
-    const random = () => Math.round((0.35 + Math.random() * 1.35) * 100) / 100;
-    replace({
-      speed: random(),
-      intensity: random(),
-      tint:
-        "#" +
-        Math.floor(Math.random() * 16777216)
-          .toString(16)
-          .padStart(6, "0"),
-    });
-  }
-  const { speed, intensity, tint } = settings;
-  const snippet = `import { ${componentName} } from "@/components/hangry-ui/shader/${name}";\n\n<${componentName} speed={${speed}} intensity={${intensity}}${tint ? ' tint="' + tint + '"' : ""} className="min-h-96" />`;
+  const [resetKey, setResetKey] = useState(0);
+  const first = useUpload(),
+    second = useUpload();
+  const imageProps = {
+    ...(first.upload && { src: first.upload.url }),
+    ...(second.upload && { secondSrc: second.upload.url }),
+  };
+  const files = [first.upload, second.upload]
+    .map((file, i) => {
+      if (!file) return "";
+      const prop = i ? "secondSrc" : "src";
+      return " " + prop + "={" + JSON.stringify("/" + file.name) + "}";
+    })
+    .join("");
+  const { speed, intensity, tint, zoom, grain } = settings;
+  const snippet = `import { ${componentName} } from "@/components/hangry-ui/shader/${name}";\n\n<${componentName} speed={${speed}} zoom={${zoom}} grain={${grain}}${files} intensity={${intensity}}${tint ? ' tint="' + tint + '"' : ""} className="min-h-96" />`;
   return (
     <>
       <ComponentPreview fullBleed className="min-h-[clamp(24rem,58dvh,42rem)]!">
-        <Effect {...settings} onDraw={onDraw} className="size-full" />
+        <Effect {...settings} {...imageProps} onDraw={onDraw} className="size-full" />
       </ComponentPreview>
       <section
         aria-label="Shader controls"
@@ -129,24 +234,19 @@ export const ShaderPlayground = memo(function ShaderPlayground({
           <h2 className="typography-section-title">Playground</h2>
           <PerformanceReadout frames={frames} />
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Slider
-            label="Speed"
-            value={speed}
-            min={0}
-            max={2}
-            step={0.01}
-            onValueChange={(value) => setSettings((s) => ({ ...s, speed: value }))}
-          />
-          <Slider
-            label="Intensity"
-            value={intensity}
-            min={0}
-            max={2}
-            step={0.01}
-            onValueChange={(value) => setSettings((s) => ({ ...s, intensity: value }))}
-          />
-        </div>
+        <StudioControls
+          key={resetKey}
+          settings={settings}
+          setSettings={setSettings}
+          images={images}
+          select={[first.select, second.select]}
+        />
+        {files.length > 0 && (
+          <p className="typography-body">
+            Files stay local. Shared links use the default images. Put your files in public to use
+            the copied code.
+          </p>
+        )}
         <details>
           <summary className="cursor-pointer text-sm font-medium">
             Palette · {tint || "Original"}
@@ -170,10 +270,19 @@ export const ShaderPlayground = memo(function ShaderPlayground({
           </div>
         </details>
         <div className="flex flex-wrap gap-2">
-          <Button size="compact" variant="outline" onClick={randomize}>
+          <Button size="compact" variant="outline" onClick={() => replace(randomSettings())}>
             Randomize
           </Button>
-          <Button size="compact" variant="ghost" onClick={() => replace(initial)}>
+          <Button
+            size="compact"
+            variant="ghost"
+            onClick={() => {
+              replace(initial);
+              first.select();
+              second.select();
+              setResetKey((k) => k + 1);
+            }}
+          >
             Reset
           </Button>
           <Button size="compact" variant="outline" onClick={() => copy(shareLink(settings))}>

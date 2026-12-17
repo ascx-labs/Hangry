@@ -1,6 +1,6 @@
 
 struct Theme {mode: vec4f};
-struct Config {metrics: vec4f, pointer: vec4f};
+struct Config {metrics: vec4f, pointer: vec4f, tap: vec4f};
 @group(1) @binding(0) var<uniform> theme: Theme;
 @group(0) @binding(0) var<uniform> cfg: Config;
 
@@ -11,17 +11,19 @@ struct Config {metrics: vec4f, pointer: vec4f};
   let delta = (uv-cfg.pointer.xy)*aspect;
   let radius = length(delta);
   let hover = cfg.pointer.z * exp(-10.0*radius*radius);
-  let pulse = cfg.pointer.w * sin(32.0*radius + 12.0*cfg.pointer.w) * exp(-3.0*radius);
-  let p = (uv-0.5)*aspect + delta*(0.38*hover+0.32*pulse);
+  let hit = (uv - cfg.tap.xy) * aspect;
+  let impact = cfg.pointer.w * exp(-9.0 * dot(hit, hit));
+  let rest = (uv-0.5)*aspect + delta*(0.38*hover);
+  let p = rest + impact * (round(hit*12.0)*0.06);
   let base = select(vec3f(6.0,12.0,9.0)/255.0,vec3f(246.0,251.0,241.0)/255.0,light);
   let mid = select(vec3f(23.0,37.0,27.0)/255.0,vec3f(211.0,230.0,207.0)/255.0,light);
   let peak = select(vec3f(191.0,255.0,80.0)/255.0,vec3f(19.0,92.0,37.0)/255.0,light);
 
-  let grid=(uv-0.5)*aspect*42.0;
+  let grid=p*42.0;
   let cell=(floor(grid)+0.5)/42.0;
   let d=length(fract(grid)-0.5);
   let wave=0.5+0.5*cos(24.0*length(cell)+3.0*sin(cell.x*4.0-t)-t*1.4);
-  let value=clamp(wave*wave+hover+pulse,0.0,1.0);
+  let value=clamp(wave*wave+hover+impact,0.0,1.0);
   let color=mix(base,mix(mid,peak,value),1.0-smoothstep(0.29,0.36,d));
   let gain = clamp(cfg.metrics.w,0.0,2.0);
   return vec4f(clamp(base+(color-base)*gain,vec3f(0),vec3f(1)),1.0);

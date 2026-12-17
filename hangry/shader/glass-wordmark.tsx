@@ -4,8 +4,8 @@ import { StudioWordmark } from "./wordmark-shader.shared";
 import { type WordmarkStudioProps } from "./interactive-field.shared";
 import shader from "./glass-wordmark.wgsl";
 export const GlassWordmark = memo(function GlassWordmark({
-  src = "/wordmark.svg",
-  alt = "Hangry UI",
+  src = "/shader-art/glass.svg",
+  alt = "Glass",
   ...props
 }: WordmarkStudioProps = {}) {
   return (

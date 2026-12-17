@@ -3,14 +3,29 @@
 import {
   memo,
   useEffect,
+  useSyncExternalStore,
   useRef,
   type ReactNode,
   type ComponentProps,
   type RefObject,
 } from "react";
-import { useReducedMotion } from "motion/react";
+
 import { createShaderRenderer, type PostProcessOptions } from "./shader-renderer.shared";
 import { cn } from "cn";
+
+const motionQuery = "(prefers-reduced-motion: reduce)";
+function watchMotion(update: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener("change", update);
+  return () => media.removeEventListener("change", update);
+}
+export function useShaderReducedMotion() {
+  return useSyncExternalStore(
+    watchMotion,
+    () => window.matchMedia(motionQuery).matches,
+    () => true,
+  );
+}
 
 type RendererOptions = Parameters<typeof createShaderRenderer>[2];
 // Selector shared with background-motion.css.
@@ -58,7 +73,7 @@ export const Canvas = memo(function Canvas({
   const canvasRef = externalCanvasRef ?? internalCanvasRef;
   const latestUniforms = useRef(uniforms);
   const rendererRef = useRef<ReturnType<typeof createShaderRenderer> | null>(null);
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useShaderReducedMotion();
   const minDpr = typeof dpr === "number" ? dpr : dpr[0];
   const maxDpr = typeof dpr === "number" ? dpr : dpr[1];
   useEffect(() => {

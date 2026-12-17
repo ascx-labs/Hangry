@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<rect width="1200" height="720" fill="#101225"/>
+<rect x="0" y="0" width="150" height="525" fill="#fff"/>
+<rect x="150" y="0" width="150" height="525" fill="#ffdf2b"/>
+<rect x="300" y="0" width="150" height="525" fill="#25eed5"/>
+<rect x="450" y="0" width="150" height="525" fill="#3bce4a"/>
+<rect x="600" y="0" width="150" height="525" fill="#e044bd"/>
+<rect x="750" y="0" width="150" height="525" fill="#fb3020"/>
+<rect x="900" y="0" width="150" height="525" fill="#2028b4"/>
+<rect x="1050" y="0" width="150" height="525" fill="#101010"/>
+<rect x="212" y="525" width="226" height="195" fill="white"/>
+<rect x="438" y="525" width="218" height="195" fill="#461481"/>
+<circle cx="600" cy="292" r="187" fill="#10121d"/>
+<rect x="455" y="200" width="290" height="22" fill="white"/>
+<rect x="455" y="245" width="290" height="22" fill="white"/>
+<rect x="455" y="290" width="290" height="22" fill="white"/>
+<rect x="455" y="335" width="290" height="22" fill="white"/>
+<rect x="455" y="380" width="290" height="22" fill="white"/>
+
+</svg>

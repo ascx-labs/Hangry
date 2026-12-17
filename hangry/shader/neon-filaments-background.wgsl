@@ -1,6 +1,6 @@
 
 struct Theme {mode: vec4f};
-struct Config {metrics: vec4f, pointer: vec4f};
+struct Config {metrics: vec4f, pointer: vec4f, tap: vec4f};
 @group(1) @binding(0) var<uniform> theme: Theme;
 @group(0) @binding(0) var<uniform> cfg: Config;
 
@@ -11,8 +11,10 @@ struct Config {metrics: vec4f, pointer: vec4f};
   let delta = (uv-cfg.pointer.xy)*aspect;
   let radius = length(delta);
   let hover = cfg.pointer.z * exp(-10.0*radius*radius);
-  let pulse = cfg.pointer.w * sin(32.0*radius + 12.0*cfg.pointer.w) * exp(-3.0*radius);
-  let p = (uv-0.5)*aspect + delta*(0.38*hover+0.32*pulse);
+  let hit = (uv - cfg.tap.xy) * aspect;
+  let impact = cfg.pointer.w * exp(-9.0 * dot(hit, hit));
+  let rest = (uv-0.5)*aspect + delta*(0.38*hover);
+  let p = rest + impact * (vec2f(hit.y*1.5,0.16));
   let base = select(vec3f(6.0,6.0,23.0)/255.0,vec3f(22.0,15.0,50.0)/255.0,light);
   let mid = select(vec3f(46.0,223.0,255.0)/255.0,vec3f(118.0,161.0,255.0)/255.0,light);
   let peak = select(vec3f(255.0,48.0,139.0)/255.0,vec3f(255.0,159.0,53.0)/255.0,light);

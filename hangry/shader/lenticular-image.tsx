@@ -3,8 +3,8 @@ import { memo } from "react";
 import { InteractiveField, type DoubleImageProps } from "./interactive-field.shared";
 import shader from "./lenticular-image.wgsl";
 export const LenticularImage = memo(function LenticularImage({
-  src = "/1.webp",
-  secondSrc = "/2.webp",
+  src = "/shader-art/arches.svg",
+  secondSrc = "/shader-art/staircase.svg",
   ...props
 }: DoubleImageProps = {}) {
   return (

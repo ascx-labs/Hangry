@@ -1,0 +1,35 @@
+import { ShaderPlayground } from "@/components/registry/shader-playground";
+import { IridescentSilkBackground } from "@/hangry/shader/iridescent-silk-background";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="iridescent-silk-background" />
+
+<ShaderPlayground name="iridescent-silk-background" componentName="IridescentSilkBackground" effect={IridescentSilkBackground} />
+
+<DocsReveal stagger>
+
+Pull the folds sideways and press to twist the silk.
+
+## Installation
+
+<InstallationMenu name="iridescent-silk-background" />
+
+## How to use
+
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input. Set `tint` to a six-digit hex color to customize the palette.
+
+Use `zoom` to adjust scale and `grain` (0–1) to add film texture.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { IridescentSilkBackground } from "@/components/hangry-ui/shader/iridescent-silk-background";
+
+<IridescentSilkBackground speed={0.8} className="min-h-96" />;
+```
+
+<DocsDependencies name="iridescent-silk-background" />
+
+</DocsReveal>

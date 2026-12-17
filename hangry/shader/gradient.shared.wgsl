@@ -1,12 +1,9 @@
 // Preserve the composition on tall displays without stretching circular features.
-export fn gradientPoint(uv: vec2f, aspect: vec2f, pointer: vec4f, tap: vec2f) -> vec2f {
+export fn gradientPoint(uv: vec2f, aspect: vec2f, pointer: vec4f) -> vec2f {
   let scale = aspect / max(0.5, min(1.0, aspect.x));
   let delta = (uv - pointer.xy) * scale;
   let hover = pointer.z * exp(-10.0 * dot(delta, delta));
-  let offset = (uv - tap) * scale;
-  let radius = length(offset);
-  let wave = pointer.w * sin(32.0 * radius + 12.0 * pointer.w) * exp(-3.0 * radius);
-  return (uv - 0.5) * scale + delta * (0.38 * hover) + offset * (0.32 * wave);
+  return (uv - 0.5) * scale + delta * (0.38 * hover);
 }
 
 // Apply intensity last so zero always yields a uniform background in both themes.
