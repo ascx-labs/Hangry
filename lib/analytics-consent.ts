@@ -1,10 +1,11 @@
-import posthog from "posthog-js/full/no-external";
+import type posthogClient from "posthog-js/full/no-external";
 
 export type AnalyticsConsent = "accepted" | "rejected";
 const storageKey = "hangry-ui-analytics-consent";
 const changeEvent = "analytics-consent-change";
 let sessionConsent: AnalyticsConsent | undefined;
-let initialized = false;
+let posthog: typeof posthogClient | undefined;
+let loading = false;
 
 export function getAnalyticsConsent(): AnalyticsConsent | null {
   if (sessionConsent) return sessionConsent;
@@ -17,14 +18,12 @@ export function getAnalyticsConsent(): AnalyticsConsent | null {
 }
 
 export function syncAnalyticsConsent() {
-  const localHost = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
-
   if (getAnalyticsConsent() === "rejected") {
-    if (initialized) posthog.opt_out_capturing();
+    posthog?.opt_out_capturing();
     return;
   }
 
-  if (initialized) {
+  if (posthog) {
     posthog.opt_in_capturing({ captureEventName: false });
     return;
   }
@@ -32,7 +31,25 @@ export function syncAnalyticsConsent() {
   const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
   if (!key || !process.env.NEXT_PUBLIC_POSTHOG_HOST) return;
 
-  posthog.init(key, {
+  if (loading) return;
+
+  loading = true;
+  void import("posthog-js/full/no-external")
+    .then(({ default: client }) => {
+      // Consent can change while the SDK is downloading.
+      if (getAnalyticsConsent() === "rejected") return;
+      initializeAnalytics(client, key);
+      posthog = client;
+    })
+    .catch((error) => console.error("Analytics initialization failed", error))
+    .finally(() => {
+      loading = false;
+    });
+}
+
+function initializeAnalytics(client: typeof posthogClient, key: string) {
+  const localHost = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+  client.init(key, {
     api_host: "/ingest",
     defaults: "2026-01-30",
     autocapture: true,
@@ -75,7 +92,6 @@ export function syncAnalyticsConsent() {
     loaded: (client) => client.opt_in_capturing(),
     debug: process.env.NODE_ENV === "development",
   });
-  initialized = true;
 }
 
 export function setAnalyticsConsent(consent: AnalyticsConsent) {

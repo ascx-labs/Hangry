@@ -1,3 +1,4 @@
+import type { MDXContent } from "mdx/types";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getRegistryItem, getRegistryItemHref, type RegistryCategory } from "@/lib/registry";
 import { logCatalogDetailRendered } from "@/lib/posthog-logger";
@@ -9,16 +10,17 @@ import DocsToc from "@/components/registry/docs-toc";
 export default async function DetailPage({
   name,
   category,
-}: {
+  loadContent,
+}: Readonly<{
   name: string;
   category: RegistryCategory;
-}) {
+  loadContent: () => Promise<{ default: MDXContent }>;
+}>) {
   const item = getRegistryItem(name, category);
   if (!item) notFound();
   if (item.meta?.documentationPage) permanentRedirect(getRegistryItemHref(item));
   if (category === "components" || category === "blocks") logCatalogDetailRendered(category, name);
-  const folder = category === "components" ? "[slugs]" : "[slug]";
-  const { default: Content } = await import(`../../app/(docs)/${category}/${folder}/${name}.mdx`);
+  const { default: Content } = await loadContent();
 
   const categoryTitle = {
     components: "Components",

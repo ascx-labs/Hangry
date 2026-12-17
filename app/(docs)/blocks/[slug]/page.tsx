@@ -35,7 +35,7 @@ export async function generateMetadata(
   };
 }
 
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+export default async function Page({ params }: { readonly params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  return <DetailPage name={slug} category="blocks" />;
+  return <DetailPage name={slug} category="blocks" loadContent={() => import(`./${slug}.mdx`)} />;
 }

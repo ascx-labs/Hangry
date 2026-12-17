@@ -24,10 +24,10 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
     />
     <CodeBlock
       commands={{
-        bun: "bun add prism-react-renderer prismjs",
-        npm: "npm install prism-react-renderer prismjs",
-        pnpm: "pnpm add prism-react-renderer prismjs",
-        yarn: "yarn add prism-react-renderer prismjs",
+        bun: "bun add highlight.js",
+        npm: "npm install highlight.js",
+        pnpm: "pnpm add highlight.js",
+        yarn: "yarn add highlight.js",
       }}
     />
   </div>
@@ -35,7 +35,7 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
 
 <DocsReveal stagger>
 
-A scrollable code block framed by Guide Card's lines and corner crosses, with filename or package-manager tabs positioned just above the top border. Includes syntax highlighting, line numbers, and a copy button. Syntax highlighting safely escapes markup and uses global theme colors.
+A scrollable code block with optional line numbers, a filename, package-manager tabs, and a copy button. Highlight.js loads as the code approaches the viewport.
 
 ## Installation
 

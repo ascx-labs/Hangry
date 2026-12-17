@@ -1604,9 +1604,9 @@
       "description": "A scrollable code block with a filename, optional line numbers, and a copy button.",
       "files": [
         {
-          "path": "hangry/components/guide-card.tsx",
+          "path": "hangry/components/highlighted-code.shared.tsx",
           "type": "registry:component",
-          "target": "@components/hangry-ui/components/guide-card.tsx"
+          "target": "@components/hangry-ui/components/highlighted-code.shared.tsx"
         },
         {
           "path": "hangry/components/code-block.tsx",
@@ -1633,8 +1633,7 @@
         "@ridemountainpig/svgl-react@^1.0.18",
         "cn@^0.2.6",
         "lucide-react@^1.48.0",
-        "prism-react-renderer@^2.4.1",
-        "prismjs@^1.30.0",
+        "highlight.js@^11.13.0",
         "motion@^14.14.0"
       ],
       "meta": {
