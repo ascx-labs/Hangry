@@ -26,6 +26,8 @@ export interface CanvasProps extends ComponentProps<"div"> {
   animated?: boolean;
   interactionMs?: number;
   imageSrc?: string;
+  secondSrc?: string;
+  onDraw?: (capture: () => HTMLCanvasElement | undefined) => void;
   fps?: number;
   dpr?: number | [number, number];
   postProcess?: PostProcessOptions;
@@ -43,6 +45,8 @@ export const Canvas = memo(function Canvas({
   animated = true,
   interactionMs = 0,
   imageSrc,
+  secondSrc,
+  onDraw,
   fps = 30,
   dpr = 1,
   postProcess,
@@ -68,6 +72,8 @@ export const Canvas = memo(function Canvas({
       uniforms: (time, size, gpu) => latestUniforms.current(time, size, gpu),
       animated: animated && !reducedMotion,
       imageSrc,
+      secondSrc,
+      onDraw,
       interactionMs: reducedMotion ? 0 : interactionMs,
       fps,
       surface: { dpr: minDpr === maxDpr ? minDpr : [minDpr, maxDpr] },
@@ -82,6 +88,8 @@ export const Canvas = memo(function Canvas({
     shader,
     label,
     imageSrc,
+    secondSrc,
+    onDraw,
     interactionMs,
     animated,
     reducedMotion,

@@ -11,11 +11,28 @@ export interface FieldProps extends ComponentProps<"div"> {
 export interface ImageFieldProps extends FieldProps {
   src?: string;
 }
-type Props = FieldProps &
-  Pick<CanvasProps, "shader" | "fallback" | "lightFallback" | "imageSrc"> & { label: string };
+export interface StudioProps extends FieldProps {
+  tint?: string;
+  onDraw?: (capture: () => HTMLCanvasElement | undefined) => void;
+}
+export interface StudioImageProps extends StudioProps {
+  src?: string;
+}
+export interface DoubleImageProps extends StudioImageProps {
+  secondSrc?: string;
+}
+export interface WordmarkStudioProps extends StudioImageProps {
+  alt?: string;
+}
+type Props = StudioProps & { studio?: boolean; secondSrc?: string } & Pick<
+    CanvasProps,
+    "shader" | "fallback" | "lightFallback" | "imageSrc"
+  > & { label: string };
 const spring = { stiffness: 165, damping: 24 };
 export const InteractiveField = memo(function InteractiveField({
   speed = 1,
+  studio = false,
+  tint = "",
   intensity = 1,
   interactive = true,
   onPointerMove,
@@ -27,6 +44,13 @@ export const InteractiveField = memo(function InteractiveField({
   const x = useSpring(0.5, spring),
     y = useSpring(0.5, spring),
     strength = useSpring(0, spring);
+  const tailX = useSpring(x, { stiffness: 40, damping: 14 });
+  const tailY = useSpring(y, { stiffness: 40, damping: 14 });
+  const taps = useRef([0.5, 0.5, 0.5, 0.5]);
+  const previous = useRef(-Infinity);
+  const rgb = /^#[0-9a-f]{6}$/i.test(tint)
+    ? [1, 3, 5].map((i) => Number.parseInt(tint.slice(i, i + 2), 16) / 255)
+    : null;
   const pulse = useRef(-Infinity);
   const reduced = useReducedMotion();
   const enabled = interactive && !reduced;
@@ -46,6 +70,11 @@ export const InteractiveField = memo(function InteractiveField({
       y.set(v);
     }
     strength.set(1);
+    if (e.type === "pointerdown") {
+      taps.current = [u, v, taps.current[0], taps.current[1]];
+      previous.current = pulse.current;
+      pulse.current = performance.now();
+    }
   }
   function leave() {
     strength.set(0);
@@ -63,7 +92,6 @@ export const InteractiveField = memo(function InteractiveField({
         onPointerDown?.(e);
         if (enabled && !e.defaultPrevented && e.button === 0) {
           track(e);
-          pulse.current = performance.now();
         }
       }}
       onPointerCancel={(e) => {
@@ -76,6 +104,18 @@ export const InteractiveField = memo(function InteractiveField({
       }}
       uniforms={(time, size) => ({
         cfg: {
+          ...(studio
+            ? {
+                tint: rgb ? [...rgb, 1] : [0, 0, 0, 0],
+                tap: taps.current,
+                trail: [
+                  tailX.get(),
+                  tailY.get(),
+                  enabled ? Math.max(0, 1 - (performance.now() - previous.current) / 1100) : 0,
+                  0,
+                ],
+              }
+            : {}),
           metrics: [...size, time * rate, gain],
           pointer: [
             x.get(),

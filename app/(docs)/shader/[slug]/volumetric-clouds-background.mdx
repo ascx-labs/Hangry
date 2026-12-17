@@ -1,0 +1,33 @@
+import { ShaderPlayground } from "@/components/registry/shader-playground";
+import { VolumetricCloudsBackground } from "@/hangry/shader/volumetric-clouds-background";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="volumetric-clouds-background" />
+
+<ShaderPlayground name="volumetric-clouds-background" componentName="VolumetricCloudsBackground" effect={VolumetricCloudsBackground} />
+
+<DocsReveal stagger>
+
+Layered cloud banks catch sunlight as the wind changes.
+
+## Installation
+
+<InstallationMenu name="volumetric-clouds-background" />
+
+## How to use
+
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input. Set `tint` to a six-digit hex color to customize the palette.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { VolumetricCloudsBackground } from "@/components/hangry-ui/shader/volumetric-clouds-background";
+
+<VolumetricCloudsBackground speed={0.8} className="min-h-96" />;
+```
+
+<DocsDependencies name="volumetric-clouds-background" />
+
+</DocsReveal>

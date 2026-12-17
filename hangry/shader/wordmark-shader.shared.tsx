@@ -1,9 +1,11 @@
 "use client";
 
 import { memo, useEffect, useRef } from "react";
+import { InteractiveField, type WordmarkStudioProps } from "./interactive-field.shared";
 import { useReducedMotion } from "motion/react";
 import { createShaderRenderer } from "@/hangry/shader/shader-renderer.shared";
 
+const defaultWordmark = "/wordmark.svg";
 type RendererOptions = Parameters<typeof createShaderRenderer>[2];
 export interface WordmarkSourceProps {
   src?: string;
@@ -31,11 +33,11 @@ export const WordmarkShader = memo(function WordmarkShader({
   surface,
   baseBrightness = 0,
   distort = false,
-  src = "/wordmark.svg",
+  src = defaultWordmark,
   alt = "Hangry UI",
 }: WordmarkShaderProps) {
   const image = `url(${JSON.stringify(src)})`;
-  const lightImage = src === "/wordmark.svg" ? 'url("/wordmark-light.svg")' : image;
+  const lightImage = src === defaultWordmark ? 'url("/wordmark-light.svg")' : image;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const markRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
@@ -133,5 +135,21 @@ export const WordmarkShader = memo(function WordmarkShader({
         </div>
       </div>
     </div>
+  );
+});
+
+export const StudioWordmark = memo(function StudioWordmark({
+  src = defaultWordmark,
+  alt = "Hangry UI",
+  ...props
+}: WordmarkStudioProps &
+  Pick<
+    React.ComponentProps<typeof InteractiveField>,
+    "shader" | "label" | "fallback" | "lightFallback"
+  >) {
+  return (
+    <InteractiveField {...props} studio imageSrc={src}>
+      <span className="sr-only">{alt}</span>
+    </InteractiveField>
   );
 });

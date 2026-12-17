@@ -35,6 +35,8 @@ interface ShaderRendererOptions {
   themeAware?: boolean;
   themeMask?: boolean;
   imageSrc?: string;
+  secondSrc?: string;
+  onDraw?: (capture: () => HTMLCanvasElement | undefined) => void;
   interactionMs?: number;
 }
 
@@ -174,6 +176,14 @@ function schedule(
   };
 }
 
+async function loadImages(device: Gpu, signal: AbortSignal, imageSrc?: string, secondSrc?: string) {
+  if (!imageSrc) return {};
+  const bindings = await loadImage(device, imageSrc, signal);
+  if (!secondSrc || signal.aborted) return bindings;
+  const second = await loadImage(device, secondSrc, signal);
+  return { ...bindings, second: second.photo };
+}
+
 function createSession(
   canvas: HTMLCanvasElement,
   source: ShaderSource,
@@ -187,6 +197,8 @@ function createSession(
     themeAware = true,
     themeMask = false,
     imageSrc,
+    secondSrc,
+    onDraw,
     interactionMs = 0,
   }: ShaderRendererOptions,
   restart: () => void,
@@ -204,6 +216,13 @@ function createSession(
   const controller = new AbortController();
   let scheduler: ReturnType<typeof schedule> | undefined;
   let unsubscribeResize: (() => void) | undefined;
+
+  // Read the current WebGPU texture before the browser presents and clears it.
+  function capture() {
+    if (disposed || !gpu || !canvas.isConnected) return;
+    frame(gpu, draw);
+    return canvas;
+  }
 
   function draw(currentFrame: Frame) {
     if (!output || !shader || !gpu || disposed) return;
@@ -223,6 +242,7 @@ function createSession(
       currentFrame.pass(scene ?? output, shader);
     }
     canvas.style.opacity = "1";
+    onDraw?.(capture);
   }
 
   canvas.style.opacity = "0";
@@ -273,7 +293,7 @@ function createSession(
     void initialized.lost.then(() => {
       if (!disposed) restart();
     });
-    const imageBindings = imageSrc ? await loadImage(initialized, imageSrc, controller.signal) : {};
+    const imageBindings = await loadImages(initialized, controller.signal, imageSrc, secondSrc);
     if (disposed) return;
     output = surface(gpu, canvas, surfaceOptions);
     scene = postProcess ? target(gpu, { size: output.size }) : undefined;

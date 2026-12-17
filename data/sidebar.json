@@ -2202,6 +2202,192 @@
           "slug": "pixel-dissolve-background",
           "description": "An image breaks into stepped tiles and reassembles behind the moving edge.",
           "group": "Interactive"
+        },
+        {
+          "label": "Northern Lights",
+          "slug": "northern-lights-background",
+          "description": "Green and violet curtains reflect across a rippling polar lake.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Volumetric Clouds",
+          "slug": "volumetric-clouds-background",
+          "description": "Layered cloud banks catch sunlight as the wind changes.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Ocean Horizon",
+          "slug": "ocean-horizon-background",
+          "description": "A setting sun casts a path of broken light over rolling waves.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Starfield",
+          "slug": "starfield-background",
+          "description": "Five depths of starlight drift past a violet nebula with pointer parallax.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Black Hole",
+          "slug": "black-hole-background",
+          "description": "A hot accretion disk curves around a dark gravitational lens.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Liquid Metal",
+          "slug": "liquid-metal-background",
+          "description": "Polished metal folds reflect moving strips of studio light.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Holographic Foil",
+          "slug": "holographic-foil-background",
+          "description": "A tilting rainbow diffraction pattern with fine foil grain.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Brushed Aluminium",
+          "slug": "brushed-aluminium-background",
+          "description": "Machined hairlines scatter a traveling band of light.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Soap Bubble",
+          "slug": "soap-bubble-background",
+          "description": "Thin iridescent film swirls around a floating transparent sphere.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Lava Lamp",
+          "slug": "lava-lamp-background",
+          "description": "Warm wax droplets merge and separate in a slow convection loop.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Fluid Cursor",
+          "slug": "fluid-cursor-background",
+          "description": "A ribbon of turbulent dye follows the pointer and fades in its wake.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Magnetic Grid",
+          "slug": "magnetic-grid-background",
+          "description": "A field of illuminated intersections bends toward the pointer.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Gravity Well",
+          "slug": "gravity-well-background",
+          "description": "Orbiting particles gather into nested elliptical paths around the pointer.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Elastic Mesh",
+          "slug": "elastic-mesh-background",
+          "description": "A woven surface springs back after a press.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Water Droplets",
+          "slug": "water-droplets-background",
+          "description": "Successive taps send overlapping concentric waves across water.",
+          "group": "Interactive"
+        },
+        {
+          "label": "ASCII Portrait",
+          "slug": "ascii-portrait",
+          "description": "Luminance selects a five-pixel glyph for each cell of the portrait.",
+          "group": "Interactive"
+        },
+        {
+          "label": "CRT Monitor",
+          "slug": "crt-monitor",
+          "description": "A curved phosphor screen with scanlines and separated RGB channels.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Thermal Vision",
+          "slug": "thermal-vision",
+          "description": "A traveling heat gradient maps shadows to indigo and highlights to gold.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Glitch Transmission",
+          "slug": "glitch-transmission",
+          "description": "Displaced scan bands split the image into mismatched color channels.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Lenticular Image",
+          "slug": "lenticular-image",
+          "description": "Move sideways to switch between two images through fine optical ridges.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Melting Wordmark",
+          "slug": "melting-wordmark",
+          "description": "Letterforms stretch into uneven drips and draw back together.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Glass Wordmark",
+          "slug": "glass-wordmark",
+          "description": "Beveled edges catch a moving reflection across the logo.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Particle Assembly Wordmark",
+          "slug": "particle-assembly-wordmark",
+          "description": "Fine fragments drift apart and settle back into the original wordmark.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Chromatic Wordmark",
+          "slug": "chromatic-wordmark",
+          "description": "Colored edges drift out of registration around the lettering.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Laser Scan Wordmark",
+          "slug": "laser-scan-wordmark",
+          "description": "A narrow beam sweeps across the logo and lights the contours.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Conic Gradient",
+          "slug": "conic-gradient",
+          "description": "A rotating fan of coral and indigo folds around a movable center.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Orbital Gradient",
+          "slug": "orbital-gradient",
+          "description": "Three soft pools of cyan, lilac and rose trace independent orbits.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Dune Gradient",
+          "slug": "dune-gradient",
+          "description": "Overlapping sand ridges fade from terracotta to pale apricot.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Ribbon Gradient",
+          "slug": "ribbon-gradient",
+          "description": "Satin bands of ultramarine flow across a midnight field.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Dithered Gradient",
+          "slug": "dithered-gradient",
+          "description": "A drifting lime glow breaks into a fine screen of ordered dots.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Pearl Gradient",
+          "slug": "pearl-gradient",
+          "description": "Muted opal hues bend around a drifting pearlescent highlight.",
+          "group": "Gradient"
         }
       ]
     },

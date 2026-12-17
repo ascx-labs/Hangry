@@ -1,0 +1,33 @@
+import { ShaderPlayground } from "@/components/registry/shader-playground";
+import { DuneGradient } from "@/hangry/shader/dune-gradient";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="dune-gradient" />
+
+<ShaderPlayground name="dune-gradient" componentName="DuneGradient" effect={DuneGradient} />
+
+<DocsReveal stagger>
+
+Overlapping sand ridges fade from terracotta to pale apricot.
+
+## Installation
+
+<InstallationMenu name="dune-gradient" />
+
+## How to use
+
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input. Set `tint` to a six-digit hex color to customize the palette.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { DuneGradient } from "@/components/hangry-ui/shader/dune-gradient";
+
+<DuneGradient speed={0.8} className="min-h-96" />;
+```
+
+<DocsDependencies name="dune-gradient" />
+
+</DocsReveal>
