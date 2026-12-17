@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { TeamMembers } from "@/hangry/blocks/team-members";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="team-members" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 place-items-center">
+    <TeamMembers />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A searchable membership list with role changes and removal confirmation.
+
+## Installation
+
+<InstallationMenu name="team-members" />
+
+## How to use
+
+Use onChange in a client component to receive the updated list. Adding a member here does not send email.
+
+```tsx
+import { TeamMembers } from "@/components/hangry-ui/blocks/team-members";
+
+<TeamMembers members={[{email: "ada@example.com", role: "Editor"}]} />;
+```
+
+<DocsDependencies name="team-members" />
+
+</DocsReveal>

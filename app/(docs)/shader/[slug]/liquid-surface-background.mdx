@@ -1,4 +1,11 @@
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/hangry/components/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/hangry/components/table";
 import ComponentPreview from "@/components/registry/dither-component-preview";
 import { LiquidSurfaceBackground } from "@/hangry/shader/liquid-surface-background";
 import DocsHeader from "@/components/registry/docs-header";
@@ -25,13 +32,13 @@ An animated liquid surface with metallic reflections, iridescent highlights, and
 import { LiquidSurfaceBackground } from "@/components/hangry-ui/shader/liquid-surface-background";
 
 <LiquidSurfaceBackground className="grid place-items-center p-12">
-  <h2 className="typography-section-title text-white">Liquid motion.</h2>
+  <h2 className="typography-section-title text-on-media">Liquid motion.</h2>
 </LiquidSurfaceBackground>;
 ```
 
 ## Props
 
-<Table className="min-w-[40rem]">
+<Table className="min-w-160">
   <TableHeader>
     <TableRow>
       <TableHead>Prop</TableHead>
@@ -42,27 +49,51 @@ import { LiquidSurfaceBackground } from "@/components/hangry-ui/shader/liquid-su
   </TableHeader>
   <TableBody>
     <TableRow>
-      <TableCell><code>{"speed"}</code></TableCell>
-      <TableCell><code>{"number"}</code></TableCell>
-      <TableCell><code>{"0.35"}</code></TableCell>
+      <TableCell>
+        <code>{"speed"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"number"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"0.35"}</code>
+      </TableCell>
       <TableCell>Ambient animation speed. Set to 0 to freeze the surface.</TableCell>
     </TableRow>
     <TableRow>
-      <TableCell><code>{"distortion"}</code></TableCell>
-      <TableCell><code>{"number"}</code></TableCell>
-      <TableCell><code>{"0.8"}</code></TableCell>
+      <TableCell>
+        <code>{"distortion"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"number"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"0.8"}</code>
+      </TableCell>
       <TableCell>Pointer ripple distortion, clamped to 0–2.</TableCell>
     </TableRow>
     <TableRow>
-      <TableCell><code>{"intensity"}</code></TableCell>
-      <TableCell><code>{"number"}</code></TableCell>
-      <TableCell><code>{"1"}</code></TableCell>
+      <TableCell>
+        <code>{"intensity"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"number"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"1"}</code>
+      </TableCell>
       <TableCell>Surface brightness, clamped to 0–2.</TableCell>
     </TableRow>
     <TableRow>
-      <TableCell><code>{"interactive"}</code></TableCell>
-      <TableCell><code>{"boolean"}</code></TableCell>
-      <TableCell><code>{"true"}</code></TableCell>
+      <TableCell>
+        <code>{"interactive"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"boolean"}</code>
+      </TableCell>
+      <TableCell>
+        <code>{"true"}</code>
+      </TableCell>
       <TableCell>Enable pointer-driven ripples and highlights.</TableCell>
     </TableRow>
   </TableBody>

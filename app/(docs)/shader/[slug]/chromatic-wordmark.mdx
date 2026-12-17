@@ -1,0 +1,33 @@
+import { ShaderPlayground } from "@/components/registry/shader-playground";
+import { ChromaticWordmark } from "@/hangry/shader/chromatic-wordmark";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="chromatic-wordmark" />
+
+<ShaderPlayground images={1} name="chromatic-wordmark" componentName="ChromaticWordmark" effect={ChromaticWordmark} />
+
+<DocsReveal stagger>
+
+Colored edges drift out of registration around the lettering.
+
+## Installation
+
+<InstallationMenu name="chromatic-wordmark" />
+
+## How to use
+
+Pass a transparent wordmark URL with `src` and use `alt` for its accessible name. Set `tint` to a six-digit hex color to customize the palette. Use `speed` and `intensity` to adjust timing and brightness.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { ChromaticWordmark } from "@/components/hangry-ui/shader/chromatic-wordmark";
+
+<ChromaticWordmark />;
+```
+
+<DocsDependencies name="chromatic-wordmark" />
+
+</DocsReveal>

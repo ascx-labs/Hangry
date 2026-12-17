@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { RichTextEditor } from "@/hangry/components/rich-text-editor";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="rich-text-editor" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <RichTextEditor />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Format a selection with bold, italics or underline using the browser selection API.
+
+## Installation
+
+<InstallationMenu name="rich-text-editor" />
+
+## How to use
+
+Pass plain text to initial. The callback receives formatted HTML and plain text. Treat user input as untrusted before displaying it elsewhere.
+
+Optional props include `initial`, `onChange`. Pass event handlers from a client component.
+
+```tsx
+import { RichTextEditor } from "@/components/hangry-ui/components/rich-text-editor";
+
+<RichTextEditor />;
+```
+
+<DocsDependencies name="rich-text-editor" />
+
+</DocsReveal>

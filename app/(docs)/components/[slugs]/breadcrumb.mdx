@@ -17,8 +17,11 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
 
 <ComponentPreview className="h-full w-full">
   <div className="flex flex-col gap-8">
-    <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Settings" }]} />
-    <Breadcrumb />
+    <Breadcrumb
+      aria-label="Settings breadcrumb"
+      items={[{ label: "Home", href: "/" }, { label: "Settings" }]}
+    />
+    <Breadcrumb aria-label="Components breadcrumb" />
   </div>
 </ComponentPreview>
 
@@ -35,7 +38,10 @@ A breadcrumb navigation trail with links and a current-page indicator.
 ```tsx
 import { Breadcrumb } from "@/components/hangry-ui/components/breadcrumb";
 
-<Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Settings" }]} />;
+<Breadcrumb
+  aria-label="Settings breadcrumb"
+  items={[{ label: "Home", href: "/" }, { label: "Settings" }]}
+/>;
 ```
 
 ## Props
@@ -52,13 +58,13 @@ import { Breadcrumb } from "@/components/hangry-ui/components/breadcrumb";
   <TableBody>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"items"}</code>
+        <code className="wrap-break-word">{"items"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"{ label: string; href?: string }[]"}</code>
+        <code className="wrap-break-word">{"{ label: string; href?: string }[]"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"Home → Components → Breadcrumb"}</code>
+        <code className="wrap-break-word">{"Home → Components → Breadcrumb"}</code>
       </TableCell>
       <TableCell>
         {
@@ -68,25 +74,25 @@ import { Breadcrumb } from "@/components/hangry-ui/components/breadcrumb";
     </TableRow>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"className"}</code>
+        <code className="wrap-break-word">{"className"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"string"}</code>
+        <code className="wrap-break-word">{"string"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{'""'}</code>
+        <code className="wrap-break-word">{'""'}</code>
       </TableCell>
       <TableCell>{"Additional CSS classes on the component root."}</TableCell>
     </TableRow>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"Native props"}</code>
+        <code className="wrap-break-word">{"Native props"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{'ComponentProps<"nav">'}</code>
+        <code className="wrap-break-word">{'ComponentProps<"nav">'}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"—"}</code>
+        <code className="wrap-break-word">{"—"}</code>
       </TableCell>
       <TableCell>
         {"Forwards native nav attributes, aria-* attributes, and event handlers."}

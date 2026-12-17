@@ -94,7 +94,7 @@ const AccordionContent = memo(function AccordionContent({
     <div
       {...props}
       data-slot="accordion-content"
-      className={cn("typography-body pb-5", className)}
+      className={cn("pb-5 typography-body", className)}
     />
   );
 });

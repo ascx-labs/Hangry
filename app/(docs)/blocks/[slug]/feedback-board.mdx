@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { FeedbackBoard } from "@/hangry/blocks/feedback-board";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="feedback-board" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <FeedbackBoard />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Submit requests and vote on ideas with a searchable ranked list.
+
+## Installation
+
+<InstallationMenu name="feedback-board" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `initial`, `onChange`. Pass event handlers from a client component.
+
+```tsx
+import { FeedbackBoard } from "@/components/hangry-ui/blocks/feedback-board";
+
+<FeedbackBoard />;
+```
+
+<DocsDependencies name="feedback-board" />
+
+</DocsReveal>

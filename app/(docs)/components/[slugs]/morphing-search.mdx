@@ -1,0 +1,37 @@
+import { MorphingSearch } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="morphing-search" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-sm gap-3">
+      <MorphingSearch label="Search cities" items={["London", "Lisbon", "Porto", "Tokyo"]} />
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Expand a search button into a focused filter field.
+
+## Installation
+
+<InstallationMenu name="morphing-search" />
+
+## How to use
+
+Provide a list of labels to filter. Press Escape to close and return focus to the trigger.
+
+```tsx
+import { MorphingSearch } from "@/components/hangry-ui/components/morphing-search";
+
+<MorphingSearch label="Search cities" items={["London", "Lisbon", "Porto", "Tokyo"]} />;
+```
+
+<DocsDependencies name="morphing-search" />
+
+</DocsReveal>

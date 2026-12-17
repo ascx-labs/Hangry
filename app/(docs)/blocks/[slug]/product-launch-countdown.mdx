@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { ProductLaunchCountdown } from "@/hangry/blocks/product-launch-countdown";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="product-launch-countdown" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <ProductLaunchCountdown />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Count down to a launch date and reveal a new destination when the timer ends.
+
+## Installation
+
+<InstallationMenu name="product-launch-countdown" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `target`, `href`, `launchHref`.
+
+```tsx
+import { ProductLaunchCountdown } from "@/components/hangry-ui/blocks/product-launch-countdown";
+
+<ProductLaunchCountdown />;
+```
+
+<DocsDependencies name="product-launch-countdown" />
+
+</DocsReveal>

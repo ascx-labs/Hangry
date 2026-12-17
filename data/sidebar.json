@@ -208,6 +208,18 @@
           "group": "Navigation"
         },
         {
+          "label": "Connection Diagram",
+          "slug": "connection-diagram",
+          "description": "Connect icons to a central logo with responsive paths.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Navigation Dropdown",
+          "slug": "navigation-dropdown",
+          "description": "A responsive group of navigation links with optional descriptions.",
+          "group": "Navigation"
+        },
+        {
           "label": "Theme Switcher",
           "slug": "theme-switcher",
           "description": "A compact control that switches between light and dark themes and remembers the selection.",
@@ -242,6 +254,396 @@
           "slug": "command",
           "description": "Search grouped actions with keyboard navigation and shortcut hints.",
           "group": "Navigation"
+        },
+        {
+          "label": "Input",
+          "slug": "input",
+          "description": "A single-line field for names, email addresses, passwords, and other text.",
+          "group": "Forms"
+        },
+        {
+          "label": "Textarea",
+          "slug": "textarea",
+          "description": "A resizable multiline field for feedback and longer messages.",
+          "group": "Forms"
+        },
+        {
+          "label": "Select",
+          "slug": "select",
+          "description": "A custom dropdown with keyboard navigation, typeahead, and a checkmark beside the selected option.",
+          "group": "Forms"
+        },
+        {
+          "label": "Checkbox",
+          "slug": "checkbox",
+          "description": "A native checkbox for independent choices and confirmations.",
+          "group": "Forms"
+        },
+        {
+          "label": "Radio Group",
+          "slug": "radio-group",
+          "description": "A labeled set of mutually exclusive choices with native arrow-key navigation.",
+          "group": "Forms"
+        },
+        {
+          "label": "Switch",
+          "slug": "switch",
+          "description": "A keyboard-accessible on or off setting with native form submission.",
+          "group": "Forms"
+        },
+        {
+          "label": "Number Input",
+          "slug": "number-input",
+          "description": "A numeric field with step buttons and optional limits.",
+          "group": "Forms"
+        },
+        {
+          "label": "Password Input",
+          "slug": "password-input",
+          "description": "A masked field with a button to reveal or hide the password.",
+          "group": "Forms"
+        },
+        {
+          "label": "Slider",
+          "slug": "slider",
+          "description": "A draggable control with a live value and keyboard support.",
+          "group": "Controls"
+        },
+        {
+          "label": "Progress",
+          "slug": "progress",
+          "description": "A labeled progress bar with a percentage for tasks with a known total.",
+          "group": "Feedback & Overlays"
+        },
+        {
+          "label": "Dialog",
+          "slug": "dialog",
+          "description": "A centered modal for a short task, with native focus handling and Escape dismissal.",
+          "group": "Feedback & Overlays"
+        },
+        {
+          "label": "Alert",
+          "slug": "alert",
+          "description": "An inline notice with a title, supporting text, and optional actions or validation links.",
+          "group": "Feedback & Overlays"
+        },
+        {
+          "label": "File Upload",
+          "slug": "file-upload",
+          "description": "A file picker with drag and drop, selection feedback, and a clear button.",
+          "group": "Forms"
+        },
+        {
+          "label": "Pagination",
+          "slug": "pagination",
+          "description": "Page controls with a sliding window of page numbers and a compact layout for narrow containers.",
+          "group": "Navigation"
+        },
+        {
+          "label": "Skeleton",
+          "slug": "skeleton",
+          "description": "A loading placeholder that reserves space for content and respects reduced motion.",
+          "group": "Feedback & Overlays"
+        },
+        {
+          "label": "Copy Button",
+          "slug": "copy-button",
+          "description": "Copy text to the clipboard with a confirmation and a fallback message if access is blocked.",
+          "group": "Controls"
+        },
+        {
+          "label": "Rating",
+          "slug": "rating",
+          "description": "A five-star rating field with native radio buttons and keyboard selection.",
+          "group": "Forms"
+        },
+        {
+          "label": "Segmented Control",
+          "slug": "segmented-control",
+          "description": "A compact group of mutually exclusive choices for a form or view setting.",
+          "group": "Controls"
+        },
+        {
+          "label": "Stepper",
+          "slug": "stepper",
+          "description": "An ordered list showing completed, current, and upcoming steps in a workflow.",
+          "group": "Navigation"
+        },
+        {
+          "label": "Tag Input",
+          "slug": "tag-input",
+          "description": "Add and remove tags with the keyboard or pointer and submit each tag as a form value.",
+          "group": "Forms"
+        },
+        {
+          "label": "Combobox",
+          "slug": "combobox",
+          "description": "Filter options as you type and choose a match with Enter.",
+          "group": "Forms"
+        },
+        {
+          "label": "Multi Select",
+          "slug": "multi-select",
+          "description": "Search a list and remove selections individually.",
+          "group": "Forms"
+        },
+        {
+          "label": "Date Picker",
+          "slug": "date-picker",
+          "description": "Choose a date using the device’s built-in picker.",
+          "group": "Forms"
+        },
+        {
+          "label": "OTP Input",
+          "slug": "otp-input",
+          "description": "Enter or paste a one-time verification code.",
+          "group": "Forms"
+        },
+        {
+          "label": "Context Menu",
+          "slug": "context-menu",
+          "description": "Open actions with a right-click, long press, or Shift + F10.",
+          "group": "Controls"
+        },
+        {
+          "label": "Dropdown Menu",
+          "slug": "dropdown-menu",
+          "description": "Choose an action from a keyboard-accessible menu.",
+          "group": "Controls"
+        },
+        {
+          "label": "Popover",
+          "slug": "popover",
+          "description": "Keep supporting details beside the control that opens them.",
+          "group": "Feedback & Overlays"
+        },
+        {
+          "label": "Drawer",
+          "slug": "drawer",
+          "description": "Slide a task panel up from the bottom of the screen.",
+          "group": "Feedback & Overlays"
+        },
+        {
+          "label": "Hover Card",
+          "slug": "hover-card",
+          "description": "Preview a link before opening it.",
+          "group": "Feedback & Overlays"
+        },
+        {
+          "label": "Separator",
+          "slug": "separator",
+          "description": "Divide adjacent sections or controls.",
+          "group": "Layout"
+        },
+        {
+          "label": "Resizable Panels",
+          "slug": "resizable-panels",
+          "description": "Adjust the space between two panes with the pointer or arrow keys.",
+          "group": "Layout"
+        },
+        {
+          "label": "Scroll Area",
+          "slug": "scroll-area",
+          "description": "Keep a long list inside a bounded viewport.",
+          "group": "Layout"
+        },
+        {
+          "label": "Tree View",
+          "slug": "tree-view",
+          "description": "Explore nested folders with arrow keys.",
+          "group": "Navigation"
+        },
+        {
+          "label": "Color Picker",
+          "slug": "color-picker",
+          "description": "Pick a color visually or type a CSS color.",
+          "group": "Forms"
+        },
+        {
+          "label": "Timeline",
+          "slug": "timeline",
+          "description": "Present activity in chronological order.",
+          "group": "Data Display"
+        },
+        {
+          "label": "Image Cropper",
+          "slug": "image-cropper",
+          "description": "Pan and zoom an image, then download a square crop.",
+          "group": "Media"
+        },
+        {
+          "label": "Spinner",
+          "slug": "spinner",
+          "description": "Indicate an operation with an unknown duration.",
+          "group": "Feedback & Overlays"
+        },
+        {
+          "label": "Audio Player",
+          "slug": "audio-player",
+          "description": "Play, pause, seek, and adjust the volume of an audio track.",
+          "group": "Media"
+        },
+        {
+          "label": "Data Table",
+          "slug": "data-table",
+          "description": "Search, sort, and page through a local dataset.",
+          "group": "Data Display"
+        },
+        {
+          "label": "Interactive Credit Card",
+          "slug": "interactive-credit-card",
+          "description": "Flip a card to inspect the reverse.",
+          "group": "Visual Effects"
+        },
+        {
+          "label": "Notification Stack",
+          "slug": "notification-stack",
+          "description": "Expand a deck of updates and dismiss individual messages.",
+          "group": "Feedback & Overlays"
+        },
+        {
+          "label": "Morphing Search",
+          "slug": "morphing-search",
+          "description": "Expand a search button into a focused filter field.",
+          "group": "Controls"
+        },
+        {
+          "label": "Dynamic Island",
+          "slug": "dynamic-island",
+          "description": "Expand a compact activity indicator to read details.",
+          "group": "Visual Effects"
+        },
+        {
+          "label": "Magnetic Dock",
+          "slug": "magnetic-dock",
+          "description": "Magnify nearby navigation icons as the pointer moves across the dock.",
+          "group": "Navigation"
+        },
+        {
+          "label": "Liquid Glass Controls",
+          "slug": "liquid-glass-controls",
+          "description": "Adjust a value through a translucent control strip.",
+          "group": "Controls"
+        },
+        {
+          "label": "Number Ticker",
+          "slug": "number-ticker",
+          "description": "Animate a numeric total when its value changes.",
+          "group": "Data Display"
+        },
+        {
+          "label": "Interactive Globe",
+          "slug": "interactive-globe",
+          "description": "Rotate a projected globe to explore city locations.",
+          "group": "Visual Effects"
+        },
+        {
+          "label": "Date Range Picker",
+          "slug": "date-range-picker",
+          "description": "Select a start and end date with linked limits and a range summary.",
+          "group": "Forms"
+        },
+        {
+          "label": "Time Picker",
+          "slug": "time-picker",
+          "description": "Choose hours and minutes using a 24-hour clock.",
+          "group": "Forms"
+        },
+        {
+          "label": "Tree Select",
+          "slug": "tree-select",
+          "description": "Expand nested groups and select a destination.",
+          "group": "Forms"
+        },
+        {
+          "label": "Transfer List",
+          "slug": "transfer-list",
+          "description": "Move selected items between two lists using checkboxes and buttons.",
+          "group": "Forms"
+        },
+        {
+          "label": "Editable Text",
+          "slug": "editable-text",
+          "description": "Edit a label in place, save with Enter or cancel with Escape.",
+          "group": "Forms"
+        },
+        {
+          "label": "Mention Input",
+          "slug": "mention-input",
+          "description": "Type @ to search for a teammate and insert a mention.",
+          "group": "Forms"
+        },
+        {
+          "label": "Rich Text Editor",
+          "slug": "rich-text-editor",
+          "description": "Format a selection with bold, italics or underline using the browser selection API.",
+          "group": "Forms"
+        },
+        {
+          "label": "Shortcut Recorder",
+          "slug": "shortcut-recorder",
+          "description": "Record a keyboard combination without registering a global shortcut.",
+          "group": "Forms"
+        },
+        {
+          "label": "Virtualized List",
+          "slug": "virtualized-list",
+          "description": "Render only visible rows and a small buffer when scrolling long lists.",
+          "group": "Data Display"
+        },
+        {
+          "label": "Marquee",
+          "slug": "marquee",
+          "description": "Scroll a repeating strip of labels with pause and reduced-motion support.",
+          "group": "Data Display"
+        },
+        {
+          "label": "Image Comparison Slider",
+          "slug": "image-comparison-slider",
+          "description": "Reveal two images with a draggable divider or the arrow keys.",
+          "group": "Data Display"
+        },
+        {
+          "label": "Floating Toolbar",
+          "slug": "floating-toolbar",
+          "description": "Select a tool and undo or redo changes in a floating control bar.",
+          "group": "Actions"
+        },
+        {
+          "label": "Split Button",
+          "slug": "split-button",
+          "description": "Run the primary action or choose an alternative from a menu.",
+          "group": "Actions"
+        },
+        {
+          "label": "Speed Dial",
+          "slug": "speed-dial",
+          "description": "Expand a quick-action launcher with staggered controls.",
+          "group": "Actions"
+        },
+        {
+          "label": "Tour",
+          "slug": "tour",
+          "description": "Guide users through a set of highlighted interface controls.",
+          "group": "Actions"
+        },
+        {
+          "label": "Pattern Lock",
+          "slug": "pattern-lock",
+          "description": "Draw or tap a sequence of points and reset it for another attempt.",
+          "group": "Actions"
+        },
+        {
+          "label": "Hold To Confirm",
+          "slug": "hold-to-confirm",
+          "description": "Hold with a pointer, Space or Enter and release early to cancel.",
+          "group": "Actions"
+        },
+        {
+          "label": "QR Code",
+          "slug": "qr-code",
+          "description": "Render a scannable SVG from a short link or text without network requests.",
+          "group": "Data Display"
         }
       ]
     },
@@ -433,6 +835,1068 @@
           "slug": "error-page",
           "description": "The Hangry 404 page with its mascot illustration and recovery links.",
           "group": "Error Pages"
+        },
+        {
+          "label": "Hero Centered",
+          "slug": "hero-centered",
+          "description": "A centered headline with an announcement and two calls to action.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Hero Split",
+          "slug": "hero-split",
+          "description": "A split hero with an interactive release checklist.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Hero Shader",
+          "slug": "hero-shader",
+          "description": "A headline over a pointer-responsive mesh gradient.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Logo Cloud",
+          "slug": "logo-cloud",
+          "description": "A wrapping row of company marks and names.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Bento Grid",
+          "slug": "bento-grid",
+          "description": "A responsive grid of linked feature cards in alternating widths.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Feature Showcase",
+          "slug": "feature-showcase",
+          "description": "An interactive walkthrough with a task list for each stage.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Testimonial Wall",
+          "slug": "testimonial-wall",
+          "description": "A responsive wall of short quotes with author initials and roles.",
+          "group": "Marketing"
+        },
+        {
+          "label": "App Sidebar",
+          "slug": "app-sidebar",
+          "description": "A collapsible navigation rail with a workspace selector and profile.",
+          "group": "Application"
+        },
+        {
+          "label": "Dashboard",
+          "slug": "dashboard",
+          "description": "A traffic chart with a date range selector and recent activity.",
+          "group": "Application"
+        },
+        {
+          "label": "Account Settings",
+          "slug": "account-settings",
+          "description": "A profile form with a local photo preview and email preferences.",
+          "group": "Application"
+        },
+        {
+          "label": "Team Members",
+          "slug": "team-members",
+          "description": "A searchable membership list with role changes and removal confirmation.",
+          "group": "Application"
+        },
+        {
+          "label": "Signup",
+          "slug": "signup",
+          "description": "An account creation form with password visibility and submission feedback.",
+          "group": "Forms"
+        },
+        {
+          "label": "OTP Verification",
+          "slug": "otp-verification",
+          "description": "A six-digit code form with verification and resend actions.",
+          "group": "Forms"
+        },
+        {
+          "label": "AI Prompt Input",
+          "slug": "ai-prompt-input",
+          "description": "An expanding composer with file selection, model choice and keyboard submission.",
+          "group": "AI"
+        },
+        {
+          "label": "AI Chat",
+          "slug": "ai-chat",
+          "description": "A chat panel with streamed replies, attachments and copy actions.",
+          "group": "AI"
+        },
+        {
+          "label": "Kanban Board",
+          "slug": "kanban-board",
+          "description": "Move tasks between columns by dragging or using the task controls.",
+          "group": "Workspace"
+        },
+        {
+          "label": "File Manager",
+          "slug": "file-manager",
+          "description": "Browse files in a grid or list, add local files and manage them from a context menu.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Inbox",
+          "slug": "inbox",
+          "description": "Read conversations, filter unread threads and reply inline.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Notification Center",
+          "slug": "notification-center",
+          "description": "Review grouped alerts, show unread items and mark them as read.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Activity Feed",
+          "slug": "activity-feed",
+          "description": "Filter a chronological feed by activity type.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Project Overview",
+          "slug": "project-overview",
+          "description": "Track milestones, owners, due dates and completion.",
+          "group": "Workspace"
+        },
+        {
+          "label": "API Keys",
+          "slug": "api-keys",
+          "description": "Create, copy, mask and revoke local example tokens.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Deployment Status",
+          "slug": "deployment-status",
+          "description": "Filter releases by environment and inspect build logs.",
+          "group": "Workspace"
+        },
+        {
+          "label": "GitHub Contribution Graph",
+          "slug": "github-contribution-graph",
+          "description": "Inspect daily contributions in a keyboard-accessible weekly heatmap.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Terminal",
+          "slug": "terminal",
+          "description": "Try a simulated terminal with command history and animated output.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Code Playground",
+          "slug": "code-playground",
+          "description": "Edit HTML and CSS with an isolated live preview.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Integration Hub",
+          "slug": "integration-hub",
+          "description": "Manage connected services and filter available integrations.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Changelog",
+          "slug": "changelog",
+          "description": "Browse release notes and expand version details.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Status Page",
+          "slug": "status-page",
+          "description": "Inspect service history and expand past incident reports.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Product Details",
+          "slug": "product-details",
+          "description": "Preview a print, choose a size and add it to a basket.",
+          "group": "Commerce"
+        },
+        {
+          "label": "Shopping Cart",
+          "slug": "shopping-cart",
+          "description": "Adjust quantities, remove products and review a cart in a drawer.",
+          "group": "Commerce"
+        },
+        {
+          "label": "Checkout",
+          "slug": "checkout",
+          "description": "Collect shipping details and review delivery costs before confirming a demo order.",
+          "group": "Commerce"
+        },
+        {
+          "label": "Payment Methods",
+          "slug": "payment-methods",
+          "description": "Select a default payment method and remove saved methods.",
+          "group": "Commerce"
+        },
+        {
+          "label": "Invoice History",
+          "slug": "invoice-history",
+          "description": "Search invoices by reference and download an itemised text receipt.",
+          "group": "Commerce"
+        },
+        {
+          "label": "Subscription Management",
+          "slug": "subscription-management",
+          "description": "Compare plans and confirm a subscription change.",
+          "group": "Commerce"
+        },
+        {
+          "label": "Billing Settings",
+          "slug": "billing-settings",
+          "description": "Review a billing profile, payment methods, subscription and invoices.",
+          "group": "Commerce"
+        },
+        {
+          "label": "Order Tracking",
+          "slug": "order-tracking",
+          "description": "Track a delivery through dated milestones and copy its reference.",
+          "group": "Commerce"
+        },
+        {
+          "label": "AI Sidebar",
+          "slug": "ai-sidebar",
+          "description": "Search saved conversations, browse folders and start a new thread.",
+          "group": "AI"
+        },
+        {
+          "label": "AI Model Selector",
+          "slug": "ai-model-selector",
+          "description": "Pick a model by task, capability and availability.",
+          "group": "AI"
+        },
+        {
+          "label": "AI Generation Gallery",
+          "slug": "ai-generation-gallery",
+          "description": "Browse example artwork, inspect its prompt and download the selected image.",
+          "group": "AI"
+        },
+        {
+          "label": "AI Agent Activity",
+          "slug": "ai-agent-activity",
+          "description": "Follow an agent run and expand individual tool results.",
+          "group": "AI"
+        },
+        {
+          "label": "AI Voice Assistant",
+          "slug": "ai-voice-assistant",
+          "description": "Visualise live microphone levels, stop recording and play back audio locally.",
+          "group": "AI"
+        },
+        {
+          "label": "AI Comparison",
+          "slug": "ai-comparison",
+          "description": "Send one prompt to two response handlers and compare their output.",
+          "group": "AI"
+        },
+        {
+          "label": "Interactive Globe Hero",
+          "slug": "interactive-globe-hero",
+          "description": "Rotate a globe by dragging or jump to a city from the location controls.",
+          "group": "Signature"
+        },
+        {
+          "label": "Liquid Glass Dock",
+          "slug": "liquid-glass-dock",
+          "description": "Control playback and launch apps from a translucent dock with magnifying icons.",
+          "group": "Signature"
+        },
+        {
+          "label": "Desktop",
+          "slug": "desktop",
+          "description": "Launch, switch and close draggable windows from a desktop dock.",
+          "group": "Signature"
+        },
+        {
+          "label": "Music Player",
+          "slug": "music-player",
+          "description": "Select a track, seek through its waveform and adjust playback volume.",
+          "group": "Signature"
+        },
+        {
+          "label": "Animated Credit Card",
+          "slug": "animated-credit-card",
+          "description": "Preview a flipping payment card and edit its display details.",
+          "group": "Signature"
+        },
+        {
+          "label": "Shader Gallery",
+          "slug": "shader-gallery",
+          "description": "Switch between WebGPU backgrounds and pause the selected effect.",
+          "group": "Signature"
+        },
+        {
+          "label": "Portfolio Hero",
+          "slug": "portfolio-hero",
+          "description": "Introduce a developer with responsive typography and subtle pointer movement.",
+          "group": "Signature"
+        },
+        {
+          "label": "Spatial Card Gallery",
+          "slug": "spatial-card-gallery",
+          "description": "Swipe through a layered gallery or move with previous and next controls.",
+          "group": "Signature"
+        },
+        {
+          "label": "Forgot Password",
+          "slug": "forgot-password",
+          "description": "Request a password reset and show a neutral confirmation.",
+          "group": "Authentication"
+        },
+        {
+          "label": "Reset Password",
+          "slug": "reset-password",
+          "description": "Validate a new password and confirmation before submission.",
+          "group": "Authentication"
+        },
+        {
+          "label": "Two Factor Auth",
+          "slug": "two-factor-auth",
+          "description": "Switch between a six-digit authenticator code and a backup code.",
+          "group": "Authentication"
+        },
+        {
+          "label": "Passkey Login",
+          "slug": "passkey-login",
+          "description": "Start a passkey sign-in flow with an email alternative.",
+          "group": "Authentication"
+        },
+        {
+          "label": "Onboarding Wizard",
+          "slug": "onboarding-wizard",
+          "description": "Collect profile and workspace settings across a three-step flow.",
+          "group": "Onboarding"
+        },
+        {
+          "label": "Workspace Creation",
+          "slug": "workspace-creation",
+          "description": "Create a workspace name, preview its URL and select visibility.",
+          "group": "Onboarding"
+        },
+        {
+          "label": "Invite Members",
+          "slug": "invite-members",
+          "description": "Prepare a batch of invitations and choose a shared access level.",
+          "group": "Onboarding"
+        },
+        {
+          "label": "Session Management",
+          "slug": "session-management",
+          "description": "Inspect active devices and confirm sign-out on another device.",
+          "group": "Authentication"
+        },
+        {
+          "label": "CRM Pipeline",
+          "slug": "crm-pipeline",
+          "description": "Track opportunities and revenue by stage. Drag a deal or move it with the arrow buttons.",
+          "group": "Business"
+        },
+        {
+          "label": "Analytics Overview",
+          "slug": "analytics-overview",
+          "description": "Compare a selected period with the previous period and inspect daily values.",
+          "group": "Business"
+        },
+        {
+          "label": "Booking Scheduler",
+          "slug": "booking-scheduler",
+          "description": "Choose an available appointment, convert time zones and confirm the selected slot.",
+          "group": "Business"
+        },
+        {
+          "label": "Document Editor",
+          "slug": "document-editor",
+          "description": "Edit a document with inline formatting, a word count and local autosave.",
+          "group": "Business"
+        },
+        {
+          "label": "Form Builder",
+          "slug": "form-builder",
+          "description": "Build and reorder form fields with a live preview and copyable JSON.",
+          "group": "Business"
+        },
+        {
+          "label": "Roadmap",
+          "slug": "roadmap",
+          "description": "Browse planned, active and shipped features and inspect their milestones.",
+          "group": "Business"
+        },
+        {
+          "label": "Feedback Board",
+          "slug": "feedback-board",
+          "description": "Submit requests and vote on ideas with a searchable ranked list.",
+          "group": "Business"
+        },
+        {
+          "label": "Time Tracker",
+          "slug": "time-tracker",
+          "description": "Start and stop a timer and keep a project history.",
+          "group": "Business"
+        },
+        {
+          "label": "Expense Tracker",
+          "slug": "expense-tracker",
+          "description": "Record individual expenses and see how spending breaks down by category.",
+          "group": "Business"
+        },
+        {
+          "label": "Support Ticket",
+          "slug": "support-ticket",
+          "description": "Change ticket priority, reply to a customer and resolve or reopen the conversation.",
+          "group": "Business"
+        },
+        {
+          "label": "Hero Video",
+          "slug": "hero-video",
+          "description": "A video introduction with an explicit play control and a call to action.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Hero Browser Mockup",
+          "slug": "hero-browser-mockup",
+          "description": "A product hero with an interactive browser frame that switches between views.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Feature Comparison",
+          "slug": "feature-comparison",
+          "description": "Compare features side by side and hide matching rows.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Before After Showcase",
+          "slug": "before-after-showcase",
+          "description": "Browse visual studies and drag the divider to compare each pair.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Testimonials Carousel",
+          "slug": "testimonials-carousel",
+          "description": "Move between attributed customer quotes with previous and next buttons.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Team Showcase",
+          "slug": "team-showcase",
+          "description": "Filter a team directory by discipline and open individual biographies.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Blog Grid",
+          "slug": "blog-grid",
+          "description": "Filter an editorial grid by topic and follow article links.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Article Layout",
+          "slug": "article-layout",
+          "description": "A readable article with section links, an author byline and a copy action.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Case Study",
+          "slug": "case-study",
+          "description": "Present a project story with a cover image, outcome metrics and a process summary.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Waitlist",
+          "slug": "waitlist",
+          "description": "Collect an early access request with validation, retry and confirmation states.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Product Launch Countdown",
+          "slug": "product-launch-countdown",
+          "description": "Count down to a launch date and reveal a new destination when the timer ends.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Careers Listing",
+          "slug": "careers-listing",
+          "description": "Filter open roles by team and read each job description before applying.",
+          "group": "Marketing"
+        },
+        {
+          "label": "Database Explorer",
+          "slug": "database-explorer",
+          "description": "Browse and sort records by table.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "API Playground",
+          "slug": "api-playground",
+          "description": "Inspect JSON requests and responses using a local example endpoint.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "Webhook Manager",
+          "slug": "webhook-manager",
+          "description": "Manage local test endpoints and simulate event delivery.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "Domain Settings",
+          "slug": "domain-settings",
+          "description": "Add and remove sample DNS records for a domain.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "Environment Variables",
+          "slug": "environment-variables",
+          "description": "Inspect and edit masked example configuration values.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "Feature Flags",
+          "slug": "feature-flags",
+          "description": "Control staged rollouts for individual features.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "Log Explorer",
+          "slug": "log-explorer",
+          "description": "Search events by severity and message.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "Dependency Viewer",
+          "slug": "dependency-viewer",
+          "description": "Compare package versions and filter by dependency type.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "Git Branch Viewer",
+          "slug": "git-branch-viewer",
+          "description": "Follow branch history back to a shared commit.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "Usage Limits",
+          "slug": "usage-limits",
+          "description": "Review monthly quotas and highlight resources near capacity.",
+          "group": "Developer tools"
+        },
+        {
+          "label": "Infinite Canvas",
+          "slug": "infinite-canvas",
+          "description": "Pan the workspace, move notes and zoom around the center.",
+          "group": "Signature"
+        },
+        {
+          "label": "Dockable Workspace",
+          "slug": "dockable-workspace",
+          "description": "Resize and swap an outline and a document panel.",
+          "group": "Signature"
+        },
+        {
+          "label": "Interactive Node Editor",
+          "slug": "interactive-node-editor",
+          "description": "Select two steps to draw or remove a connection.",
+          "group": "Signature"
+        },
+        {
+          "label": "Image Annotation",
+          "slug": "image-annotation",
+          "description": "Mark an image with numbered notes or freehand strokes.",
+          "group": "Signature"
+        },
+        {
+          "label": "3D Product Showcase",
+          "slug": "3d-product-showcase",
+          "description": "Rotate a package and compare finishes.",
+          "group": "Signature"
+        },
+        {
+          "label": "Shader Playground",
+          "slug": "shader-playground",
+          "description": "Tune motion and brightness on a mesh gradient.",
+          "group": "Signature"
+        },
+        {
+          "label": "Interactive Resume",
+          "slug": "interactive-resume",
+          "description": "Explore roles and selected projects by year.",
+          "group": "Signature"
+        },
+        {
+          "label": "Browser Workspace",
+          "slug": "browser-workspace",
+          "description": "Open local pages in tabs and bookmark favorites.",
+          "group": "Signature"
+        },
+        {
+          "label": "Visual Theme Builder",
+          "slug": "visual-theme-builder",
+          "description": "Preview a color, corner radius, typeface and shadow.",
+          "group": "Signature"
+        },
+        {
+          "label": "Component Playground",
+          "slug": "component-playground",
+          "description": "Edit button properties and copy the generated JSX.",
+          "group": "Signature"
+        },
+        {
+          "label": "Mega Menu Navbar",
+          "slug": "navbar-mega-menu",
+          "description": "Open a categorized menu with shortcuts and a featured collection.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Dynamic Island Navbar",
+          "slug": "navbar-dynamic-island",
+          "description": "Expand a compact floating menu that folds away on scroll.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Glass Navbar",
+          "slug": "navbar-glass",
+          "description": "Layer a translucent, theme-aware navigation bar over page artwork.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Smart Sticky Navbar",
+          "slug": "navbar-smart-sticky",
+          "description": "Hide on downward scrolling and return on upward scrolling or keyboard focus.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Fullscreen Navbar",
+          "slug": "navbar-fullscreen",
+          "description": "Open a full-screen navigation overlay with animated links and Escape support.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Ecommerce Navbar",
+          "slug": "navbar-ecommerce",
+          "description": "Search product categories and switch between saved items and a basket preview.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Dashboard Navbar",
+          "slug": "navbar-dashboard",
+          "description": "Switch workspace, follow breadcrumbs and review unread alerts.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Documentation Navbar",
+          "slug": "navbar-documentation",
+          "description": "Search versioned guides with GitHub and light or dark theme controls.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Pill Navbar",
+          "slug": "navbar-pill",
+          "description": "Move a shared pill between active navigation items.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Double Navbar",
+          "slug": "navbar-double",
+          "description": "Pair a dismissible announcement with a second row of navigation.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Reveal Footer",
+          "slug": "footer-reveal",
+          "description": "Scroll past the last section to uncover the footer underneath.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Giant Wordmark Footer",
+          "slug": "footer-wordmark",
+          "description": "Scale an oversized wordmark to the full footer width.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Newsletter Footer",
+          "slug": "footer-newsletter",
+          "description": "Collect newsletter signups with pending, success and error feedback.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Accordion Footer",
+          "slug": "footer-accordion",
+          "description": "Collapse link groups into disclosures on small screens.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "CTA Footer",
+          "slug": "footer-cta",
+          "description": "Lead into site links with a prominent invitation to start a project.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Developer Footer",
+          "slug": "footer-developer",
+          "description": "Show a release number, service health and source links.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Ecommerce Footer",
+          "slug": "footer-ecommerce",
+          "description": "Select a shipping region and display local delivery prices alongside payment brands.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Portfolio Footer",
+          "slug": "footer-portfolio",
+          "description": "Show live local time, project availability and a direct email link.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Social Footer",
+          "slug": "footer-social",
+          "description": "Highlight branded profile links with responsive hover and focus feedback.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Split Footer",
+          "slug": "footer-split",
+          "description": "Balance a studio introduction with grouped destinations.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Usage Calculator",
+          "slug": "pricing-usage-calculator",
+          "description": "Estimate the monthly bill as request volume increases.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Build Your Plan",
+          "slug": "pricing-build-your-plan",
+          "description": "Combine seats and optional features in one monthly subscription.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Pay As You Go",
+          "slug": "pricing-pay-as-you-go",
+          "description": "Estimate metered compute, storage and transfer charges with no base fee.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Credit Packages",
+          "slug": "pricing-credits",
+          "description": "Compare one-time bundles and see the savings for larger purchases.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Team Pricing",
+          "slug": "pricing-team",
+          "description": "Calculate per-seat billing with a volume discount and an annual option.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Enterprise Pricing",
+          "slug": "pricing-enterprise",
+          "description": "Request a tailored quote with team size, contact email and deployment needs.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Pricing Accordion",
+          "slug": "pricing-accordion",
+          "description": "Expand a plan to compare storage, projects and support.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Pricing Carousel",
+          "slug": "pricing-carousel",
+          "description": "Swipe through snapping plan cards or use the previous and next buttons.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Pricing Slider",
+          "slug": "pricing-slider",
+          "description": "Move between tiers with animated prices and benefit lists.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Regional Pricing",
+          "slug": "pricing-regional",
+          "description": "Switch markets to compare fixed local subscription prices.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Interactive Physics 404",
+          "slug": "not-found-physics",
+          "description": "Drag, toss or tap the three digits to bounce them around.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Lost Cursor 404",
+          "slug": "not-found-lost-cursor",
+          "description": "Two illustrated eyes follow the pointer across the missing page.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Glitch 404",
+          "slug": "not-found-glitch",
+          "description": "Offset clipped color channels to distort the error number.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Search 404",
+          "slug": "not-found-search",
+          "description": "Filter suggested destinations while recovering from a missing link.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "ASCII 404",
+          "slug": "not-found-ascii",
+          "description": "Animate a terminal-style error number drawn with text characters.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Blueprint 404",
+          "slug": "not-found-blueprint",
+          "description": "Plot outlined digits against a technical grid with dimension lines.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Missing Puzzle 404",
+          "slug": "not-found-puzzle",
+          "description": "Fit the missing piece back into the center of the illustration.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Space 404",
+          "slug": "not-found-space",
+          "description": "Float a small astronaut over a pointer-responsive star field.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Light Switch 404",
+          "slug": "not-found-light-switch",
+          "description": "Toggle a light and move its spotlight across the hidden number.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Maze 404",
+          "slug": "not-found-maze",
+          "description": "Guide a marker through a small maze using the arrow keys or directional buttons.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Reading Navbar",
+          "slug": "navbar-reading",
+          "description": "Track reading progress and jump between article sections.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Bottom Tab Navbar",
+          "slug": "navbar-bottom",
+          "description": "Keep primary destinations within thumb reach and show unread counts.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Environment Navbar",
+          "slug": "navbar-environment",
+          "description": "Switch deployment environments and copy the corresponding preview address.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Chapter Footer",
+          "slug": "footer-pagination",
+          "description": "Navigate to adjacent chapters and see progress through a guide.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Feedback Footer",
+          "slug": "footer-feedback",
+          "description": "Collect a helpfulness rating with an optional comment and retry on failure.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Preference Footer",
+          "slug": "footer-preferences",
+          "description": "Review and save optional analytics and personalization choices.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Break Even Pricing",
+          "slug": "pricing-break-even",
+          "description": "Find when a flat subscription beats metered usage.",
+          "group": "Pricing"
+        },
+        {
+          "label": "License Pricing",
+          "slug": "pricing-license",
+          "description": "Choose a one-time design license based on project scope.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Sponsorship Pricing",
+          "slug": "pricing-sponsor",
+          "description": "Pick a recurring contribution or enter a custom monthly amount.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Suggested Route 404",
+          "slug": "not-found-suggestion",
+          "description": "Offer a nearby known route for a mistyped address.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Broken Link 404",
+          "slug": "not-found-report",
+          "description": "Report a broken link with an optional note and a direct way home.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Memory Match 404",
+          "slug": "not-found-flip",
+          "description": "Turn over six tiles to find three pairs while keeping the home link in reach.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Studio Navbar",
+          "slug": "navbar-studio",
+          "description": "Browse the studio and play a short soundtrack without leaving the page.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Liner Notes Footer",
+          "slug": "footer-liner-notes",
+          "description": "Expand a release index to read credits and copy a shareable attribution.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Studio Minutes Pricing",
+          "slug": "pricing-studio",
+          "description": "Estimate production minutes and compare prepaid studio passes.",
+          "group": "Pricing"
+        },
+        {
+          "label": "Off Air 404",
+          "slug": "not-found-radio",
+          "description": "Tune a radio dial to recover a destination from a missing page.",
+          "group": "Error Pages"
+        },
+        {
+          "label": "Focus Console",
+          "slug": "focus-console",
+          "description": "Run a pausable focus session with a segmented countdown and a quiet finish.",
+          "group": "Signature"
+        },
+        {
+          "label": "Voice Notebook",
+          "slug": "voice-notebook",
+          "description": "Record a short voice note, monitor its input level and download the take locally.",
+          "group": "Signature"
+        },
+        {
+          "label": "Audio Mixer",
+          "slug": "audio-mixer",
+          "description": "Loop two local tracks, mute either channel and crossfade between them.",
+          "group": "Signature"
+        },
+        {
+          "label": "Tactile Switch Bank",
+          "slug": "switch-bank",
+          "description": "Set individual studio inputs or switch the entire bank off.",
+          "group": "Signature"
+        },
+        {
+          "label": "Weather Outlook",
+          "slug": "weather-outlook",
+          "description": "Inspect an hourly forecast and change temperature units.",
+          "group": "Signature"
+        },
+        {
+          "label": "Digital World Clock",
+          "slug": "world-clock",
+          "description": "Compare live local times across cities with a selectable primary display.",
+          "group": "Signature"
+        },
+        {
+          "label": "Scene Controller",
+          "slug": "scene-controller",
+          "description": "Adjust a room’s brightness and warmth, then save a custom lighting scene.",
+          "group": "Signature"
+        },
+        {
+          "label": "Photo Adjustments",
+          "slug": "photo-adjustments",
+          "description": "Tune a local photograph and compare the result with the original.",
+          "group": "Signature"
+        },
+        {
+          "label": "Folder Organizer",
+          "slug": "folder-organizer",
+          "description": "Select multiple files, move them between folders and undo the last move.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Weekly Planner",
+          "slug": "weekly-planner",
+          "description": "Plan a week of tasks and track completion by weekday.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Release Checklist",
+          "slug": "release-checklist",
+          "description": "Group review checks by discipline and unlock approval once all checks pass.",
+          "group": "Workspace"
+        },
+        {
+          "label": "Activity Dashboard",
+          "slug": "activity-dashboard",
+          "description": "Compare daily steps, active minutes and distance against personal targets.",
+          "group": "Application"
+        },
+        {
+          "label": "Habit Journal",
+          "slug": "habit-journal",
+          "description": "Mark daily habits and inspect a week of progress for each routine.",
+          "group": "Application"
+        },
+        {
+          "label": "Plant Care",
+          "slug": "plant-care",
+          "description": "Filter plants by watering status and log or undo today’s care.",
+          "group": "Application"
+        },
+        {
+          "label": "Signature Pad",
+          "slug": "signature-pad",
+          "description": "Draw or type a signature, undo strokes and download a transparent PNG.",
+          "group": "Signature"
+        },
+        {
+          "label": "Studio Pass",
+          "slug": "studio-pass",
+          "description": "Flip a digital conference badge to reveal its QR code and session details.",
+          "group": "Signature"
+        },
+        {
+          "label": "Tear Off Poster",
+          "slug": "tear-off-poster",
+          "description": "Peel a contact tab from a typographic poster and copy its details.",
+          "group": "Signature"
+        },
+        {
+          "label": "Coffee Order",
+          "slug": "coffee-order",
+          "description": "Configure a drink, choose add-ons and calculate a local order total.",
+          "group": "Commerce"
+        },
+        {
+          "label": "Spending Snapshot",
+          "slug": "spending-snapshot",
+          "description": "Compare category spending across two months and hide balances.",
+          "group": "Business"
+        },
+        {
+          "label": "Reading Shelf",
+          "slug": "reading-shelf",
+          "description": "Filter a personal library and update progress for the selected title.",
+          "group": "Content"
         }
       ]
     },
@@ -472,13 +1936,7 @@
         {
           "label": "SVG Gradient",
           "slug": "svg-gradient-background",
-          "description": "A neon SVG gradient card with blurred magenta bands, a white glow, and a tilted tile texture.",
-          "group": "Gradient"
-        },
-        {
-          "label": "Mesh Gradient",
-          "slug": "mesh-gradient-background",
-          "description": "An animated pastel mesh gradient with pointer interaction and reduced-motion support.",
+          "description": "A blue and cyan SVG gradient with soft highlights and a pattern of stars.",
           "group": "Gradient"
         },
         {
@@ -618,6 +2076,779 @@
           "slug": "liquid-surface-background",
           "description": "An interactive liquid surface with metallic reflections, ripples, and iridescent highlights.",
           "group": "Backgrounds"
+        },
+        {
+          "label": "Silk Flow",
+          "slug": "silk-flow-background",
+          "description": "Long folds roll through a sheet of luminous silk. The pointer pulls the fabric sideways.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Aurora Veil",
+          "slug": "aurora-veil-background",
+          "description": "Translucent polar curtains drift over a field of tiny stars.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Magnetic Dust",
+          "slug": "magnetic-dust-background",
+          "description": "Fine metallic particles follow sweeping field lines and gather around the pointer.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Liquid Glass",
+          "slug": "liquid-glass-background",
+          "description": "A traveling glass lens bends an image and separates its color channels along the rim.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Film Burn",
+          "slug": "film-burn-background",
+          "description": "A grainy film edge leaks red, amber and cream as it travels across the frame.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Prismatic Crystal",
+          "slug": "prismatic-crystal-background",
+          "description": "Triangular cut faces scatter spectral highlights across a rotating crystal.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Dot Matrix",
+          "slug": "dot-matrix-background",
+          "description": "A regular lamp grid lights up in waves around the cursor.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Ink Diffusion",
+          "slug": "ink-diffusion-background",
+          "description": "Two turbulent ink fronts fold into one another, leaving fine pigment rings.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Solar Eclipse",
+          "slug": "solar-eclipse-background",
+          "description": "A moving corona and a grazing flare trace the edge of a dark moon.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Ripple Typography",
+          "slug": "ripple-typography",
+          "description": "Refraction waves travel through the Tide wordmark and follow the pointer.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Wireframe Terrain",
+          "slug": "wireframe-terrain-background",
+          "description": "A perspective grid runs over rolling hills under a glowing horizon.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Chromatic Noise",
+          "slug": "chromatic-noise-background",
+          "description": "Fine spectral interference separates drifting layers of colored grain.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Frosted Bloom",
+          "slug": "frosted-bloom-background",
+          "description": "A frosted pane scatters light from three drifting luminous shapes.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Particle Vortex",
+          "slug": "particle-vortex-background",
+          "description": "Orbiting sparks accelerate toward the eye of a spiral.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Caustic Water",
+          "slug": "caustic-water-background",
+          "description": "A network of moving light concentrates along the boundaries of water cells.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Digital Rain",
+          "slug": "digital-rain-background",
+          "description": "Staggered streams of tiny procedural glyphs fall at different speeds.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Velvet Waves",
+          "slug": "velvet-waves-background",
+          "description": "Monochrome velvet ridges catch narrow bands of side light.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Neon Filaments",
+          "slug": "neon-filaments-background",
+          "description": "Thin glowing strands weave together and bend around the pointer.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Halftone Portrait",
+          "slug": "halftone-portrait-background",
+          "description": "An angled print screen converts the source image to variable-size ink dots.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Pixel Dissolve",
+          "slug": "pixel-dissolve-background",
+          "description": "An image breaks into stepped tiles and reassembles behind the moving edge.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Northern Lights",
+          "slug": "northern-lights-background",
+          "description": "Green and violet curtains reflect across a rippling polar lake.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Volumetric Clouds",
+          "slug": "volumetric-clouds-background",
+          "description": "Layered cloud banks catch sunlight as the wind changes.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Ocean Horizon",
+          "slug": "ocean-horizon-background",
+          "description": "A setting sun casts a path of broken light over rolling waves.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Starfield",
+          "slug": "starfield-background",
+          "description": "Five depths of starlight drift past a violet nebula with pointer parallax.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Black Hole",
+          "slug": "black-hole-background",
+          "description": "A hot accretion disk curves around a dark gravitational lens.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Liquid Metal",
+          "slug": "liquid-metal-background",
+          "description": "Polished metal folds reflect moving strips of studio light.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Holographic Foil",
+          "slug": "holographic-foil-background",
+          "description": "A tilting rainbow diffraction pattern with fine foil grain.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Brushed Aluminium",
+          "slug": "brushed-aluminium-background",
+          "description": "Machined hairlines scatter a traveling band of light.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Soap Bubble",
+          "slug": "soap-bubble-background",
+          "description": "Thin iridescent film swirls around a floating transparent sphere.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Lava Lamp",
+          "slug": "lava-lamp-background",
+          "description": "Warm wax droplets merge and separate in a slow convection loop.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Fluid Cursor",
+          "slug": "fluid-cursor-background",
+          "description": "A ribbon of turbulent dye follows the pointer and fades in its wake.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Magnetic Grid",
+          "slug": "magnetic-grid-background",
+          "description": "A field of illuminated intersections bends toward the pointer.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Gravity Well",
+          "slug": "gravity-well-background",
+          "description": "Orbiting particles gather into nested elliptical paths around the pointer.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Elastic Mesh",
+          "slug": "elastic-mesh-background",
+          "description": "A woven surface springs back after a press.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Water Droplets",
+          "slug": "water-droplets-background",
+          "description": "Successive taps send overlapping concentric waves across water.",
+          "group": "Interactive"
+        },
+        {
+          "label": "ASCII Portrait",
+          "slug": "ascii-portrait",
+          "description": "Luminance selects a five-pixel glyph for each cell of the portrait.",
+          "group": "Interactive"
+        },
+        {
+          "label": "CRT Monitor",
+          "slug": "crt-monitor",
+          "description": "A curved phosphor screen with scanlines and separated RGB channels.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Thermal Vision",
+          "slug": "thermal-vision",
+          "description": "A traveling heat gradient maps shadows to indigo and highlights to gold.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Glitch Transmission",
+          "slug": "glitch-transmission",
+          "description": "Displaced scan bands split the image into mismatched color channels.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Lenticular Image",
+          "slug": "lenticular-image",
+          "description": "Move sideways to switch between two images through fine optical ridges.",
+          "group": "Interactive"
+        },
+        {
+          "label": "Melting Wordmark",
+          "slug": "melting-wordmark",
+          "description": "Letterforms stretch into uneven drips and draw back together.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Glass Wordmark",
+          "slug": "glass-wordmark",
+          "description": "Beveled edges catch a moving reflection across the logo.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Particle Assembly Wordmark",
+          "slug": "particle-assembly-wordmark",
+          "description": "Fine fragments drift apart and settle back into the original wordmark.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Chromatic Wordmark",
+          "slug": "chromatic-wordmark",
+          "description": "Colored edges drift out of registration around the lettering.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Laser Scan Wordmark",
+          "slug": "laser-scan-wordmark",
+          "description": "A narrow beam sweeps across the logo and lights the contours.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Conic Gradient",
+          "slug": "conic-gradient",
+          "description": "A rotating fan of coral and indigo folds around a movable center.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Orbital Gradient",
+          "slug": "orbital-gradient",
+          "description": "Three soft pools of cyan, lilac and rose trace independent orbits.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Dune Gradient",
+          "slug": "dune-gradient",
+          "description": "Overlapping sand ridges fade from terracotta to pale apricot.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Ribbon Gradient",
+          "slug": "ribbon-gradient",
+          "description": "Satin bands of ultramarine flow across a midnight field.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Dithered Gradient",
+          "slug": "dithered-gradient",
+          "description": "A drifting lime glow breaks into a fine screen of ordered dots.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Pearl Gradient",
+          "slug": "pearl-gradient",
+          "description": "Muted opal hues bend around a drifting pearlescent highlight.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Mesh Gradient",
+          "slug": "mesh-gradient-background",
+          "description": "A pastel mesh of blue, pink and violet pools bends around the pointer.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Halo Gradient",
+          "slug": "halo-gradient",
+          "description": "A warm ring of light breathes against a deep plum sky.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Prism Gradient",
+          "slug": "prism-gradient",
+          "description": "A drifting spectrum refracts through a fan of narrow glass fins.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Contour Gradient",
+          "slug": "contour-gradient",
+          "description": "Rounded terraces follow the contours of a shifting jade field.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Horizon Gradient",
+          "slug": "horizon-gradient",
+          "description": "A fine line of sunlight separates rose skies from a cobalt reflection.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Bloom Gradient",
+          "slug": "bloom-gradient",
+          "description": "A scalloped gradient blossoms in layers of watermelon and peach.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Folded Gradient",
+          "slug": "folded-gradient",
+          "description": "Broad lavender folds roll across a softly lit diagonal plane.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Grain Gradient",
+          "slug": "grain-gradient",
+          "description": "Fine stationary grain softens a slowly moving wash of chartreuse and teal.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Eclipse Gradient",
+          "slug": "eclipse-gradient",
+          "description": "Offset crescents of peach and ice blue drift around a shadowed disc.",
+          "group": "Gradient"
+        },
+        {
+          "label": "Fluted Glass",
+          "slug": "fluted-glass",
+          "description": "Move across the ribs to bend the image. Press to flatten the glass locally.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Liquid Image Transition",
+          "slug": "liquid-image-transition",
+          "description": "Scrub between two photos or press to send a liquid front across them.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Metallic Logo",
+          "slug": "metallic-logo",
+          "description": "Use a transparent SVG or PNG. Press to sweep a reflection over the logo.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Riso Print",
+          "slug": "riso-print",
+          "description": "Press to shift the pink ink plate away from the blue one.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Pixel Sorting",
+          "slug": "pixel-sorting",
+          "description": "Vertical strips sort by luminance. Hold the pointer over a strip and tap to lengthen it.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Magnifying Lens",
+          "slug": "magnifying-lens",
+          "description": "Move the lens and click to increase magnification.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Cyanotype",
+          "slug": "cyanotype",
+          "description": "Tap to expose a brighter patch of the blue print.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Ink Reveal",
+          "slug": "ink-reveal",
+          "description": "Tap to start a fresh ink bloom at the contact point.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Frosted Window",
+          "slug": "frosted-window",
+          "description": "Drag to clear condensation. Tap to leave a fading clear spot.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Point Cloud Image",
+          "slug": "point-cloud-image",
+          "description": "Move to shift depth layers and click to scatter the points.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Light Leak",
+          "slug": "light-leak-background",
+          "description": "Press to open a warm second exposure.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Iridescent Silk",
+          "slug": "iridescent-silk-background",
+          "description": "Pull the folds sideways and press to twist the silk.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Voronoi Glass",
+          "slug": "voronoi-glass-background",
+          "description": "Press to fracture and reorient the facets.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Reaction Diffusion",
+          "slug": "reaction-diffusion-background",
+          "description": "A procedural reaction-diffusion pattern grows around the pointer. Tap to seed a colony.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Anisotropic Gold",
+          "slug": "anisotropic-gold-background",
+          "description": "Move the specular highlight and tap to spin it across concentric machining marks.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Smoked Glass",
+          "slug": "smoked-glass-background",
+          "description": "Tap to slide overlapping tinted panes apart.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Moire Waves",
+          "slug": "moire-waves-background",
+          "description": "Click to shift the phase of two interfering line screens.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Volumetric Smoke",
+          "slug": "volumetric-smoke-background",
+          "description": "Move through the plume and tap to blow a pocket of clear air.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Mercury Wordmark",
+          "slug": "mercury-wordmark",
+          "description": "Tap to send a liquid silver crest through the lettering.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Embossed Wordmark",
+          "slug": "embossed-wordmark",
+          "description": "Move the light over the raised edges. Tap to reverse the relief.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Sand Wordmark",
+          "slug": "sand-wordmark",
+          "description": "A tap lifts grains from the letters into the wind.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Smoke Wordmark",
+          "slug": "smoke-wordmark",
+          "description": "Tap to release a curl of smoke from the text.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "X Ray Wordmark",
+          "slug": "x-ray-wordmark",
+          "description": "Move the inspection window and click to expand the scan.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Fabric Wordmark",
+          "slug": "fabric-wordmark",
+          "description": "Tap to send a pleat through a woven wordmark.",
+          "group": "Logos & Wordmarks"
+        },
+        {
+          "label": "Ferrofluid",
+          "slug": "ferrofluid",
+          "description": "Move the magnetic field across a pool of iron particles. Click to reverse the polarity.",
+          "group": "Simulations"
+        },
+        {
+          "label": "Cloth Physics",
+          "slug": "cloth-physics",
+          "description": "Drag to pull the weave toward you. Release it to let tension and damping settle the fabric.",
+          "group": "Simulations"
+        },
+        {
+          "label": "Sand Dunes",
+          "slug": "sand-dunes",
+          "description": "Draw furrows through windblown sand. Grains slowly slide back into the tracks.",
+          "group": "Simulations"
+        },
+        {
+          "label": "Oil Spill",
+          "slug": "oil-spill",
+          "description": "Drag the film to stretch its interference bands. Tap to deposit another drop.",
+          "group": "Simulations"
+        },
+        {
+          "label": "Watercolor",
+          "slug": "watercolor",
+          "description": "Drag to spread pigment across damp paper. Each press switches pigments.",
+          "group": "Simulations"
+        },
+        {
+          "label": "Magnetic Pendulum",
+          "slug": "magnetic-pendulum",
+          "description": "Click to release the bob at a new position. Three magnets deflect its path and the phosphor trail fades slowly.",
+          "group": "Simulations"
+        },
+        {
+          "label": "Gravity Sandbox",
+          "slug": "gravity-sandbox",
+          "description": "Click to add a satellite with tangential velocity. The central mass bends each orbit. The oldest satellite is replaced after twelve launches.",
+          "group": "Simulations"
+        },
+        {
+          "label": "Gray Scott Simulation",
+          "slug": "gray-scott-simulation",
+          "description": "Paint fresh reagent into a Gray–Scott reaction-diffusion grid. The two concentrations spread at different rates.",
+          "group": "Generative Art"
+        },
+        {
+          "label": "Game of Life",
+          "slug": "game-of-life",
+          "description": "Click to seed a colony or drag to draw living cells. Each generation follows Conway’s eight-neighbor rules.",
+          "group": "Generative Art"
+        },
+        {
+          "label": "Diffusion Limited Aggregation",
+          "slug": "diffusion-limited-aggregation",
+          "description": "Click to place crystal seeds. Random walkers diffuse across the grid and stick to the growing branches.",
+          "group": "Generative Art"
+        },
+        {
+          "label": "Physarum",
+          "slug": "physarum",
+          "description": "Drag a food trail through the colony. A lattice of migrating agents follows stronger chemical signals and deposits new trails.",
+          "group": "Generative Art"
+        },
+        {
+          "label": "Strange Attractor",
+          "slug": "strange-attractor",
+          "description": "Move to rotate a Lorenz attractor. Tap to shift its convection parameter and redraw the chaotic orbit.",
+          "group": "Generative Art"
+        },
+        {
+          "label": "Flow Field",
+          "slug": "flow-field",
+          "description": "Move to steer streams of fine strokes. Drag to release fresh particles into the field.",
+          "group": "Generative Art"
+        },
+        {
+          "label": "Fractal Zoom",
+          "slug": "fractal-zoom",
+          "description": "Click to alternate between the Mandelbrot set and a Julia set. Move to explore the Julia constant and use Scale to zoom.",
+          "group": "Generative Art"
+        },
+        {
+          "label": "Spirograph",
+          "slug": "spirograph",
+          "description": "Move to adjust pen offset. Each click changes the gear ratio and starts a new rosette.",
+          "group": "Generative Art"
+        },
+        {
+          "label": "Black Ice",
+          "slug": "black-ice-background",
+          "description": "Tap to grow a star of branching fractures from the contact point. Older cracks stay etched into the surface.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Light Cathedral",
+          "slug": "light-cathedral-background",
+          "description": "Move the sun behind vaulted arches. Tap to open a second bank of clerestory lights.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Bioluminescence",
+          "slug": "bioluminescence-background",
+          "description": "Sweep through drifting plankton. A tap excites nearby organisms in a spreading ring.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Solar Flare",
+          "slug": "solar-flare-background",
+          "description": "Follow the stellar limb and tap to erupt a looping prominence.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Rainy Neon",
+          "slug": "rainy-neon-background",
+          "description": "Move along a wet street. Tap a puddle to break up the reflected signs.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Deep Ocean",
+          "slug": "deep-ocean-background",
+          "description": "Tilt the sunbeams with the pointer and click to release rising bubbles.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Event Horizon",
+          "slug": "event-horizon-background",
+          "description": "Move the lens through a distorted star field. Click to increase the apparent mass.",
+          "group": "Backgrounds"
+        },
+        {
+          "label": "Slit Scan",
+          "slug": "slit-scan",
+          "description": "Each column samples a different moment of a moving image. Drag to vary the delay and click to reverse the scan.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Kaleidoscope",
+          "slug": "kaleidoscope",
+          "description": "Move the mirror center and click to change the number of reflections.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Polaroid Development",
+          "slug": "polaroid-development",
+          "description": "Tap to start another exposure. The print develops from milky paper into warm color.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Shattered Mirror",
+          "slug": "shattered-mirror",
+          "description": "Tap to move the fracture origin. The shards reflect different parts of the image as they separate.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Embroidery",
+          "slug": "embroidery",
+          "description": "Short directional stitches rebuild the image. Move to comb the fibers and press to tighten the weave.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Stained Glass",
+          "slug": "stained-glass",
+          "description": "Move the light across the leadwork. Click to cut the image into a new set of colored panes.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Lenticular Depth",
+          "slug": "lenticular-depth",
+          "description": "Move to look around the layers. Click to invert the depth inferred from brightness.",
+          "group": "Image Effects"
+        },
+        {
+          "label": "Paper Shredder",
+          "slug": "paper-shredder",
+          "description": "Tap to feed a fresh print through the blades. Move sideways to curl the loose strips.",
+          "group": "Image Effects"
+        }
+      ]
+    },
+    "templates": {
+      "title": "Templates",
+      "items": [
+        {
+          "label": "SaaS Dashboard",
+          "slug": "template-saas-dashboard",
+          "description": "A workspace dashboard with traffic metrics, project progress, team activity and billing.",
+          "group": "Templates"
+        },
+        {
+          "label": "AI Workspace",
+          "slug": "template-ai-workspace",
+          "description": "An assistant workspace with conversation history, new threads and model comparison.",
+          "group": "Templates"
+        },
+        {
+          "label": "Developer Portfolio",
+          "slug": "template-developer-portfolio",
+          "description": "A personal site with an animated introduction, selected work, contribution history and contact link.",
+          "group": "Templates"
+        },
+        {
+          "label": "Landing Page",
+          "slug": "template-landing-page",
+          "description": "A product landing page with feature navigation, customer quotes, FAQs and signup links.",
+          "group": "Templates"
+        },
+        {
+          "label": "Ecommerce Storefront",
+          "slug": "template-ecommerce-storefront",
+          "description": "Select a print, review a basket and preview checkout.",
+          "group": "Templates"
+        },
+        {
+          "label": "CRM Dashboard",
+          "slug": "template-crm-dashboard",
+          "description": "Track deals, book calls and review team activity.",
+          "group": "Templates"
+        },
+        {
+          "label": "Project Management App",
+          "slug": "template-project-management",
+          "description": "Organize tasks, plan releases and record time.",
+          "group": "Templates"
+        },
+        {
+          "label": "Developer Documentation",
+          "slug": "template-developer-documentation",
+          "description": "Read a quickstart and try the local project endpoints.",
+          "group": "Templates"
+        },
+        {
+          "label": "Personal Blog",
+          "slug": "template-personal-blog",
+          "description": "Browse essays, read a featured article and join the newsletter.",
+          "group": "Templates"
+        },
+        {
+          "label": "Agency Website",
+          "slug": "template-agency-website",
+          "description": "Explore studio work, meet the team and book a call.",
+          "group": "Templates"
+        },
+        {
+          "label": "Analytics Dashboard",
+          "slug": "template-analytics-dashboard",
+          "description": "Explore sales trends, filter source records and track costs.",
+          "group": "Templates"
+        },
+        {
+          "label": "Customer Support Portal",
+          "slug": "template-customer-support",
+          "description": "Find answers, manage a ticket and check service health.",
+          "group": "Templates"
+        },
+        {
+          "label": "AI Image Studio",
+          "slug": "template-ai-image-studio",
+          "description": "Compose prompts, compare image previews and annotate a result.",
+          "group": "Templates"
+        },
+        {
+          "label": "SaaS Settings Portal",
+          "slug": "template-saas-settings",
+          "description": "Manage profile, membership, billing, sessions and access keys.",
+          "group": "Templates"
         }
       ]
     }

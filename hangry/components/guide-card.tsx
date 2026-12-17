@@ -3,16 +3,16 @@ import { cn } from "cn";
 
 const tracks = "calc(var(--guide-inset) - 12px) minmax(0, 1fr) calc(var(--guide-inset) - 12px)";
 const lines = [
-  { position: "inset-x-0 top-[var(--guide-inset)]", vertical: false },
-  { position: "inset-x-0 bottom-[var(--guide-inset)]", vertical: false },
-  { position: "inset-y-0 left-[var(--guide-inset)]", vertical: true },
-  { position: "inset-y-0 right-[var(--guide-inset)]", vertical: true },
+  { position: "inset-x-0 top-(--guide-inset)", vertical: false },
+  { position: "inset-x-0 bottom-(--guide-inset)", vertical: false },
+  { position: "inset-y-0 left-(--guide-inset)", vertical: true },
+  { position: "inset-y-0 right-(--guide-inset)", vertical: true },
 ];
 const corners = [
-  "left-[var(--guide-inset)] top-[var(--guide-inset)] -translate-x-1/2 -translate-y-1/2",
-  "right-[var(--guide-inset)] top-[var(--guide-inset)] translate-x-1/2 -translate-y-1/2",
-  "left-[var(--guide-inset)] bottom-[var(--guide-inset)] -translate-x-1/2 translate-y-1/2",
-  "right-[var(--guide-inset)] bottom-[var(--guide-inset)] translate-x-1/2 translate-y-1/2",
+  "left-(--guide-inset) top-(--guide-inset) -translate-x-1/2 -translate-y-1/2",
+  "right-(--guide-inset) top-(--guide-inset) translate-x-1/2 -translate-y-1/2",
+  "left-(--guide-inset) bottom-(--guide-inset) -translate-x-1/2 translate-y-1/2",
+  "right-(--guide-inset) bottom-(--guide-inset) translate-x-1/2 translate-y-1/2",
 ];
 
 export const GuideCard = memo(function GuideCard({
@@ -24,7 +24,7 @@ export const GuideCard = memo(function GuideCard({
     <div
       data-slot="guide-card"
       className={cn(
-        "relative isolate min-w-0 w-full [--guide-inset:2rem] sm:[--guide-inset:3rem]",
+        "relative isolate w-full min-w-0 [--guide-inset:2rem] sm:[--guide-inset:3rem]",
         className,
       )}
       {...props}

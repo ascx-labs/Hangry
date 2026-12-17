@@ -97,10 +97,10 @@ fn glyph(px: f32, py: f32, origin_y: f32, lane_key: f32, row_key: f32, time: f32
 
   let cycle = fract(raw / 6.0);
   let auto_x = mix(-reach, reach, cycle);
-  let auto_pack = exp(-pow((p.x - auto_x) / 0.055, 2.0)) * smoothstep(0.0, 0.05, cycle);
+  let auto_pack = exp(-pow(abs(p.x - auto_x) / 0.055, 2.0)) * smoothstep(0.0, 0.05, cycle);
   let click = exp(-age * 0.45) * step(age, 6.0);
   let click_x = mix(-reach, reach, clamp(age / 1.5, 0.0, 1.0));
-  let click_pack = exp(-pow((p.x - click_x) / 0.06, 2.0)) * click;
+  let click_pack = exp(-pow(abs(p.x - click_x) / 0.06, 2.0)) * click;
   glow += vec3f(1.0, 0.94, 0.98) * (auto_pack * 0.9 + click_pack) * (core * 1.6 + flare);
 
   let beam_y = size.y * 0.5;
@@ -110,7 +110,7 @@ fn glyph(px: f32, py: f32, origin_y: f32, lane_key: f32, row_key: f32, time: f32
     glow = max(glow, beam_tint * ink * beam_fade * 1.35);
   }
 
-  let beam_hit = exp(-pow(cursor.y * size.y, 2.0) / 400.0) * hover;
+  let beam_hit = exp(-pow(abs(cursor.y) * size.y, 2.0) / 400.0) * hover;
   let beam_run = smoothstep(-0.02, 0.28, p.x - cursor.x);
   glow += beam_tint * core * beam_hit * beam_run * 1.4;
 

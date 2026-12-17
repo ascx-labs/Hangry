@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { AccordionFooter } from "@/hangry/blocks/footer-accordion";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="footer-accordion" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <AccordionFooter />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Collapse link groups into disclosures on small screens.
+
+## Installation
+
+<InstallationMenu name="footer-accordion" />
+
+## How to use
+
+The default brand uses the included Hangry UI wordmark. Set `brand` to display another name as text.
+
+Optional props include `brand`.
+
+```tsx
+import { AccordionFooter } from "@/components/hangry-ui/blocks/footer-accordion";
+
+<AccordionFooter />;
+```
+
+<DocsDependencies name="footer-accordion" />
+
+</DocsReveal>

@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { AIChat } from "@/hangry/blocks/ai-chat";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="ai-chat" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 place-items-center">
+    <AIChat />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A chat panel with streamed replies, attachments and copy actions.
+
+## Installation
+
+<InstallationMenu name="ai-chat" />
+
+## How to use
+
+The default response is simulated. Pass an async generator as respond in a client component. It receives the prompt and previous messages and yields text chunks from your server.
+
+```tsx
+import { AIChat } from "@/components/hangry-ui/blocks/ai-chat";
+
+<AIChat models={["Quick", "Detailed"]} />;
+```
+
+<DocsDependencies name="ai-chat" />
+
+</DocsReveal>

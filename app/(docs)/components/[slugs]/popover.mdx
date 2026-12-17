@@ -1,0 +1,47 @@
+import { Popover } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="popover" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-sm gap-3">
+      <Popover
+        label="Storage details"
+        title="Workspace storage"
+        description="You have used 6 GB of your 10 GB plan."
+      />
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Keep supporting details beside the control that opens them.
+
+## Installation
+
+<InstallationMenu name="popover" />
+
+Import `@ui-sdk/core/layer.css` before Tailwind in your global stylesheet.
+
+## How to use
+
+Set a trigger label and title. Supply optional content as children. Escape and the close button dismiss the panel.
+
+```tsx
+import { Popover } from "@/components/hangry-ui/components/popover";
+
+<Popover
+  label="Storage details"
+  title="Workspace storage"
+  description="You have used 6 GB of your 10 GB plan."
+/>;
+```
+
+<DocsDependencies name="popover" />
+
+</DocsReveal>

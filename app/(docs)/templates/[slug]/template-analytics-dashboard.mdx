@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { AnalyticsDashboard } from "@/hangry/templates/template-analytics-dashboard";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="template-analytics-dashboard" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <AnalyticsDashboard />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Explore sales trends, filter source records and track costs.
+
+## Installation
+
+<InstallationMenu name="template-analytics-dashboard" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `brand`.
+
+```tsx
+import { AnalyticsDashboard } from "@/components/hangry-ui/templates/template-analytics-dashboard";
+
+<AnalyticsDashboard />;
+```
+
+<DocsDependencies name="template-analytics-dashboard" />
+
+</DocsReveal>

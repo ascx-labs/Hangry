@@ -1,3 +1,4 @@
+import shader from "@/hangry/shader/ascii-background.wgsl";
 import { memo } from "react";
 import {
   ProceduralBackground,
@@ -13,5 +14,5 @@ export const AsciiBackground = memo(function AsciiBackground({
   ...props
 }: AsciiBackgroundProps = {}) {
   const value = Number.isFinite(cellSize) ? Math.max(7, Math.min(40, cellSize)) : 14;
-  return <ProceduralBackground {...props} variant="ascii" settings={[value, 0]} />;
+  return <ProceduralBackground {...props} shader={shader} variant="ascii" settings={[value, 0]} />;
 });

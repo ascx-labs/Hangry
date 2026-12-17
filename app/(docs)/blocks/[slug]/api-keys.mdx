@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { APIKeys } from "@/hangry/blocks/api-keys";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="api-keys" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <APIKeys />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Create, copy, mask and revoke local example tokens.
+
+## Installation
+
+<InstallationMenu name="api-keys" />
+
+## How to use
+
+Use dummy values only. For live keys, issue and revoke them on your server and display only the masked identifier after creation.
+
+Optional props include `initial`.
+
+```tsx
+import { APIKeys } from "@/components/hangry-ui/blocks/api-keys";
+
+<APIKeys />;
+```
+
+<DocsDependencies name="api-keys" />
+
+</DocsReveal>

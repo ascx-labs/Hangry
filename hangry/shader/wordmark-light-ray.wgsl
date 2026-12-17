@@ -6,6 +6,7 @@ struct Theme { mode: vec4f };
 struct Config {
   // Pointer in wordmark pixels, elapsed seconds, and hover state.
   ray: vec4f,
+  intensity: f32,
 };
 
 @group(0) @binding(0) var<uniform> cfg: Config;
@@ -17,10 +18,10 @@ struct Config {
   let beam_x = mix(scan, pointer.x, cfg.ray.w);
   let beam_y = mix(0.5, pointer.y, cfg.ray.w);
   let offset = uv.x - beam_x + (uv.y - beam_y) * 0.14;
-  let core = exp(-pow(offset / 0.009, 2.0));
-  let halo = exp(-pow(offset / 0.065, 2.0));
+  let core = cfg.intensity * exp(-pow(abs(offset) / 0.009, 2.0));
+  let halo = cfg.intensity * exp(-pow(abs(offset) / 0.065, 2.0));
   // A broad, asymmetric wake makes the direction of the ray visible.
-  let trail = exp(min(offset, 0.0) / 0.15) * (1.0 - smoothstep(-0.005, 0.025, offset));
+  let trail = cfg.intensity * exp(min(offset, 0.0) / 0.15) * (1.0 - smoothstep(-0.005, 0.025, offset));
   if (theme.mode.x > 0.5 && theme.mode.y > 0.5) {
     let ink = clamp(0.08 + trail * 0.28 + halo * 0.4 + core * 0.9, 0.0, 1.0);
     return vec4f(vec3f(1.0 - ink), 1.0);

@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { AIGenerationGallery } from "@/hangry/blocks/ai-generation-gallery";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="ai-generation-gallery" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <AIGenerationGallery />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Browse example artwork, inspect its prompt and download the selected image.
+
+## Installation
+
+<InstallationMenu name="ai-generation-gallery" />
+
+## How to use
+
+The example pairs local artwork with sample prompts. Pass your own image URLs and prompt text.
+
+Optional props include `images`.
+
+```tsx
+import { AIGenerationGallery } from "@/components/hangry-ui/blocks/ai-generation-gallery";
+
+<AIGenerationGallery />;
+```
+
+<DocsDependencies name="ai-generation-gallery" />
+
+</DocsReveal>

@@ -18,7 +18,7 @@ struct Config {
   let led = 1.0 - smoothstep(1.2, 2.0, radius);
   let halo = exp(-radius * radius / 12.0);
   let scanX = (sin(cfg.metrics.z * 0.22) * 0.5 + 0.5) * cfg.metrics.x;
-  let scan = exp(-pow((pixel.x - scanX + pixel.y * 0.2) / 120.0, 2.0));
+  let scan = exp(-pow(abs(pixel.x - scanX + pixel.y * 0.2) / 120.0, 2.0));
   let cursor = pixel - cfg.pointer.xy * cfg.metrics.xy;
   let hover = exp(-dot(cursor, cursor) / 20000.0) * cfg.pointer.z;
   let variation = 0.8 + fract(sin(dot(cell, vec2f(127.1, 311.7))) * 43758.5453) * 0.2;

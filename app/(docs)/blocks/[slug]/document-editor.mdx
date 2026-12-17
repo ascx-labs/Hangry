@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { DocumentEditor } from "@/hangry/blocks/document-editor";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="document-editor" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <DocumentEditor />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Edit a document with inline formatting, a word count and local autosave.
+
+## Installation
+
+<InstallationMenu name="document-editor" />
+
+## How to use
+
+Autosave stores plain text in this browser. Inline styles are session-only. Choose a different storageKey for each document.
+
+Optional props include `storageKey`, `title`.
+
+```tsx
+import { DocumentEditor } from "@/components/hangry-ui/blocks/document-editor";
+
+<DocumentEditor />;
+```
+
+<DocsDependencies name="document-editor" />
+
+</DocsReveal>

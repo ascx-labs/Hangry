@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { CustomerSupportPortal } from "@/hangry/templates/template-customer-support";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="template-customer-support" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <CustomerSupportPortal />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Find answers, manage a ticket and check service health.
+
+## Installation
+
+<InstallationMenu name="template-customer-support" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `brand`.
+
+```tsx
+import { CustomerSupportPortal } from "@/components/hangry-ui/templates/template-customer-support";
+
+<CustomerSupportPortal />;
+```
+
+<DocsDependencies name="template-customer-support" />
+
+</DocsReveal>

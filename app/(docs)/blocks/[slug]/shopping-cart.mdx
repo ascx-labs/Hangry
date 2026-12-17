@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { ShoppingCart } from "@/hangry/blocks/shopping-cart";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="shopping-cart" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <ShoppingCart />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Adjust quantities, remove products and review a cart in a drawer.
+
+## Installation
+
+<InstallationMenu name="shopping-cart" />
+
+## How to use
+
+Use onChange to persist line items before navigation. Removing the last unit removes the item.
+
+Optional props include `initial`, `checkoutHref`, `onChange`. Pass event handlers from a client component.
+
+```tsx
+import { ShoppingCart } from "@/components/hangry-ui/blocks/shopping-cart";
+
+<ShoppingCart />;
+```
+
+<DocsDependencies name="shopping-cart" />
+
+</DocsReveal>

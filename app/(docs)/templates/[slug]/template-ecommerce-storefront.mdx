@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { EcommerceStorefront } from "@/hangry/templates/template-ecommerce-storefront";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="template-ecommerce-storefront" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <EcommerceStorefront />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Select a print, review a basket and preview checkout.
+
+## Installation
+
+<InstallationMenu name="template-ecommerce-storefront" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `brand`.
+
+```tsx
+import { EcommerceStorefront } from "@/components/hangry-ui/templates/template-ecommerce-storefront";
+
+<EcommerceStorefront />;
+```
+
+<DocsDependencies name="template-ecommerce-storefront" />
+
+</DocsReveal>

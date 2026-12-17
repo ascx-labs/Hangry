@@ -1,0 +1,37 @@
+import { NavigationDropdown } from "@/hangry/components/navigation-dropdown";
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="navigation-dropdown" />
+
+<ComponentPreview className="min-h-40">
+  <NavigationDropdown />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Use Tab or the arrow keys to move through links. Escape returns focus to the trigger. Click outside to dismiss. The list stacks on small screens.
+
+## Installation
+
+<InstallationMenu name="navigation-dropdown" />
+
+## How to use
+
+```tsx
+import { NavigationDropdown } from "@/components/hangry-ui/components/navigation-dropdown";
+
+<NavigationDropdown
+  label="Legal"
+  links={[
+    { title: "Privacy", href: "/privacy", description: "How we use your data" },
+    { title: "Terms", href: "/terms" },
+  ]}
+/>;
+```
+
+<DocsDependencies name="navigation-dropdown" />
+
+</DocsReveal>

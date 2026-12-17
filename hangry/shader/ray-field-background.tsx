@@ -36,7 +36,15 @@ export const RayFieldBackground = memo(function RayFieldBackground({
       className={cn("relative isolate min-h-96 overflow-hidden bg-background", className)}
       onPointerMove={(event) => {
         onPointerMove?.(event);
-        if (!interactive || reducedMotion || event.pointerType === "touch") return;
+        if (
+          event.defaultPrevented ||
+          !interactive ||
+          reducedMotion ||
+          rate === 0 ||
+          brightness === 0 ||
+          event.pointerType === "touch"
+        )
+          return;
         const bounds = event.currentTarget.getBoundingClientRect();
         if (!bounds.width || !bounds.height) return;
         x.set(Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width)));
@@ -51,17 +59,17 @@ export const RayFieldBackground = memo(function RayFieldBackground({
       }}
     >
       <Canvas
-        aria-label="Animated blue light ray field"
-        role="img"
+        aria-hidden="true"
         shader={shader}
         label="ray-field-background"
         lightFallback="linear-gradient(100deg, #f0f7fc 30%, #164880 50%, #f0f7fc 65%)"
         fallback="radial-gradient(ellipse at 50% 50%, #1d5f9a 0%, transparent 28%), linear-gradient(110deg, #02070d, #071522 48%, #02070d)"
         className="absolute inset-0 h-full min-h-0 border-0 bg-transparent"
-        animated={rate > 0}
+        animated={rate > 0 && brightness > 0}
         fps={30}
         uniforms={(time) => ({
           cfg: {
+            intensity: brightness,
             ray: [
               x.get() * 1337,
               y.get() * 336,

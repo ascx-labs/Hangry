@@ -19,7 +19,7 @@ const MobileNavbarMenu = memo(function MobileNavbarMenu({
 
   return (
     <>
-      <div className="col-start-1 row-start-1 justify-self-start sm:hidden">
+      <div className="col-start-1 row-start-1 justify-self-start lg:hidden">
         <Button
           variant="ghost"
           className="size-11 p-0!"
@@ -51,7 +51,7 @@ const MobileNavbarMenu = memo(function MobileNavbarMenu({
                   href={href}
                   aria-current={activeHref === href ? "page" : undefined}
                   onNavigate={() => dialog.current?.close()}
-                  className="typography-section-title block rounded-lg px-4 py-3 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:bg-muted"
+                  className="block rounded-lg px-4 py-3 typography-section-title hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:bg-muted"
                 >
                   {label}
                 </Link>

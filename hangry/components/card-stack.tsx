@@ -58,7 +58,7 @@ export const CardStack = memo(function CardStack({
   const ordered = [selected, ...cards.filter((item) => item.id !== selected.id)];
 
   return (
-    <section aria-label={label} className={`w-full max-w-2xl pt-10 ${className}`}>
+    <section aria-label={label} className={`w-full max-w-2xl pt-12 ${className}`}>
       <div className="relative isolate">
         {ordered.map((item, depth) => (
           <motion.div
@@ -67,7 +67,7 @@ export const CardStack = memo(function CardStack({
             key={item.id}
             style={{
               zIndex: 3 - depth,
-              top: depth === 0 ? undefined : -depth * 20,
+              top: depth === 0 ? undefined : -depth * 24,
               left: depth === 0 ? undefined : `${depth * 2.5}%`,
               right: depth === 0 ? undefined : `${depth * 2.5}%`,
             }}
@@ -80,11 +80,12 @@ export const CardStack = memo(function CardStack({
             >
               <Button
                 variant="ghost"
-                aria-label={`Show ${item.title}`}
                 aria-pressed={depth === 0}
                 onClick={() => setSelectedId(item.id)}
-                className="absolute inset-x-0 top-0 z-10 h-5! min-h-0! w-full p-0! hover:bg-muted focus-visible:outline-offset-[-2px]"
-              />
+                className="absolute inset-x-0 top-0 z-10 h-6! min-h-0! w-full p-0! hover:bg-muted focus-visible:-outline-offset-2"
+              >
+                <span className="sr-only">Show {item.title}</span>
+              </Button>
               {depth === 0 && (
                 <motion.div
                   initial={{ opacity: reducedMotion ? 1 : 0 }}
@@ -93,10 +94,10 @@ export const CardStack = memo(function CardStack({
                   className="p-5 sm:p-8"
                 >
                   <div className="mb-6 h-0.5 w-16 bg-primary" />
-                  <h3 className={`typography-section-title text-card-foreground!`}>{item.title}</h3>
-                  {item.description && (
-                    <p className={`mt-3 typography-body text-muted-foreground!`}>{item.description}</p>
-                  )}
+                  <h3 className="typography-section-title text-card-foreground!">{item.title}</h3>
+                  {item.description ? <p className="mt-3 typography-body text-muted-foreground!">
+                      {item.description}
+                    </p> : null}
                   {item.children ??
                     (item.src && (
                       // A native image keeps the registry component framework-independent.
@@ -108,7 +109,7 @@ export const CardStack = memo(function CardStack({
                         height={320}
                         loading="lazy"
                         decoding="async"
-                        className="mt-6 aspect-[2/1] w-full object-cover"
+                        className="mt-6 aspect-2/1 w-full object-cover"
                       />
                     ))}
                 </motion.div>

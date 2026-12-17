@@ -33,9 +33,9 @@ export const NotFoundTerminal = memo(function NotFoundTerminal({
           aria-hidden="true"
           className="flex items-center gap-2 border-b border-border px-5 py-3"
         >
-          <span className="size-2.5 rounded-full bg-rose-500" />
-          <span className="size-2.5 rounded-full bg-amber-400" />
-          <span className="size-2.5 rounded-full bg-emerald-500" />
+          <span className="size-2.5 rounded-full bg-destructive" />
+          <span className="size-2.5 rounded-full bg-warning" />
+          <span className="size-2.5 rounded-full bg-success" />
           <span className="ml-2 font-mono text-xs text-muted-foreground">route-inspector</span>
         </div>
 
@@ -49,7 +49,7 @@ export const NotFoundTerminal = memo(function NotFoundTerminal({
               <p className="text-[clamp(4rem,14cqw,8rem)] leading-[0.8] font-semibold tracking-tighter">
                 404
               </p>
-              <p className="mt-4 text-xs tracking-widest text-rose-500 uppercase">
+              <p className="mt-4 text-xs tracking-widest text-destructive uppercase">
                 route not found
               </p>
             </div>
@@ -69,11 +69,9 @@ export const NotFoundTerminal = memo(function NotFoundTerminal({
             <p className="mt-4 typography-body">{description}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href={homeHref}>{homeLabel}</Button>
-              {secondaryHref && (
-                <Button href={secondaryHref} variant="secondary">
+              {secondaryHref ? <Button href={secondaryHref} variant="secondary">
                   {secondaryLabel}
-                </Button>
-              )}
+                </Button> : null}
             </div>
           </div>
         </div>

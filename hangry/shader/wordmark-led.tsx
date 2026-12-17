@@ -12,6 +12,8 @@ const uniforms = (time: number, x: number, y: number, hovering: boolean) => ({
 export const WordmarkLed = memo(function WordmarkLed(props: WordmarkSourceProps = {}) {
   return (
     <WordmarkShader
+      src="/shader-art/live.svg"
+      alt="LIVE"
       {...props}
       shader={wordmarkLedShader}
       label="wordmark-led"

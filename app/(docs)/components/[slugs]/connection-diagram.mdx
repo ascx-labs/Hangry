@@ -1,0 +1,35 @@
+import { ConnectionDiagram } from "@/hangry/components/connection-diagram";
+import ComponentPreview from "@/components/registry/dither-component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="connection-diagram" />
+
+<ComponentPreview className="min-h-40">
+  <ConnectionDiagram />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Connect services to a central logo. Narrow containers stack the groups vertically. Focus or hover an icon for its label. Reduced motion keeps the paths still.
+
+## Installation
+
+<InstallationMenu name="connection-diagram" />
+
+## How to use
+
+```tsx
+import { ConnectionDiagram } from "@/components/hangry-ui/components/connection-diagram";
+
+<ConnectionDiagram
+  center={{ label: "Gateway", icon: "G" }}
+  left={[{ label: "App", icon: "A" }]}
+  right={[{ label: "Database", icon: "D" }]}
+/>;
+```
+
+<DocsDependencies name="connection-diagram" />
+
+</DocsReveal>

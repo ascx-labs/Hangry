@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { SaaSDashboard } from "@/hangry/templates/template-saas-dashboard";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="template-saas-dashboard" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <SaaSDashboard />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A workspace dashboard with traffic metrics, project progress, team activity and billing.
+
+## Installation
+
+<InstallationMenu name="template-saas-dashboard" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `workspace`.
+
+```tsx
+import { SaaSDashboard } from "@/components/hangry-ui/templates/template-saas-dashboard";
+
+<SaaSDashboard workspace="Studio" />;
+```
+
+<DocsDependencies name="template-saas-dashboard" />
+
+</DocsReveal>

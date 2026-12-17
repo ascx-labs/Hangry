@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { SuggestedRoute404 } from "@/hangry/blocks/not-found-suggestion";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="not-found-suggestion" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <SuggestedRoute404 />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Offer a nearby known route for a mistyped address.
+
+## Installation
+
+<InstallationMenu name="not-found-suggestion" />
+
+## How to use
+
+Supply the missing pathname without its query string and a trusted list of site routes. The closest match is offered only when the spelling is similar.
+
+Optional props include `path`, `routes`, `homeHref`.
+
+```tsx
+import { SuggestedRoute404 } from "@/components/hangry-ui/blocks/not-found-suggestion";
+
+<SuggestedRoute404 />;
+```
+
+<DocsDependencies name="not-found-suggestion" />
+
+</DocsReveal>

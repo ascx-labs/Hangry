@@ -7,7 +7,7 @@ interface KbdProps extends ComponentProps<"kbd"> {
 export function Kbd({ children, label = "⌘ K", className = "", ...props }: KbdProps = {}) {
   return (
     <kbd
-      className={`inline-flex min-h-7 items-center justify-center rounded-md surface-raised border-b-2 [--surface-color:var(--muted)] px-2 font-mono text-xs text-foreground ${className}`}
+      className={`inline-flex min-h-7 items-center justify-center rounded-md surface-raised border-b-2 px-2 font-mono text-xs text-foreground [--surface-color:var(--muted)] ${className}`}
       {...props}
     >
       {children ?? label}

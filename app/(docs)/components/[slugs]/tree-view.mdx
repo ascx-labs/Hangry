@@ -1,0 +1,69 @@
+import { TreeView } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="tree-view" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-sm gap-3">
+      <TreeView
+        label="Files"
+        defaultExpanded={["app"]}
+        nodes={[
+          {
+            value: "app",
+            label: "app",
+            children: [
+              { value: "layout", label: "layout.tsx" },
+              { value: "page", label: "page.tsx" },
+            ],
+          },
+          { value: "public", label: "public", children: [{ value: "logo", label: "logo.svg" }] },
+          { value: "readme", label: "README.md" },
+        ]}
+      />
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Explore nested folders with arrow keys.
+
+## Installation
+
+<InstallationMenu name="tree-view" />
+
+Import `@ui-sdk/core/layer.css` before Tailwind in your global stylesheet.
+
+## How to use
+
+Use stable, unique values for nodes. Pass folder values to `defaultExpanded` to open branches on first render.
+
+```tsx
+import { TreeView } from "@/components/hangry-ui/components/tree-view";
+
+<TreeView
+  label="Files"
+  defaultExpanded={["app"]}
+  nodes={[
+    {
+      value: "app",
+      label: "app",
+      children: [
+        { value: "layout", label: "layout.tsx" },
+        { value: "page", label: "page.tsx" },
+      ],
+    },
+    { value: "public", label: "public", children: [{ value: "logo", label: "logo.svg" }] },
+    { value: "readme", label: "README.md" },
+  ]}
+/>;
+```
+
+<DocsDependencies name="tree-view" />
+
+</DocsReveal>

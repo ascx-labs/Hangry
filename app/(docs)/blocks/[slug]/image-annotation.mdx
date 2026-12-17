@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { ImageAnnotation } from "@/hangry/blocks/image-annotation";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="image-annotation" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <ImageAnnotation />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Mark an image with numbered notes or freehand strokes.
+
+## Installation
+
+<InstallationMenu name="image-annotation" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `src`.
+
+```tsx
+import { ImageAnnotation } from "@/components/hangry-ui/blocks/image-annotation";
+
+<ImageAnnotation />;
+```
+
+<DocsDependencies name="image-annotation" />
+
+</DocsReveal>

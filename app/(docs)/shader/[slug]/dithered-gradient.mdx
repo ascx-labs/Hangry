@@ -1,0 +1,33 @@
+import { ShaderPlayground } from "@/components/registry/shader-playground";
+import { DitheredGradient } from "@/hangry/shader/dithered-gradient";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="dithered-gradient" />
+
+<ShaderPlayground name="dithered-gradient" componentName="DitheredGradient" effect={DitheredGradient} />
+
+<DocsReveal stagger>
+
+A drifting lime glow breaks into a fine screen of ordered dots.
+
+## Installation
+
+<InstallationMenu name="dithered-gradient" />
+
+## How to use
+
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input. Set `tint` to a six-digit hex color to customize the palette.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { DitheredGradient } from "@/components/hangry-ui/shader/dithered-gradient";
+
+<DitheredGradient speed={0.8} className="min-h-96" />;
+```
+
+<DocsDependencies name="dithered-gradient" />
+
+</DocsReveal>

@@ -16,11 +16,10 @@ const DocsReveal = memo(function DocsReveal({
   if (stagger) {
     return (
       <div>
-        {Children.toArray(children).map((child, index) => (
+        {Children.map(children, (child) => (
           <motion.div
-            key={index}
-            initial={reducedMotion ? false : { opacity: 1, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={false}
+            whileInView={{ y: reducedMotion ? 0 : [12, 0] }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: reducedMotion ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
@@ -33,8 +32,8 @@ const DocsReveal = memo(function DocsReveal({
 
   return (
     <motion.div
-      initial={reducedMotion ? false : { opacity: 1, y: 28 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={false}
+      animate={{ y: reducedMotion ? 0 : [28, 0] }}
       transition={{ duration: reducedMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}

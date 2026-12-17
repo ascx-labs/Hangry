@@ -1,0 +1,62 @@
+import { Textarea } from "@/hangry/components/textarea";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+
+<DocsHeader name="textarea" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-[min(100%,20rem)] gap-2">
+      <label htmlFor="feedback" className="text-sm font-medium">
+        Feedback
+      </label>
+      <Textarea
+        id="feedback"
+        name="feedback"
+        rows={4}
+        maxLength={500}
+        placeholder="What could we improve?"
+        aria-describedby="feedback-limit"
+      />
+      <span id="feedback-limit" className="typography-caption">
+        Up to 500 characters
+      </span>
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A resizable multiline field for feedback and longer messages.
+
+## Installation
+
+<InstallationMenu name="textarea" />
+
+## How to use
+
+Use `rows` for the initial height and `maxLength` for the character limit. Users can resize the field vertically.
+
+```tsx
+import { Textarea } from "@/components/hangry-ui/components/textarea";
+
+<div className="grid w-full max-w-xs gap-2">
+  <label htmlFor="feedback" className="text-sm font-medium">
+    Feedback
+  </label>
+  <Textarea
+    id="feedback"
+    name="feedback"
+    rows={4}
+    maxLength={500}
+    placeholder="What could we improve?"
+    aria-describedby="feedback-limit"
+  />
+  <span id="feedback-limit" className="typography-caption">
+    Up to 500 characters
+  </span>
+</div>;
+```
+
+</DocsReveal>

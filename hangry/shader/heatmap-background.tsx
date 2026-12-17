@@ -1,3 +1,4 @@
+import shader from "@/hangry/shader/heatmap-background.wgsl";
 import { memo } from "react";
 import {
   ProceduralBackground,
@@ -57,6 +58,7 @@ export const HeatmapBackground = memo(function HeatmapBackground({
   return (
     <ProceduralBackground
       {...props}
+      shader={shader}
       variant="heatmap"
       settings={[value, 0]}
       palette={palette}

@@ -47,7 +47,7 @@ export default function SponsorPage() {
         <main>
           <Container className="px-6 py-20 md:px-10 md:py-28">
             <motion.div
-              className="motion-reduce:opacity-100! motion-reduce:transform-none! mx-auto w-full max-w-6xl"
+              className="mx-auto w-full max-w-6xl motion-reduce:transform-none! motion-reduce:opacity-100!"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0, ease: [0.22, 1, 0.36, 1] }}
@@ -66,7 +66,7 @@ export default function SponsorPage() {
             </motion.div>
             <div className="max-w-3xl">
               <motion.div
-                className="motion-reduce:opacity-100! motion-reduce:transform-none! "
+                className="motion-reduce:transform-none! motion-reduce:opacity-100!"
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
@@ -76,30 +76,30 @@ export default function SponsorPage() {
                 </h1>
               </motion.div>
               <motion.div
-                className="motion-reduce:opacity-100! motion-reduce:transform-none! "
+                className="motion-reduce:transform-none! motion-reduce:opacity-100!"
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
               >
-                <p className={`mt-6 max-w-2xl typography-body`}>
+                <p className="mt-6 max-w-2xl typography-body">
                   Hangry UI is open source and free to use. Sponsorship, a star, or a contribution
                   helps keep the collection moving.
                 </p>
               </motion.div>
               <motion.div
-                className="motion-reduce:opacity-100! motion-reduce:transform-none! "
+                className="motion-reduce:transform-none! motion-reduce:opacity-100!"
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
               >
-                <p className={`mt-4 max-w-2xl typography-body`}>
+                <p className="mt-4 max-w-2xl typography-body">
                   Contributions help improve the components, keep examples useful, and catch bugs in
                   real projects. You can start small: tell us what worked, what was confusing, or
                   what you would like to see next.
                 </p>
               </motion.div>
               <motion.div
-                className="motion-reduce:opacity-100! motion-reduce:transform-none! mt-6 flex flex-wrap gap-3"
+                className="mt-6 flex flex-wrap gap-3 motion-reduce:transform-none! motion-reduce:opacity-100!"
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -129,7 +129,7 @@ export default function SponsorPage() {
             >
               <motion.h2
                 id="faq-heading"
-                className={`typography-section-title motion-reduce:opacity-100! motion-reduce:transform-none!`}
+                className="typography-section-title motion-reduce:transform-none! motion-reduce:opacity-100!"
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
@@ -141,7 +141,7 @@ export default function SponsorPage() {
                 {faqs.map(({ question, answer }, index) => (
                   <motion.details
                     key={question}
-                    className="py-4 motion-reduce:opacity-100! motion-reduce:transform-none!"
+                    className="py-4 motion-reduce:transform-none! motion-reduce:opacity-100!"
                     initial={{ opacity: 0, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.3 }}
@@ -150,7 +150,7 @@ export default function SponsorPage() {
                     <summary className="cursor-pointer font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
                       {question}
                     </summary>
-                    <p className={`mt-3 typography-body`}>{answer}</p>
+                    <p className="mt-3 typography-body">{answer}</p>
                   </motion.details>
                 ))}
               </div>

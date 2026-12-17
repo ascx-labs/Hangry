@@ -33,12 +33,6 @@ export const Lightbox = memo(function Lightbox({
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-  }, [open]);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
     if (!dialog || "closedBy" in dialog) return;
 
     let pressedOutside = false;
@@ -72,13 +66,14 @@ export const Lightbox = memo(function Lightbox({
       <button
         {...props}
         type="button"
-        aria-label={`Open image: ${alt}`}
+        aria-label={`${triggerLabel}: ${alt}`}
         onClick={() => {
           setZoom(1);
+          dialogRef.current?.showModal();
           setOpen(true);
         }}
         className={cn(
-          "mx-auto flex w-fit items-center gap-3 rounded-lg border border-border bg-background py-1.5 pl-1.5 pr-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "mx-auto flex w-fit items-center gap-3 rounded-lg border border-border bg-background py-1.5 pr-4 pl-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           className,
         )}
       >
@@ -92,14 +87,13 @@ export const Lightbox = memo(function Lightbox({
         aria-describedby={caption ? captionId : undefined}
         {...({ closedby: "any" } as { closedby: "any" })}
         onClose={() => setOpen(false)}
-        className="m-auto h-[90dvh] w-[min(92vw,80rem)] max-h-[90dvh] max-w-none overscroll-contain overflow-visible border-0 bg-transparent p-0 text-foreground backdrop:bg-black/80 [&::backdrop]:overflow-hidden [&::backdrop]:overscroll-contain"
+        className="m-auto h-[90dvh] max-h-[90dvh] w-[min(92vw,80rem)] max-w-none overflow-visible overscroll-contain border-0 bg-transparent p-0 text-foreground backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-scrim/80"
       >
         <button
           type="button"
           aria-label="Close image"
-          autoFocus
           onClick={() => dialogRef.current?.close()}
-          className="fixed top-4 right-4 z-50 inline-flex size-11 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white shadow-lg backdrop-blur transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="fixed top-4 right-4 z-50 inline-flex size-11 items-center justify-center rounded-full border border-on-media/20 bg-scrim/60 text-on-media shadow-lg backdrop-blur-sm transition-colors hover:bg-scrim/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-media"
         >
           <X aria-hidden="true" className="size-5" />
         </button>
@@ -111,9 +105,9 @@ export const Lightbox = memo(function Lightbox({
               : { opacity: 0, y: 12, scale: 0.98 }
           }
           transition={{ duration: reducedMotion ? 0 : 0.22, ease: "easeOut" }}
-          className="relative flex h-full min-h-0 w-full flex-col items-center gap-3 px-2 pt-4 pb-2"
+          className="relative flex size-full min-h-0 flex-col items-center gap-3 px-2 pt-4 pb-2"
         >
-          <div className="flex min-h-0 max-h-[calc(90dvh-3rem)] w-full flex-1 items-center justify-center overflow-auto scrollbar-none [&::-webkit-scrollbar]:hidden">
+          <div className="flex max-h-[calc(90dvh-3rem)] min-h-0 w-full flex-1 scrollbar-none items-center justify-center overflow-auto [&::-webkit-scrollbar]:hidden">
             <button
               type="button"
               aria-label={zoom > 1 ? "Reset image zoom" : "Zoom image"}
@@ -138,11 +132,11 @@ export const Lightbox = memo(function Lightbox({
               />
             </button>
           </div>
-          {caption && (
-            <p id={captionId} className="typography-caption text-center text-white">
+          {caption ? (
+            <p id={captionId} className="text-center typography-caption text-on-media!">
               {caption}
             </p>
-          )}
+          ) : null}
         </motion.div>
       </dialog>
     </>

@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { ExpenseTracker } from "@/hangry/blocks/expense-tracker";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="expense-tracker" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <ExpenseTracker />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Record individual expenses and see how spending breaks down by category.
+
+## Installation
+
+<InstallationMenu name="expense-tracker" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `initial`.
+
+```tsx
+import { ExpenseTracker } from "@/components/hangry-ui/blocks/expense-tracker";
+
+<ExpenseTracker />;
+```
+
+<DocsDependencies name="expense-tracker" />
+
+</DocsReveal>

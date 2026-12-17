@@ -28,11 +28,11 @@ interface FooterProps extends ComponentProps<"footer"> {
 }
 
 // Keep accepting the family prop without forwarding it to the DOM.
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+
 export const FooterMinimal = memo(function FooterMinimal({
   brand = "Hangry UI",
   homeHref = "#home",
-  description: _description,
+  description,
   groups = sampleFooterGroups,
   githubHref = "#github",
   copyright = `© ${new Date().getFullYear()} Hangry UI`,
@@ -44,12 +44,13 @@ export const FooterMinimal = memo(function FooterMinimal({
 }: FooterProps = {}) {
   return (
     <footer
+      aria-description={description}
       {...props}
       data-slot="footer"
       data-layout="minimal"
       className={cn("w-full border border-border bg-background text-foreground", className)}
     >
-      {callout && (
+      {callout ? (
         <div className="border-b border-border p-6 sm:p-8">
           <Card
             title={callout.title}
@@ -68,7 +69,7 @@ export const FooterMinimal = memo(function FooterMinimal({
             }
           />
         </div>
-      )}
+      ) : null}
       <div className={cn("gap-10 p-6 sm:p-8", "flex flex-wrap items-center justify-between")}>
         <div>
           <a
@@ -101,15 +102,20 @@ export const FooterMinimal = memo(function FooterMinimal({
       </div>
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border px-6 py-4 text-xs text-muted-foreground sm:px-8">
         <span>{copyright}</span>
-        {githubHref && (
+        {githubHref ? (
           <a
             href={githubHref}
             className="inline-flex min-h-9 items-center gap-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
           >
-            <GitHubDark className="invert dark:invert-0" width={16} height={16} aria-hidden="true" />
+            <GitHubDark
+              className="invert dark:invert-0"
+              width={16}
+              height={16}
+              aria-hidden="true"
+            />
             GitHub
           </a>
-        )}
+        ) : null}
       </div>
     </footer>
   );

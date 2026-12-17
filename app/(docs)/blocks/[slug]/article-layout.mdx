@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { ArticleLayout } from "@/hangry/blocks/article-layout";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="article-layout" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <ArticleLayout />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A readable article with section links, an author byline and a copy action.
+
+## Installation
+
+<InstallationMenu name="article-layout" />
+
+## How to use
+
+
+
+Optional props include `title`, `author`, `sections`.
+
+```tsx
+import { ArticleLayout } from "@/components/hangry-ui/blocks/article-layout";
+
+<ArticleLayout />;
+```
+
+<DocsDependencies name="article-layout" />
+
+</DocsReveal>

@@ -18,7 +18,7 @@ export const Scales = memo(function Scales({
     <svg
       aria-hidden="true"
       focusable="false"
-      className={`h-full w-full text-muted-foreground/40 ${className}`}
+      className={`size-full text-muted-foreground/40 ${className}`}
       {...props}
     >
       <defs>

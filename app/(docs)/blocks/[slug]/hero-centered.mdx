@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { HeroCentered } from "@/hangry/blocks/hero-centered";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="hero-centered" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 place-items-center">
+    <HeroCentered />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A centered headline with an announcement and two calls to action.
+
+## Installation
+
+<InstallationMenu name="hero-centered" />
+
+## How to use
+
+Set primary and secondary to the destinations for your product.
+
+```tsx
+import { HeroCentered } from "@/components/hangry-ui/blocks/hero-centered";
+
+<HeroCentered title="Meet your new workspace" primary="/signup" secondary="/tour" />;
+```
+
+<DocsDependencies name="hero-centered" />
+
+</DocsReveal>

@@ -4,11 +4,9 @@ import Logo from "@/components/ui/Logo";
 import ThemeToggle from "@/components/theme-toggle";
 import MobileNavbarMenu from "@/components/layout/MobileNavbarMenu";
 
-const browseLinks = [
-  { label: "Blocks", href: "/blocks" },
-  { label: "Components", href: "/components" },
-  { label: "Shaders", href: "/shader" },
-] as const;
+import { browseSection } from "@/data/Navlinks";
+
+const browseLinks = browseSection.links;
 
 type PrimaryNavbarProps = {
   activeHref?: string;
@@ -22,12 +20,12 @@ const PrimaryNavbar = memo(function PrimaryNavbar({
   return (
     <header
       data-primary-navbar
-      className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-4 py-4 sm:px-6 md:px-10"
+      className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 p-4 sm:px-6 md:px-10"
     >
       <MobileNavbarMenu links={browseLinks} activeHref={activeHref} />
       <nav
         aria-label="Main navigation"
-        className="col-start-1 row-start-1 hidden justify-self-start sm:block"
+        className="col-start-1 row-start-1 hidden justify-self-start lg:block"
       >
         <ul className="flex items-center gap-1">
           {browseLinks.map((link) => (
@@ -35,7 +33,7 @@ const PrimaryNavbar = memo(function PrimaryNavbar({
               <Link
                 href={link.href}
                 aria-current={activeHref === link.href ? "page" : undefined}
-                className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:bg-muted aria-[current=page]:text-foreground"
+                className="rounded-lg p-2 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:bg-muted aria-[current=page]:text-foreground"
               >
                 {link.label}
               </Link>
@@ -49,7 +47,7 @@ const PrimaryNavbar = memo(function PrimaryNavbar({
         aria-current={activeHref === "/" ? "page" : undefined}
         className="col-start-2 row-start-1 justify-self-center rounded-sm focus-visible:outline-2 focus-visible:outline-ring"
       >
-        <Logo variant="logo" className="size-10" priority={priorityLogo} />
+        <Logo variant="logo" className="size-10" preload={priorityLogo} />
       </Link>
       <div className="col-start-3 row-start-1 justify-self-end">
         <ThemeToggle />

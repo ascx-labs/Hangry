@@ -21,7 +21,7 @@ const logoVariants: Record<LogoVariant, Pick<ImageProps, "src" | "alt" | "width"
 type LogoProps = Readonly<{
   variant?: LogoVariant;
 }> &
-  Pick<ImageProps, "className" | "priority" | "sizes" | "style">;
+  Pick<ImageProps, "className" | "preload" | "sizes" | "style">;
 
 const Logo = memo(function Logo({ variant = "wordmark", ...imageProps }: LogoProps) {
   const logo = logoVariants[variant];

@@ -33,10 +33,10 @@ interface ToastProps {
 
 const statuses = {
   neutral: { icon: Info, color: "text-muted-foreground" },
-  info: { icon: Info, color: "text-sky-700 dark:text-sky-400" },
-  success: { icon: CircleCheck, color: "text-emerald-700 dark:text-emerald-400" },
-  warning: { icon: TriangleAlert, color: "text-amber-700 dark:text-amber-400" },
-  error: { icon: CircleX, color: "text-red-700 dark:text-red-400" },
+  info: { icon: Info, color: "text-info" },
+  success: { icon: CircleCheck, color: "text-success" },
+  warning: { icon: TriangleAlert, color: "text-warning" },
+  error: { icon: CircleX, color: "text-destructive" },
 };
 
 export const Toast = memo(function Toast({
@@ -50,39 +50,19 @@ export const Toast = memo(function Toast({
   action,
   className = "",
 }: ToastProps = {}) {
-  const [visible, setVisible] = useState(true);
-  const [interacting, setInteracting] = useState(false);
-  const paused = pauseTimer || interacting;
-  const isOpen = open ?? visible;
-  const remaining = useRef(duration);
-  const reducedMotion = useReducedMotion();
-  const { icon: Icon, color } = statuses[variant];
-  const dismiss = useCallback(() => {
-    setVisible(false);
-    onOpenChange?.(false);
-  }, [onOpenChange]);
-
-  useEffect(() => {
-    remaining.current = duration;
-  }, [duration, isOpen, message]);
-  useEffect(() => {
-    if (!isOpen || paused || duration <= 0) return;
-    const started = Date.now();
-    const timer = window.setTimeout(dismiss, Math.max(0, remaining.current));
-    return () => {
-      window.clearTimeout(timer);
-      remaining.current = Math.max(0, remaining.current - (Date.now() - started));
-    };
-  }, [isOpen, paused, duration, message, dismiss]);
-
+  const { setInteracting, isOpen, reducedMotion, Icon, color, dismiss } = useToastTimer({
+    open,
+    paused: pauseTimer,
+    duration,
+    message,
+    onOpenChange,
+    variant,
+  });
   return (
     <AnimatePresence initial={false}>
-      {isOpen && (
+      {isOpen ? (
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 16, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: reducedMotion ? 0 : 12, scale: reducedMotion ? 1 : 0.98 }}
-          transition={{ duration: reducedMotion ? 0 : 0.2, ease: "easeOut" }}
+          {...toastMotion(reducedMotion)}
           onPointerEnter={() => setInteracting(true)}
           onPointerLeave={(event) => {
             if (!event.currentTarget.contains(document.activeElement)) setInteracting(false);
@@ -106,27 +86,27 @@ export const Toast = memo(function Toast({
           <Card title="" description="" className="h-full w-full! max-w-none! p-4!">
             <div className="flex items-start gap-3">
               <Icon aria-hidden="true" className={`mt-0.5 size-5 shrink-0 ${color}`} />
-              <div
+              <output
                 className="min-w-0 flex-1"
-                role={variant === "error" ? "alert" : "status"}
+                aria-live={variant === "error" ? "assertive" : "polite"}
                 aria-atomic="true"
               >
-                <p className="text-base font-medium leading-6 text-foreground">{message}</p>
-                {description && <p className={`mt-1 typography-body`}>{description}</p>}
-              </div>
+                <p className="text-base/6 font-medium text-foreground">{message}</p>
+                {description ? <p className="mt-1 typography-body">{description}</p> : null}
+              </output>
               <Button
                 variant="ghost"
                 aria-label="Dismiss notification"
                 onClick={dismiss}
-                className="-mr-1 -mt-1 size-9 min-h-0! shrink-0 p-0!"
+                className="-mt-1 -mr-1 size-9 min-h-0! shrink-0 p-0!"
               >
                 <X aria-hidden="true" className="size-4" />
               </Button>
             </div>
-            {action && <div className="mt-3 pl-8">{action}</div>}
+            {action ? <div className="mt-3 pl-8">{action}</div> : null}
           </Card>
         </motion.div>
-      )}
+      ) : null}
     </AnimatePresence>
   );
 });
@@ -154,15 +134,12 @@ export const Toaster = memo(function Toaster() {
   const reducedMotion = useReducedMotion();
 
   // A new batch must not inherit the previous stack's interaction state.
-  useEffect(() => {
-    if (notifications.length === 0) setExpanded(false);
-  }, [notifications.length]);
+  if (!notifications.length && expanded) setExpanded(false);
 
   return (
-    <div
-      role="region"
+    <section
       aria-label="Notifications"
-      className="pointer-events-none fixed inset-x-4 bottom-4 z-[100] mx-auto w-auto max-w-sm sm:left-auto sm:mx-0 sm:w-96"
+      className="pointer-events-none fixed inset-x-4 bottom-4 z-100 mx-auto w-auto max-w-sm sm:left-auto sm:mx-0 sm:w-96"
     >
       <div
         onPointerEnter={() => setExpanded(true)}
@@ -202,7 +179,13 @@ export const Toaster = memo(function Toaster() {
               }
               inert={!expanded && depth > 0}
               style={{ zIndex: 3 - depth, order: -depth, transformOrigin: "center bottom" }}
-              className={`min-h-0 min-w-0 ${expanded ? "[grid-area:auto]" : `[grid-area:1/1] ${depth ? "h-full overflow-hidden [contain:size]" : ""}`}`}
+              className={[
+                "min-h-0 min-w-0",
+                expanded ? "[grid-area:auto]" : "[grid-area:1/1]",
+                !expanded && depth > 0 && "h-full overflow-hidden contain-[size]",
+              ]
+                .filter(Boolean)
+                .join(" ")}
             >
               <Toast
                 {...notification}
@@ -219,6 +202,52 @@ export const Toaster = memo(function Toaster() {
           ))}
         </AnimatePresence>
       </div>
-    </div>
+    </section>
   );
 });
+
+function useToastTimer({
+  open,
+  paused: pauseTimer = false,
+  duration = 5000,
+  message,
+  onOpenChange,
+  variant = "success",
+}: ToastProps) {
+  const [visible, setVisible] = useState(true);
+  const [interacting, setInteracting] = useState(false);
+  const paused = pauseTimer || interacting;
+  const isOpen = open ?? visible;
+  const remaining = useRef(duration);
+  const reducedMotion = useReducedMotion();
+  const { icon: Icon, color } = statuses[variant];
+  const dismiss = useCallback(() => {
+    setVisible(false);
+    onOpenChange?.(false);
+  }, [onOpenChange]);
+
+  useEffect(() => {
+    remaining.current = duration;
+  }, [duration, isOpen, message]);
+  useEffect(() => {
+    if (!isOpen || paused || duration <= 0) return;
+    const started = Date.now();
+    const timer = window.setTimeout(dismiss, Math.max(0, remaining.current));
+    return () => {
+      window.clearTimeout(timer);
+      remaining.current = Math.max(0, remaining.current - (Date.now() - started));
+    };
+  }, [isOpen, paused, duration, message, dismiss]);
+
+  return { setInteracting, isOpen, reducedMotion, Icon, color, dismiss };
+}
+
+function toastMotion(reduced: boolean | null) {
+  const hidden = { opacity: 0, y: reduced ? 0 : 12, scale: reduced ? 1 : 0.98 };
+  return {
+    initial: reduced ? (false as const) : { ...hidden, y: 16 },
+    animate: { opacity: 1, y: 0, scale: 1 },
+    exit: hidden,
+    transition: { duration: reduced ? 0 : 0.2, ease: "easeOut" as const },
+  };
+}

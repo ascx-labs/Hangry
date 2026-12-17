@@ -1,3 +1,5 @@
+import { Button } from "@/hangry/components/button";
+import { Card, CardHeader, CardTitle, CardDescription } from "@/hangry/components/card";
 import { ThemeSwitcher } from "@/hangry/components/theme-switcher";
 import ComponentPreview from "@/components/registry/dither-component-preview";
 import DocsHeader from "@/components/registry/docs-header";
@@ -7,7 +9,21 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
 <DocsHeader name="theme-switcher" />
 
 <ComponentPreview className="min-h-40">
-  <ThemeSwitcher />
+  <Card size="flush" className="max-w-sm overflow-hidden rounded-lg border border-border">
+    <div className="h-32 bg-cover bg-center bg-[url('/previews/light/dither-background.png')] dark:bg-[url('/previews/dither-background.png')]" />
+    <CardHeader className="p-4">
+      <CardTitle>Appearance</CardTitle>
+      <CardDescription>
+        Switch themes to compare the static Dither preview and controls.
+      </CardDescription>
+      <div className="flex flex-wrap items-center gap-2">
+        <ThemeSwitcher />
+        <Button size="compact" href="/shader/dither-background">
+          View Dither
+        </Button>
+      </div>
+    </CardHeader>
+  </Card>
 </ComponentPreview>
 
 <DocsReveal stagger>
@@ -23,7 +39,27 @@ A compact control that switches the page between light and dark themes and remem
 ```tsx
 import { ThemeSwitcher } from "@/components/hangry-ui/components/theme-switcher";
 
-<ThemeSwitcher />
+<ThemeSwitcher />;
+```
+
+## Before first paint
+
+Preview changes to an existing Button with `npx shadcn add https://ui.razeev.com/r/theme-switcher.json --dry-run`. Decline the overwrite prompt to keep local edits.
+
+Put this script in the root layout head and add `suppressHydrationWarning` to the html element. Use the same key for the switcher, such as `<ThemeSwitcher storageKey="site-theme" />`. The default key is `theme`.
+
+```tsx
+<script
+  dangerouslySetInnerHTML={{
+    __html: `(() => {
+  let theme;
+  try { theme = localStorage.getItem("site-theme"); } catch {}
+  const dark = theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.toggle("dark", dark);
+  document.documentElement.style.colorScheme = dark ? "dark" : "light";
+})()`,
+  }}
+/>
 ```
 
 <DocsDependencies name="theme-switcher" />

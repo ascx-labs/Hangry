@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { PlantCare } from "@/hangry/blocks/plant-care";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="plant-care" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <PlantCare />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Filter plants by watering status and log or undo today’s care.
+
+## Installation
+
+<InstallationMenu name="plant-care" />
+
+## How to use
+
+The sample plants use illustrative intervals. Turn off the filter to undo a watering entry.
+
+```tsx
+import { PlantCare } from "@/components/hangry-ui/blocks/plant-care";
+
+<PlantCare />;
+```
+
+<DocsDependencies name="plant-care" />
+
+</DocsReveal>

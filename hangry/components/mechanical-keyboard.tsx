@@ -3,12 +3,12 @@ import * as motion from "motion/react-client";
 import { cn } from "cn";
 
 const palette = {
-  white: "var(--color-palette-white, #dbe3e6)",
-  spring: "var(--color-spring-green, #05dc7f)",
-  green: "var(--color-brand-green, #E5E4E4)",
-  darkGreen: "var(--color-dark-green, #152e2b)",
-  gray: "var(--color-palette-gray, #1f1f1f)",
-  black: "var(--color-black, #000000)",
+  white: "var(--color-palette-white)",
+  spring: "var(--color-spring-green)",
+  green: "var(--color-brand-green)",
+  darkGreen: "var(--color-dark-green)",
+  gray: "var(--color-palette-gray)",
+  black: "var(--color-black)",
 };
 
 const rows = [
@@ -62,7 +62,7 @@ const Keycap = memo(function Keycap({
   return (
     <motion.g
       data-slot="keyboard-key"
-      className="motion-reduce:opacity-100! motion-reduce:transform-none!"
+      className="motion-reduce:transform-none! motion-reduce:opacity-100!"
       variants={{
         hidden: { opacity: 0 },
         visible: { opacity: 1, transition: { duration: 0.3, delay, ease: "easeOut" } },
@@ -119,7 +119,6 @@ export const MechanicalKeyboard = memo(function MechanicalKeyboard({
   return (
     <motion.svg
       viewBox="0 0 540 240"
-      role="img"
       aria-label={label}
       initial="hidden"
       whileInView="visible"
@@ -221,13 +220,13 @@ export const MechanicalKeyboard = memo(function MechanicalKeyboard({
         {rows.map((row, rowIndex) => {
           let offset = 0;
           return (
-            <g key={rowIndex} data-slot="keyboard-row">
-              {row.units.map((units, keyIndex) => {
+            <g key={row.y} data-slot="keyboard-row">
+              {row.units.map((units) => {
                 const x = 12 + offset * 32;
                 offset += units;
                 return (
                   <Keycap
-                    key={keyIndex}
+                    key={x}
                     x={x}
                     y={row.y}
                     width={units * 32 - 4}

@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { InviteMembers } from "@/hangry/blocks/invite-members";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="invite-members" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <InviteMembers />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Prepare a batch of invitations and choose a shared access level.
+
+## Installation
+
+<InstallationMenu name="invite-members" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `onInvite`. Pass event handlers from a client component.
+
+```tsx
+import { InviteMembers } from "@/components/hangry-ui/blocks/invite-members";
+
+<InviteMembers />;
+```
+
+<DocsDependencies name="invite-members" />
+
+</DocsReveal>

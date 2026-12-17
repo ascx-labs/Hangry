@@ -46,7 +46,8 @@ export const HalftoneAuraBackground = memo(function HalftoneAuraBackground({
       label="halftone-aura-background"
       fallback="radial-gradient(ellipse at 60% 40%, #132044, #000 72%)"
       lightFallback="radial-gradient(ellipse at 60% 40%, #132044, #000 72%)"
-      animated={rate > 0 || interactive}
+      animated={rate > 0}
+      interactionMs={interactive ? 1200 : 0}
       dpr={1}
       uniforms={(time, size) => ({
         cfg: {

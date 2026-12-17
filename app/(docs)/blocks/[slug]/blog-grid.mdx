@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { BlogGrid } from "@/hangry/blocks/blog-grid";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="blog-grid" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <BlogGrid />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Filter an editorial grid by topic and follow article links.
+
+## Installation
+
+<InstallationMenu name="blog-grid" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `posts`.
+
+```tsx
+import { BlogGrid } from "@/components/hangry-ui/blocks/blog-grid";
+
+<BlogGrid />;
+```
+
+<DocsDependencies name="blog-grid" />
+
+</DocsReveal>

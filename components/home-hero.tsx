@@ -27,27 +27,27 @@ export default function HomeHero() {
         width={1337}
         height={336}
         alt="Hangry UI"
-        className="aspect-[1337/336] h-auto! w-full! max-w-6xl"
+        className="aspect-1337/336 h-auto! w-full! max-w-6xl"
         logo={
           <Logo
             variant="wordmark"
-            className="h-full w-full object-contain"
-            priority
+            className="size-full object-contain"
+            preload
             sizes="(max-width: 768px) 100vw, 1152px"
           />
         }
         onAnimationComplete={() => setLogoFinished(true)}
       />
       <motion.div
-        className="motion-reduce:opacity-100! motion-reduce:transform-none! relative mt-10 w-full text-left sm:mt-12"
+        className="relative mt-10 w-full text-left motion-reduce:transform-none! motion-reduce:opacity-100! sm:mt-12"
         initial={{ opacity: 0, y: 12 }}
         animate={logoFinished ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
-        <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-foreground md:text-6xl">
+        <h1 className="max-w-3xl text-4xl/tight font-bold tracking-tight text-foreground md:text-6xl">
           Interfaces that move, Details that delight.
         </h1>
-        <p className={`mt-7 max-w-xl text-balance typography-body`}>
+        <p className="mt-7 max-w-xl typography-body text-balance">
           React components, blocks, and shaders crafted with Motion. Build expressive interfaces
           with details worth slowing down for.
         </p>
@@ -82,7 +82,7 @@ export default function HomeHero() {
           </span>
           <span className="inline-flex items-center gap-2">
             <MotionDark
-              className="invert dark:invert-0 hidden size-4 dark:block"
+              className="hidden size-4 invert dark:block dark:invert-0"
               aria-hidden="true"
             />
             <MotionLight className="size-4 dark:hidden" aria-hidden="true" />

@@ -1,0 +1,35 @@
+import { ShaderPlayground } from "@/components/registry/shader-playground";
+import { RainyNeonBackground } from "@/hangry/shader/rainy-neon-background";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="rainy-neon-background" />
+
+<ShaderPlayground name="rainy-neon-background" componentName="RainyNeonBackground" effect={RainyNeonBackground} />
+
+<DocsReveal stagger>
+
+Move along a wet street. Tap a puddle to break up the reflected signs.
+
+## Installation
+
+<InstallationMenu name="rainy-neon-background" />
+
+## How to use
+
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input. Set `tint` to a six-digit hex color to customize the palette.
+
+Use `zoom` to adjust scale and `grain` (0–1) to add film texture.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { RainyNeonBackground } from "@/components/hangry-ui/shader/rainy-neon-background";
+
+<RainyNeonBackground speed={0.8} className="min-h-96" />;
+```
+
+<DocsDependencies name="rainy-neon-background" />
+
+</DocsReveal>

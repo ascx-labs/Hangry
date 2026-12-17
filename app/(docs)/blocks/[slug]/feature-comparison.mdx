@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { FeatureComparison } from "@/hangry/blocks/feature-comparison";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="feature-comparison" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <FeatureComparison />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Compare features side by side and hide matching rows.
+
+## Installation
+
+<InstallationMenu name="feature-comparison" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `features`, `left`, `right`.
+
+```tsx
+import { FeatureComparison } from "@/components/hangry-ui/blocks/feature-comparison";
+
+<FeatureComparison />;
+```
+
+<DocsDependencies name="feature-comparison" />
+
+</DocsReveal>

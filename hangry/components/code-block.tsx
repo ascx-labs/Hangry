@@ -16,68 +16,15 @@ import {
   Yarn,
 } from "@ridemountainpig/svgl-react";
 import { FileCode } from "lucide-react";
-import { CopyFeedback } from "@/hangry/components/copy-feedback.shared";
-import { Highlight, type PrismTheme } from "prism-react-renderer";
-import Prism from "prismjs";
-import "prismjs/components/prism-javascript";
-import "prismjs/components/prism-typescript";
-import "prismjs/components/prism-jsx";
-import "prismjs/components/prism-tsx";
-import "prismjs/components/prism-bash";
-import "prismjs/components/prism-json";
-import "prismjs/components/prism-css";
-import "prismjs/components/prism-markup";
-import "prismjs/components/prism-python";
+import { CopyFeedback } from "./copy-feedback.shared";
+import { HighlightedCode } from "./highlighted-code.shared";
 import { toast } from "@/hangry/components/toast-store";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/hangry/components/tabs";
-import { GuideCard } from "@/hangry/components/guide-card";
-
-Prism.languages.insertBefore("bash", "function", {
-  command: {
-    pattern: /(^|\s)(?:bunx|bun|npx|npm|pnpm|yarn|shadcn(?:@[^\s]+)?)(?=\s|$)/,
-    lookbehind: true,
-  },
-  url: /\bhttps?:\/\/[^\s"'<>]+/,
-});
 
 const commentStyle = {
-  color: "light-dark(#557267, #94a8a0)",
+  color: "var(--muted-foreground)",
   fontStyle: "italic",
 } as const;
-
-const prismTheme: PrismTheme = {
-  plain: { color: "var(--card-foreground)", backgroundColor: "transparent" },
-  styles: [
-    {
-      types: ["comment", "prolog", "doctype", "cdata"],
-      style: commentStyle,
-    },
-    {
-      types: ["punctuation", "operator"],
-      style: { color: "light-dark(#315d50, #a6b3ad)" },
-    },
-    {
-      types: ["keyword", "tag", "selector", "atrule"],
-      style: { color: "light-dark(var(--color-dark-green), var(--color-spring-green))" },
-    },
-    {
-      types: ["string", "char", "attr-value", "url"],
-      style: { color: "light-dark(#285ee8, #6bd8ff)" },
-    },
-    {
-      types: ["number", "boolean", "constant"],
-      style: { color: "light-dark(#a85d00, #ffe77a)" },
-    },
-    {
-      types: ["function", "class-name", "property", "attr-name"],
-      style: { color: "var(--card-foreground)" },
-    },
-    {
-      types: ["builtin", "important", "command"],
-      style: { color: "light-dark(#8244d8, #c29aff)" },
-    },
-  ],
-};
 
 const managerIcons = { bun: Bun, npm: NPM, pnpm: PnpmDark, yarn: Yarn };
 const languageIcons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
@@ -98,18 +45,20 @@ const languageIcons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   py: Python,
 };
 
+type PackageManager = keyof typeof managerIcons;
+
 interface CodeBlockProps {
   code?: string;
   language?: string;
   filename?: string;
   showLineNumbers?: boolean;
-  commands?: Record<"bun" | "npm" | "pnpm" | "yarn", string>;
-  packageManager?: "bun" | "npm" | "pnpm" | "yarn";
-  onPackageManagerChange?: (manager: "bun" | "npm" | "pnpm" | "yarn") => void;
+  commands?: Record<PackageManager, string>;
+  packageManager?: PackageManager;
+  onPackageManagerChange?: (manager: PackageManager) => void;
   className?: string;
 }
 
-export function CodeBlock({
+export const CodeBlock = memo(function CodeBlock({
   code = 'const greeting = "Hello, world!";\nconsole.log(greeting);',
   language = "javascript",
   filename = "",
@@ -118,8 +67,8 @@ export function CodeBlock({
   packageManager,
   onPackageManagerChange,
   className = "",
-}: CodeBlockProps = {}) {
-  const [manager, setManager] = useState<"bun" | "npm" | "pnpm" | "yarn">("bun");
+}: Readonly<CodeBlockProps>) {
+  const [manager, setManager] = useState<PackageManager>("bun");
   const selectedManager = packageManager ?? manager;
   const displayedCode = commands ? commands[selectedManager] : code;
   const displayedLanguage = commands ? "bash" : language;
@@ -130,21 +79,14 @@ export function CodeBlock({
     try {
       await navigator.clipboard.writeText(displayedCode);
       setCopyResult({ code: displayedCode, success: true });
-      toast.success(
-        commands
-          ? "Install command copied"
-          : displayedLanguage === "text"
-            ? "Prompt copied"
-            : "Code copied",
-      );
+      const message = displayedLanguage === "text" ? "Prompt copied" : "Code copied";
+      toast.success(commands ? "Install command copied" : message);
     } catch {
       setCopyResult({ code: displayedCode, success: false });
       toast.error("Could not copy. Select the text and copy it manually.");
     }
   }
 
-  const useGuideBorder =
-    !commands && !["text", "bash", "sh", "shell"].includes(displayedLanguage.toLowerCase());
   const content = (
     <div className={!commands ? "relative pr-12" : undefined}>
       {!commands && (
@@ -153,12 +95,12 @@ export function CodeBlock({
           aria-label="Copy code"
           title={currentResult?.success ? "Copied!" : "Copy code"}
           onClick={copyCode}
-          className="absolute right-2 top-2 inline-flex size-9 items-center justify-center hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+          className="absolute top-2 right-2 inline-flex size-9 items-center justify-center hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
         >
           <CopyFeedback copied={currentResult?.success} />
         </button>
       )}
-      {!commands && filename && (
+      {!commands && Boolean(filename) && (
         <div className="px-4 pt-4 [&+pre]:pt-0">
           <CodeLanguageLabel language={displayedLanguage} filename={filename} />
         </div>
@@ -177,7 +119,7 @@ export function CodeBlock({
   );
 
   return (
-    <div className={`lazy-code-block relative w-full min-w-0 text-card-foreground ${className}`}>
+    <div className={`relative w-full min-w-0 text-card-foreground ${className}`}>
       {commands ? (
         <Tabs
           value={selectedManager}
@@ -198,30 +140,31 @@ export function CodeBlock({
             </TabsContent>
           ))}
         </Tabs>
-      ) : useGuideBorder ? (
-        <GuideCard className="[clip-path:inset(12px)]">{content}</GuideCard>
       ) : (
         <div className="overflow-hidden rounded-lg surface-raised">{content}</div>
       )}
-      <span
-        role="status"
-        className={
-          currentResult && !currentResult.success
-            ? "block border-t border-border px-4 py-2 text-xs text-muted-foreground"
-            : "sr-only"
-        }
-      >
-        {currentResult?.success
-          ? "Code copied to clipboard."
-          : currentResult
-            ? "Could not copy. Select the code and copy it manually."
-            : ""}
-      </span>
+      <CopyStatus result={currentResult} />
     </div>
   );
-}
+});
 
-function CodeBlockHeader({ copied, onCopy }: { copied?: boolean; onCopy: () => void }) {
+const CopyStatus = memo(function CopyStatus({
+  result,
+}: Readonly<{ result?: { success: boolean } }>) {
+  if (!result) return <output className="sr-only" />;
+  return result.success ? (
+    <output className="sr-only">Code copied to clipboard.</output>
+  ) : (
+    <output className="block border-t border-border px-4 py-2 text-xs text-muted-foreground">
+      Could not copy. Select the code and copy it manually.
+    </output>
+  );
+});
+
+const CodeBlockHeader = memo(function CodeBlockHeader({
+  copied,
+  onCopy,
+}: Readonly<{ copied?: boolean; onCopy: () => void }>) {
   return (
     <div className="flex items-center justify-between gap-3">
       <PackageManagerTabs />
@@ -236,7 +179,7 @@ function CodeBlockHeader({ copied, onCopy }: { copied?: boolean; onCopy: () => v
       </button>
     </div>
   );
-}
+});
 
 const CodeBlockRenderer = memo(function CodeBlockRenderer({
   code,
@@ -251,60 +194,35 @@ const CodeBlockRenderer = memo(function CodeBlockRenderer({
   showLineNumbers: boolean;
   packageManager?: string;
 }) {
-  const languageId =
-    (
-      {
-        js: "javascript",
-        ts: "typescript",
-        sh: "bash",
-        shell: "bash",
-        html: "markup",
-        xml: "markup",
-        py: "python",
-      } as Record<string, string>
-    )[language.toLowerCase()] ?? language.toLowerCase();
+  const label = packageManager
+    ? `${packageManager} installation command`
+    : `${language || "Plain text"} code`;
   return (
     <pre
       tabIndex={0}
-      aria-label={
-        filename
-          ? `Code from ${filename}`
-          : packageManager
-            ? `${packageManager} installation command`
-            : `${language || "Plain text"} code`
-      }
-      className="flex max-w-full gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden p-4 font-[family-name:var(--font-geist-mono)] text-sm leading-6 focus-visible:outline-2 focus-visible:outline-ring"
+      aria-label={filename ? `Code from ${filename}` : label}
+      className="flex max-w-full scrollbar-none gap-4 overflow-x-auto p-4 font-(family-name:--font-geist-mono) text-sm/6 focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-scrollbar]:hidden"
     >
-      <Highlight prism={Prism} code={code} language={languageId} theme={prismTheme}>
-        {({ tokens, getLineProps, getTokenProps }) => (
-          <code className="min-w-max font-[family-name:var(--font-geist-mono)]">
-            {tokens.map((line, index) => (
-              <div key={index} {...getLineProps({ line })} className="flex min-w-full">
-                {showLineNumbers && (
-                  <span
-                    aria-hidden="true"
-                    className="mr-4 shrink-0 select-none text-right text-muted-foreground"
-                  >
-                    {index + 1}
-                  </span>
-                )}
-                <span>
-                  {line.map((token, key) => (
-                    <span key={key} {...getTokenProps({ token })} />
-                  ))}
-                </span>
-              </div>
-            ))}
-          </code>
-        )}
-      </Highlight>
+      {Boolean(showLineNumbers) && (
+        <span aria-hidden="true" className="shrink-0 text-right text-muted-foreground select-none">
+          {code
+            .split(/\r?\n/)
+            .map((_, index) => index + 1)
+            .join("\n")}
+        </span>
+      )}
+      <HighlightedCode code={code} language={language} />
     </pre>
   );
 });
 
 const PackageManagerTabs = memo(function PackageManagerTabs() {
   return (
-    <TabsList variant="line" aria-label="Package manager">
+    <TabsList
+      variant="line"
+      className="min-w-0 flex-wrap justify-start"
+      aria-label="Package manager"
+    >
       {(["bun", "npm", "pnpm", "yarn"] as const).map((option) => {
         const ManagerIcon = managerIcons[option];
         return (
@@ -334,10 +252,10 @@ const CodeLanguageLabel = memo(function CodeLanguageLabel({
   const LanguageIcon = languageIcons[language.toLowerCase()] ?? FileCode;
   return (
     <span
-      className="flex min-w-0 items-center gap-2 font-[family-name:var(--font-geist-mono)] text-sm leading-6"
+      className="flex min-w-0 items-center gap-2 font-(family-name:--font-geist-mono) text-sm/6"
       style={commentStyle}
     >
-      <span aria-hidden="true">{"//"}</span>
+      <span aria-hidden="true">&#47;&#47;</span>
       <LanguageIcon
         width={16}
         height={16}

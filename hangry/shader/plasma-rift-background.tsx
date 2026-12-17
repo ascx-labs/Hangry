@@ -1,13 +1,24 @@
 "use client";
 
-import { memo, useEffect, useRef, type MouseEvent, type PointerEvent } from "react";
+import {
+  memo,
+  useEffect,
+  useRef,
+  type ComponentProps,
+  type MouseEvent,
+  type PointerEvent,
+} from "react";
 import { easeOut } from "motion";
 import { useReducedMotion, useSpring } from "motion/react";
 import { Canvas } from "@/hangry/shader/canvas";
-import type { ProceduralBackgroundProps } from "@/hangry/shader/procedural-background.shared";
+
 import shader from "@/hangry/shader/plasma-rift-background.wgsl";
 
-export type PlasmaRiftBackgroundProps = ProceduralBackgroundProps;
+export interface PlasmaRiftBackgroundProps extends ComponentProps<"div"> {
+  speed?: number;
+  intensity?: number;
+  interactive?: boolean;
+}
 
 function eventPosition(event: MouseEvent<HTMLDivElement>): [number, number] | undefined {
   const bounds = event.currentTarget.getBoundingClientRect();
@@ -60,7 +71,8 @@ export const PlasmaRiftBackground = memo(function PlasmaRiftBackground({
       label="plasma-rift-background"
       lightFallback="radial-gradient(ellipse at center, #eef7f5 22%, #287c91 27%, #a6d9bd 30%, #eef7f5 36%, #eef7f5 60%, #35746e 63%, #eef7f5 67%)"
       fallback="radial-gradient(ellipse at center, #02100d 5%, #000 25%, #376b66 28%, #b9fff2 29%, #000 34%, #000 60%, #35746e 63%, #000 67%)"
-      animated={rate > 0 || interactive}
+      animated={rate > 0}
+      interactionMs={interactive ? 1200 : 0}
       uniforms={(time, size) => {
         const activeClick = effectsEnabled ? click.current : null;
         const progress = activeClick

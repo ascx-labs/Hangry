@@ -1,0 +1,60 @@
+import { DialogDemo } from "@/components/registry/dialog-demo";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="dialog" />
+
+<ComponentPreview>
+  <DialogDemo />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Keep a short task in context. Try renaming the project, then open the dialog again and press Escape to discard another edit.
+
+## Installation
+
+<InstallationMenu name="dialog" />
+
+## How to use
+
+Set `triggerLabel` and `title`. Add a short `description` when the action needs more context. A form with `method="dialog"` closes the dialog without sending a network request.
+
+```tsx
+"use client";
+
+import { Dialog } from "@/components/hangry-ui/components/dialog";
+import { Button } from "@/components/hangry-ui/components/button";
+
+export function ArchiveProject({ onArchive }: { onArchive: () => void }) {
+  return (
+    <Dialog
+      triggerLabel="Archive project"
+      title="Archive this project?"
+      description="You can restore it from the archive."
+      onClose={(value) => {
+        if (value === "archive") onArchive();
+      }}
+    >
+      <form method="dialog" className="flex justify-end gap-2">
+        <Button type="submit" variant="secondary" value="cancel">
+          Cancel
+        </Button>
+        <Button type="submit" value="archive">
+          Archive
+        </Button>
+      </form>
+    </Dialog>
+  );
+}
+```
+
+## Keyboard behavior
+
+The browser moves focus into the modal and keeps the rest of the page inactive. Escape and the close button return an empty string to `onClose`. Focus returns to the trigger when the dialog closes.
+
+<DocsDependencies name="dialog" />
+
+</DocsReveal>

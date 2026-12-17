@@ -35,7 +35,7 @@ export const Pricing = memo(function Pricing({
       monthlyPrice: 0,
       yearlyPrice: 0,
       features: ["1 workspace", "Core components", "Community support"],
-      href: "/signup",
+      href: "/blocks/signup",
       label: "Start for free",
     },
     {
@@ -44,7 +44,7 @@ export const Pricing = memo(function Pricing({
       monthlyPrice: 19,
       yearlyPrice: 15,
       features: ["Unlimited workspaces", "All components and blocks", "Priority support"],
-      href: "/signup?plan=pro",
+      href: "/blocks/signup?plan=pro",
       featured: true,
     },
     {
@@ -53,7 +53,7 @@ export const Pricing = memo(function Pricing({
       monthlyPrice: 49,
       yearlyPrice: 39,
       features: ["Everything in Pro", "Team collaboration", "Dedicated support"],
-      href: "/signup?plan=team",
+      href: "/blocks/signup?plan=team",
     },
   ],
   className,
@@ -70,10 +70,10 @@ export const Pricing = memo(function Pricing({
       className={cn("@container w-full space-y-8 text-foreground", className)}
     >
       <div className="text-center">
-        <h2 id={`${id}-title`} className={"typography-section-title"}>
+        <h2 id={`${id}-title`} className="typography-section-title">
           {title}
         </h2>
-        <p className={`mt-3 typography-body`}>{description}</p>
+        <p className="mt-3 typography-body">{description}</p>
       </div>
       <BillingTabs defaultBilling={defaultBilling}>
         {(billing) => (
@@ -83,8 +83,7 @@ export const Pricing = memo(function Pricing({
                 ? "Monthly prices shown. Billed once a year."
                 : "Billed monthly. Switch to yearly for lower monthly prices."}
             </p>
-            {
-              <div className={cn("grid gap-4", "@xl:grid-cols-3")}>
+            <div className={cn("grid gap-4", "@xl:grid-cols-3")}>
                 {plans.map((plan) => (
                   <Card
                     key={plan.name}
@@ -105,10 +104,10 @@ export const Pricing = memo(function Pricing({
                     <div>
                       <div>
                         <div className="flex flex-wrap items-center gap-3">
-                          <h3 className={"typography-subsection-title"}>{plan.name}</h3>
-                          {plan.featured && <Badge variant="info">Popular</Badge>}
+                          <h3 className="typography-subsection-title">{plan.name}</h3>
+                          {plan.featured ? <Badge variant="info">Popular</Badge> : null}
                         </div>
-                        <p className={`mt-2 typography-body`}>{plan.description}</p>
+                        <p className="mt-2 typography-body">{plan.description}</p>
                         <p className="mt-5">
                           <span className="text-3xl font-semibold">
                             ${billing === "yearly" ? plan.yearlyPrice : plan.monthlyPrice}
@@ -127,7 +126,7 @@ export const Pricing = memo(function Pricing({
                             <Check
                               size={16}
                               aria-hidden="true"
-                              className="mt-0.5 shrink-0 text-secondary dark:text-primary"
+                              className="mt-0.5 shrink-0 text-primary"
                             />
                             {feature}
                           </li>
@@ -137,7 +136,6 @@ export const Pricing = memo(function Pricing({
                   </Card>
                 ))}
               </div>
-            }
           </>
         )}
       </BillingTabs>

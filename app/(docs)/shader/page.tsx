@@ -1,4 +1,3 @@
-import Footer from "@/components/layout/Footer";
 import Container from "@/components/layout/Container";
 import Catalog from "@/components/registry/catalog";
 import PrimaryNavbar from "@/components/layout/PrimaryNavbar";
@@ -14,22 +13,21 @@ export async function generateMetadata(_props: unknown, parent: ResolvingMetadat
   );
 }
 
+const entrance = "page-entrance";
+
 export default function Page() {
   return (
-    <div className="page-entrance isolate flex min-h-dvh w-full min-w-0 flex-col">
-      <div className="relative z-10 min-h-dvh w-full flex-1 bg-background">
-        <PrimaryNavbar activeHref="/shader" />
-        <Container className="max-w-7xl p-4">
-          <h1 className={"typography-page-title"}>Shaders &amp; Backgrounds</h1>
-          <p className={`mt-5 typography-body`}>
-            Build React interfaces with vgpu-powered WebGPU shaders, animated backgrounds, and CSS
-            effects. Each UI component includes a live preview, documented props, and a shadcn
-            install command.
-          </p>
-          <Catalog category="shader" />
-        </Container>
-      </div>
-      <Footer />
+    <div className={`${entrance} relative isolate min-h-dvh w-full min-w-0 bg-background`}>
+      <PrimaryNavbar activeHref="/shader" />
+      <Container className="max-w-7xl p-4">
+        <h1 className="typography-page-title">Shaders &amp; Backgrounds</h1>
+        <p className="mt-5 typography-body">
+          Build React interfaces with vgpu-powered WebGPU shaders, animated backgrounds, and CSS
+          effects. Each UI component includes a live preview, documented props, and a shadcn install
+          command.
+        </p>
+        <Catalog category="shader" />
+      </Container>
     </div>
   );
 }

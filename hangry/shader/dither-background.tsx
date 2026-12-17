@@ -10,6 +10,7 @@ type Color = readonly [number, number, number];
 const defaultColor: Color = [0.02, 0.86, 0.5];
 const defaultBackground: Color = [0.02, 0.04, 0.035];
 
+const backgroundClass = "hangry-background";
 export interface DitherBackgroundProps extends Omit<ComponentProps<"div">, "color"> {
   color?: Color;
   themeAware?: boolean;
@@ -37,22 +38,21 @@ export const DitherBackground = memo(function DitherBackground({
   const hoverStrength = useSpring(0, { stiffness: 180, damping: 24 });
   const pixels = Number.isFinite(pixelSize) ? Math.max(1, pixelSize) : 3;
   const rate = Number.isFinite(speed) ? Math.max(0, speed) : 0.4;
-  const [r, g, b] = color.map((channel) =>
-    Math.min(1, Math.max(0, Number.isFinite(channel) ? channel : 0)),
-  );
-  const [br, bg, bb] = backgroundColor.map((channel) =>
-    Math.min(1, Math.max(0, Number.isFinite(channel) ? channel : 0)),
-  );
-
+  const [r, g, b] = channels(color);
+  const [br, bg, bb] = channels(backgroundColor);
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    const animated = !reducedMotion && rate > 0;
     let pointer = [0.5, 0.5, 0, 0];
     let ripple = [0.5, 0.5, 0, 0];
     let rippleStarted = -Infinity;
-    const host = interactionRef?.current ?? canvas.parentElement?.parentElement;
+    const host =
+      animated && interactive
+        ? (interactionRef?.current ?? canvas.parentElement?.parentElement)
+        : null;
     const trackPointer = (event: PointerEvent) => {
-      if (!interactive || reducedMotion || event.pointerType === "touch" || !host) return;
+      if (event.pointerType === "touch" || !host) return;
       const bounds = host.getBoundingClientRect();
       if (!bounds.width || !bounds.height) return;
       pointer = [
@@ -67,7 +67,7 @@ export const DitherBackground = memo(function DitherBackground({
       hoverStrength.set(0);
     };
     const triggerRipple = (event: PointerEvent) => {
-      if (!interactive || reducedMotion || !host || event.button !== 0) return;
+      if (!host || event.button !== 0) return;
       const bounds = host.getBoundingClientRect();
       if (!bounds.width || !bounds.height) return;
       ripple = [
@@ -97,7 +97,7 @@ export const DitherBackground = memo(function DitherBackground({
       label: "dither-background",
       themeAware,
       fps: 30,
-      animated: !reducedMotion && (rate > 0 || interactive),
+      animated,
       uniforms: (time, size) => {
         pointer[2] = reducedMotion ? 0 : hoverStrength.get();
         const age = (performance.now() - rippleStarted) / 1000;
@@ -136,7 +136,8 @@ export const DitherBackground = memo(function DitherBackground({
       {...props}
       data-slot="dither-background"
       className={cn(
-        "hangry-background relative isolate min-h-96 overflow-hidden border border-border",
+        backgroundClass,
+        "relative isolate min-h-96 overflow-hidden border border-border",
         className,
       )}
     >
@@ -154,17 +155,21 @@ export const DitherBackground = memo(function DitherBackground({
             }}
           />
         </div>
-        {themeAware && (
+        {themeAware ? (
           <div
             className="absolute inset-0 dark:hidden"
             style={{
               background: `radial-gradient(rgb(${r * 115} ${g * 115} ${b * 115}) 30%, #ebf5ef 31%) 0 0 / ${pixels * 2}px ${pixels * 2}px`,
             }}
           />
-        )}
-        <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full opacity-0" />
+        ) : null}
+        <canvas ref={canvasRef} className="absolute inset-0 block size-full opacity-0" />
       </div>
       {children}
     </div>
   );
 });
+
+function channels(color: Color) {
+  return color.map((channel) => Math.min(1, Math.max(0, Number.isFinite(channel) ? channel : 0)));
+}

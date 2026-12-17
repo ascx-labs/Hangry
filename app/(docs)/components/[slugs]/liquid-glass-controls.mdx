@@ -1,0 +1,47 @@
+import { LiquidGlassControls } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="liquid-glass-controls" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-sm gap-3">
+      <div
+        className="rounded-3xl bg-cover bg-center p-6 py-16"
+        style={{ backgroundImage: "url(/1.webp)" }}
+      >
+        <LiquidGlassControls label="Volume" defaultValue={65} />
+      </div>
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Adjust a value through a translucent control strip.
+
+## Installation
+
+<InstallationMenu name="liquid-glass-controls" />
+
+## How to use
+
+Place the controls over a photo or colorful surface. Pass a label and listen for numeric changes between zero and one hundred.
+
+```tsx
+import { LiquidGlassControls } from "@/components/hangry-ui/components/liquid-glass-controls";
+
+<div
+  className="rounded-3xl bg-cover bg-center p-6 py-16"
+  style={{ backgroundImage: "url(/1.webp)" }}
+>
+  <LiquidGlassControls label="Volume" defaultValue={65} />
+</div>;
+```
+
+<DocsDependencies name="liquid-glass-controls" />
+
+</DocsReveal>

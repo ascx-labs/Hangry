@@ -51,7 +51,7 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
         <div className="h-full">
           <Carousel
             label="iPhone art gallery"
-            className="relative h-full max-w-none! [&>[data-slot=aspect-ratio]]:h-full [&>[data-slot=aspect-ratio]]:aspect-auto [&>[data-slot=aspect-ratio]]:border-0 [&>div:nth-child(2)]:absolute [&>div:nth-child(2)]:inset-x-3 [&>div:nth-child(2)]:bottom-6 [&>div:nth-child(2)]:z-10 [&>div:nth-child(2)]:mt-0 [&>div:nth-child(2)]:bg-black/50 [&>div:nth-child(2)]:px-2 [&>div:nth-child(2)]:text-white"
+            className="relative h-full max-w-none! *:data-[slot=aspect-ratio]:h-full *:data-[slot=aspect-ratio]:aspect-auto *:data-[slot=aspect-ratio]:border-0 [&>div:nth-child(2)]:absolute [&>div:nth-child(2)]:inset-x-3 [&>div:nth-child(2)]:bottom-6 [&>div:nth-child(2)]:z-10 [&>div:nth-child(2)]:mt-0 [&>div:nth-child(2)]:bg-scrim/60 [&>div:nth-child(2)]:px-2 [&>div:nth-child(2)]:text-on-media"
           >
             <img
               src="/1.webp"
@@ -104,7 +104,7 @@ The screen scrolls independently when content is taller than the display. Use to
 
 ## Props
 
-<Table className="min-w-[40rem]">
+<Table className="min-w-160">
   <TableHeader>
     <TableRow>
       <TableHead>Prop</TableHead>
@@ -119,7 +119,7 @@ The screen scrolls independently when content is taller than the display. Use to
         <code>{"color"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">
+        <code className="wrap-break-word">
           {'"sage" | "lavender" | "mist-blue" | "black" | "white"'}
         </code>
       </TableCell>
@@ -146,7 +146,7 @@ The screen scrolls independently when content is taller than the display. Use to
         <code>{"children"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"ReactNode"}</code>
+        <code className="wrap-break-word">{"ReactNode"}</code>
       </TableCell>
       <TableCell>
         <code>{"\u2014"}</code>
@@ -160,7 +160,7 @@ The screen scrolls independently when content is taller than the display. Use to
         <code>{"className"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"See description"}</code>
+        <code className="wrap-break-word">{"See description"}</code>
       </TableCell>
       <TableCell>
         <code>{"\u2014"}</code>
@@ -176,7 +176,7 @@ The screen scrolls independently when content is taller than the display. Use to
         <code>{"label"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"string"}</code>
+        <code className="wrap-break-word">{"string"}</code>
       </TableCell>
       <TableCell>
         <code>{"iPhone 17 front illustration"}</code>

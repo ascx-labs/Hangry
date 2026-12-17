@@ -1,0 +1,33 @@
+import { ShaderPlayground } from "@/components/registry/shader-playground";
+import { ParticleAssemblyWordmark } from "@/hangry/shader/particle-assembly-wordmark";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="particle-assembly-wordmark" />
+
+<ShaderPlayground images={1} name="particle-assembly-wordmark" componentName="ParticleAssemblyWordmark" effect={ParticleAssemblyWordmark} />
+
+<DocsReveal stagger>
+
+Fine fragments drift apart and settle back into the original wordmark.
+
+## Installation
+
+<InstallationMenu name="particle-assembly-wordmark" />
+
+## How to use
+
+Pass a transparent wordmark URL with `src` and use `alt` for its accessible name. Set `tint` to a six-digit hex color to customize the palette. Use `speed` and `intensity` to adjust timing and brightness.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { ParticleAssemblyWordmark } from "@/components/hangry-ui/shader/particle-assembly-wordmark";
+
+<ParticleAssemblyWordmark />;
+```
+
+<DocsDependencies name="particle-assembly-wordmark" />
+
+</DocsReveal>

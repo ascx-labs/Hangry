@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { FocusConsole } from "@/hangry/blocks/focus-console";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="focus-console" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <FocusConsole />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Run a pausable focus session with a segmented countdown and a quiet finish.
+
+## Installation
+
+<InstallationMenu name="focus-console" />
+
+## How to use
+
+The countdown compares the current time with the session deadline so an inactive browser tab cannot slow the timer. Changing a preset resets the remaining time.
+
+Optional props include `onFinish`. Pass event handlers from a client component.
+
+```tsx
+import { FocusConsole } from "@/components/hangry-ui/blocks/focus-console";
+
+<FocusConsole />;
+```
+
+<DocsDependencies name="focus-console" />
+
+</DocsReveal>

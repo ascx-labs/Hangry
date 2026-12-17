@@ -41,10 +41,11 @@ const InstallActions = memo(function InstallActions({ name }: { name: string }) 
     }
   }
 
+  const copyMessage = copied ? `${copied} copied.` : "";
   return (
-    <div
+    <fieldset
       className="flex shrink-0 items-center rounded-xl border border-border bg-card sm:ml-auto"
-      role="group"
+
       aria-label="Install actions"
     >
       <Tooltip content="Open in v0" side="bottom">
@@ -102,14 +103,14 @@ const InstallActions = memo(function InstallActions({ name }: { name: string }) 
         <summary
           aria-label={`Select package manager (current: ${manager})`}
           title="Select package manager"
-          className={`flex h-9 w-8 cursor-pointer list-none items-center justify-center text-foreground focus-visible:outline-2 focus-visible:outline-ring before:rounded-r-[11px] [&::-webkit-details-marker]:hidden ${actionHover}`}
+          className={`flex h-9 w-8 cursor-pointer list-none items-center justify-center text-foreground before:rounded-r-[11px] focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden ${actionHover}`}
         >
           <ChevronDown
             className="size-3.5 group-open/package-manager:rotate-180"
             aria-hidden="true"
           />
         </summary>
-        <div className="absolute right-0 top-full z-20 mt-1 min-w-32 rounded-md border border-border bg-card p-2 shadow-lg">
+        <div className="absolute top-full right-0 z-20 mt-1 min-w-32 rounded-md border border-border bg-popover p-2 text-popover-foreground shadow-lg">
           {(Object.entries(managers) as [Manager, (typeof managers)[Manager]][]).map(
             ([option, { icon: OptionIcon }]) => (
               <button
@@ -137,13 +138,9 @@ const InstallActions = memo(function InstallActions({ name }: { name: string }) 
         </div>
       </details>
       <output className="sr-only">
-        {error
-          ? "Could not copy installation command. Please try again."
-          : copied
-            ? `${copied} copied.`
-            : ""}
+        {error ? "Could not copy installation command. Please try again." : copyMessage}
       </output>
-    </div>
+    </fieldset>
   );
 });
 

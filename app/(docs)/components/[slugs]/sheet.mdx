@@ -31,6 +31,8 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
 
 A modal sheet that opens from any edge, with native focus management and Escape dismissal.
 
+Drag the handle on the inner edge to resize the sheet. Focus it and use the arrow keys for 16 px steps, or hold Shift for 48 px. Home and End select the smallest and largest sizes. Reopening restores the original size.
+
 ## Installation
 
 <InstallationMenu name="sheet" />
@@ -58,44 +60,62 @@ import { Sheet } from "@/components/hangry-ui/components/sheet";
   </TableHeader>
   <TableBody>
     <TableRow>
-      <TableCell><code>side</code></TableCell>
-      <TableCell><code>"top" | "right" | "bottom" | "left"</code></TableCell>
-      <TableCell><code>"bottom"</code></TableCell>
+      <TableCell>
+        <code>resizable</code>
+      </TableCell>
+      <TableCell>
+        <code>boolean</code>
+      </TableCell>
+      <TableCell>
+        <code>true</code>
+      </TableCell>
+      <TableCell>Show a resize handle on the edge facing the page.</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>
+        <code>side</code>
+      </TableCell>
+      <TableCell>
+        <code>"top" | "right" | "bottom" | "left"</code>
+      </TableCell>
+      <TableCell>
+        <code>"bottom"</code>
+      </TableCell>
       <TableCell>The edge the sheet opens from.</TableCell>
     </TableRow>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"triggerLabel"}</code>
+        <code className="wrap-break-word">{"triggerLabel"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"string"}</code>
+        <code className="wrap-break-word">{"string"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{'"Open sheet"'}</code>
+        <code className="wrap-break-word">{'"Open sheet"'}</code>
       </TableCell>
       <TableCell>{"Label of the button that opens the sheet."}</TableCell>
     </TableRow>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"title"}</code>
+        <code className="wrap-break-word">{"title"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"string"}</code>
+        <code className="wrap-break-word">{"string"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{'"Make yourself at home"'}</code>
+        <code className="wrap-break-word">{'"Make yourself at home"'}</code>
       </TableCell>
       <TableCell>{"Accessible dialog title."}</TableCell>
     </TableRow>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"description"}</code>
+        <code className="wrap-break-word">{"description"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"string"}</code>
+        <code className="wrap-break-word">{"string"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">
+        <code className="wrap-break-word">
           {'"A little space for your next action. Press Escape or close to return."'}
         </code>
       </TableCell>
@@ -103,25 +123,25 @@ import { Sheet } from "@/components/hangry-ui/components/sheet";
     </TableRow>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"children"}</code>
+        <code className="wrap-break-word">{"children"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"ReactNode"}</code>
+        <code className="wrap-break-word">{"ReactNode"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"—"}</code>
+        <code className="wrap-break-word">{"—"}</code>
       </TableCell>
       <TableCell>{"Sheet body content."}</TableCell>
     </TableRow>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"className"}</code>
+        <code className="wrap-break-word">{"className"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"string"}</code>
+        <code className="wrap-break-word">{"string"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{'""'}</code>
+        <code className="wrap-break-word">{'""'}</code>
       </TableCell>
       <TableCell>{"Additional CSS classes on the component root."}</TableCell>
     </TableRow>

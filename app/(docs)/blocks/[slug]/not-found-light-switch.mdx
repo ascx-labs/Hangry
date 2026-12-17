@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { LightSwitch404 } from "@/hangry/blocks/not-found-light-switch";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="not-found-light-switch" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <LightSwitch404 />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Toggle a light and move its spotlight across the hidden number.
+
+## Installation
+
+<InstallationMenu name="not-found-light-switch" />
+
+## How to use
+
+Render this block in `app/not-found.tsx` and set `homeHref` to your recovery route.
+
+Optional props include `homeHref`.
+
+```tsx
+import { LightSwitch404 } from "@/components/hangry-ui/blocks/not-found-light-switch";
+
+<LightSwitch404 />;
+```
+
+<DocsDependencies name="not-found-light-switch" />
+
+</DocsReveal>

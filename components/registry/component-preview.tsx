@@ -1,6 +1,13 @@
 "use client";
 
-import { memo, useEffect, useRef, useState, type ComponentProps } from "react";
+import {
+  memo,
+  useContext,
+  useSyncExternalStore,
+  useRef,
+  useState,
+  type ComponentProps,
+} from "react";
 import { usePathname } from "next/navigation";
 import { Expand, LayoutGrid, RectangleHorizontal, Shrink, Smartphone } from "lucide-react";
 import { useReducedMotion } from "motion/react";
@@ -8,6 +15,7 @@ import * as motion from "motion/react-client";
 import { cn } from "@/lib/cn";
 import { Button } from "@/hangry/components/button";
 import { toast } from "@/hangry/components/toast";
+import { PreviewControls } from "./preview-navigation";
 import SharedPreviewLayout from "@/components/registry/shared-preview-layout";
 
 type ComponentPreviewProps = ComponentProps<"section"> & { fullBleed?: boolean };
@@ -23,16 +31,22 @@ const previewSizes = [
   },
 ] as const;
 
+function subscribeFullscreen(update: () => void) {
+  document.addEventListener("fullscreenchange", update);
+  return () => document.removeEventListener("fullscreenchange", update);
+}
+
 const ComponentPreview = memo(function ComponentPreview({
   children,
   className,
   fullBleed = false,
   ...props
 }: ComponentPreviewProps) {
+  const controls = useContext(PreviewControls);
   const pathname = usePathname();
   const [category, name] = pathname.split("/").filter(Boolean).slice(-2);
   const [previewSize, setPreviewSize] = useState<(typeof previewSizes)[number]>(previewSizes[0]);
-  const [isFullscreen, setIsFullscreen] = useState(false);
+
   const previewRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const {
@@ -50,7 +64,7 @@ const ComponentPreview = memo(function ComponentPreview({
     category === "components" && name ? `catalog-preview-${category}-${name}` : undefined;
   let contentClassName = "";
 
-  if (category === "components" || category === "blocks") {
+  if (category === "components" || category === "blocks" || category === "templates") {
     contentClassName = fullBleed
       ? "*:mx-auto *:max-w-5xl"
       : "*:max-w-[min(var(--container-5xl),calc(100%-2rem))]";
@@ -58,17 +72,19 @@ const ComponentPreview = memo(function ComponentPreview({
     contentClassName = "*:max-w-[min(var(--container-4xl),calc(100%-2rem))]";
   }
 
-  useEffect(() => {
-    function syncFullscreenState() {
-      setIsFullscreen(document.fullscreenElement === previewRef.current);
-    }
+  function fullscreenTarget() {
+    const preview = previewRef.current;
+    return preview?.closest<HTMLElement>("[data-preview-host]") ?? preview;
+  }
 
-    document.addEventListener("fullscreenchange", syncFullscreenState);
-    return () => document.removeEventListener("fullscreenchange", syncFullscreenState);
-  }, []);
+  const isFullscreen = useSyncExternalStore(
+    subscribeFullscreen,
+    () => document.fullscreenElement?.isSameNode(fullscreenTarget()) ?? false,
+    () => false,
+  );
 
   async function toggleFullscreen() {
-    const preview = previewRef.current;
+    const preview = fullscreenTarget();
     if (!preview) return;
 
     try {
@@ -87,7 +103,7 @@ const ComponentPreview = memo(function ComponentPreview({
       containerRef={previewRef}
       layoutId={layoutId}
       dataSlot="component-preview"
-      className="relative mx-auto mb-10 w-full min-w-0 max-w-7xl rounded-3xl p-4 dark:bg-black"
+      className="relative mx-auto mb-10 w-full max-w-7xl min-w-0 rounded-3xl p-4"
     >
       <motion.section
         aria-label="Component preview"
@@ -112,9 +128,9 @@ const ComponentPreview = memo(function ComponentPreview({
         layout={!reducedMotion}
         transition={{ layout: { duration: 0.45, ease: "easeInOut" } }}
         className={cn(
-          "surface-raised relative isolate mx-auto min-h-[max(24rem,calc(100dvh-8rem))] w-full min-w-0 rounded-2xl outline-2 outline-black scrollbar-none [--surface-color:var(--muted)] dark:[--surface-color:#0C0C0C] [&::-webkit-scrollbar]:hidden",
+          "relative isolate mx-auto min-h-[max(24rem,calc(100dvh-8rem))] w-full min-w-0 scrollbar-none rounded-2xl bg-preview outline-2 outline-border [&::-webkit-scrollbar]:hidden",
           fullBleed
-            ? "overflow-hidden *:absolute *:inset-0 *:h-full *:w-full *:border-0!"
+            ? "overflow-hidden *:absolute *:inset-0 *:size-full *:border-0!"
             : "grid place-items-center overflow-auto *:m-4 *:min-w-0",
           contentClassName,
           className,
@@ -123,6 +139,7 @@ const ComponentPreview = memo(function ComponentPreview({
       >
         {children}
       </motion.section>
+      {controls}
       <fieldset
         role="group"
         aria-label="Preview display"

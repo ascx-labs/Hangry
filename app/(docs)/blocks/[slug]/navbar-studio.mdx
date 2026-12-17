@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { StudioNavbar } from "@/hangry/blocks/navbar-studio";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="navbar-studio" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <StudioNavbar />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Browse the studio and play a short soundtrack without leaving the page.
+
+## Installation
+
+<InstallationMenu name="navbar-studio" />
+
+## How to use
+
+The bundled loop starts only when the listener presses play. Pass an audio URL and a short track title to replace it.
+
+Optional props include `brand`, `title`, `src`.
+
+```tsx
+import { StudioNavbar } from "@/components/hangry-ui/blocks/navbar-studio";
+
+<StudioNavbar />;
+```
+
+<DocsDependencies name="navbar-studio" />
+
+</DocsReveal>

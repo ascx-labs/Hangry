@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { InteractiveNodeEditor } from "@/hangry/blocks/interactive-node-editor";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="interactive-node-editor" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <InteractiveNodeEditor />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Select two steps to draw or remove a connection.
+
+## Installation
+
+<InstallationMenu name="interactive-node-editor" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+```tsx
+import { InteractiveNodeEditor } from "@/components/hangry-ui/blocks/interactive-node-editor";
+
+<InteractiveNodeEditor />;
+```
+
+<DocsDependencies name="interactive-node-editor" />
+
+</DocsReveal>

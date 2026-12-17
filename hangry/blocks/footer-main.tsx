@@ -24,6 +24,7 @@ interface FooterMainProps extends Omit<ComponentProps<"footer">, "children"> {
 
 const linkClass =
   "rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+const defaultLogo = "/wordmark.svg";
 export const FooterMain = memo(function FooterMain({
   groups = sampleMainFooterGroups,
   homeHref = "#home",
@@ -31,7 +32,7 @@ export const FooterMain = memo(function FooterMain({
   xHref = "#x",
   sponsorHref = "#sponsor",
   quickLinks = samplePageLinks,
-  logoSrc = "/wordmark.svg",
+  logoSrc = defaultLogo,
   artSrc = "/footerart.svg",
   copyright = "© 2026 Hangry UI.",
   className,
@@ -51,7 +52,7 @@ export const FooterMain = memo(function FooterMain({
         <div className="relative z-10 mx-auto w-full max-w-7xl rounded-t-2xl bg-background/30 px-6 pt-14 md:px-10 md:pt-20">
           <div className="grid grid-cols-2 gap-x-6 gap-y-12 pb-14 sm:grid-cols-3 md:gap-x-10 md:pb-20 lg:grid-cols-[1.2fr_repeat(3,minmax(0,1fr))]">
             <motion.div
-              className="col-span-2 space-y-5 motion-reduce:opacity-100! motion-reduce:transform-none! sm:col-span-3 lg:col-span-1"
+              className="col-span-2 space-y-5 motion-reduce:transform-none! motion-reduce:opacity-100! sm:col-span-3 lg:col-span-1"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -66,9 +67,9 @@ export const FooterMain = memo(function FooterMain({
                   alt="Hangry UI"
                   width={160}
                   height={40}
-                  className={cn("h-auto w-40", logoSrc === "/wordmark.svg" && "hidden dark:block")}
+                  className={cn("h-auto w-40", logoSrc === defaultLogo && "hidden dark:block")}
                 />
-                {logoSrc === "/wordmark.svg" && (
+                {logoSrc === defaultLogo && (
                   <Image
                     src="/wordmark-light.svg"
                     alt="Hangry UI"
@@ -78,18 +79,18 @@ export const FooterMain = memo(function FooterMain({
                   />
                 )}
               </Link>
-              <p className={"typography-caption"}>{copyright}</p>
+              <p className="typography-caption">{copyright}</p>
             </motion.div>
             {groups.map(({ title, links }, index) => (
               <motion.nav
                 key={title}
                 aria-label={`Footer ${title.toLowerCase()}`}
-                className="motion-reduce:opacity-100! motion-reduce:transform-none!"
+                className="motion-reduce:transform-none! motion-reduce:opacity-100!"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: (index + 1) * 0.1, ease: [0.22, 1, 0.36, 1] }}
               >
-                <h2 className={"typography-section-title"}>{title}</h2>
+                <h2 className="typography-section-title">{title}</h2>
                 <ul className="mt-6 space-y-5">
                   {links.map(({ label, href }) => (
                     <li key={label}>
@@ -106,7 +107,7 @@ export const FooterMain = memo(function FooterMain({
             ))}
           </div>
           <motion.div
-            className="flex flex-col gap-6 border-t border-border/50 py-7 motion-reduce:opacity-100! motion-reduce:transform-none! sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-6 border-t border-border/50 py-7 motion-reduce:transform-none! motion-reduce:opacity-100! sm:flex-row sm:items-center sm:justify-between"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
@@ -120,13 +121,13 @@ export const FooterMain = memo(function FooterMain({
                 <span aria-hidden="true">𝕏</span>
               </a>
               <a href={githubHref} aria-label="Hangry UI on GitHub" className={linkClass}>
-                <GitHubDark className="invert dark:invert-0 size-6" aria-hidden="true" />
+                <GitHubDark className="size-6 invert dark:invert-0" aria-hidden="true" />
               </a>
               <Link href={sponsorHref} aria-label="Sponsor Hangry UI" className={linkClass}>
                 <Heart size={23} aria-hidden="true" />
               </Link>
             </div>
-            <p className={"typography-caption"}>
+            <p className="typography-caption">
               Built by{" "}
               <a href={xHref} className={linkClass}>
                 @razeevascx
@@ -141,7 +142,7 @@ export const FooterMain = memo(function FooterMain({
             </nav>
           </motion.div>
           <motion.div
-            className="motion-reduce:opacity-100! motion-reduce:transform-none!"
+            className="motion-reduce:transform-none! motion-reduce:opacity-100!"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}

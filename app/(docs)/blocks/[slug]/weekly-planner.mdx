@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { WeeklyPlanner } from "@/hangry/blocks/weekly-planner";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="weekly-planner" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <WeeklyPlanner />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Plan a week of tasks and track completion by weekday.
+
+## Installation
+
+<InstallationMenu name="weekly-planner" />
+
+## How to use
+
+Each tab shows the number of unfinished tasks. The example keeps one week of tasks in memory.
+
+```tsx
+import { WeeklyPlanner } from "@/components/hangry-ui/blocks/weekly-planner";
+
+<WeeklyPlanner />;
+```
+
+<DocsDependencies name="weekly-planner" />
+
+</DocsReveal>

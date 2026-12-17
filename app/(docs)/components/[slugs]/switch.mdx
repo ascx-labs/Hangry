@@ -1,0 +1,38 @@
+import { Switch } from "@/hangry/components/switch";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+
+<DocsHeader name="switch" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <label className="flex min-h-11 w-[min(100%,20rem)] cursor-pointer items-center justify-between gap-4 text-sm font-medium">
+      <span>Push notifications</span>
+      <Switch name="notifications" defaultChecked />
+    </label>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A keyboard-accessible on or off setting with native form submission.
+
+## Installation
+
+<InstallationMenu name="switch" />
+
+## How to use
+
+Click the label or press Space to toggle. Use `defaultChecked` for the initial setting. For immediate changes in a client component, pass `checked` and read `event.currentTarget.checked` in `onChange`.
+
+```tsx
+import { Switch } from "@/components/hangry-ui/components/switch";
+
+<label className="flex min-h-11 w-full max-w-xs cursor-pointer items-center justify-between gap-4 text-sm font-medium">
+  Push notifications
+  <Switch name="notifications" defaultChecked />
+</label>;
+```
+
+</DocsReveal>

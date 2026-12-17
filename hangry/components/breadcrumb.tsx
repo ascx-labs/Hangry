@@ -17,7 +17,7 @@ export function Breadcrumb({
     <nav aria-label="Breadcrumb" className={`text-sm ${className}`} {...props}>
       <ol className="flex flex-wrap items-center gap-2">
         {items.map((item, index) => (
-          <li key={`${item.label}-${index}`} className="flex items-center gap-2">
+          <li key={item.href ?? item.label} className="flex items-center gap-2">
             {index > 0 && (
               <span aria-hidden="true" className="text-muted-foreground">
                 /
@@ -26,7 +26,7 @@ export function Breadcrumb({
             {item.href && index < items.length - 1 ? (
               <a
                 href={item.href}
-                className="text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-emerald-400"
+                className="text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
               >
                 {item.label}
               </a>

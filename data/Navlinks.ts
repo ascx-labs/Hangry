@@ -17,11 +17,25 @@ export const browseSection = {
       icon: "template",
     },
     {
+      label: "Templates",
+      description: "Start with complete page layouts built from reusable blocks.",
+      href: "/templates",
+      external: false,
+      icon: "template",
+    },
+    {
       label: "Shaders",
       description: "Explore animated backgrounds and visual effects.",
       href: "/shader",
       external: false,
       icon: "shader",
+    },
+    {
+      label: "Sound",
+      description: "Preview and install sounds for interfaces.",
+      href: "/sound",
+      external: false,
+      icon: "sound",
     },
   ],
 } as const;

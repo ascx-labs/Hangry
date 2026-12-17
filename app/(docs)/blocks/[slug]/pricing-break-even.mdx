@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { BreakEvenPricing } from "@/hangry/blocks/pricing-break-even";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="pricing-break-even" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <BreakEvenPricing />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Find when a flat subscription beats metered usage.
+
+## Installation
+
+<InstallationMenu name="pricing-break-even" />
+
+## How to use
+
+The example compares a $2 unit price against a $40 monthly cap. Move the slider to 20 exports to see the break-even point.
+
+Optional props include `onChoose`. Pass event handlers from a client component.
+
+```tsx
+import { BreakEvenPricing } from "@/components/hangry-ui/blocks/pricing-break-even";
+
+<BreakEvenPricing />;
+```
+
+<DocsDependencies name="pricing-break-even" />
+
+</DocsReveal>

@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { Space404 } from "@/hangry/blocks/not-found-space";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="not-found-space" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <Space404 />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Float a small astronaut over a pointer-responsive star field.
+
+## Installation
+
+<InstallationMenu name="not-found-space" />
+
+## How to use
+
+Render this block in `app/not-found.tsx` and set `homeHref` to your recovery route.
+
+Optional props include `homeHref`.
+
+```tsx
+import { Space404 } from "@/components/hangry-ui/blocks/not-found-space";
+
+<Space404 />;
+```
+
+<DocsDependencies name="not-found-space" />
+
+</DocsReveal>

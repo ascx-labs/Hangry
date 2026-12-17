@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { SpendingSnapshot } from "@/hangry/blocks/spending-snapshot";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="spending-snapshot" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <SpendingSnapshot />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Compare category spending across two months and hide balances.
+
+## Installation
+
+<InstallationMenu name="spending-snapshot" />
+
+## How to use
+
+The example uses two months of fictional spending. Hiding amounts leaves relative percentages visible.
+
+```tsx
+import { SpendingSnapshot } from "@/components/hangry-ui/blocks/spending-snapshot";
+
+<SpendingSnapshot />;
+```
+
+<DocsDependencies name="spending-snapshot" />
+
+</DocsReveal>

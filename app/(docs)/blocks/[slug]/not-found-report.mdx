@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { BrokenLink404 } from "@/hangry/blocks/not-found-report";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="not-found-report" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <BrokenLink404 />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Report a broken link with an optional note and a direct way home.
+
+## Installation
+
+<InstallationMenu name="not-found-report" />
+
+## How to use
+
+Pass a sanitized pathname and a callback to receive submitted reports. The form shows the path and sends only the path and note.
+
+Optional props include `path`, `homeHref`, `onReport`. Pass event handlers from a client component.
+
+```tsx
+import { BrokenLink404 } from "@/components/hangry-ui/blocks/not-found-report";
+
+<BrokenLink404 />;
+```
+
+<DocsDependencies name="not-found-report" />
+
+</DocsReveal>

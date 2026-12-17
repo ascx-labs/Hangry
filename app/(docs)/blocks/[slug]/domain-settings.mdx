@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { DomainSettings } from "@/hangry/blocks/domain-settings";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="domain-settings" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <DomainSettings />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Add and remove sample DNS records for a domain.
+
+## Installation
+
+<InstallationMenu name="domain-settings" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+```tsx
+import { DomainSettings } from "@/components/hangry-ui/blocks/domain-settings";
+
+<DomainSettings />;
+```
+
+<DocsDependencies name="domain-settings" />
+
+</DocsReveal>

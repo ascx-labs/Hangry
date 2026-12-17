@@ -1,0 +1,50 @@
+import { PaginationDemo } from "@/components/registry/pagination-demo";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="pagination" />
+
+<ComponentPreview>
+  <PaginationDemo />
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Move through a long list a page at a time. Switch the preview to phone width to try the compact controls.
+
+## Installation
+
+<InstallationMenu name="pagination" />
+
+## How to use
+
+Pass a one-based `page` and the total `pageCount`. Update your list when `onPageChange` receives the next page. With fewer than two pages the controls disappear.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { Pagination } from "@/components/hangry-ui/components/pagination";
+
+export function Results({ items }: { items: string[] }) {
+  const [page, setPage] = useState(1);
+  const pageCount = Math.ceil(items.length / 10);
+  const current = Math.min(page, Math.max(1, pageCount));
+  return (
+    <>
+      <ul>
+        {items.slice((current - 1) * 10, current * 10).map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      <Pagination label="Results" page={current} pageCount={pageCount} onPageChange={setPage} />
+    </>
+  );
+}
+```
+
+<DocsDependencies name="pagination" />
+
+</DocsReveal>

@@ -21,7 +21,9 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
       <TabsList aria-label="Default tabs example">
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="activity">Activity</TabsTrigger>
-        <TabsTrigger value="settings" disabled>Settings</TabsTrigger>
+        <TabsTrigger value="settings" disabled>
+          Settings
+        </TabsTrigger>
       </TabsList>
       <TabsContent value="overview" className="border border-border p-6">
         Your workspace at a glance. Keep your projects and ideas in one place.
@@ -97,145 +99,147 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/hangry-ui
   <TableBody>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"Tabs.value"}</code>
+        <code className="wrap-break-word">{"Tabs.value"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"string"}</code>
+        <code className="wrap-break-word">{"string"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"—"}</code>
+        <code className="wrap-break-word">{"—"}</code>
       </TableCell>
       <TableCell>{"Controlled selected tab value."}</TableCell>
     </TableRow>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"Tabs.defaultValue"}</code>
+        <code className="wrap-break-word">{"Tabs.defaultValue"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"string"}</code>
+        <code className="wrap-break-word">{"string"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"—"}</code>
+        <code className="wrap-break-word">{"—"}</code>
       </TableCell>
       <TableCell>{"Initial selected tab for uncontrolled usage."}</TableCell>
     </TableRow>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"Tabs.onValueChange"}</code>
+        <code className="wrap-break-word">{"Tabs.onValueChange"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"(value: string) => void"}</code>
+        <code className="wrap-break-word">{"(value: string) => void"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"—"}</code>
+        <code className="wrap-break-word">{"—"}</code>
       </TableCell>
       <TableCell>{"Called when a tab is selected."}</TableCell>
     </TableRow>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"Tabs.orientation"}</code>
+        <code className="wrap-break-word">{"Tabs.orientation"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{'"horizontal" | "vertical"'}</code>
+        <code className="wrap-break-word">{'"horizontal" | "vertical"'}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{'"horizontal"'}</code>
+        <code className="wrap-break-word">{'"horizontal"'}</code>
       </TableCell>
       <TableCell>{"List direction and arrow key behavior."}</TableCell>
     </TableRow>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"TabsList.variant"}</code>
+        <code className="wrap-break-word">{"TabsList.variant"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{'"default" | "line"'}</code>
+        <code className="wrap-break-word">{'"default" | "line"'}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{'"default"'}</code>
+        <code className="wrap-break-word">{'"default"'}</code>
       </TableCell>
       <TableCell>{"Muted background or an active underline."}</TableCell>
     </TableRow>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"TabsList.aria-label"}</code>
+        <code className="wrap-break-word">{"TabsList.aria-label"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"string"}</code>
+        <code className="wrap-break-word">{"string"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"—"}</code>
+        <code className="wrap-break-word">{"—"}</code>
       </TableCell>
       <TableCell>{"Accessible name for the tab list."}</TableCell>
     </TableRow>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"TabsTrigger.value (required)"}</code>
+        <code className="wrap-break-word">{"TabsTrigger.value (required)"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"string"}</code>
+        <code className="wrap-break-word">{"string"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"—"}</code>
+        <code className="wrap-break-word">{"—"}</code>
       </TableCell>
       <TableCell>{"Unique tab value, matching a panel value."}</TableCell>
     </TableRow>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"TabsTrigger.disabled"}</code>
+        <code className="wrap-break-word">{"TabsTrigger.disabled"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"boolean"}</code>
+        <code className="wrap-break-word">{"boolean"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"false"}</code>
+        <code className="wrap-break-word">{"false"}</code>
       </TableCell>
       <TableCell>{"Prevents selection and skips this tab during arrow navigation."}</TableCell>
     </TableRow>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"TabsContent.value (required)"}</code>
+        <code className="wrap-break-word">{"TabsContent.value (required)"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"string"}</code>
+        <code className="wrap-break-word">{"string"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"—"}</code>
+        <code className="wrap-break-word">{"—"}</code>
       </TableCell>
       <TableCell>{"Value of the trigger associated with this panel."}</TableCell>
     </TableRow>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"children"}</code>
+        <code className="wrap-break-word">{"children"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"ReactNode"}</code>
+        <code className="wrap-break-word">{"ReactNode"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"—"}</code>
+        <code className="wrap-break-word">{"—"}</code>
       </TableCell>
       <TableCell>{"Compose tab lists, triggers, and panel content."}</TableCell>
     </TableRow>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"className"}</code>
+        <code className="wrap-break-word">{"className"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"string"}</code>
+        <code className="wrap-break-word">{"string"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"—"}</code>
+        <code className="wrap-break-word">{"—"}</code>
       </TableCell>
       <TableCell>{"Additional classes on each part."}</TableCell>
     </TableRow>
     <TableRow>
       <TableCell>
-        <code className="break-words">{"Native props"}</code>
+        <code className="wrap-break-word">{"Native props"}</code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{'ComponentProps<"div"> / ComponentProps<"button">'}</code>
+        <code className="wrap-break-word">
+          {'ComponentProps<"div"> / ComponentProps<"button">'}
+        </code>
       </TableCell>
       <TableCell>
-        <code className="break-words">{"—"}</code>
+        <code className="wrap-break-word">{"—"}</code>
       </TableCell>
       <TableCell>
         {

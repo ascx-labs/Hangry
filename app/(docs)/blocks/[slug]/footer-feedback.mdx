@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { FeedbackFooter } from "@/hangry/blocks/footer-feedback";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="footer-feedback" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <FeedbackFooter />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Collect a helpfulness rating with an optional comment and retry on failure.
+
+## Installation
+
+<InstallationMenu name="footer-feedback" />
+
+## How to use
+
+Connect the callback to your feedback service. A failed submission keeps the comment available for another attempt.
+
+Optional props include `brand`, `onFeedback`. Pass event handlers from a client component.
+
+```tsx
+import { FeedbackFooter } from "@/components/hangry-ui/blocks/footer-feedback";
+
+<FeedbackFooter />;
+```
+
+<DocsDependencies name="footer-feedback" />
+
+</DocsReveal>

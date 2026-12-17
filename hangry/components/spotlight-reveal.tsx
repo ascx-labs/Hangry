@@ -25,14 +25,12 @@ export const SpotlightReveal = memo(function SpotlightReveal({
 }: SpotlightRevealProps = {}) {
   const reducedMotion = useReducedMotion();
   const artwork = variant === "stroke" ? strokeSrc : src;
-  const lightArtwork =
-    artwork === "/wordmark.svg"
-      ? "/wordmark-light.svg"
-      : artwork === "/wordmark-stroke.svg"
-        ? "/wordmark-stroke-light.svg"
-        : artwork === "/footerart.svg"
-          ? "/footerart-light.svg"
-          : artwork;
+  const variants: Record<string, string> = {
+    "/wordmark.svg": "/wordmark-light.svg",
+    "/wordmark-stroke.svg": "/wordmark-stroke-light.svg",
+    "/footerart.svg": "/footerart-light.svg",
+  };
+  const lightArtwork = variants[artwork] ?? artwork;
   const x = useSpring(0, { stiffness: 300, damping: 30 });
   const y = useSpring(0, { stiffness: 300, damping: 30 });
   const mask = useMotionTemplate`radial-gradient(circle 120px at ${x}px ${y}px, black 20%, transparent 100%)`;
@@ -74,7 +72,7 @@ export const SpotlightReveal = memo(function SpotlightReveal({
           sizes="(max-width: 896px) 100vw, 896px"
           alt={alt}
           className={cn(
-            "select-none object-contain",
+            "object-contain select-none",
             lightArtwork !== artwork && "hidden dark:block",
           )}
         />
@@ -85,7 +83,7 @@ export const SpotlightReveal = memo(function SpotlightReveal({
             unoptimized
             sizes="(max-width: 896px) 100vw, 896px"
             alt={alt}
-            className="select-none object-contain dark:hidden"
+            className="object-contain select-none dark:hidden"
           />
         )}
       </motion.div>
@@ -103,7 +101,7 @@ export const SpotlightReveal = memo(function SpotlightReveal({
           sizes="640px"
           alt=""
           className={cn(
-            "select-none object-contain",
+            "object-contain select-none",
             lightArtwork !== artwork && "hidden dark:block",
           )}
         />
@@ -114,7 +112,7 @@ export const SpotlightReveal = memo(function SpotlightReveal({
             unoptimized
             sizes="(max-width: 896px) 100vw, 896px"
             alt=""
-            className="select-none object-contain dark:hidden"
+            className="object-contain select-none dark:hidden"
           />
         )}
       </motion.div>

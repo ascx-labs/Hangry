@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { BookingScheduler } from "@/hangry/blocks/booking-scheduler";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="booking-scheduler" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <BookingScheduler />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Choose an available appointment, convert time zones and confirm the selected slot.
+
+## Installation
+
+<InstallationMenu name="booking-scheduler" />
+
+## How to use
+
+Provide available ISO timestamps in UTC. The onBook handler receives the original timestamp.
+
+Optional props include `slots`, `onBook`. Pass event handlers from a client component.
+
+```tsx
+import { BookingScheduler } from "@/components/hangry-ui/blocks/booking-scheduler";
+
+<BookingScheduler />;
+```
+
+<DocsDependencies name="booking-scheduler" />
+
+</DocsReveal>

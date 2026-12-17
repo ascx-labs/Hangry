@@ -1,0 +1,33 @@
+import { ShaderPlayground } from "@/components/registry/shader-playground";
+import { ElasticMeshBackground } from "@/hangry/shader/elastic-mesh-background";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="elastic-mesh-background" />
+
+<ShaderPlayground name="elastic-mesh-background" componentName="ElasticMeshBackground" effect={ElasticMeshBackground} />
+
+<DocsReveal stagger>
+
+A woven surface springs back after a press.
+
+## Installation
+
+<InstallationMenu name="elastic-mesh-background" />
+
+## How to use
+
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input. Set `tint` to a six-digit hex color to customize the palette.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { ElasticMeshBackground } from "@/components/hangry-ui/shader/elastic-mesh-background";
+
+<ElasticMeshBackground speed={0.8} className="min-h-96" />;
+```
+
+<DocsDependencies name="elastic-mesh-background" />
+
+</DocsReveal>

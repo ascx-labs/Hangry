@@ -2,18 +2,21 @@
 
 import { memo } from "react";
 import { Moon, Sun } from "lucide-react";
-import { Button } from "@/hangry/components/button";
+import { Button } from "./button";
 
-export const ThemeSwitcher = memo(function ThemeSwitcher() {
+export const ThemeSwitcher = memo(function ThemeSwitcher({
+  storageKey = "theme",
+}: { storageKey?: string } = {}) {
   return (
     <Button
       variant="ghost"
       aria-label="Toggle light and dark mode"
-      className="size-11 p-0!"
+      size="icon"
       onClick={() => {
         const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
         try {
-          localStorage.setItem("theme", dark ? "dark" : "light");
+          localStorage.setItem(storageKey, dark ? "dark" : "light");
         } catch {
           // The switch still works when browser storage is unavailable.
         }

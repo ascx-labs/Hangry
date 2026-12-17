@@ -37,12 +37,16 @@ export const PricingBracket = memo(function PricingBracket({
             <ul className="mt-6 space-y-3 text-sm">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex gap-2">
-                  <Check size={16} className="mt-0.5 text-secondary dark:text-primary" aria-hidden="true" />
+                  <Check size={16} className="mt-0.5 text-primary" aria-hidden="true" />
                   {feature}
                 </li>
               ))}
             </ul>
-            <Button href="/signup" variant="outline" className="mt-8 w-full">
+            <Button
+              href={`/blocks/signup?plan=${plan.name.toLowerCase()}`}
+              variant="outline"
+              className="mt-8 w-full"
+            >
               Choose {plan.name}
             </Button>
           </BracketCard>

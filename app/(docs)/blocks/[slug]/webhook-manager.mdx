@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { WebhookManager } from "@/hangry/blocks/webhook-manager";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="webhook-manager" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <WebhookManager />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Manage local test endpoints and simulate event delivery.
+
+## Installation
+
+<InstallationMenu name="webhook-manager" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `onTest`. Pass event handlers from a client component.
+
+```tsx
+import { WebhookManager } from "@/components/hangry-ui/blocks/webhook-manager";
+
+<WebhookManager />;
+```
+
+<DocsDependencies name="webhook-manager" />
+
+</DocsReveal>

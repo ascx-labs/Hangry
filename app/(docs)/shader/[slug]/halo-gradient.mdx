@@ -1,0 +1,33 @@
+import { ShaderPlayground } from "@/components/registry/shader-playground";
+import { HaloGradient } from "@/hangry/shader/halo-gradient";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="halo-gradient" />
+
+<ShaderPlayground name="halo-gradient" componentName="HaloGradient" effect={HaloGradient} />
+
+<DocsReveal stagger>
+
+A warm ring of light breathes against a deep plum sky.
+
+## Installation
+
+<InstallationMenu name="halo-gradient" />
+
+## How to use
+
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input. Set `tint` to a six-digit hex color to customize the palette.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { HaloGradient } from "@/components/hangry-ui/shader/halo-gradient";
+
+<HaloGradient speed={0.8} className="min-h-96" />;
+```
+
+<DocsDependencies name="halo-gradient" />
+
+</DocsReveal>

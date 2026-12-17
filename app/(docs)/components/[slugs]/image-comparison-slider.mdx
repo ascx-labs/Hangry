@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { ImageComparisonSlider } from "@/hangry/components/image-comparison-slider";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="image-comparison-slider" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <ImageComparisonSlider />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Reveal two images with a draggable divider or the arrow keys.
+
+## Installation
+
+<InstallationMenu name="image-comparison-slider" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `before`, `after`, `initial`.
+
+```tsx
+import { ImageComparisonSlider } from "@/components/hangry-ui/components/image-comparison-slider";
+
+<ImageComparisonSlider />;
+```
+
+<DocsDependencies name="image-comparison-slider" />
+
+</DocsReveal>

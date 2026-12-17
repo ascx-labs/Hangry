@@ -1,0 +1,2092 @@
+[
+  {
+    "name": "Soft tap",
+    "src": "/sound/soft-tap.wav",
+    "ms": 75,
+    "peaks": [
+      40, 38, 35, 33, 31, 29, 28, 26, 24, 23, 21, 19, 18, 18, 16, 15, 14, 13, 13, 12, 11, 10, 9, 9,
+      8, 8, 7, 7, 7, 6, 6, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2
+    ],
+    "slug": "soft-tap",
+    "description": "A soft, low tap for frequently used buttons.",
+    "group": "Clicks"
+  },
+  {
+    "name": "Key switch",
+    "src": "/sound/key-switch.wav",
+    "ms": 105,
+    "peaks": [
+      38, 33, 25, 22, 18, 15, 12, 10, 9, 7, 6, 5, 4, 4, 40, 39, 36, 31, 29, 26, 24, 22, 21, 18, 17,
+      16, 14, 13, 12, 11, 9, 9, 8, 7, 7, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2
+    ],
+    "slug": "key-switch",
+    "description": "A sharp press followed by a lower release for keyboard shortcuts.",
+    "group": "Clicks"
+  },
+  {
+    "name": "Glass pin",
+    "src": "/sound/glass-pin.wav",
+    "ms": 230,
+    "peaks": [
+      40, 38, 36, 33, 31, 28, 27, 25, 23, 22, 20, 19, 18, 16, 15, 14, 13, 12, 12, 11, 10, 10, 9, 8,
+      8, 7, 7, 7, 6, 6, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2
+    ],
+    "slug": "glass-pin",
+    "description": "A bright, glassy tick that rings briefly after a selection.",
+    "group": "Clicks"
+  },
+  {
+    "name": "Wood block",
+    "src": "/sound/wood-block.wav",
+    "ms": 130,
+    "peaks": [
+      40, 37, 33, 32, 30, 27, 25, 24, 23, 20, 19, 17, 17, 15, 14, 13, 13, 11, 11, 10, 10, 9, 8, 8,
+      7, 7, 6, 6, 6, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "wood-block",
+    "description": "A hollow wooden knock for stepping through a list.",
+    "group": "Clicks"
+  },
+  {
+    "name": "Bubble pop",
+    "src": "/sound/bubble-pop.wav",
+    "ms": 115,
+    "peaks": [
+      40, 38, 36, 34, 32, 30, 29, 27, 26, 24, 23, 22, 20, 19, 18, 17, 16, 15, 14, 14, 13, 12, 12,
+      11, 10, 10, 9, 9, 8, 8, 7, 7, 7, 6, 6, 6, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 2
+    ],
+    "slug": "bubble-pop",
+    "description": "A rounded pop that rises in pitch as a menu opens.",
+    "group": "Motion"
+  },
+  {
+    "name": "Metal toggle",
+    "src": "/sound/metal-toggle.wav",
+    "ms": 140,
+    "peaks": [
+      40, 34, 30, 24, 21, 18, 16, 13, 11, 9, 8, 7, 6, 5, 4, 4, 32, 39, 38, 33, 30, 26, 23, 21, 19,
+      17, 15, 14, 13, 11, 10, 9, 9, 8, 7, 6, 6, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2
+    ],
+    "slug": "metal-toggle",
+    "description": "Two crisp metallic clicks for a switch snapping into place.",
+    "group": "Switches"
+  },
+  {
+    "name": "Bass thud",
+    "src": "/sound/bass-thud.wav",
+    "ms": 165,
+    "peaks": [
+      40, 39, 34, 31, 29, 26, 27, 25, 21, 22, 20, 20, 18, 18, 16, 16, 14, 14, 12, 12, 11, 11, 9, 10,
+      8, 9, 7, 8, 6, 7, 5, 6, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 2
+    ],
+    "slug": "bass-thud",
+    "description": "A deep, descending hit for a firm button press.",
+    "group": "Clicks"
+  },
+  {
+    "name": "Pixel blip",
+    "src": "/sound/pixel-blip.wav",
+    "ms": 95,
+    "peaks": [
+      40, 38, 35, 32, 30, 28, 26, 24, 22, 20, 19, 17, 35, 37, 34, 32, 29, 26, 24, 22, 20, 18, 17,
+      16, 14, 13, 12, 11, 10, 9, 8, 8, 7, 6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2
+    ],
+    "slug": "pixel-blip",
+    "description": "Two short electronic notes for arcade-style controls.",
+    "group": "Arcade"
+  },
+  {
+    "name": "Paper snap",
+    "src": "/sound/paper-snap.wav",
+    "ms": 86,
+    "peaks": [
+      40, 36, 29, 24, 20, 17, 32, 28, 27, 24, 22, 21, 19, 17, 15, 15, 13, 12, 11, 10, 9, 8, 8, 7, 6,
+      6, 5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "paper-snap",
+    "description": "A dry, textured snap for flipping a card.",
+    "group": "Clicks"
+  },
+  {
+    "name": "Chime",
+    "src": "/sound/chime.wav",
+    "ms": 285,
+    "peaks": [
+      33, 31, 29, 27, 25, 23, 22, 20, 19, 17, 38, 40, 37, 34, 32, 29, 27, 25, 23, 21, 20, 18, 17,
+      16, 15, 14, 13, 12, 11, 10, 9, 9, 8, 7, 7, 6, 6, 6, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3
+    ],
+    "slug": "chime",
+    "description": "A rising pair of ringing notes for confirming a completed action.",
+    "group": "Feedback"
+  },
+  {
+    "name": "Mechanical keyboard",
+    "src": "/sound/mechanical-keyboard.wav",
+    "ms": 145,
+    "peaks": [
+      33, 24, 40, 34, 30, 24, 20, 17, 14, 13, 10, 9, 7, 6, 5, 4, 4, 3, 3, 2, 2, 18, 30, 32, 27, 25,
+      20, 16, 15, 14, 11, 11, 9, 8, 7, 6, 5, 5, 4, 4, 3, 3, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "mechanical-keyboard",
+    "description": "A crisp key press with a springy return.",
+    "group": "Clicks"
+  },
+  {
+    "name": "Toggle on",
+    "src": "/sound/toggle-on.wav",
+    "ms": 96,
+    "peaks": [
+      40, 37, 35, 31, 29, 27, 25, 23, 21, 25, 30, 29, 24, 25, 21, 20, 18, 16, 14, 14, 12, 11, 10, 9,
+      9, 8, 7, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "toggle-on",
+    "description": "A soft rising tick for enabling a setting.",
+    "group": "Switches"
+  },
+  {
+    "name": "Toggle off",
+    "src": "/sound/toggle-off.wav",
+    "ms": 105,
+    "peaks": [
+      32, 30, 27, 23, 21, 19, 17, 15, 14, 40, 38, 36, 35, 32, 29, 28, 25, 24, 22, 21, 19, 18, 16,
+      16, 14, 13, 12, 11, 11, 9, 9, 9, 8, 7, 7, 6, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2
+    ],
+    "slug": "toggle-off",
+    "description": "A low settling tick for disabling a setting.",
+    "group": "Switches"
+  },
+  {
+    "name": "Camera shutter",
+    "src": "/sound/camera-shutter.wav",
+    "ms": 320,
+    "peaks": [
+      39, 22, 27, 25, 19, 18, 22, 24, 16, 11, 10, 8, 7, 6, 6, 5, 4, 4, 40, 38, 31, 36, 27, 23, 18,
+      16, 21, 15, 12, 9, 8, 6, 5, 4, 4, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "camera-shutter",
+    "description": "A double snap with a short mechanical rattle.",
+    "group": "Clicks"
+  },
+  {
+    "name": "Water droplet",
+    "src": "/sound/water-droplet.wav",
+    "ms": 240,
+    "peaks": [
+      40, 36, 33, 30, 30, 30, 26, 25, 24, 23, 21, 19, 17, 15, 14, 13, 12, 11, 10, 9, 8, 8, 7, 7, 6,
+      6, 5, 5, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "water-droplet",
+    "description": "A small liquid plop with a high ringing tail.",
+    "group": "Motion"
+  },
+  {
+    "name": "Magnetic snap",
+    "src": "/sound/magnetic-snap.wav",
+    "ms": 163,
+    "peaks": [
+      3, 6, 9, 11, 14, 15, 16, 15, 15, 11, 9, 31, 40, 39, 37, 31, 27, 24, 23, 22, 19, 18, 15, 15,
+      13, 12, 11, 10, 10, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2
+    ],
+    "slug": "magnetic-snap",
+    "description": "A short pull followed by a firm latch.",
+    "group": "Switches"
+  },
+  {
+    "name": "Retro arcade",
+    "src": "/sound/retro-arcade.wav",
+    "ms": 204,
+    "peaks": [
+      38, 35, 31, 28, 25, 22, 20, 18, 16, 14, 13, 37, 38, 35, 31, 28, 25, 22, 20, 17, 16, 14, 13,
+      40, 37, 33, 30, 27, 24, 22, 19, 17, 16, 13, 12, 11, 10, 9, 8, 7, 6, 6, 5, 4, 4, 4, 3, 2
+    ],
+    "slug": "retro-arcade",
+    "description": "Three stepped square-wave notes for game controls.",
+    "group": "Arcade"
+  },
+  {
+    "name": "Glass tap",
+    "src": "/sound/glass-tap.wav",
+    "ms": 450,
+    "peaks": [
+      40, 37, 33, 29, 26, 23, 20, 17, 15, 14, 13, 13, 13, 13, 13, 13, 12, 11, 11, 10, 9, 8, 7, 6, 5,
+      5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "glass-tap",
+    "description": "A light crystal strike with a long shimmering decay.",
+    "group": "Clicks"
+  },
+  {
+    "name": "Haptic tick",
+    "src": "/sound/haptic-tick.wav",
+    "ms": 55,
+    "peaks": [
+      40, 38, 34, 34, 28, 28, 21, 24, 23, 17, 19, 19, 11, 15, 15, 12, 12, 12, 11, 8, 9, 9, 6, 7, 7,
+      6, 6, 6, 5, 4, 5, 4, 3, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "haptic-tick",
+    "description": "A muted low pulse for small adjustments.",
+    "group": "Clicks"
+  },
+  {
+    "name": "Coin pickup",
+    "src": "/sound/coin-pickup.wav",
+    "ms": 345,
+    "peaks": [
+      36, 32, 29, 26, 23, 21, 19, 17, 15, 40, 39, 36, 34, 30, 28, 26, 24, 22, 20, 19, 18, 16, 15,
+      14, 13, 12, 11, 10, 10, 9, 8, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 2
+    ],
+    "slug": "coin-pickup",
+    "description": "A quick two-note reward with a bright finish.",
+    "group": "Arcade"
+  },
+  {
+    "name": "Digital glitch",
+    "src": "/sound/digital-glitch.wav",
+    "ms": 192,
+    "peaks": [
+      39, 30, 23, 16, 13, 36, 34, 25, 18, 14, 10, 40, 30, 23, 17, 13, 36, 35, 25, 19, 14, 11, 38,
+      27, 22, 16, 12, 39, 34, 26, 19, 14, 11, 38, 29, 21, 16, 12, 9, 7, 5, 4, 3, 2, 2, 2, 2, 2
+    ],
+    "slug": "digital-glitch",
+    "description": "A broken electronic burst for digital transitions.",
+    "group": "Arcade"
+  },
+  {
+    "name": "Success",
+    "src": "/sound/success.wav",
+    "ms": 635,
+    "peaks": [
+      34, 31, 29, 26, 24, 22, 39, 36, 34, 31, 29, 26, 40, 38, 37, 32, 29, 26, 25, 39, 37, 34, 31,
+      29, 26, 25, 23, 20, 19, 17, 16, 15, 13, 12, 12, 10, 10, 9, 8, 7, 7, 6, 6, 6, 5, 5, 4, 4
+    ],
+    "slug": "success",
+    "description": "An ascending major chord for completed actions.",
+    "group": "Feedback"
+  },
+  {
+    "name": "Error",
+    "src": "/sound/error.wav",
+    "ms": 403,
+    "peaks": [
+      31, 29, 26, 24, 22, 20, 19, 17, 16, 15, 13, 12, 11, 10, 10, 9, 40, 38, 36, 32, 31, 27, 26, 24,
+      21, 20, 18, 16, 14, 13, 12, 11, 9, 9, 8, 7, 7, 7, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4
+    ],
+    "slug": "error",
+    "description": "A descending pair of low, slightly rough notes.",
+    "group": "Feedback"
+  },
+  {
+    "name": "Notification",
+    "src": "/sound/notification.wav",
+    "ms": 570,
+    "peaks": [
+      35, 32, 29, 26, 24, 22, 20, 18, 16, 15, 40, 37, 35, 33, 29, 28, 26, 23, 22, 20, 18, 17, 16,
+      15, 14, 13, 12, 11, 10, 10, 9, 8, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3
+    ],
+    "slug": "notification",
+    "description": "Two rounded bell notes for an incoming message.",
+    "group": "Feedback"
+  },
+  {
+    "name": "Swipe",
+    "src": "/sound/swipe.wav",
+    "ms": 310,
+    "peaks": [
+      2, 3, 6, 9, 13, 15, 18, 22, 23, 24, 29, 31, 34, 35, 36, 36, 34, 36, 40, 37, 36, 33, 31, 28,
+      28, 30, 32, 25, 28, 28, 27, 25, 25, 23, 22, 22, 21, 22, 16, 14, 12, 12, 11, 8, 5, 3, 2, 2
+    ],
+    "slug": "swipe",
+    "description": "A filtered rush of air for a swipe or page transition.",
+    "group": "Motion"
+  },
+  {
+    "name": "Delete",
+    "src": "/sound/delete.wav",
+    "ms": 340,
+    "peaks": [
+      31, 30, 26, 25, 39, 40, 32, 27, 23, 23, 20, 20, 33, 31, 25, 20, 19, 17, 16, 13, 39, 36, 33,
+      29, 24, 24, 21, 18, 14, 13, 13, 13, 13, 12, 11, 10, 8, 6, 4, 4, 5, 5, 6, 6, 5, 5, 5, 4
+    ],
+    "slug": "delete",
+    "description": "A crumpling fall for dismissing or deleting an item.",
+    "group": "Feedback"
+  },
+  {
+    "name": "Loading",
+    "src": "/sound/loading.wav",
+    "ms": 1200,
+    "peaks": [
+      12, 23, 33, 38, 40, 40, 37, 31, 22, 11, 2, 2, 12, 23, 33, 38, 40, 40, 38, 31, 22, 11, 2, 2,
+      12, 24, 33, 38, 40, 40, 38, 31, 22, 10, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "loading",
+    "description": "A repeating three-pulse pattern for an operation in progress.",
+    "group": "Feedback"
+  },
+  {
+    "name": "Pop open",
+    "src": "/sound/pop-open.wav",
+    "ms": 180,
+    "peaks": [
+      40, 37, 35, 35, 35, 30, 30, 27, 25, 24, 22, 20, 18, 18, 17, 16, 14, 13, 12, 11, 10, 10, 9, 9,
+      8, 8, 7, 6, 6, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "pop-open",
+    "description": "A quick upward pop for revealing a menu or dialog.",
+    "group": "Motion"
+  },
+  {
+    "name": "Pop close",
+    "src": "/sound/pop-close.wav",
+    "ms": 166,
+    "peaks": [
+      40, 38, 35, 33, 31, 29, 29, 32, 25, 22, 23, 23, 22, 19, 16, 15, 16, 13, 13, 13, 10, 10, 10, 8,
+      8, 8, 6, 7, 6, 5, 5, 5, 4, 4, 4, 3, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "pop-close",
+    "description": "A downward pop for closing a menu or dialog.",
+    "group": "Motion"
+  },
+  {
+    "name": "Toybox welcome",
+    "src": "/sound/toybox-welcome.wav",
+    "ms": 985,
+    "peaks": [
+      29, 28, 25, 22, 20, 34, 34, 30, 26, 23, 36, 36, 33, 28, 25, 22, 20, 17, 29, 29, 25, 22, 20,
+      37, 40, 35, 31, 28, 28, 29, 25, 23, 19, 18, 15, 14, 12, 12, 10, 9, 8, 7, 6, 6, 5, 5, 4, 4
+    ],
+    "slug": "toybox-welcome",
+    "description": "A bouncy marimba greeting with a sparkling high reply. An original sound inspired by Purble Place.",
+    "group": "Purble Place inspired"
+  },
+  {
+    "name": "Tile flip",
+    "src": "/sound/tile-flip.wav",
+    "ms": 214,
+    "peaks": [
+      4, 9, 13, 30, 31, 30, 32, 31, 27, 31, 25, 21, 18, 13, 11, 40, 37, 33, 31, 27, 25, 24, 21, 20,
+      18, 16, 15, 13, 13, 11, 11, 10, 9, 8, 8, 7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 3, 2
+    ],
+    "slug": "tile-flip",
+    "description": "A papery flick followed by a hollow wooden clop. An original sound inspired by Purble Place.",
+    "group": "Purble Place inspired"
+  },
+  {
+    "name": "Perfect pair",
+    "src": "/sound/perfect-pair.wav",
+    "ms": 706,
+    "peaks": [
+      31, 31, 29, 26, 23, 22, 35, 35, 33, 29, 27, 24, 40, 38, 36, 34, 31, 30, 26, 23, 22, 21, 19,
+      18, 15, 14, 14, 13, 11, 11, 10, 9, 8, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 3
+    ],
+    "slug": "perfect-pair",
+    "description": "Two bright notes bloom into a little music-box chord. An original sound inspired by Purble Place.",
+    "group": "Purble Place inspired"
+  },
+  {
+    "name": "Try again",
+    "src": "/sound/try-again.wav",
+    "ms": 505,
+    "peaks": [
+      36, 34, 33, 29, 27, 25, 23, 21, 20, 18, 17, 15, 14, 13, 39, 39, 40, 40, 39, 34, 32, 29, 27,
+      25, 23, 23, 21, 19, 17, 17, 15, 14, 14, 12, 12, 11, 11, 10, 9, 9, 8, 7, 7, 7, 6, 6, 5, 5
+    ],
+    "slug": "try-again",
+    "description": "A comic two-step tumble in a soft reed tone. An original sound inspired by Purble Place.",
+    "group": "Purble Place inspired"
+  },
+  {
+    "name": "Dress up",
+    "src": "/sound/dress-up.wav",
+    "ms": 341,
+    "peaks": [
+      39, 40, 37, 33, 29, 25, 22, 19, 17, 15, 14, 12, 11, 23, 32, 33, 28, 26, 24, 20, 19, 17, 16,
+      15, 13, 12, 11, 10, 9, 8, 8, 7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2
+    ],
+    "slug": "dress-up",
+    "description": "A rubbery pop and a bright snap for changing an accessory. An original sound inspired by Purble Place.",
+    "group": "Purble Place inspired"
+  },
+  {
+    "name": "Ribbon parade",
+    "src": "/sound/ribbon-parade.wav",
+    "ms": 1198,
+    "peaks": [
+      27, 25, 21, 18, 28, 26, 22, 19, 30, 28, 24, 21, 29, 28, 24, 19, 16, 14, 25, 23, 19, 16, 27,
+      27, 23, 19, 16, 13, 34, 40, 35, 29, 28, 25, 19, 17, 14, 12, 10, 9, 8, 7, 5, 5, 4, 4, 3, 3
+    ],
+    "slug": "ribbon-parade",
+    "description": "A short toy-piano fanfare for finishing a puzzle. An original sound inspired by Purble Place.",
+    "group": "Purble Place inspired"
+  },
+  {
+    "name": "Cake order",
+    "src": "/sound/cake-order.wav",
+    "ms": 670,
+    "peaks": [
+      18, 21, 19, 18, 21, 15, 18, 19, 7, 34, 34, 31, 27, 25, 23, 39, 40, 35, 32, 29, 26, 24, 22, 20,
+      18, 17, 15, 14, 13, 12, 11, 10, 9, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3, 3
+    ],
+    "slug": "cake-order",
+    "description": "A ticket rattles out and a two-note bell announces a new order. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Pan selector",
+    "src": "/sound/pan-selector.wav",
+    "ms": 188,
+    "peaks": [
+      26, 22, 17, 13, 11, 9, 7, 5, 39, 40, 39, 33, 31, 28, 26, 23, 22, 19, 18, 16, 15, 13, 12, 11,
+      10, 9, 8, 8, 7, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "pan-selector",
+    "description": "A rotary detent clicks into place with a bright wooden tick. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Pan drop",
+    "src": "/sound/pan-drop.wav",
+    "ms": 415,
+    "peaks": [
+      40, 40, 32, 33, 28, 27, 25, 22, 19, 18, 16, 29, 25, 22, 19, 17, 16, 14, 12, 11, 10, 8, 8, 7,
+      6, 6, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "pan-drop",
+    "description": "A hollow tin lands on the belt and bounces once. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Next station",
+    "src": "/sound/next-station.wav",
+    "ms": 530,
+    "peaks": [
+      26, 20, 14, 10, 8, 6, 5, 31, 40, 35, 32, 26, 27, 23, 20, 22, 21, 18, 18, 18, 19, 16, 16, 16,
+      18, 31, 33, 23, 23, 21, 20, 19, 17, 15, 15, 13, 15, 14, 13, 15, 13, 14, 13, 11, 9, 6, 2, 2
+    ],
+    "slug": "next-station",
+    "description": "A button click, a low conveyor rumble and a clack as the tray moves forward one station. An original sound inspired by Comfy Cakes.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Previous station",
+    "src": "/sound/previous-station.wav",
+    "ms": 530,
+    "peaks": [
+      25, 20, 13, 10, 8, 6, 5, 35, 40, 38, 30, 28, 26, 25, 24, 24, 21, 19, 19, 18, 18, 16, 17, 14,
+      16, 26, 26, 26, 19, 18, 17, 18, 14, 14, 14, 15, 13, 13, 13, 13, 13, 13, 13, 12, 8, 6, 3, 2
+    ],
+    "slug": "previous-station",
+    "description": "A button click, a low conveyor rumble and a clack as the tray moves back one station. An original sound inspired by Comfy Cakes.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Cake conveyor",
+    "src": "/sound/cake-conveyor.wav",
+    "ms": 467,
+    "peaks": [
+      25, 19, 13, 10, 7, 5, 4, 3, 26, 22, 15, 11, 8, 6, 4, 3, 27, 25, 17, 13, 9, 7, 5, 3, 3, 26, 40,
+      37, 31, 27, 24, 21, 19, 17, 14, 13, 11, 10, 9, 8, 7, 6, 5, 5, 4, 4, 3, 3
+    ],
+    "slug": "cake-conveyor",
+    "description": "Three soft gear clicks roll into a springy stop. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Conveyor reverse",
+    "src": "/sound/conveyor-reverse.wav",
+    "ms": 463,
+    "peaks": [
+      29, 20, 13, 10, 11, 12, 14, 15, 33, 30, 24, 24, 23, 24, 23, 24, 25, 37, 31, 29, 25, 24, 22,
+      22, 21, 19, 32, 32, 21, 15, 13, 11, 9, 6, 40, 37, 32, 26, 21, 18, 15, 13, 10, 8, 7, 6, 5, 4
+    ],
+    "slug": "conveyor-reverse",
+    "description": "A reversing motor winds down through four gear clicks. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Batter pour",
+    "src": "/sound/batter-pour.wav",
+    "ms": 726,
+    "peaks": [
+      36, 28, 22, 18, 36, 33, 26, 21, 19, 34, 29, 28, 23, 39, 38, 29, 28, 26, 40, 37, 31, 31, 39,
+      38, 31, 27, 24, 35, 33, 28, 23, 34, 36, 26, 22, 18, 36, 33, 28, 22, 17, 14, 12, 10, 8, 7, 5, 4
+    ],
+    "slug": "batter-pour",
+    "description": "A thick stream of batter lands in soft uneven glugs. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Mixer whirl",
+    "src": "/sound/mixer-whirl.wav",
+    "ms": 886,
+    "peaks": [
+      19, 9, 12, 22, 20, 23, 29, 30, 30, 34, 33, 33, 35, 34, 31, 29, 26, 28, 30, 28, 27, 33, 31, 33,
+      36, 36, 37, 39, 39, 39, 40, 40, 38, 38, 39, 34, 32, 30, 25, 22, 23, 16, 10, 7, 3, 2, 2, 2
+    ],
+    "slug": "mixer-whirl",
+    "description": "A little motor spins up, whisks the batter and winds down. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Oven door",
+    "src": "/sound/oven-door.wav",
+    "ms": 482,
+    "peaks": [
+      5, 9, 14, 17, 20, 23, 24, 25, 25, 25, 24, 21, 19, 15, 11, 7, 2, 39, 38, 37, 33, 31, 26, 40,
+      36, 31, 25, 22, 19, 16, 14, 12, 11, 10, 8, 7, 6, 6, 5, 4, 4, 3, 3, 3, 2, 2, 2, 2
+    ],
+    "slug": "oven-door",
+    "description": "A spring hinge squeaks before the door clicks shut. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Baking timer",
+    "src": "/sound/baking-timer.wav",
+    "ms": 808,
+    "peaks": [
+      40, 27, 14, 7, 4, 2, 2, 2, 2, 2, 2, 40, 33, 15, 8, 5, 3, 2, 2, 2, 2, 2, 38, 38, 18, 10, 5, 3,
+      2, 2, 2, 2, 2, 39, 36, 19, 10, 6, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "baking-timer",
+    "description": "Four alternating clock ticks mark the baking time. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Bakery bell",
+    "src": "/sound/bakery-bell.wav",
+    "ms": 978,
+    "peaks": [
+      40, 38, 34, 30, 29, 34, 35, 35, 34, 34, 32, 27, 26, 23, 19, 16, 13, 12, 12, 13, 13, 13, 12,
+      11, 10, 9, 8, 6, 5, 4, 5, 5, 5, 5, 5, 5, 4, 4, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "bakery-bell",
+    "description": "A double counter bell with a gently beating metal tail. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Cake release",
+    "src": "/sound/cake-release.wav",
+    "ms": 352,
+    "peaks": [
+      40, 37, 35, 32, 30, 28, 26, 24, 22, 34, 32, 29, 26, 23, 22, 19, 17, 16, 35, 33, 30, 27, 25,
+      22, 19, 19, 17, 15, 14, 12, 11, 10, 9, 8, 8, 7, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2
+    ],
+    "slug": "cake-release",
+    "description": "A suction pop lifts the sponge out of its tin. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Layer stack",
+    "src": "/sound/layer-stack.wav",
+    "ms": 379,
+    "peaks": [
+      38, 40, 36, 33, 26, 23, 21, 18, 15, 12, 11, 9, 8, 7, 6, 5, 5, 33, 32, 39, 33, 30, 27, 23, 21,
+      17, 15, 13, 11, 10, 9, 8, 7, 6, 5, 5, 4, 4, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "layer-stack",
+    "description": "Two cushioned thumps settle a new cake layer. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Frosting swirl",
+    "src": "/sound/frosting-swirl.wav",
+    "ms": 402,
+    "peaks": [
+      4, 8, 13, 17, 22, 26, 29, 32, 34, 37, 38, 40, 39, 40, 39, 37, 36, 34, 32, 28, 24, 21, 16, 33,
+      30, 25, 22, 18, 15, 13, 23, 21, 16, 12, 9, 6, 6, 6, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "frosting-swirl",
+    "description": "A rising squeeze with a tiny bubble at the end. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Icing dots",
+    "src": "/sound/icing-dots.wav",
+    "ms": 475,
+    "peaks": [
+      39, 32, 29, 27, 24, 15, 11, 9, 8, 6, 5, 4, 40, 34, 30, 28, 24, 16, 12, 10, 8, 6, 5, 4, 39, 35,
+      31, 29, 27, 20, 13, 10, 8, 7, 6, 5, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "icing-dots",
+    "description": "Three small piping-bag squeezes rise in pitch. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Sprinkle shower",
+    "src": "/sound/sprinkle-shower.wav",
+    "ms": 589,
+    "peaks": [
+      36, 37, 40, 36, 29, 30, 27, 35, 36, 28, 34, 40, 40, 34, 35, 40, 30, 36, 31, 40, 35, 28, 30,
+      29, 31, 26, 29, 27, 33, 31, 26, 20, 17, 14, 12, 10, 8, 7, 6, 5, 4, 3, 3, 2, 2, 2, 2, 2
+    ],
+    "slug": "sprinkle-shower",
+    "description": "A scatter of tiny glass beads for decorating a cake. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Cherry on top",
+    "src": "/sound/cherry-on-top.wav",
+    "ms": 436,
+    "peaks": [
+      40, 36, 31, 26, 20, 16, 13, 35, 36, 33, 29, 27, 24, 22, 21, 19, 18, 17, 15, 14, 13, 12, 12,
+      11, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2
+    ],
+    "slug": "cherry-on-top",
+    "description": "A tiny plop lands with a single bright ping. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Cake box",
+    "src": "/sound/cake-box.wav",
+    "ms": 583,
+    "peaks": [
+      6, 15, 22, 28, 38, 37, 40, 36, 35, 27, 25, 14, 17, 28, 31, 32, 38, 39, 38, 36, 31, 26, 18, 14,
+      8, 31, 27, 29, 20, 15, 10, 9, 6, 5, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "cake-box",
+    "description": "Cardboard folds twice before the lid snaps closed. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Order accepted",
+    "src": "/sound/order-accepted.wav",
+    "ms": 863,
+    "peaks": [
+      29, 28, 25, 22, 20, 32, 31, 27, 24, 22, 34, 33, 30, 25, 23, 21, 19, 17, 40, 40, 34, 29, 28,
+      28, 26, 22, 19, 17, 16, 14, 13, 12, 11, 10, 9, 8, 8, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3, 3
+    ],
+    "slug": "order-accepted",
+    "description": "An ascending bakery jingle confirms a correctly filled order. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Wrong cake",
+    "src": "/sound/wrong-cake.wav",
+    "ms": 494,
+    "peaks": [
+      7, 14, 19, 23, 24, 24, 23, 18, 17, 24, 26, 27, 27, 24, 20, 13, 40, 38, 35, 32, 29, 26, 23, 19,
+      15, 16, 16, 16, 16, 15, 14, 13, 12, 11, 10, 9, 8, 8, 6, 5, 4, 5, 5, 5, 5, 4, 4, 4
+    ],
+    "slug": "wrong-cake",
+    "description": "A soft buzzer drops in pitch when the cake differs from the order. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Cake discard",
+    "src": "/sound/cake-discard.wav",
+    "ms": 604,
+    "peaks": [
+      5, 11, 16, 20, 25, 29, 31, 36, 37, 39, 39, 40, 40, 38, 36, 34, 30, 27, 22, 18, 35, 31, 31, 34,
+      28, 24, 21, 16, 15, 22, 18, 16, 12, 8, 8, 6, 6, 5, 4, 3, 3, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "cake-discard",
+    "description": "A sliding whistle ends with a muffled bin lid rattle. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Rush warning",
+    "src": "/sound/rush-warning.wav",
+    "ms": 814,
+    "peaks": [
+      40, 36, 29, 25, 21, 40, 39, 32, 27, 23, 20, 16, 14, 12, 10, 8, 7, 6, 5, 4, 4, 40, 39, 31, 27,
+      22, 19, 40, 37, 30, 25, 21, 18, 15, 12, 11, 9, 8, 6, 6, 5, 4, 3, 3, 2, 2, 2, 2
+    ],
+    "slug": "rush-warning",
+    "description": "A quick double bell repeats as the order deadline approaches. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Bakery complete",
+    "src": "/sound/bakery-complete.wav",
+    "ms": 1420,
+    "peaks": [
+      25, 24, 20, 30, 30, 27, 22, 31, 31, 26, 22, 35, 34, 28, 24, 21, 18, 15, 26, 26, 22, 19, 28,
+      28, 23, 20, 29, 28, 24, 20, 18, 40, 38, 32, 28, 23, 20, 17, 15, 13, 11, 9, 8, 7, 6, 5, 5, 4
+    ],
+    "slug": "bakery-complete",
+    "description": "A playful closing flourish celebrates the last delivery. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Arrow click",
+    "src": "/sound/arrow-click.wav",
+    "ms": 91,
+    "peaks": [
+      39, 40, 34, 35, 32, 33, 28, 30, 27, 26, 25, 19, 22, 19, 19, 18, 19, 18, 17, 17, 16, 15, 15,
+      14, 13, 12, 12, 11, 9, 11, 10, 8, 9, 9, 8, 8, 8, 7, 7, 7, 6, 6, 6, 6, 5, 5, 3, 2
+    ],
+    "slug": "arrow-click",
+    "description": "The short spring-loaded click at the start of a station move. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Belt motor",
+    "src": "/sound/belt-motor.wav",
+    "ms": 365,
+    "peaks": [
+      40, 34, 30, 29, 25, 21, 21, 20, 21, 22, 21, 20, 17, 16, 18, 20, 21, 22, 24, 21, 23, 25, 20,
+      19, 20, 22, 19, 17, 18, 19, 18, 16, 15, 14, 13, 10, 10, 8, 7, 6, 5, 3, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "belt-motor",
+    "description": "A low gear engaging and coasting under the moving tray. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Station stop",
+    "src": "/sound/station-stop.wav",
+    "ms": 240,
+    "peaks": [
+      40, 35, 33, 36, 29, 29, 28, 24, 23, 22, 21, 20, 16, 15, 15, 15, 15, 12, 11, 10, 10, 9, 10, 10,
+      8, 8, 7, 6, 6, 7, 6, 6, 6, 6, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2
+    ],
+    "slug": "station-stop",
+    "description": "A double mechanical clack as the conveyor locks into position. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Machine startup",
+    "src": "/sound/machine-startup.wav",
+    "ms": 1490,
+    "peaks": [
+      11, 21, 29, 34, 37, 38, 36, 33, 33, 35, 38, 38, 36, 33, 33, 35, 38, 37, 35, 33, 33, 36, 38,
+      37, 35, 32, 33, 36, 38, 37, 35, 33, 33, 37, 40, 39, 37, 29, 24, 24, 23, 16, 5, 2, 2, 2, 2, 2
+    ],
+    "slug": "machine-startup",
+    "description": "A playful cascade of whistles as the bakery machinery descends. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Order board",
+    "src": "/sound/order-board.wav",
+    "ms": 1020,
+    "peaks": [
+      2, 2, 4, 6, 7, 10, 11, 13, 14, 16, 17, 18, 20, 21, 22, 23, 23, 23, 24, 24, 26, 28, 24, 24, 24,
+      23, 23, 22, 20, 19, 17, 16, 14, 12, 10, 9, 40, 33, 29, 24, 19, 14, 11, 8, 6, 5, 3, 3
+    ],
+    "slug": "order-board",
+    "description": "A low sliding rattle that settles with a bright tap as a cake order appears. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Tin rattle",
+    "src": "/sound/tin-rattle.wav",
+    "ms": 924,
+    "peaks": [
+      34, 29, 25, 22, 19, 17, 15, 13, 11, 10, 8, 33, 29, 26, 21, 19, 17, 15, 13, 11, 40, 39, 33, 29,
+      25, 21, 19, 17, 14, 13, 11, 10, 8, 7, 7, 6, 5, 5, 4, 4, 3, 3, 3, 2, 2, 2, 2, 2
+    ],
+    "slug": "tin-rattle",
+    "description": "Three quick metallic impacts as a pan drops into place. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Sponge press",
+    "src": "/sound/sponge-press.wav",
+    "ms": 954,
+    "peaks": [
+      22, 20, 17, 12, 11, 9, 7, 11, 13, 17, 17, 18, 15, 14, 11, 13, 18, 22, 26, 29, 30, 31, 30, 28,
+      25, 23, 22, 24, 28, 31, 34, 36, 38, 39, 40, 39, 37, 35, 33, 30, 26, 23, 20, 17, 13, 8, 4, 2
+    ],
+    "slug": "sponge-press",
+    "description": "A dispenser pumps down and releases with a descending rubber squeak. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Frosting splat",
+    "src": "/sound/frosting-splat.wav",
+    "ms": 615,
+    "peaks": [
+      5, 12, 17, 26, 21, 26, 30, 28, 23, 24, 30, 28, 25, 26, 27, 28, 25, 25, 29, 28, 28, 31, 35, 35,
+      32, 32, 35, 33, 32, 32, 33, 40, 37, 35, 28, 27, 23, 19, 16, 13, 10, 8, 6, 5, 5, 4, 3, 3
+    ],
+    "slug": "frosting-splat",
+    "description": "A soft wet squeeze and a low splat as the coating lands. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Filling puff",
+    "src": "/sound/filling-puff.wav",
+    "ms": 369,
+    "peaks": [
+      5, 12, 18, 23, 28, 30, 34, 39, 40, 39, 36, 33, 27, 23, 16, 10, 9, 9, 8, 7, 7, 6, 5, 5, 36, 36,
+      28, 26, 23, 21, 19, 16, 13, 13, 12, 10, 9, 8, 6, 6, 6, 5, 4, 4, 4, 3, 3, 2
+    ],
+    "slug": "filling-puff",
+    "description": "One short burst from the cake filling nozzle. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Filling machine",
+    "src": "/sound/filling-machine.wav",
+    "ms": 1320,
+    "peaks": [
+      18, 30, 34, 31, 14, 6, 27, 28, 18, 12, 8, 5, 4, 2, 2, 14, 30, 35, 31, 17, 7, 5, 29, 20, 13, 9,
+      6, 4, 3, 2, 2, 17, 31, 40, 39, 30, 29, 35, 30, 21, 15, 13, 10, 8, 7, 6, 5, 4
+    ],
+    "slug": "filling-machine",
+    "description": "Three spaced air bursts followed by a wet dollop between the layers. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Topping dispenser",
+    "src": "/sound/topping-dispenser.wav",
+    "ms": 921,
+    "peaks": [
+      18, 10, 5, 3, 2, 2, 9, 17, 22, 28, 29, 29, 29, 26, 40, 34, 27, 23, 21, 17, 14, 12, 11, 9, 8,
+      7, 6, 5, 4, 4, 5, 12, 17, 21, 27, 29, 28, 27, 25, 26, 25, 17, 11, 7, 5, 3, 2, 2
+    ],
+    "slug": "topping-dispenser",
+    "description": "A high valve hiss and a short release before the decoration drops. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Decoration drop",
+    "src": "/sound/decoration-drop.wav",
+    "ms": 414,
+    "peaks": [
+      6, 11, 17, 22, 27, 29, 32, 34, 35, 35, 34, 33, 39, 40, 35, 29, 25, 21, 21, 17, 17, 19, 29, 27,
+      21, 17, 17, 15, 20, 20, 16, 13, 11, 9, 7, 6, 6, 5, 4, 4, 3, 3, 3, 2, 2, 2, 2, 2
+    ],
+    "slug": "decoration-drop",
+    "description": "A small whistle that ends with a soft impact on the icing. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Chef spin",
+    "src": "/sound/chef-spin.wav",
+    "ms": 862,
+    "peaks": [
+      10, 21, 29, 33, 36, 35, 33, 28, 30, 35, 36, 35, 32, 29, 32, 36, 36, 35, 30, 28, 33, 37, 36,
+      34, 30, 28, 33, 36, 36, 33, 29, 30, 35, 37, 36, 32, 40, 39, 30, 24, 19, 16, 12, 10, 8, 7, 6, 4
+    ],
+    "slug": "chef-spin",
+    "description": "A whirling cartoon flourish as the chef slides into view. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Ribbon tie",
+    "src": "/sound/ribbon-tie.wav",
+    "ms": 812,
+    "peaks": [
+      7, 12, 18, 22, 25, 27, 26, 25, 23, 16, 18, 23, 28, 28, 25, 22, 13, 7, 2, 4, 11, 16, 21, 29,
+      31, 32, 32, 32, 28, 22, 17, 40, 30, 18, 14, 28, 22, 16, 13, 10, 8, 6, 5, 4, 3, 2, 2, 2
+    ],
+    "slug": "ribbon-tie",
+    "description": "A short zip, two papery folds and the snap of the bow. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Parcel pickup",
+    "src": "/sound/parcel-pickup.wav",
+    "ms": 1210,
+    "peaks": [
+      2, 4, 6, 8, 10, 12, 14, 16, 18, 19, 21, 22, 23, 24, 25, 26, 27, 27, 27, 26, 27, 27, 27, 28,
+      26, 23, 22, 20, 19, 17, 17, 14, 13, 10, 40, 34, 27, 30, 28, 20, 14, 11, 8, 6, 5, 3, 2, 2
+    ],
+    "slug": "parcel-pickup",
+    "description": "A pulley winds up and lifts the packaged cake away. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Delivery counter",
+    "src": "/sound/delivery-counter.wav",
+    "ms": 628,
+    "peaks": [
+      35, 33, 30, 27, 24, 21, 19, 17, 15, 14, 12, 30, 28, 26, 23, 20, 18, 16, 15, 13, 36, 40, 39,
+      34, 30, 26, 24, 21, 20, 18, 16, 15, 13, 12, 11, 10, 9, 8, 7, 7, 6, 5, 5, 4, 4, 4, 3, 3
+    ],
+    "slug": "delivery-counter",
+    "description": "Two bright notes mark the completed order on the bakery counter. An original sound inspired by Purble Place.",
+    "group": "Comfy Cakes"
+  },
+  {
+    "name": "Seven startup",
+    "src": "/sound/seven-startup.wav",
+    "ms": 1560,
+    "peaks": [
+      27, 26, 22, 20, 18, 32, 32, 28, 26, 24, 24, 35, 31, 31, 29, 30, 29, 40, 34, 34, 32, 33, 28,
+      30, 28, 28, 25, 27, 24, 24, 22, 20, 18, 19, 16, 16, 14, 11, 10, 9, 7, 5, 3, 2, 2, 2, 2, 2
+    ],
+    "slug": "seven-startup",
+    "description": "An airy glass chord opens into a rising welcome. An original Windows 7 inspired effect.",
+    "group": "Windows 7"
+  },
+  {
+    "name": "Seven shutdown",
+    "src": "/sound/seven-shutdown.wav",
+    "ms": 1290,
+    "peaks": [
+      33, 30, 27, 24, 22, 21, 21, 35, 36, 31, 29, 28, 29, 28, 28, 40, 35, 36, 31, 33, 34, 32, 29,
+      29, 27, 29, 28, 26, 26, 23, 23, 23, 21, 19, 18, 15, 14, 13, 11, 8, 7, 5, 4, 3, 3, 2, 2, 2
+    ],
+    "slug": "seven-shutdown",
+    "description": "A falling bell phrase settles onto a soft chord. An original Windows 7 inspired effect.",
+    "group": "Windows 7"
+  },
+  {
+    "name": "Empty recycle bin",
+    "src": "/sound/empty-recycle-bin.wav",
+    "ms": 515,
+    "peaks": [
+      32, 22, 25, 25, 14, 34, 22, 37, 30, 20, 32, 20, 29, 25, 15, 27, 22, 33, 27, 16, 34, 21, 36,
+      32, 17, 33, 23, 23, 21, 13, 36, 24, 40, 37, 24, 12, 8, 5, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "empty-recycle-bin",
+    "description": "Paper crinkles and a plastic lid shuts. An original Windows 7 inspired effect.",
+    "group": "Windows 7"
+  },
+  {
+    "name": "Device connected",
+    "src": "/sound/device-connected.wav",
+    "ms": 564,
+    "peaks": [
+      33, 32, 31, 29, 27, 25, 24, 24, 23, 23, 23, 22, 39, 40, 39, 37, 36, 35, 34, 33, 31, 30, 29,
+      27, 27, 26, 24, 23, 21, 20, 18, 17, 16, 14, 13, 11, 9, 7, 6, 6, 5, 5, 4, 4, 4, 4, 3, 3
+    ],
+    "slug": "device-connected",
+    "description": "Two rounded rising notes confirm a new connection. An original Windows 7 inspired effect.",
+    "group": "Windows 7"
+  },
+  {
+    "name": "XP login",
+    "src": "/sound/xp-login.wav",
+    "ms": 1730,
+    "peaks": [
+      28, 27, 24, 21, 20, 33, 31, 27, 25, 24, 34, 34, 31, 30, 30, 37, 40, 36, 31, 31, 40, 37, 36,
+      35, 33, 32, 31, 29, 28, 27, 26, 24, 22, 21, 20, 18, 16, 14, 13, 11, 10, 8, 6, 4, 3, 3, 2, 2
+    ],
+    "slug": "xp-login",
+    "description": "A bright electric piano greeting with a warm tail. An original Windows XP inspired effect.",
+    "group": "Windows XP"
+  },
+  {
+    "name": "XP notification",
+    "src": "/sound/xp-notification.wav",
+    "ms": 620,
+    "peaks": [
+      38, 38, 34, 31, 29, 27, 24, 23, 21, 40, 40, 39, 37, 32, 30, 28, 27, 25, 23, 21, 20, 18, 17,
+      16, 14, 13, 12, 12, 11, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3
+    ],
+    "slug": "xp-notification",
+    "description": "A clear pair of overlapping desktop bells. An original Windows XP inspired effect.",
+    "group": "Windows XP"
+  },
+  {
+    "name": "XP alert",
+    "src": "/sound/xp-alert.wav",
+    "ms": 455,
+    "peaks": [
+      40, 39, 35, 33, 31, 30, 30, 30, 28, 26, 25, 23, 22, 20, 19, 18, 16, 15, 15, 14, 13, 12, 10,
+      10, 10, 9, 9, 8, 7, 7, 7, 7, 6, 6, 5, 5, 5, 5, 4, 4, 3, 3, 3, 3, 3, 3, 2, 2
+    ],
+    "slug": "xp-alert",
+    "description": "A short resonant warning with a metallic edge. An original Windows XP inspired effect.",
+    "group": "Windows XP"
+  },
+  {
+    "name": "Balloon tip",
+    "src": "/sound/balloon-tip.wav",
+    "ms": 340,
+    "peaks": [
+      39, 40, 39, 37, 34, 32, 30, 27, 26, 24, 22, 21, 30, 28, 27, 24, 22, 21, 19, 17, 16, 14, 14,
+      13, 12, 11, 10, 9, 9, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2
+    ],
+    "slug": "balloon-tip",
+    "description": "A floating pitch bend announces a hint. An original Windows XP inspired effect.",
+    "group": "Windows XP"
+  },
+  {
+    "name": "Card turn",
+    "src": "/sound/card-turn.wav",
+    "ms": 205,
+    "peaks": [
+      4, 7, 12, 21, 18, 24, 31, 30, 33, 35, 32, 33, 32, 31, 26, 26, 22, 17, 17, 40, 32, 25, 19, 16,
+      13, 11, 7, 7, 5, 4, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "card-turn",
+    "description": "A quick paper flick with a hollow landing. An original Purble Pairs inspired effect.",
+    "group": "Purble Pairs"
+  },
+  {
+    "name": "Pair found",
+    "src": "/sound/pair-found.wav",
+    "ms": 590,
+    "peaks": [
+      34, 34, 31, 27, 24, 22, 20, 39, 37, 33, 30, 27, 24, 22, 40, 39, 34, 30, 27, 24, 22, 20, 18,
+      16, 15, 14, 12, 11, 10, 9, 8, 7, 7, 6, 6, 5, 5, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2
+    ],
+    "slug": "pair-found",
+    "description": "Twin plucked notes resolve into a bright third. An original Purble Pairs inspired effect.",
+    "group": "Purble Pairs"
+  },
+  {
+    "name": "Pair missed",
+    "src": "/sound/pair-missed.wav",
+    "ms": 402,
+    "peaks": [
+      40, 37, 34, 31, 29, 27, 25, 23, 21, 20, 18, 17, 15, 14, 13, 12, 11, 39, 40, 38, 35, 32, 30,
+      28, 26, 24, 23, 21, 20, 18, 17, 16, 14, 14, 12, 12, 11, 10, 10, 9, 8, 7, 7, 6, 6, 6, 5, 5
+    ],
+    "slug": "pair-missed",
+    "description": "Two wobbly descending notes signal another try. An original Purble Pairs inspired effect.",
+    "group": "Purble Pairs"
+  },
+  {
+    "name": "Board cleared",
+    "src": "/sound/board-cleared.wav",
+    "ms": 969,
+    "peaks": [
+      29, 28, 25, 22, 20, 33, 33, 29, 26, 23, 33, 33, 29, 27, 24, 22, 35, 31, 28, 26, 23, 40, 37,
+      32, 28, 26, 23, 21, 18, 17, 15, 14, 12, 11, 10, 9, 8, 7, 6, 6, 6, 5, 4, 4, 4, 3, 3, 3
+    ],
+    "slug": "board-cleared",
+    "description": "A playful fanfare for finding every pair. An original Purble Pairs inspired effect.",
+    "group": "Purble Pairs"
+  },
+  {
+    "name": "Accessory pick",
+    "src": "/sound/accessory-pick.wav",
+    "ms": 228,
+    "peaks": [
+      40, 39, 35, 31, 29, 26, 24, 21, 20, 18, 33, 31, 27, 26, 24, 23, 21, 19, 17, 16, 15, 14, 13,
+      12, 11, 10, 10, 9, 8, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2
+    ],
+    "slug": "accessory-pick",
+    "description": "A light spring pops into place. An original Purble Shop inspired effect.",
+    "group": "Purble Shop"
+  },
+  {
+    "name": "Submit guess",
+    "src": "/sound/submit-guess.wav",
+    "ms": 309,
+    "peaks": [
+      39, 29, 20, 14, 10, 8, 5, 4, 3, 40, 33, 25, 18, 12, 9, 7, 5, 3, 37, 39, 25, 19, 13, 33, 34,
+      31, 28, 24, 22, 19, 17, 15, 13, 12, 11, 10, 9, 8, 7, 6, 5, 5, 4, 4, 4, 3, 3, 3
+    ],
+    "slug": "submit-guess",
+    "description": "A ratcheting lever sets the guess. An original Purble Shop inspired effect.",
+    "group": "Purble Shop"
+  },
+  {
+    "name": "Clue reveal",
+    "src": "/sound/clue-reveal.wav",
+    "ms": 515,
+    "peaks": [
+      5, 10, 15, 20, 24, 28, 30, 32, 33, 34, 34, 33, 31, 29, 26, 22, 29, 40, 39, 33, 30, 27, 24, 22,
+      20, 18, 17, 15, 14, 13, 12, 11, 10, 9, 8, 7, 7, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3, 3
+    ],
+    "slug": "clue-reveal",
+    "description": "A short sparkling sweep uncovers a clue. An original Purble Shop inspired effect.",
+    "group": "Purble Shop"
+  },
+  {
+    "name": "Outfit matched",
+    "src": "/sound/outfit-matched.wav",
+    "ms": 889,
+    "peaks": [
+      32, 31, 28, 24, 22, 37, 36, 31, 28, 25, 37, 37, 32, 30, 26, 38, 38, 32, 30, 26, 38, 40, 34,
+      30, 27, 24, 22, 19, 18, 16, 14, 13, 12, 11, 10, 9, 8, 7, 7, 6, 5, 5, 4, 4, 4, 3, 3, 3
+    ],
+    "slug": "outfit-matched",
+    "description": "A little flourish celebrates the right combination. An original Purble Shop inspired effect.",
+    "group": "Purble Shop"
+  },
+  {
+    "name": "Power up",
+    "src": "/sound/power-up.wav",
+    "ms": 413,
+    "peaks": [
+      38, 30, 23, 18, 14, 40, 31, 24, 17, 14, 40, 31, 24, 17, 14, 40, 30, 23, 18, 14, 39, 31, 24,
+      19, 22, 39, 31, 24, 19, 18, 39, 31, 24, 19, 26, 40, 30, 24, 19, 14, 11, 9, 6, 5, 4, 3, 2, 2
+    ],
+    "slug": "power-up",
+    "description": "A rapid staircase of square waves.",
+    "group": "Classic arcade"
+  },
+  {
+    "name": "Checkpoint",
+    "src": "/sound/checkpoint.wav",
+    "ms": 452,
+    "peaks": [
+      40, 35, 31, 27, 25, 22, 20, 17, 16, 14, 39, 39, 35, 31, 27, 25, 22, 19, 17, 15, 14, 40, 40,
+      36, 31, 29, 25, 22, 20, 17, 16, 14, 12, 11, 10, 9, 8, 7, 6, 6, 5, 4, 4, 3, 3, 3, 2, 2
+    ],
+    "slug": "checkpoint",
+    "description": "A two-part signal marks progress.",
+    "group": "Classic arcade"
+  },
+  {
+    "name": "Extra life",
+    "src": "/sound/extra-life.wav",
+    "ms": 664,
+    "peaks": [
+      39, 32, 26, 21, 17, 14, 40, 35, 29, 23, 19, 16, 40, 38, 30, 25, 20, 17, 14, 39, 33, 27, 22,
+      18, 15, 40, 36, 29, 24, 20, 16, 40, 39, 32, 26, 21, 17, 14, 12, 9, 8, 6, 5, 4, 3, 3, 2, 2
+    ],
+    "slug": "extra-life",
+    "description": "A skipping high register reward.",
+    "group": "Classic arcade"
+  },
+  {
+    "name": "Game over",
+    "src": "/sound/game-over.wav",
+    "ms": 1030,
+    "peaks": [
+      38, 31, 25, 20, 17, 13, 40, 31, 26, 21, 17, 14, 40, 33, 27, 21, 16, 14, 40, 33, 27, 22, 18,
+      14, 40, 34, 27, 22, 18, 15, 39, 34, 26, 22, 17, 15, 39, 33, 28, 23, 18, 15, 11, 10, 8, 6, 5, 4
+    ],
+    "slug": "game-over",
+    "description": "A descending low register finish.",
+    "group": "Classic arcade"
+  },
+  {
+    "name": "Floppy drive",
+    "src": "/sound/floppy-drive.wav",
+    "ms": 734,
+    "peaks": [
+      30, 14, 28, 20, 11, 26, 17, 34, 24, 20, 26, 26, 29, 33, 25, 36, 29, 38, 39, 30, 40, 32, 30,
+      37, 31, 36, 33, 28, 34, 30, 26, 33, 23, 34, 25, 35, 27, 16, 14, 12, 10, 8, 5, 4, 2, 2, 2, 2
+    ],
+    "slug": "floppy-drive",
+    "description": "A drive head chatters across the disk.",
+    "group": "Retro computers"
+  },
+  {
+    "name": "Dial up",
+    "src": "/sound/dial-up.wav",
+    "ms": 1580,
+    "peaks": [
+      10, 19, 26, 30, 31, 31, 28, 22, 13, 17, 23, 26, 27, 27, 25, 20, 13, 23, 25, 25, 21, 24, 25,
+      25, 24, 21, 25, 25, 24, 25, 24, 27, 32, 31, 33, 36, 38, 40, 38, 40, 36, 33, 28, 22, 17, 10, 3,
+      2
+    ],
+    "slug": "dial-up",
+    "description": "A miniature modem handshake dissolves into static.",
+    "group": "Retro computers"
+  },
+  {
+    "name": "Power rocker",
+    "src": "/sound/power-rocker.wav",
+    "ms": 288,
+    "peaks": [
+      30, 20, 14, 11, 8, 6, 4, 3, 2, 2, 2, 2, 2, 40, 32, 29, 24, 21, 20, 18, 18, 15, 14, 13, 12, 11,
+      10, 9, 9, 8, 7, 7, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2
+    ],
+    "slug": "power-rocker",
+    "description": "A heavy mechanical power switch clicks into place.",
+    "group": "Retro computers"
+  },
+  {
+    "name": "Disk seek",
+    "src": "/sound/disk-seek.wav",
+    "ms": 581,
+    "peaks": [
+      2, 5, 8, 10, 31, 21, 28, 25, 33, 29, 34, 33, 32, 33, 34, 36, 36, 38, 38, 38, 39, 39, 39, 39,
+      38, 38, 36, 35, 35, 40, 33, 34, 36, 33, 35, 28, 30, 34, 22, 14, 9, 6, 4, 2, 2, 2, 2, 2
+    ],
+    "slug": "disk-seek",
+    "description": "A spinning disk makes two short seeks.",
+    "group": "Retro computers"
+  },
+  {
+    "name": "Money received",
+    "src": "/sound/money-received.wav",
+    "ms": 633,
+    "peaks": [
+      33, 32, 28, 26, 23, 38, 38, 34, 32, 28, 26, 39, 40, 37, 36, 33, 31, 29, 26, 24, 22, 21, 19,
+      17, 16, 14, 13, 13, 12, 11, 10, 9, 8, 8, 7, 6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 3, 2
+    ],
+    "slug": "money-received",
+    "description": "Cascading coin-like chimes mark a credit.",
+    "group": "Payment"
+  },
+  {
+    "name": "Payment complete",
+    "src": "/sound/payment-complete.wav",
+    "ms": 589,
+    "peaks": [
+      33, 33, 31, 28, 26, 24, 24, 23, 22, 22, 23, 40, 40, 37, 34, 33, 32, 31, 30, 30, 30, 29, 28,
+      28, 27, 26, 25, 24, 23, 22, 21, 19, 17, 16, 15, 13, 11, 9, 7, 6, 5, 4, 4, 3, 3, 3, 3, 2
+    ],
+    "slug": "payment-complete",
+    "description": "A soft major interval confirms a transaction.",
+    "group": "Payment"
+  },
+  {
+    "name": "Card declined",
+    "src": "/sound/card-declined.wav",
+    "ms": 434,
+    "peaks": [
+      40, 37, 33, 30, 28, 25, 23, 21, 19, 17, 16, 14, 13, 12, 11, 10, 9, 8, 39, 37, 33, 31, 28, 25,
+      23, 21, 19, 18, 16, 15, 13, 12, 11, 10, 9, 8, 8, 7, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3
+    ],
+    "slug": "card-declined",
+    "description": "Two subdued low pulses signal a declined card.",
+    "group": "Payment"
+  },
+  {
+    "name": "Contactless tap",
+    "src": "/sound/contactless-tap.wav",
+    "ms": 242,
+    "peaks": [
+      23, 19, 14, 11, 8, 7, 5, 4, 3, 9, 14, 19, 23, 28, 31, 34, 37, 39, 40, 40, 40, 40, 39, 37, 34,
+      31, 28, 24, 19, 14, 9, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "contactless-tap",
+    "description": "A bright terminal chirp follows a soft knock.",
+    "group": "Payment"
+  },
+  {
+    "name": "Message sent",
+    "src": "/sound/message-sent.wav",
+    "ms": 249,
+    "peaks": [
+      3, 7, 11, 15, 17, 22, 22, 26, 31, 33, 33, 37, 38, 34, 40, 39, 39, 35, 34, 36, 34, 32, 28, 27,
+      25, 20, 19, 15, 14, 11, 8, 7, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "message-sent",
+    "description": "A quick upward glide as a message leaves.",
+    "group": "Messaging"
+  },
+  {
+    "name": "Message received",
+    "src": "/sound/message-received.wav",
+    "ms": 394,
+    "peaks": [
+      36, 33, 30, 27, 24, 22, 20, 18, 16, 38, 40, 39, 37, 35, 32, 29, 27, 25, 24, 22, 21, 19, 18,
+      17, 16, 15, 14, 13, 12, 11, 11, 10, 9, 9, 8, 8, 7, 7, 6, 6, 6, 5, 5, 5, 4, 4, 4, 4
+    ],
+    "slug": "message-received",
+    "description": "An incoming bubble lands with a soft chime.",
+    "group": "Messaging"
+  },
+  {
+    "name": "Typing dots",
+    "src": "/sound/typing-dots.wav",
+    "ms": 439,
+    "peaks": [
+      38, 22, 16, 10, 6, 4, 2, 2, 2, 2, 2, 2, 2, 2, 40, 34, 20, 14, 8, 5, 3, 2, 2, 2, 2, 2, 2, 2, 2,
+      39, 31, 19, 12, 8, 5, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "typing-dots",
+    "description": "Three quiet taps spaced like typing dots.",
+    "group": "Messaging"
+  },
+  {
+    "name": "Reaction pop",
+    "src": "/sound/reaction-pop.wav",
+    "ms": 260,
+    "peaks": [
+      40, 36, 32, 29, 26, 23, 20, 18, 16, 15, 13, 12, 10, 9, 36, 34, 31, 26, 23, 21, 18, 16, 14, 13,
+      11, 10, 9, 8, 7, 6, 5, 5, 4, 4, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "reaction-pop",
+    "description": "A tiny celebratory double pop.",
+    "group": "Messaging"
+  },
+  {
+    "name": "Refresh",
+    "src": "/sound/refresh.wav",
+    "ms": 408,
+    "peaks": [
+      2, 6, 9, 14, 16, 22, 25, 25, 30, 32, 31, 36, 34, 35, 36, 35, 30, 29, 31, 32, 33, 33, 36, 40,
+      35, 36, 32, 33, 30, 26, 24, 19, 24, 25, 16, 10, 7, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "refresh",
+    "description": "A rotating swish ends in a crisp tick.",
+    "group": "Dashboard"
+  },
+  {
+    "name": "Filter applied",
+    "src": "/sound/filter-applied.wav",
+    "ms": 161,
+    "peaks": [
+      38, 34, 26, 23, 18, 16, 13, 11, 9, 9, 7, 6, 5, 4, 3, 3, 3, 40, 31, 26, 23, 20, 16, 13, 11, 9,
+      8, 7, 6, 5, 4, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "filter-applied",
+    "description": "Two compact clicks lock a filter in place.",
+    "group": "Dashboard"
+  },
+  {
+    "name": "Expand",
+    "src": "/sound/expand.wav",
+    "ms": 305,
+    "peaks": [
+      4, 7, 10, 11, 12, 21, 24, 22, 31, 31, 35, 34, 38, 39, 39, 40, 40, 39, 38, 37, 35, 33, 32, 29,
+      27, 24, 19, 17, 14, 9, 6, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "expand",
+    "description": "A gentle spreading chord opens a panel.",
+    "group": "Dashboard"
+  },
+  {
+    "name": "Collapse",
+    "src": "/sound/collapse.wav",
+    "ms": 286,
+    "peaks": [
+      3, 7, 10, 15, 18, 21, 25, 27, 30, 32, 34, 35, 37, 38, 38, 40, 40, 39, 39, 37, 35, 34, 32, 29,
+      27, 23, 20, 17, 14, 10, 7, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "collapse",
+    "description": "Two soft voices fold into one.",
+    "group": "Dashboard"
+  },
+  {
+    "name": "Grab",
+    "src": "/sound/grab.wav",
+    "ms": 147,
+    "peaks": [
+      40, 39, 33, 33, 29, 28, 23, 23, 22, 21, 19, 17, 16, 15, 14, 13, 12, 11, 11, 10, 9, 9, 8, 7, 7,
+      6, 6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "grab",
+    "description": "A low pull lifts an item.",
+    "group": "Drag and drop"
+  },
+  {
+    "name": "Hover",
+    "src": "/sound/hover.wav",
+    "ms": 96,
+    "peaks": [
+      32, 30, 28, 28, 26, 26, 32, 33, 35, 30, 36, 32, 36, 40, 35, 37, 35, 36, 36, 34, 35, 30, 32,
+      25, 19, 20, 17, 13, 12, 6, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "hover",
+    "description": "A small airy tick marks a target.",
+    "group": "Drag and drop"
+  },
+  {
+    "name": "Snap to grid",
+    "src": "/sound/snap-to-grid.wav",
+    "ms": 132,
+    "peaks": [
+      40, 34, 31, 28, 23, 19, 17, 16, 13, 11, 32, 29, 24, 20, 17, 16, 15, 12, 10, 9, 8, 7, 6, 5, 5,
+      4, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "snap-to-grid",
+    "description": "A short bright latch marks alignment.",
+    "group": "Drag and drop"
+  },
+  {
+    "name": "Release",
+    "src": "/sound/release.wav",
+    "ms": 212,
+    "peaks": [
+      38, 36, 40, 35, 32, 29, 27, 23, 24, 21, 21, 19, 18, 17, 16, 15, 14, 13, 12, 12, 11, 10, 10, 9,
+      9, 8, 8, 7, 7, 6, 6, 6, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 2, 2, 2
+    ],
+    "slug": "release",
+    "description": "A padded landing settles a dropped item.",
+    "group": "Drag and drop"
+  },
+  {
+    "name": "Blue switch",
+    "src": "/sound/blue-switch.wav",
+    "ms": 161,
+    "peaks": [
+      40, 31, 40, 37, 30, 26, 22, 22, 17, 15, 14, 12, 10, 40, 35, 36, 31, 28, 22, 18, 15, 12, 11, 8,
+      7, 6, 5, 4, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "blue-switch",
+    "description": "A blue keyboard switch press and return.",
+    "group": "Keyboard"
+  },
+  {
+    "name": "Brown switch",
+    "src": "/sound/brown-switch.wav",
+    "ms": 161,
+    "peaks": [
+      33, 27, 40, 36, 29, 26, 22, 18, 17, 14, 13, 28, 35, 35, 27, 24, 19, 16, 13, 11, 9, 8, 6, 5, 4,
+      3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "brown-switch",
+    "description": "A brown keyboard switch press and return.",
+    "group": "Keyboard"
+  },
+  {
+    "name": "Red switch",
+    "src": "/sound/red-switch.wav",
+    "ms": 161,
+    "peaks": [
+      29, 21, 40, 36, 30, 26, 22, 20, 18, 15, 14, 12, 10, 9, 8, 7, 6, 26, 30, 27, 27, 23, 17, 14,
+      12, 10, 8, 7, 6, 5, 4, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "red-switch",
+    "description": "A red keyboard switch press and return.",
+    "group": "Keyboard"
+  },
+  {
+    "name": "Silent switch",
+    "src": "/sound/silent-switch.wav",
+    "ms": 161,
+    "peaks": [
+      20, 15, 40, 34, 30, 27, 24, 21, 18, 22, 20, 36, 29, 27, 20, 19, 13, 11, 10, 9, 6, 5, 5, 5, 2,
+      3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "silent-switch",
+    "description": "A silent keyboard switch press and return.",
+    "group": "Keyboard"
+  },
+  {
+    "name": "Unlock",
+    "src": "/sound/unlock.wav",
+    "ms": 346,
+    "peaks": [
+      40, 26, 19, 13, 9, 6, 38, 33, 20, 14, 10, 7, 39, 39, 37, 35, 32, 29, 26, 24, 22, 20, 18, 17,
+      16, 14, 13, 12, 11, 10, 9, 9, 8, 7, 7, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3, 3, 3, 2
+    ],
+    "slug": "unlock",
+    "description": "A latch opens into a soft harmonic.",
+    "group": "Authentication"
+  },
+  {
+    "name": "Fingerprint",
+    "src": "/sound/fingerprint.wav",
+    "ms": 313,
+    "peaks": [
+      13, 26, 35, 40, 40, 39, 33, 23, 10, 2, 2, 15, 27, 36, 40, 40, 38, 32, 22, 8, 2, 3, 16, 28, 36,
+      40, 40, 38, 31, 20, 7, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "fingerprint",
+    "description": "Three close scan pulses follow a touch.",
+    "group": "Authentication"
+  },
+  {
+    "name": "Verified",
+    "src": "/sound/verified.wav",
+    "ms": 477,
+    "peaks": [
+      36, 35, 34, 31, 28, 26, 24, 22, 20, 19, 40, 40, 38, 34, 31, 29, 27, 25, 23, 21, 20, 18, 17,
+      16, 15, 14, 12, 12, 11, 10, 9, 9, 8, 8, 7, 6, 6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 3
+    ],
+    "slug": "verified",
+    "description": "A resolving two-note signature confirms identity.",
+    "group": "Authentication"
+  },
+  {
+    "name": "Access denied",
+    "src": "/sound/access-denied.wav",
+    "ms": 513,
+    "peaks": [
+      35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 22, 21, 20, 40, 39, 38, 37, 35, 34,
+      33, 31, 31, 30, 29, 28, 26, 25, 25, 24, 23, 22, 21, 21, 20, 20, 19, 18, 17, 17, 16, 16, 15,
+      15, 14
+    ],
+    "slug": "access-denied",
+    "description": "A firm low double tone signals restricted access.",
+    "group": "Authentication"
+  },
+  {
+    "name": "Knob detent",
+    "src": "/sound/knob-detent.wav",
+    "ms": 112,
+    "peaks": [
+      40, 37, 33, 26, 25, 21, 20, 19, 16, 23, 25, 23, 22, 18, 18, 14, 14, 11, 10, 9, 8, 7, 6, 6, 5,
+      5, 4, 4, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "knob-detent",
+    "description": "A dial rotates one notch.",
+    "group": "Mechanical UI"
+  },
+  {
+    "name": "Slider travel",
+    "src": "/sound/slider-travel.wav",
+    "ms": 374,
+    "peaks": [
+      21, 12, 7, 8, 22, 17, 17, 20, 30, 26, 28, 28, 34, 32, 33, 36, 37, 39, 35, 36, 40, 39, 34, 35,
+      32, 28, 27, 26, 23, 27, 24, 15, 10, 7, 35, 28, 18, 12, 8, 6, 4, 3, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "slider-travel",
+    "description": "A short metal slide with fine teeth.",
+    "group": "Mechanical UI"
+  },
+  {
+    "name": "Ratchet",
+    "src": "/sound/ratchet.wav",
+    "ms": 473,
+    "peaks": [
+      37, 24, 14, 10, 6, 5, 3, 2, 2, 35, 23, 15, 10, 7, 5, 3, 35, 29, 18, 12, 9, 6, 30, 33, 21, 15,
+      10, 7, 34, 24, 14, 10, 33, 25, 19, 36, 37, 23, 40, 26, 15, 10, 6, 4, 2, 2, 2, 2
+    ],
+    "slug": "ratchet",
+    "description": "An accelerating pawl clicks into place.",
+    "group": "Mechanical UI"
+  },
+  {
+    "name": "Lever switch",
+    "src": "/sound/lever-switch.wav",
+    "ms": 231,
+    "peaks": [
+      32, 26, 21, 15, 11, 9, 7, 5, 4, 3, 3, 2, 28, 28, 40, 30, 31, 27, 25, 21, 21, 19, 17, 16, 15,
+      14, 13, 12, 11, 10, 9, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2
+    ],
+    "slug": "lever-switch",
+    "description": "A sprung switch flips with a hollow clunk.",
+    "group": "Mechanical UI"
+  },
+  {
+    "name": "Deadbolt",
+    "src": "/sound/deadbolt.wav",
+    "ms": 519,
+    "peaks": [
+      37, 22, 13, 7, 4, 4, 8, 14, 16, 20, 26, 27, 30, 34, 35, 30, 31, 28, 23, 16, 40, 24, 22, 20,
+      18, 16, 14, 12, 37, 24, 15, 11, 8, 7, 6, 5, 5, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2
+    ],
+    "slug": "deadbolt",
+    "description": "A bolt slides home with a double metal knock.",
+    "group": "Mechanical UI"
+  },
+  {
+    "name": "Crystal touch",
+    "src": "/sound/crystal-touch.wav",
+    "ms": 324,
+    "peaks": [
+      40, 35, 29, 27, 27, 27, 27, 26, 25, 24, 23, 21, 19, 17, 15, 13, 11, 10, 10, 10, 10, 10, 9, 9,
+      9, 8, 7, 7, 6, 5, 5, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "crystal-touch",
+    "description": "A light fingertip tap on thin glass.",
+    "group": "Glass UI"
+  },
+  {
+    "name": "Glass clink",
+    "src": "/sound/glass-clink.wav",
+    "ms": 692,
+    "peaks": [
+      33, 40, 39, 36, 31, 28, 26, 24, 22, 21, 19, 18, 16, 15, 14, 13, 12, 11, 10, 10, 9, 8, 8, 7, 7,
+      6, 6, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "glass-clink",
+    "description": "Two small glasses meet and ring briefly.",
+    "group": "Glass UI"
+  },
+  {
+    "name": "Shimmer",
+    "src": "/sound/shimmer.wav",
+    "ms": 893,
+    "peaks": [
+      30, 27, 24, 36, 36, 31, 29, 40, 35, 33, 40, 39, 36, 33, 31, 30, 28, 28, 28, 27, 25, 25, 24,
+      22, 21, 20, 20, 18, 16, 15, 14, 12, 10, 9, 7, 6, 5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2
+    ],
+    "slug": "shimmer",
+    "description": "High reflections scatter over a soft chord.",
+    "group": "Glass UI"
+  },
+  {
+    "name": "Glass ripple",
+    "src": "/sound/glass-ripple.wav",
+    "ms": 611,
+    "peaks": [
+      38, 34, 30, 28, 25, 23, 21, 19, 40, 39, 34, 30, 27, 25, 23, 21, 39, 38, 35, 30, 27, 24, 23,
+      21, 19, 18, 16, 15, 14, 13, 12, 10, 10, 9, 8, 7, 6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 3
+    ],
+    "slug": "glass-ripple",
+    "description": "Three descending resonances on a glass surface.",
+    "group": "Glass UI"
+  },
+  {
+    "name": "Page turn",
+    "src": "/sound/page-turn.wav",
+    "ms": 531,
+    "peaks": [
+      2, 6, 8, 12, 15, 19, 20, 22, 24, 24, 25, 27, 25, 27, 24, 22, 21, 18, 15, 15, 16, 19, 22, 24,
+      26, 29, 27, 31, 40, 31, 31, 27, 25, 30, 23, 22, 24, 16, 11, 7, 4, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "page-turn",
+    "description": "A sheet lifts, curls and falls flat.",
+    "group": "Paper UI"
+  },
+  {
+    "name": "Fold",
+    "src": "/sound/fold.wav",
+    "ms": 398,
+    "peaks": [
+      2, 33, 25, 24, 21, 20, 25, 25, 18, 13, 10, 7, 5, 8, 11, 14, 17, 23, 28, 25, 29, 33, 40, 38,
+      34, 32, 32, 37, 32, 32, 26, 23, 27, 23, 18, 31, 28, 32, 25, 24, 15, 12, 10, 7, 5, 5, 4, 3
+    ],
+    "slug": "fold",
+    "description": "Two dry creases pressed into paper.",
+    "group": "Paper UI"
+  },
+  {
+    "name": "Paper tear",
+    "src": "/sound/paper-tear.wav",
+    "ms": 420,
+    "peaks": [
+      31, 34, 37, 33, 37, 28, 26, 20, 32, 38, 36, 37, 24, 32, 30, 40, 31, 36, 23, 32, 28, 31, 26,
+      29, 34, 23, 34, 33, 33, 34, 39, 32, 31, 32, 35, 30, 19, 11, 8, 5, 4, 3, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "paper-tear",
+    "description": "A ragged rip with an abrupt end.",
+    "group": "Paper UI"
+  },
+  {
+    "name": "Sticky note",
+    "src": "/sound/sticky-note.wav",
+    "ms": 333,
+    "peaks": [
+      24, 24, 21, 24, 25, 22, 22, 33, 27, 22, 25, 30, 40, 32, 28, 31, 26, 25, 20, 14, 9, 22, 22, 32,
+      30, 20, 22, 23, 29, 29, 33, 35, 34, 35, 31, 30, 26, 24, 20, 16, 11, 8, 4, 2, 2, 2, 2, 2
+    ],
+    "slug": "sticky-note",
+    "description": "A tacky peel and a soft paper flick.",
+    "group": "Paper UI"
+  },
+  {
+    "name": "Autofocus",
+    "src": "/sound/autofocus.wav",
+    "ms": 470,
+    "peaks": [
+      5, 11, 17, 21, 25, 29, 31, 32, 33, 33, 32, 30, 26, 22, 20, 22, 29, 31, 31, 30, 25, 18, 9, 40,
+      39, 34, 28, 25, 22, 19, 16, 14, 13, 11, 10, 8, 7, 6, 6, 5, 4, 4, 3, 3, 3, 2, 2, 2
+    ],
+    "slug": "autofocus",
+    "description": "A lens settles before a short focus confirmation.",
+    "group": "Camera"
+  },
+  {
+    "name": "Film shutter",
+    "src": "/sound/film-shutter.wav",
+    "ms": 376,
+    "peaks": [
+      40, 24, 34, 25, 17, 12, 8, 6, 4, 2, 2, 2, 36, 29, 22, 14, 11, 15, 12, 11, 18, 14, 9, 17, 12,
+      9, 15, 14, 10, 15, 13, 11, 9, 7, 5, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "film-shutter",
+    "description": "A tight shutter clap followed by the film advance.",
+    "group": "Camera"
+  },
+  {
+    "name": "Recording start",
+    "src": "/sound/recording-start.wav",
+    "ms": 389,
+    "peaks": [
+      37, 36, 34, 32, 29, 27, 25, 23, 21, 20, 23, 40, 39, 37, 33, 31, 28, 27, 24, 23, 21, 20, 18,
+      17, 16, 15, 14, 13, 12, 11, 10, 10, 9, 9, 8, 7, 7, 7, 6, 6, 5, 5, 5, 4, 4, 4, 4, 3
+    ],
+    "slug": "recording-start",
+    "description": "Two rising notes mark the beginning of a take.",
+    "group": "Camera"
+  },
+  {
+    "name": "Recording stop",
+    "src": "/sound/recording-stop.wav",
+    "ms": 388,
+    "peaks": [
+      39, 38, 36, 33, 30, 27, 25, 23, 21, 19, 18, 16, 15, 14, 13, 40, 39, 36, 34, 30, 28, 26, 23,
+      22, 20, 18, 17, 16, 15, 13, 12, 12, 11, 10, 9, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 4, 4, 3
+    ],
+    "slug": "recording-stop",
+    "description": "A pair of falling notes closes a take.",
+    "group": "Camera"
+  },
+  {
+    "name": "Hologram",
+    "src": "/sound/hologram.wav",
+    "ms": 957,
+    "peaks": [
+      3, 5, 9, 11, 13, 18, 20, 21, 24, 24, 25, 30, 28, 30, 30, 32, 31, 30, 30, 30, 29, 29, 40, 36,
+      33, 29, 28, 27, 27, 27, 26, 24, 23, 23, 21, 19, 16, 15, 13, 11, 10, 8, 7, 5, 3, 2, 2, 2
+    ],
+    "slug": "hologram",
+    "description": "An airy electric bloom resolves to a high tone.",
+    "group": "Sci-fi"
+  },
+  {
+    "name": "Scanner",
+    "src": "/sound/scanner.wav",
+    "ms": 638,
+    "peaks": [
+      6, 11, 16, 21, 26, 30, 33, 35, 37, 38, 38, 38, 37, 36, 33, 30, 26, 22, 17, 12, 13, 18, 23, 27,
+      31, 34, 37, 38, 40, 40, 40, 40, 38, 37, 34, 31, 27, 23, 18, 13, 23, 20, 10, 5, 3, 2, 2, 2
+    ],
+    "slug": "scanner",
+    "description": "A narrow sweep searches across the frequency range.",
+    "group": "Sci-fi"
+  },
+  {
+    "name": "Energy pulse",
+    "src": "/sound/energy-pulse.wav",
+    "ms": 518,
+    "peaks": [
+      31, 40, 38, 36, 32, 30, 28, 25, 25, 21, 20, 20, 18, 17, 16, 14, 13, 13, 12, 12, 10, 8, 9, 9,
+      9, 8, 7, 7, 6, 6, 6, 4, 5, 5, 4, 4, 4, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2
+    ],
+    "slug": "energy-pulse",
+    "description": "A deep pulse with a metallic overtone.",
+    "group": "Sci-fi"
+  },
+  {
+    "name": "Airlock",
+    "src": "/sound/airlock.wav",
+    "ms": 580,
+    "peaks": [
+      4, 7, 10, 15, 18, 20, 24, 29, 31, 33, 34, 37, 38, 38, 37, 38, 38, 36, 37, 34, 30, 29, 24, 21,
+      18, 35, 40, 34, 28, 25, 21, 18, 16, 14, 12, 11, 9, 8, 7, 6, 5, 5, 4, 4, 3, 3, 2, 2
+    ],
+    "slug": "airlock",
+    "description": "A pressure release and a sealed latch.",
+    "group": "Sci-fi"
+  },
+  {
+    "name": "Feather",
+    "src": "/sound/feather.wav",
+    "ms": 65,
+    "peaks": [
+      40, 37, 33, 30, 27, 25, 22, 21, 19, 17, 15, 14, 13, 12, 11, 10, 9, 8, 7, 7, 6, 5, 5, 4, 4, 4,
+      3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "feather",
+    "description": "A soft high tick for a hover state.",
+    "group": "Minimal"
+  },
+  {
+    "name": "Felt",
+    "src": "/sound/felt.wav",
+    "ms": 93,
+    "peaks": [
+      5, 9, 15, 19, 22, 28, 31, 35, 37, 38, 40, 40, 40, 39, 37, 36, 34, 31, 26, 22, 19, 14, 7, 3, 2,
+      2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "felt",
+    "description": "A muted tap with a rounded edge.",
+    "group": "Minimal"
+  },
+  {
+    "name": "Pinpoint",
+    "src": "/sound/pinpoint.wav",
+    "ms": 84,
+    "peaks": [
+      40, 37, 34, 35, 31, 28, 25, 23, 21, 19, 18, 16, 14, 13, 12, 11, 10, 9, 9, 8, 7, 7, 6, 5, 5, 5,
+      4, 4, 4, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "pinpoint",
+    "description": "A short confirmation with almost no tail.",
+    "group": "Minimal"
+  },
+  {
+    "name": "Quiet low",
+    "src": "/sound/quiet-low.wav",
+    "ms": 162,
+    "peaks": [
+      3, 8, 12, 16, 20, 24, 27, 31, 33, 36, 38, 39, 40, 40, 40, 40, 39, 37, 35, 32, 30, 27, 23, 18,
+      16, 11, 6, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "quiet-low",
+    "description": "A subdued low note for negative feedback.",
+    "group": "Minimal"
+  },
+  {
+    "name": "Raindrops",
+    "src": "/sound/raindrops.wav",
+    "ms": 832,
+    "peaks": [
+      35, 16, 22, 24, 40, 22, 9, 24, 21, 28, 22, 16, 25, 14, 7, 4, 2, 21, 24, 28, 24, 26, 24, 19,
+      31, 29, 15, 16, 29, 22, 22, 18, 8, 24, 13, 6, 20, 25, 19, 22, 20, 8, 4, 2, 2, 2, 2, 2
+    ],
+    "slug": "raindrops",
+    "description": "A scatter of rain landing on leaves.",
+    "group": "Nature"
+  },
+  {
+    "name": "Bamboo",
+    "src": "/sound/bamboo.wav",
+    "ms": 390,
+    "peaks": [
+      40, 35, 30, 26, 23, 20, 17, 16, 14, 13, 11, 10, 9, 36, 34, 29, 25, 23, 22, 18, 17, 15, 14, 12,
+      11, 10, 9, 8, 7, 7, 6, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "bamboo",
+    "description": "Two hollow bamboo stems knock together.",
+    "group": "Nature"
+  },
+  {
+    "name": "Pebbles",
+    "src": "/sound/pebbles.wav",
+    "ms": 521,
+    "peaks": [
+      40, 22, 12, 36, 26, 14, 9, 33, 25, 15, 9, 6, 4, 33, 24, 15, 8, 5, 21, 26, 16, 10, 25, 18, 12,
+      7, 25, 19, 11, 26, 18, 22, 18, 9, 20, 14, 20, 18, 13, 16, 14, 9, 5, 3, 2, 2, 2, 2
+    ],
+    "slug": "pebbles",
+    "description": "Small stones tumble and come to rest.",
+    "group": "Nature"
+  },
+  {
+    "name": "Brook bubbles",
+    "src": "/sound/brook-bubbles.wav",
+    "ms": 701,
+    "peaks": [
+      39, 31, 24, 19, 14, 11, 9, 40, 31, 24, 19, 15, 11, 9, 40, 32, 25, 19, 15, 12, 9, 40, 32, 25,
+      19, 15, 12, 9, 39, 32, 25, 20, 15, 12, 9, 40, 33, 26, 20, 15, 12, 9, 7, 6, 4, 3, 3, 2
+    ],
+    "slug": "brook-bubbles",
+    "description": "A small cluster of bubbles rises to the surface.",
+    "group": "Nature"
+  },
+  {
+    "name": "Task done",
+    "src": "/sound/task-done.wav",
+    "ms": 369,
+    "peaks": [
+      20, 13, 9, 6, 4, 40, 40, 39, 36, 33, 30, 28, 26, 24, 22, 20, 19, 17, 16, 15, 14, 13, 12, 11,
+      10, 10, 9, 8, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2
+    ],
+    "slug": "task-done",
+    "description": "A pencil tick and a resolving note.",
+    "group": "Productivity"
+  },
+  {
+    "name": "Timer finished",
+    "src": "/sound/timer-finished.wav",
+    "ms": 892,
+    "peaks": [
+      40, 37, 31, 26, 23, 20, 17, 15, 13, 12, 10, 9, 39, 39, 32, 29, 24, 21, 18, 16, 14, 12, 11, 9,
+      8, 40, 37, 31, 26, 23, 20, 17, 15, 13, 12, 10, 9, 8, 7, 6, 5, 5, 4, 4, 3, 3, 2, 2
+    ],
+    "slug": "timer-finished",
+    "description": "Three bright repeated alarm notes.",
+    "group": "Productivity"
+  },
+  {
+    "name": "Reminder",
+    "src": "/sound/reminder.wav",
+    "ms": 690,
+    "peaks": [
+      36, 35, 32, 28, 26, 24, 21, 19, 40, 40, 37, 32, 29, 26, 24, 22, 33, 40, 37, 34, 31, 27, 26,
+      22, 21, 19, 17, 16, 14, 13, 12, 11, 10, 9, 8, 8, 7, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3, 3
+    ],
+    "slug": "reminder",
+    "description": "A gentle chime for a scheduled reminder.",
+    "group": "Productivity"
+  },
+  {
+    "name": "Calendar event",
+    "src": "/sound/calendar-event.wav",
+    "ms": 763,
+    "peaks": [
+      34, 34, 32, 29, 27, 26, 25, 24, 23, 24, 24, 40, 40, 39, 37, 35, 33, 33, 33, 31, 30, 29, 29,
+      29, 28, 26, 25, 23, 22, 21, 20, 18, 16, 15, 13, 12, 10, 8, 6, 5, 5, 4, 4, 4, 4, 3, 3, 3
+    ],
+    "slug": "calendar-event",
+    "description": "A warm two-tone meeting alert.",
+    "group": "Productivity"
+  },
+  {
+    "name": "Terminal input",
+    "src": "/sound/terminal-input.wav",
+    "ms": 116,
+    "peaks": [
+      40, 36, 34, 30, 24, 22, 20, 16, 16, 13, 12, 10, 10, 8, 7, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 2, 2,
+      2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "terminal-input",
+    "description": "A dry key press with a short digital edge.",
+    "group": "Developer"
+  },
+  {
+    "name": "Build passed",
+    "src": "/sound/build-passed.wav",
+    "ms": 426,
+    "peaks": [
+      39, 34, 30, 26, 23, 20, 18, 15, 13, 40, 38, 33, 30, 26, 23, 20, 17, 15, 13, 40, 37, 33, 29,
+      25, 22, 19, 17, 15, 13, 11, 10, 9, 8, 7, 6, 5, 5, 4, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "build-passed",
+    "description": "A compact ascending build confirmation.",
+    "group": "Developer"
+  },
+  {
+    "name": "Deployed",
+    "src": "/sound/deployed.wav",
+    "ms": 873,
+    "peaks": [
+      29, 27, 26, 23, 24, 35, 40, 36, 32, 32, 29, 35, 34, 28, 25, 23, 35, 35, 28, 26, 23, 21, 19,
+      17, 15, 13, 12, 11, 11, 9, 8, 7, 7, 6, 6, 5, 5, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2
+    ],
+    "slug": "deployed",
+    "description": "A bright upward launch and resolving chord.",
+    "group": "Developer"
+  },
+  {
+    "name": "Compile error",
+    "src": "/sound/compile-error.wav",
+    "ms": 325,
+    "peaks": [
+      39, 36, 34, 31, 29, 27, 25, 23, 21, 20, 18, 17, 16, 15, 14, 13, 38, 40, 37, 35, 31, 30, 26,
+      26, 23, 22, 20, 19, 17, 16, 15, 13, 13, 11, 11, 10, 9, 9, 8, 7, 7, 6, 6, 6, 5, 5, 4, 4
+    ],
+    "slug": "compile-error",
+    "description": "An interrupted pair of low square-wave tones.",
+    "group": "Developer"
+  },
+  {
+    "name": "Inventory",
+    "src": "/sound/inventory.wav",
+    "ms": 337,
+    "peaks": [
+      36, 27, 18, 13, 8, 40, 34, 26, 24, 21, 27, 31, 33, 31, 23, 24, 20, 16, 32, 32, 37, 34, 29, 23,
+      13, 24, 17, 13, 9, 7, 4, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "inventory",
+    "description": "A small buckle clicks and a pouch opens.",
+    "group": "Gaming"
+  },
+  {
+    "name": "Achievement",
+    "src": "/sound/achievement.wav",
+    "ms": 1049,
+    "peaks": [
+      29, 29, 27, 24, 23, 34, 35, 33, 30, 29, 29, 40, 40, 36, 32, 32, 33, 33, 31, 30, 27, 26, 26,
+      25, 25, 24, 23, 23, 23, 22, 22, 21, 19, 18, 17, 15, 14, 13, 11, 10, 8, 7, 5, 4, 3, 3, 3, 3
+    ],
+    "slug": "achievement",
+    "description": "A medal rings over a sustained chord.",
+    "group": "Gaming"
+  },
+  {
+    "name": "Level up",
+    "src": "/sound/level-up.wav",
+    "ms": 836,
+    "peaks": [
+      31, 22, 16, 32, 30, 20, 15, 33, 27, 19, 13, 33, 25, 18, 33, 31, 22, 15, 32, 29, 21, 14, 38,
+      40, 38, 32, 28, 25, 22, 20, 18, 16, 14, 13, 12, 11, 10, 9, 8, 7, 6, 6, 5, 5, 4, 4, 3, 3
+    ],
+    "slug": "level-up",
+    "description": "An ascending flourish ends on a bright octave.",
+    "group": "Gaming"
+  },
+  {
+    "name": "Countdown",
+    "src": "/sound/countdown.wav",
+    "ms": 1580,
+    "peaks": [
+      35, 25, 17, 12, 8, 6, 4, 3, 2, 2, 35, 34, 25, 17, 12, 8, 6, 4, 3, 2, 2, 35, 34, 24, 17, 11, 8,
+      6, 4, 3, 2, 2, 39, 40, 33, 26, 22, 19, 15, 13, 11, 9, 8, 7, 6, 5, 4, 3
+    ],
+    "slug": "countdown",
+    "description": "Three ticks lead into a longer start bell.",
+    "group": "Gaming"
+  },
+  {
+    "name": "Like",
+    "src": "/sound/like.wav",
+    "ms": 153,
+    "peaks": [
+      40, 39, 35, 33, 30, 29, 26, 25, 23, 21, 20, 18, 17, 15, 14, 14, 13, 12, 11, 10, 10, 9, 8, 8,
+      7, 7, 6, 6, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "slug": "like",
+    "description": "A tiny upward pop marks a like.",
+    "group": "Social"
+  },
+  {
+    "name": "New follower",
+    "src": "/sound/new-follower.wav",
+    "ms": 481,
+    "peaks": [
+      37, 36, 35, 32, 29, 26, 24, 23, 21, 19, 40, 40, 37, 35, 31, 29, 27, 24, 23, 22, 20, 18, 17,
+      15, 15, 14, 13, 11, 11, 10, 9, 9, 8, 7, 7, 7, 6, 6, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3
+    ],
+    "slug": "new-follower",
+    "description": "A friendly two-note introduction.",
+    "group": "Social"
+  },
+  {
+    "name": "Bookmark",
+    "src": "/sound/bookmark.wav",
+    "ms": 217,
+    "peaks": [
+      2, 29, 24, 24, 21, 18, 13, 10, 8, 6, 32, 40, 31, 39, 40, 34, 26, 34, 31, 26, 24, 21, 19, 17,
+      16, 14, 14, 12, 10, 10, 9, 8, 7, 7, 6, 6, 5, 5, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2
+    ],
+    "slug": "bookmark",
+    "description": "A page corner snaps into place.",
+    "group": "Social"
+  },
+  {
+    "name": "Share",
+    "src": "/sound/share.wav",
+    "ms": 407,
+    "peaks": [
+      4, 8, 14, 19, 21, 26, 28, 33, 35, 37, 36, 40, 35, 33, 31, 25, 22, 34, 35, 32, 28, 25, 23, 20,
+      18, 16, 15, 13, 12, 11, 10, 9, 8, 7, 7, 6, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2, 2
+    ],
+    "slug": "share",
+    "description": "A quick outward sweep ends in a ping.",
+    "group": "Social"
+  },
+  {
+    "name": "Mention",
+    "src": "/sound/mention.wav",
+    "ms": 567,
+    "peaks": [
+      35, 35, 31, 29, 27, 24, 22, 38, 40, 38, 33, 31, 28, 27, 25, 23, 22, 20, 18, 17, 16, 15, 14,
+      13, 12, 11, 11, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3
+    ],
+    "slug": "mention",
+    "description": "A pair of high notes calls attention to a message.",
+    "group": "Social"
+  },
+  {
+    "name": "Pan right",
+    "src": "/sound/pan-right.wav",
+    "ms": 763,
+    "peaks": [
+      2, 5, 7, 10, 14, 14, 18, 21, 20, 24, 26, 27, 28, 31, 32, 35, 33, 34, 38, 36, 37, 38, 39, 38,
+      35, 40, 36, 34, 37, 38, 34, 35, 31, 31, 29, 27, 26, 23, 21, 17, 16, 13, 11, 7, 6, 2, 2, 2
+    ],
+    "slug": "pan-right",
+    "description": "A soft rush travels from left to right.",
+    "group": "Spatial"
+  },
+  {
+    "name": "Pan left",
+    "src": "/sound/pan-left.wav",
+    "ms": 763,
+    "peaks": [
+      3, 6, 8, 11, 13, 16, 18, 21, 25, 28, 27, 29, 31, 32, 34, 35, 35, 37, 35, 40, 37, 36, 36, 36,
+      39, 35, 36, 36, 33, 33, 32, 33, 29, 28, 29, 24, 25, 23, 18, 18, 14, 12, 9, 7, 4, 2, 2, 2
+    ],
+    "slug": "pan-left",
+    "description": "A soft rush travels from right to left.",
+    "group": "Spatial"
+  },
+  {
+    "name": "Deep echo",
+    "src": "/sound/deep-echo.wav",
+    "ms": 1100,
+    "peaks": [
+      40, 38, 33, 29, 25, 21, 18, 34, 34, 30, 26, 23, 20, 18, 15, 28, 29, 25, 20, 18, 16, 14, 12,
+      23, 23, 20, 15, 13, 12, 10, 9, 17, 17, 14, 11, 9, 8, 7, 6, 6, 5, 4, 3, 3, 2, 2, 2, 2
+    ],
+    "slug": "deep-echo",
+    "description": "A distant bell reflects in a wide space.",
+    "group": "Spatial"
+  },
+  {
+    "name": "Approach",
+    "src": "/sound/approach.wav",
+    "ms": 850,
+    "peaks": [
+      2, 2, 2, 2, 2, 3, 4, 5, 7, 8, 10, 12, 13, 15, 17, 19, 21, 23, 25, 26, 28, 31, 32, 33, 35, 35,
+      37, 38, 38, 39, 40, 40, 38, 38, 37, 36, 34, 33, 31, 28, 26, 25, 20, 18, 14, 10, 6, 2
+    ],
+    "slug": "approach",
+    "description": "A low sound grows closer.",
+    "group": "Spatial"
+  },
+  {
+    "name": "Depart",
+    "src": "/sound/depart.wav",
+    "ms": 850,
+    "peaks": [
+      4, 8, 13, 16, 18, 22, 24, 29, 29, 31, 34, 36, 38, 37, 37, 39, 40, 40, 37, 38, 38, 36, 35, 34,
+      33, 31, 29, 27, 27, 23, 22, 21, 18, 16, 15, 13, 11, 9, 8, 7, 5, 4, 3, 2, 2, 2, 2, 2
+    ],
+    "slug": "depart",
+    "description": "A bright sound recedes into the distance.",
+    "group": "Spatial"
+  }
+]

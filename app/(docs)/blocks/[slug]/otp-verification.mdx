@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { OTPVerification } from "@/hangry/blocks/otp-verification";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="otp-verification" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <OTPVerification />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A six-digit code form with verification and resend actions.
+
+## Installation
+
+<InstallationMenu name="otp-verification" />
+
+## How to use
+
+The preview accepts 123456 locally. For real sign-in, pass onVerify and onResend from a client component and verify codes on your server.
+
+```tsx
+import { OTPVerification } from "@/components/hangry-ui/blocks/otp-verification";
+
+<OTPVerification email="ada@example.com" />;
+```
+
+<DocsDependencies name="otp-verification" />
+
+</DocsReveal>

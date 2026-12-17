@@ -15,11 +15,11 @@ interface BannerProps {
 }
 
 const statusStyles = {
-  neutral: "bg-neutral-500/10 text-neutral-700 dark:text-neutral-400",
-  info: "bg-sky-500/10 text-sky-700 dark:text-sky-400",
-  success: "bg-green-500/10 text-green-700 dark:text-green-400",
-  warning: "bg-amber-500/10 text-amber-700 dark:text-amber-400",
-  error: "bg-red-500/10 text-red-700 dark:text-red-400",
+  neutral: "bg-muted text-foreground",
+  info: "bg-info/10 text-info",
+  success: "bg-success/10 text-success",
+  warning: "bg-warning/10 text-warning",
+  error: "bg-destructive/10 text-destructive",
 };
 
 const statusIcons = {
@@ -45,30 +45,30 @@ export const Banner = memo(function Banner({
   if (dismissed) return null;
 
   return (
-    <motion.div
-      role={variant === "error" ? "alert" : "status"}
+    <motion.output
+      aria-live={variant === "error" ? "assertive" : "polite"}
       initial={reducedMotion ? false : { opacity: 0, y: 10 }}
       whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       whileHover={reducedMotion ? undefined : { y: -2, scale: 1.005 }}
       transition={{ duration: reducedMotion ? 0 : 0.2, ease: "easeOut" }}
-      className={`flex items-start gap-4 rounded-xl surface-raised surface-status px-5 py-4 text-base leading-7 ${statusStyles[variant]} ${className}`}
+      className={`flex items-start gap-4 rounded-xl surface-raised px-5 py-4 text-base/7 surface-status ${statusStyles[variant]} ${className}`}
     >
-      {Icon && <Icon aria-hidden="true" className="mt-0.5 size-6 shrink-0" strokeWidth={2} />}
+      {Icon ? <Icon aria-hidden="true" className="mt-0.5 size-6 shrink-0" strokeWidth={2} /> : null}
       <div className="min-w-0 flex-1">
         <div className="font-semibold">{children ?? message}</div>
-        {description && <p className="mt-1 text-sm leading-6 opacity-90">{description}</p>}
+        {description ? <p className="mt-1 text-sm/6 opacity-90">{description}</p> : null}
       </div>
-      {dismissible && (
+      {dismissible ? (
         <button
           type="button"
           aria-label="Dismiss banner"
           onClick={() => setDismissed(true)}
-          className="flex size-9 shrink-0 items-center justify-center hover:bg-black/10 focus-visible:outline-2 focus-visible:outline-current"
+          className="flex size-9 shrink-0 items-center justify-center hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-current"
         >
           <span aria-hidden="true">×</span>
         </button>
-      )}
-    </motion.div>
+      ) : null}
+    </motion.output>
   );
 });

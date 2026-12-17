@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { ProductShowcase3D } from "@/hangry/blocks/3d-product-showcase";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="3d-product-showcase" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <ProductShowcase3D />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Rotate a package and compare finishes.
+
+## Installation
+
+<InstallationMenu name="3d-product-showcase" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+```tsx
+import { ProductShowcase3D } from "@/components/hangry-ui/blocks/3d-product-showcase";
+
+<ProductShowcase3D />;
+```
+
+<DocsDependencies name="3d-product-showcase" />
+
+</DocsReveal>

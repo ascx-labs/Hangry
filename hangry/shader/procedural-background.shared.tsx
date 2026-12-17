@@ -1,20 +1,9 @@
 "use client";
 
 import { memo, useRef, type ComponentProps } from "react";
-import * as motion from "motion/react-client";
 import { useReducedMotion, useSpring } from "motion/react";
 import { Canvas } from "@/hangry/shader/canvas";
-import chromaShader from "@/hangry/shader/chroma-background.wgsl";
-import asciiShader from "@/hangry/shader/ascii-background.wgsl";
-import heatmapShader from "@/hangry/shader/heatmap-background.wgsl";
-import liquidChromeShader from "@/hangry/shader/liquid-chrome-background.wgsl";
-
-const shaders = {
-  chroma: chromaShader,
-  ascii: asciiShader,
-  heatmap: heatmapShader,
-  "liquid-chrome": liquidChromeShader,
-};
+import type { CanvasProps } from "./canvas";
 const fallbacks = {
   "liquid-chrome":
     "linear-gradient(125deg, #080a0e 5%, #818995 20%, #eef3fa 24%, #161a23 31%, #444d5c 55%, #e6edf7 61%, #11151c 69%, #6a7484 85%, #11151b)",
@@ -41,6 +30,7 @@ export interface ProceduralBackgroundProps extends ComponentProps<"div"> {
 }
 
 export const ProceduralBackground = memo(function ProceduralBackground({
+  shader,
   variant,
   settings,
   palette,
@@ -54,7 +44,8 @@ export const ProceduralBackground = memo(function ProceduralBackground({
   onPointerCancel,
   ...props
 }: ProceduralBackgroundProps & {
-  variant: keyof typeof shaders;
+  shader: CanvasProps["shader"];
+  variant: keyof typeof fallbacks;
   settings: readonly [number, number, number?, number?];
   palette?: Record<string, number[]>;
   fallback?: string;
@@ -68,6 +59,8 @@ export const ProceduralBackground = memo(function ProceduralBackground({
   const hover = useSpring(0, { stiffness: 180, damping: 24 });
   const rate = Number.isFinite(speed) ? Math.max(0, speed) : 0.2;
   const brightness = Number.isFinite(intensity) ? Math.max(0, Math.min(2, intensity)) : 0.9;
+  const chrome = variant === "liquid-chrome";
+  const hoverValue = () => (chrome ? hoverRef.current : hover.get());
   const leave = () => {
     hoverRef.current = 0;
     hover.set(0);
@@ -77,54 +70,29 @@ export const ProceduralBackground = memo(function ProceduralBackground({
   return (
     <Canvas
       {...props}
-      shader={shaders[variant]}
+      shader={shader}
       label={`${variant}-background`}
       lightFallback={lightFallback ?? lightFallbacks[variant]}
       fallback={fallback ?? fallbacks[variant]}
       fallbackContent={
         variant === "ascii" ? (
-          <pre className="absolute inset-0 overflow-hidden whitespace-pre-wrap p-4 font-mono text-xs leading-4 text-emerald-400/25">
+          <pre className="absolute inset-0 overflow-hidden p-4 font-mono text-xs/4 whitespace-pre-wrap text-success/25">
             {" .:-=+*#%@   .::--===+++***##%%@@  ".repeat(250)}
           </pre>
-        ) : variant === "chroma" ? (
-          <motion.div
-            aria-hidden="true"
-            className="absolute inset-[-20%]"
-            style={{
-              backgroundImage:
-                "radial-gradient(ellipse at 18% 30%, #e73cff 0%, transparent 42%), radial-gradient(ellipse at 78% 24%, #00d9ff 0%, transparent 45%), radial-gradient(ellipse at 72% 78%, #00ff9d 0%, transparent 42%), linear-gradient(135deg, #160d25, #0c1533)",
-              backgroundSize: "145% 145%",
-            }}
-            animate={
-              reducedMotion
-                ? undefined
-                : { x: ["-8%", "8%", "-8%"], y: ["5%", "-5%", "5%"], rotate: [0, 4, 0] }
-            }
-            transition={
-              reducedMotion ? undefined : { duration: 7, repeat: Infinity, ease: "easeInOut" }
-            }
-          />
         ) : undefined
       }
-      animated={rate > 0 || interactive}
-      fps={variant === "liquid-chrome" ? 60 : 30}
-      dpr={variant === "liquid-chrome" ? [1, 1.5] : 1}
+      animated={rate > 0}
+      interactionMs={interactive ? 1200 : 0}
+      fps={chrome ? 60 : 30}
+      dpr={chrome ? [1, 1.5] : 1}
       uniforms={(time, size) => ({
         ...(variant === "heatmap" ? { palette } : {}),
         cfg: {
           metrics: [size[0], size[1], time * rate, brightness],
           pointer: [
-            variant === "heatmap" || variant === "liquid-chrome"
-              ? pointerRef.current[0]
-              : x.get(),
-            variant === "heatmap" || variant === "liquid-chrome"
-              ? pointerRef.current[1]
-              : y.get(),
-            interactive && !reducedMotion
-              ? variant === "liquid-chrome"
-                ? hoverRef.current
-                : hover.get()
-              : 0,
+            variant === "heatmap" || chrome ? pointerRef.current[0] : x.get(),
+            variant === "heatmap" || chrome ? pointerRef.current[1] : y.get(),
+            interactive && !reducedMotion ? hoverValue() : 0,
             0,
           ],
           settings: [settings[0], settings[1], settings[2] ?? 0, settings[3] ?? 0],

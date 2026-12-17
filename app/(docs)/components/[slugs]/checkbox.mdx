@@ -1,0 +1,52 @@
+import { Checkbox } from "@/hangry/components/checkbox";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+
+<DocsHeader name="checkbox" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <fieldset className="w-fit">
+      <legend className="mb-2 text-sm font-medium">Email preferences</legend>
+      <label className="flex min-h-10 cursor-pointer items-center gap-3 text-sm">
+        <Checkbox name="updates" defaultChecked />
+        <span>Product updates</span>
+      </label>
+      <label className="flex min-h-10 cursor-pointer items-center gap-3 text-sm">
+        <Checkbox name="events" />
+        <span>Upcoming events</span>
+      </label>
+    </fieldset>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A native checkbox for independent choices and confirmations.
+
+## Installation
+
+<InstallationMenu name="checkbox" />
+
+## How to use
+
+Wrap each checkbox in a label to make the text clickable. Press Space to toggle a focused checkbox. Only checked boxes submit their values.
+
+```tsx
+import { Checkbox } from "@/components/hangry-ui/components/checkbox";
+
+<fieldset className="w-full max-w-xs">
+  <legend className="mb-2 text-sm font-medium">Email preferences</legend>
+  <label className="flex min-h-10 cursor-pointer items-center gap-3 text-sm">
+    <Checkbox name="updates" defaultChecked />
+    <span>Product updates</span>
+  </label>
+  <label className="flex min-h-10 cursor-pointer items-center gap-3 text-sm">
+    <Checkbox name="events" />
+    <span>Upcoming events</span>
+  </label>
+</fieldset>;
+```
+
+</DocsReveal>

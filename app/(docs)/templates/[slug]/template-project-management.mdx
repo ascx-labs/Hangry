@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { ProjectManagementApp } from "@/hangry/templates/template-project-management";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="template-project-management" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <ProjectManagementApp />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Organize tasks, plan releases and record time.
+
+## Installation
+
+<InstallationMenu name="template-project-management" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `brand`.
+
+```tsx
+import { ProjectManagementApp } from "@/components/hangry-ui/templates/template-project-management";
+
+<ProjectManagementApp />;
+```
+
+<DocsDependencies name="template-project-management" />
+
+</DocsReveal>

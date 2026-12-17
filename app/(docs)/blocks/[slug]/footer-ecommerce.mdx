@@ -1,0 +1,39 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { EcommerceFooter } from "@/hangry/blocks/footer-ecommerce";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="footer-ecommerce" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <EcommerceFooter />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Select a shipping region and display local delivery prices alongside payment brands.
+
+## Installation
+
+<InstallationMenu name="footer-ecommerce" />
+
+## How to use
+
+The default brand uses the included Hangry UI wordmark. Set `brand` to display another name as text.
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `brand`, `onRegion`. Pass event handlers from a client component.
+
+```tsx
+import { EcommerceFooter } from "@/components/hangry-ui/blocks/footer-ecommerce";
+
+<EcommerceFooter />;
+```
+
+<DocsDependencies name="footer-ecommerce" />
+
+</DocsReveal>

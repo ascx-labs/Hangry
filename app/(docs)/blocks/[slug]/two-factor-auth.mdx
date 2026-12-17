@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { TwoFactorAuth } from "@/hangry/blocks/two-factor-auth";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="two-factor-auth" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <TwoFactorAuth />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Switch between a six-digit authenticator code and a backup code.
+
+## Installation
+
+<InstallationMenu name="two-factor-auth" />
+
+## How to use
+
+Only the supplied onVerify handler can confirm a code. The demo does not start a session.
+
+Optional props include `onVerify`. Pass event handlers from a client component.
+
+```tsx
+import { TwoFactorAuth } from "@/components/hangry-ui/blocks/two-factor-auth";
+
+<TwoFactorAuth />;
+```
+
+<DocsDependencies name="two-factor-auth" />
+
+</DocsReveal>

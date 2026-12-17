@@ -1,0 +1,39 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { FullscreenNavbar } from "@/hangry/blocks/navbar-fullscreen";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="navbar-fullscreen" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <FullscreenNavbar />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Open a full-screen navigation overlay with animated links and Escape support.
+
+## Installation
+
+<InstallationMenu name="navbar-fullscreen" />
+
+## How to use
+
+The default brand uses the included Hangry UI wordmark. Set `brand` to display another name as text.
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `brand`.
+
+```tsx
+import { FullscreenNavbar } from "@/components/hangry-ui/blocks/navbar-fullscreen";
+
+<FullscreenNavbar />;
+```
+
+<DocsDependencies name="navbar-fullscreen" />
+
+</DocsReveal>

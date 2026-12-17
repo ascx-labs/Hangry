@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { SaaSSettingsPortal } from "@/hangry/templates/template-saas-settings";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="template-saas-settings" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <SaaSSettingsPortal />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Manage profile, membership, billing, sessions and access keys.
+
+## Installation
+
+<InstallationMenu name="template-saas-settings" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `brand`.
+
+```tsx
+import { SaaSSettingsPortal } from "@/components/hangry-ui/templates/template-saas-settings";
+
+<SaaSSettingsPortal />;
+```
+
+<DocsDependencies name="template-saas-settings" />
+
+</DocsReveal>

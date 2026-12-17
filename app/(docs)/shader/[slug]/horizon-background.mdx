@@ -1,5 +1,5 @@
 import ComponentPreview from "@/components/registry/dither-component-preview";
-import { HorizonBackground } from "@/hangry/shader/horizon-background";
+import { HorizonDemo } from "@/components/registry/effect-demos";
 import DocsHeader from "@/components/registry/docs-header";
 import InstallationMenu from "@/components/registry/installation-menu";
 import DocsDependencies from "@/components/registry/docs-dependencies";
@@ -7,9 +7,7 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
 <DocsHeader name="horizon-background" />
 
 <ComponentPreview fullBleed>
-  <div className="relative isolate">
-    <HorizonBackground />
-  </div>
+  <HorizonDemo />
 </ComponentPreview>
 
 <DocsReveal stagger>
@@ -17,6 +15,8 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
 Horizon Background combines a rose glow, flowing ordered dither, and fine grain. It renders a still frame with reduced motion and uses a local poster when WebGPU is unavailable.
 
 ## Installation
+
+Tested with Motion 14.14.0. Run `npm ls motion` before installing. If you use Motion 15, review the proposed major version change with `npx shadcn add https://ui.razeev.com/r/horizon-background.json --dry-run`. Compatibility with 15 is unverified.
 
 <InstallationMenu name="horizon-background" />
 
@@ -33,6 +33,54 @@ import { HorizonBackground } from "@/components/hangry-ui/shader/horizon-backgro
 Set `animate={false}` for a still background. Pass a custom `poster` URL to replace the fallback image or use `poster={null}` for a gradient fallback.
 
 Original shader by Anant Jain, copyright 2026 Designpixil. [Horizon source](https://pixilui.com/backgrounds/horizon) · [MIT license](https://pixilui.com/backgrounds/files/LICENSE.txt)
+
+## Setup notes
+
+With the components alias set to `@/components`, the installed files are grouped together. A custom alias such as `~/design` changes the component folder and the import in your page. Internal imports stay relative.
+
+```text
+components/hangry-ui/shader/
+  horizon-background.tsx
+  horizon-background.wgsl
+  canvas.tsx
+  shader-renderer.shared.ts
+public/previews/horizon-background.png
+```
+
+```ts
+// horizon-background.tsx
+import { Canvas } from "./canvas";
+import shader from "./horizon-background.wgsl";
+// canvas.tsx
+import { createShaderRenderer } from "./shader-renderer.shared";
+```
+
+Merge the WGSL rule into next.config.ts and include the declarations in a root wgsl-env.d.ts file.
+
+```ts
+import { wgslTurbopackRule } from "@vgpu/wgsl/next";
+export default { turbopack: { rules: { "*.wgsl": wgslTurbopackRule() } } };
+```
+
+```ts
+/// <reference types="@vgpu/wgsl/wgsl-types" />
+/// <reference types="@webgpu/types" />
+```
+
+Supply five RGB stops from dark to light with channels from zero to one. Move the glow toward the right with `focalX`. Without WebGPU, custom colors or placement produce a matching gradient unless you provide a poster.
+
+```tsx
+<HorizonBackground
+  focalX={0.8}
+  palette={[
+    [0, 0, 0.1],
+    [0, 0.1, 0.3],
+    [0.05, 0.3, 0.8],
+    [0.3, 0.7, 1],
+    [0.9, 1, 1],
+  ]}
+/>
+```
 
 <DocsDependencies name="horizon-background" />
 

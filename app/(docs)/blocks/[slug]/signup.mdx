@@ -1,0 +1,35 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { Signup } from "@/hangry/blocks/signup";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="signup" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 place-items-center">
+    <Signup />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+An account creation form with password visibility and submission feedback.
+
+## Installation
+
+<InstallationMenu name="signup" />
+
+## How to use
+
+Pass an async onSignup callback in a client component to submit FormData to your authentication service. Reject the promise on failure. The demo creates no accounts.
+
+```tsx
+import { Signup } from "@/components/hangry-ui/blocks/signup";
+
+<Signup loginHref="/login" />;
+```
+
+<DocsDependencies name="signup" />
+
+</DocsReveal>

@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { BuildYourPlan } from "@/hangry/blocks/pricing-build-your-plan";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="pricing-build-your-plan" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <BuildYourPlan />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Combine seats and optional features in one monthly subscription.
+
+## Installation
+
+<InstallationMenu name="pricing-build-your-plan" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `onChoose`. Pass event handlers from a client component.
+
+```tsx
+import { BuildYourPlan } from "@/components/hangry-ui/blocks/pricing-build-your-plan";
+
+<BuildYourPlan />;
+```
+
+<DocsDependencies name="pricing-build-your-plan" />
+
+</DocsReveal>

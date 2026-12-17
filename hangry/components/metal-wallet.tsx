@@ -6,14 +6,14 @@ import { useReducedMotion } from "motion/react";
 import { cn } from "cn";
 import { Button } from "@/hangry/components/button";
 
-const springGreen = "var(--color-spring-green, #05dc7f)";
-const green = "var(--color-brand-green, #E5E4E4)";
-const darkGreen = "var(--color-dark-green, #152e2b)";
+const springGreen = "var(--color-spring-green)";
+const green = "var(--color-brand-green)";
+const darkGreen = "var(--color-dark-green)";
 const brandTheme = {
   backInsetColor: "0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.35 0",
   flapFillOpacity: 0.45,
   flapInsetColor: "0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.12 0",
-  cardFill: "var(--color-palette-white, #dbe3e6)",
+  cardFill: "var(--color-palette-white)",
   cardStroke: darkGreen,
   cardLineFill: darkGreen,
 } as const;
@@ -27,15 +27,15 @@ const themes = {
   green: { ...brandTheme, backFill: green, flapFill: green, flapStroke: darkGreen },
   "dark-green": { ...brandTheme, backFill: darkGreen, flapFill: darkGreen, flapStroke: green },
   white: {
-    backFill: "#ffffff",
+    backFill: "var(--color-white)",
     backInsetColor: "0 0 0 0 0.7 0 0 0 0 0.7 0 0 0 0 0.7 0 0 0 0.25 0",
-    flapFill: "#f5f5f5",
+    flapFill: "var(--color-neutral-100)",
     flapFillOpacity: 0.85,
-    flapStroke: "#d4d4d4",
+    flapStroke: "var(--color-neutral-300)",
     flapInsetColor: "0 0 0 0 0.6 0 0 0 0 0.6 0 0 0 0 0.6 0 0 0 0.15 0",
-    cardFill: "#262626",
-    cardStroke: "#404040",
-    cardLineFill: "#737373",
+    cardFill: "var(--color-neutral-800)",
+    cardStroke: "var(--color-neutral-700)",
+    cardLineFill: "var(--color-neutral-500)",
   },
 } as const;
 const widths = { sm: 390, md: 480, lg: 600 } as const;
@@ -89,10 +89,12 @@ export const MetalWallet = memo(function MetalWallet({
     ? { duration: 0 }
     : { type: "spring" as const, stiffness: 120, damping: 14 };
 
+  const lift = (raised: number, rest: number) => (active ? raised : rest);
+  const pocket = hovered ? 32 : 0;
   const cards = [
-    { y: open ? -90 : active ? -30 : -10, x: 40, rotate: active ? 14 : 10 },
-    { y: open ? -95 : active ? -35 : -20, x: 3, rotate: active ? -1 : 2 },
-    { y: open ? -104 : active ? -44 : -22, x: -40, rotate: active ? -9 : -5 },
+    { y: open ? -90 : lift(-30, -10), x: 40, rotate: active ? 14 : 10 },
+    { y: open ? -95 : lift(-35, -20), x: 3, rotate: active ? -1 : 2 },
+    { y: open ? -104 : lift(-44, -22), x: -40, rotate: active ? -9 : -5 },
   ];
 
   return (
@@ -104,7 +106,7 @@ export const MetalWallet = memo(function MetalWallet({
       data-color={color}
       data-size={size}
       className={cn(
-        "relative block! h-auto max-w-full select-none p-0! hover:bg-transparent focus-visible:outline-ring",
+        "relative block! h-auto max-w-full p-0! select-none hover:bg-transparent focus-visible:outline-ring",
         className,
       )}
       style={{
@@ -137,30 +139,7 @@ export const MetalWallet = memo(function MetalWallet({
         className="pointer-events-none block h-auto w-full overflow-visible"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <defs>
-          <filter id={`${id}-shadow`} x="-30%" y="-20%" width="170%" height="160%">
-            <feDropShadow dx="0" dy="14" stdDeviation="14" floodColor="#000" floodOpacity="0.25" />
-            <feDropShadow dx="2" dy="2" stdDeviation="2" floodColor="#000" floodOpacity="0.35" />
-          </filter>
-          <filter id={`${id}-back-inset`} colorInterpolationFilters="sRGB">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur" />
-            <feComposite in="SourceAlpha" in2="blur" operator="out" />
-            <feColorMatrix type="matrix" values={theme.backInsetColor} result="inset" />
-            <feBlend in="SourceGraphic" in2="inset" />
-          </filter>
-          <filter id={`${id}-front-inset`} colorInterpolationFilters="sRGB">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="2.65" result="blur" />
-            <feComposite in="SourceAlpha" in2="blur" operator="out" />
-            <feColorMatrix type="matrix" values={theme.flapInsetColor} result="inset" />
-            <feBlend in="SourceGraphic" in2="inset" />
-          </filter>
-          <filter id={`${id}-frost`} x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="6" />
-          </filter>
-          <clipPath id={`${id}-pocket`}>
-            <path d={front} />
-          </clipPath>
-        </defs>
+        <WalletDefinitions id={id} theme={theme} />
         <g transform="translate(300 30) rotate(90)">
           <g filter={`url(#${id}-shadow)`}>
             <g id={`${id}-contents`}>
@@ -175,13 +154,13 @@ export const MetalWallet = memo(function MetalWallet({
               <g transform="translate(160.5 135)">
                 {cards.map((position, index) => (
                   <motion.g
-                    key={index}
+                    key={position.x}
                     initial={false}
                     data-slot="wallet-card-motion"
                     animate={position}
                     transition={{
                       ...transition,
-                      delay: reducedMotion ? 0 : active ? (2 - index) * 0.06 : 0,
+                      delay: !reducedMotion && active ? (2 - index) * 0.06 : 0,
                     }}
                   >
                     <WalletCard theme={theme} />
@@ -194,7 +173,7 @@ export const MetalWallet = memo(function MetalWallet({
                 initial={false}
                 data-slot="wallet-front"
                 style={{ transformBox: "fill-box", transformOrigin: "50% 100%" }}
-                animate={{ x: 0, y: open ? 100 : hovered ? 32 : 0, scaleY: 0.966 }}
+                animate={{ x: 0, y: open ? 100 : pocket, scaleY: 0.966 }}
                 transition={transition}
               >
                 <g clipPath={`url(#${id}-pocket)`}>
@@ -219,5 +198,52 @@ export const MetalWallet = memo(function MetalWallet({
         </g>
       </svg>
     </Button>
+  );
+});
+
+const WalletDefinitions = memo(function WalletDefinitions({
+  id,
+  theme,
+}: {
+  id: string;
+  theme: WalletTheme;
+}) {
+  return (
+    <defs>
+      <filter id={`${id}-shadow`} x="-30%" y="-20%" width="170%" height="160%">
+        <feDropShadow
+          dx="0"
+          dy="14"
+          stdDeviation="14"
+          floodColor="var(--color-black)"
+          floodOpacity="0.25"
+        />
+        <feDropShadow
+          dx="2"
+          dy="2"
+          stdDeviation="2"
+          floodColor="var(--color-black)"
+          floodOpacity="0.35"
+        />
+      </filter>
+      <filter id={`${id}-back-inset`} colorInterpolationFilters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur" />
+        <feComposite in="SourceAlpha" in2="blur" operator="out" />
+        <feColorMatrix type="matrix" values={theme.backInsetColor} result="inset" />
+        <feBlend in="SourceGraphic" in2="inset" />
+      </filter>
+      <filter id={`${id}-front-inset`} colorInterpolationFilters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="2.65" result="blur" />
+        <feComposite in="SourceAlpha" in2="blur" operator="out" />
+        <feColorMatrix type="matrix" values={theme.flapInsetColor} result="inset" />
+        <feBlend in="SourceGraphic" in2="inset" />
+      </filter>
+      <filter id={`${id}-frost`} x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="6" />
+      </filter>
+      <clipPath id={`${id}-pocket`}>
+        <path d={front} />
+      </clipPath>
+    </defs>
   );
 });

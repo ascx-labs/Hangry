@@ -1,0 +1,33 @@
+import { ShaderPlayground } from "@/components/registry/shader-playground";
+import { BrushedAluminiumBackground } from "@/hangry/shader/brushed-aluminium-background";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="brushed-aluminium-background" />
+
+<ShaderPlayground name="brushed-aluminium-background" componentName="BrushedAluminiumBackground" effect={BrushedAluminiumBackground} />
+
+<DocsReveal stagger>
+
+Machined hairlines scatter a traveling band of light.
+
+## Installation
+
+<InstallationMenu name="brushed-aluminium-background" />
+
+## How to use
+
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input. Set `tint` to a six-digit hex color to customize the palette.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { BrushedAluminiumBackground } from "@/components/hangry-ui/shader/brushed-aluminium-background";
+
+<BrushedAluminiumBackground speed={0.8} className="min-h-96" />;
+```
+
+<DocsDependencies name="brushed-aluminium-background" />
+
+</DocsReveal>

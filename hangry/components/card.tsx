@@ -3,6 +3,7 @@ import { cn } from "cn";
 
 // Legacy content props remain supported for existing consumers.
 const cardSizes = {
+  flush: "bg-card",
   sm: "gap-4 px-4 py-4",
   md: "gap-6 px-6 py-6",
 } as const;
@@ -28,22 +29,23 @@ const Card = memo(function Card({
 }: CardProps) {
   const hasLegacyContent = Boolean(title || description || footer);
   const classes = cn(
-    "group/card flex w-full max-w-sm flex-col rounded-lg surface-raised text-base leading-7",
-    "outline-ring focus-visible:outline-[length:var(--focus-ring-width,2px)] focus-visible:outline-offset-[var(--focus-ring-offset,2px)]",
-    "[a&]:transition-colors [a&]:duration-[var(--duration-fast,150ms)] [a&]:ease-out [a&]:hover:[--surface-bottom:var(--muted)] motion-reduce:transition-none",
+    "group/card flex w-full flex-col text-base/7 text-card-foreground",
+    "outline-ring focus-visible:outline-(length:--focus-ring-width,2px) focus-visible:outline-offset-(--focus-ring-offset,2px)",
+    "motion-reduce:transition-none [a&]:transition-colors [a&]:duration-(--duration-fast,150ms) [a&]:ease-out [a&]:hover:[--surface-bottom:var(--muted)]",
+    size !== "flush" && "max-w-sm rounded-lg surface-raised",
     cardSizes[size],
     className,
   );
   const content = (
     <>
-      {(title || description) && (
+      {title || description ? (
         <CardHeader>
-          {title && <CardTitle>{title}</CardTitle>}
-          {description && <CardDescription>{description}</CardDescription>}
+          {title ? <CardTitle>{title}</CardTitle> : null}
+          {description ? <CardDescription>{description}</CardDescription> : null}
         </CardHeader>
-      )}
+      ) : null}
       {hasLegacyContent ? children && <CardContent>{children}</CardContent> : children}
-      {footer && <CardFooter>{footer}</CardFooter>}
+      {footer ? <CardFooter>{footer}</CardFooter> : null}
     </>
   );
   if (props.as === "a") {
@@ -75,9 +77,15 @@ const CardHeader = memo(function CardHeader({ className, ...props }: ComponentPr
   );
 });
 
-const CardTitle = memo(function CardTitle({ className, ...props }: ComponentProps<"h3">) {
+const CardTitle = memo(function CardTitle({ className, children, ...props }: ComponentProps<"h3">) {
   return (
-    <h3 data-slot="card-title" className={cn("typography-section-title", className)} {...props} />
+    <h3
+      data-slot="card-title"
+      className={cn("typography-section-title text-card-foreground", className)}
+      {...props}
+    >
+      {children}
+    </h3>
   );
 });
 

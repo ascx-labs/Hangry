@@ -31,50 +31,17 @@ export const Carousel = memo(function Carousel({
     children === undefined
       ? ["A fresh perspective.", "Space to explore.", "Something worth making."]
       : Children.toArray(children);
-  const [navigation, setNavigation] = useState({ position: 0, direction: 1 });
-  const [playing, setPlaying] = useState(true);
-  const id = useId();
-  const reducedMotion = useReducedMotion();
-  const index = navigation.position % slides.length;
-  useEffect(() => {
-    if (slides.length < 2 || reducedMotion || !playing) return;
-    const timer = window.setInterval(
-      () =>
-        setNavigation((previous) => ({
-          position: ((previous.position % slides.length) + 1) % slides.length,
-          direction: 1,
-        })),
-      4000,
-    );
-    return () => window.clearInterval(timer);
-  }, [index, slides.length, reducedMotion, playing]);
-  if (!slides.length) return null;
-  const select = (next: number) =>
-    setNavigation((previous) => ({
-      position: next,
-      direction: next > previous.position % slides.length ? 1 : -1,
-    }));
-  const move = (step: number) =>
-    setNavigation((previous) => ({
-      position: ((previous.position % slides.length) + step + slides.length) % slides.length,
-      direction: step > 0 ? 1 : -1,
-    }));
-  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-      event.preventDefault();
-      move(event.key === "ArrowLeft" ? -1 : 1);
-    } else if (event.key === "Home" || event.key === "End") {
-      event.preventDefault();
-      select(event.key === "Home" ? 0 : slides.length - 1);
-    }
-  };
-
+  const state = useSlides(slides.length);
+  const { navigation, playing, setPlaying, id, reducedMotion, index, move, onKeyDown } = state;
+  if (!slides.length) {
+    return null;
+  }
   return (
     <LazyMotion features={domMax} strict>
       <section
         aria-roledescription="carousel"
         aria-label={label}
-        className={cn("w-full max-w-sm", className)}
+        className={cn("w-full max-w-sm min-w-0", className)}
         onPointerEnter={() => setPlaying(false)}
         onFocusCapture={() => setPlaying(false)}
       >
@@ -84,9 +51,8 @@ export const Carousel = memo(function Carousel({
           className="overflow-hidden rounded-lg border border-border bg-card"
         >
           <AnimatePresence initial={false} custom={navigation.direction}>
-            <m.div
+            <m.fieldset
               key={`${slides.length}-${index}`}
-              role="group"
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${slides.length}`}
               className={cn(
@@ -120,54 +86,11 @@ export const Carousel = memo(function Carousel({
               }}
             >
               {slides[index]}
-            </m.div>
+            </m.fieldset>
           </AnimatePresence>
         </AspectRatio>
-        <div className="mt-4 flex items-center justify-between gap-3">
-          {slides.length > 1 && (
-            <div className="flex items-center" aria-label="Choose slide">
-              {slides.map((_, slideIndex) => (
-                <button
-                  key={slideIndex}
-                  type="button"
-                  aria-label={`Go to slide ${slideIndex + 1}`}
-                  aria-current={slideIndex === index ? "true" : undefined}
-                  aria-controls={id}
-                  onClick={() => select(slideIndex)}
-                  onKeyDown={onKeyDown}
-                  className="flex size-7 items-center justify-center focus-visible:outline-2 focus-visible:outline-ring"
-                >
-                  <m.span
-                    aria-hidden="true"
-                    animate={{ width: slideIndex === index ? 20 : 8 }}
-                    transition={
-                      reducedMotion
-                        ? { duration: 0 }
-                        : { type: "spring", stiffness: 250, damping: 30 }
-                    }
-                    className={cn(
-                      "relative h-1 overflow-hidden",
-                      slideIndex === index
-                        ? "bg-muted-foreground/40"
-                        : "bg-muted-foreground/40 hover:bg-muted-foreground",
-                    )}
-                  >
-                    {slideIndex === index && (
-                      <m.span
-                        key={index}
-                        className="absolute inset-0 origin-left bg-foreground"
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
-                        transition={
-                          reducedMotion ? { duration: 0 } : { duration: 4, ease: "linear" }
-                        }
-                      />
-                    )}
-                  </m.span>
-                </button>
-              ))}
-            </div>
-          )}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <SlidePicker slides={slides} state={state} />
           <div className="ml-auto flex items-center gap-2">
             {slides.length > 1 && !reducedMotion && (
               <Button
@@ -214,5 +137,97 @@ export const Carousel = memo(function Carousel({
         </p>
       </section>
     </LazyMotion>
+  );
+});
+
+function useSlides(count: number) {
+  const [navigation, setNavigation] = useState({ position: 0, direction: 1 });
+  const [playing, setPlaying] = useState(true);
+  const id = useId();
+  const reducedMotion = useReducedMotion();
+  const index = navigation.position % count;
+  useEffect(() => {
+    if (count < 2 || reducedMotion || !playing) return;
+    const timer = window.setInterval(
+      () =>
+        setNavigation((previous) => ({
+          position: ((previous.position % count) + 1) % count,
+          direction: 1,
+        })),
+      4000,
+    );
+    return () => window.clearInterval(timer);
+  }, [index, count, reducedMotion, playing]);
+
+  const select = (next: number) =>
+    setNavigation((previous) => ({
+      position: next,
+      direction: next > previous.position % count ? 1 : -1,
+    }));
+  const move = (step: number) =>
+    setNavigation((previous) => ({
+      position: ((previous.position % count) + step + count) % count,
+      direction: step > 0 ? 1 : -1,
+    }));
+  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? -1 : 1);
+    } else if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      select(event.key === "Home" ? 0 : count - 1);
+    }
+  };
+
+  return { navigation, playing, setPlaying, id, reducedMotion, index, select, move, onKeyDown };
+}
+
+const SlidePicker = memo(function SlidePicker({
+  slides,
+  state,
+}: {
+  slides: ReactNode[];
+  state: ReturnType<typeof useSlides>;
+}) {
+  const { index, id, reducedMotion, select, onKeyDown } = state;
+  if (slides.length < 2) return null;
+  return (
+    <div className="flex flex-wrap items-center" aria-label="Choose slide">
+      {Children.map(slides, (_, slideIndex) => (
+        <button
+          type="button"
+          aria-label={`Go to slide ${slideIndex + 1}`}
+          aria-current={slideIndex === index ? "true" : undefined}
+          aria-controls={id}
+          onClick={() => select(slideIndex)}
+          onKeyDown={onKeyDown}
+          className="flex size-7 items-center justify-center focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          <m.span
+            aria-hidden="true"
+            animate={{ width: slideIndex === index ? 20 : 8 }}
+            transition={
+              reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 250, damping: 30 }
+            }
+            className={cn(
+              "relative h-1 overflow-hidden",
+              slideIndex === index
+                ? "bg-muted-foreground/40"
+                : "bg-muted-foreground/40 hover:bg-muted-foreground",
+            )}
+          >
+            {slideIndex === index && (
+              <m.span
+                key={index}
+                className="absolute inset-0 origin-left bg-foreground"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={reducedMotion ? { duration: 0 } : { duration: 4, ease: "linear" }}
+              />
+            )}
+          </m.span>
+        </button>
+      ))}
+    </div>
   );
 });

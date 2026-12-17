@@ -42,7 +42,7 @@ export function PricingComparison({
       monthlyPrice: 0,
       yearlyPrice: 0,
       features: ["1 workspace", "Core components", "Community support"],
-      href: "/signup",
+      href: "/blocks/signup",
       label: "Start for free",
     },
     {
@@ -51,7 +51,7 @@ export function PricingComparison({
       monthlyPrice: 19,
       yearlyPrice: 15,
       features: ["Unlimited workspaces", "All components and blocks", "Priority support"],
-      href: "/signup?plan=pro",
+      href: "/blocks/signup?plan=pro",
       featured: true,
     },
     {
@@ -60,7 +60,7 @@ export function PricingComparison({
       monthlyPrice: 49,
       yearlyPrice: 39,
       features: ["Everything in Pro", "Team collaboration", "Dedicated support"],
-      href: "/signup?plan=team",
+      href: "/blocks/signup?plan=team",
     },
   ],
   className,
@@ -79,10 +79,10 @@ export function PricingComparison({
       className={cn("@container w-full space-y-8 text-foreground", className)}
     >
       <div className="text-center">
-        <h2 id={`${id}-title`} className={"typography-section-title"}>
+        <h2 id={`${id}-title`} className="typography-section-title">
           {title}
         </h2>
-        <p className={`mt-3 typography-body`}>{description}</p>
+        <p className="mt-3 typography-body">{description}</p>
       </div>
       <BillingTabs defaultBilling={defaultBilling}>
         {(billing) => (
@@ -92,8 +92,7 @@ export function PricingComparison({
                 ? "Monthly prices shown. Billed once a year."
                 : "Billed monthly. Switch to yearly for lower monthly prices."}
             </p>
-            {
-              <Table>
+            <Table>
                 <TableCaption>Compare plans. All prices are in USD.</TableCaption>
                 <TableHeader>
                   <TableRow>
@@ -108,11 +107,9 @@ export function PricingComparison({
                     <TableRow key={plan.name} data-state={plan.featured ? "selected" : undefined}>
                       <TableCell>
                         <span className="font-semibold">{plan.name}</span>
-                        {plan.featured && (
-                          <div className="mt-2">
+                        {plan.featured ? <div className="mt-2">
                             <Badge variant="info">Popular</Badge>
-                          </div>
-                        )}
+                          </div> : null}
                       </TableCell>
                       <TableCell>
                         <span className="text-lg font-semibold">
@@ -147,7 +144,6 @@ export function PricingComparison({
                   ))}
                 </TableBody>
               </Table>
-            }
           </>
         )}
       </BillingTabs>

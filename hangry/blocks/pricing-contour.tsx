@@ -23,7 +23,7 @@ const defaultPlans: PricingContourPlan[] = [
     price: "$0",
     period: "/ month",
     features: ["One project", "Core components", "Community support"],
-    href: "/signup",
+    href: "/blocks/signup",
     label: "Start for free",
   },
   {
@@ -37,7 +37,7 @@ const defaultPlans: PricingContourPlan[] = [
       "New releases included",
       "Priority support",
     ],
-    href: "/signup?plan=pro",
+    href: "/blocks/signup?plan=pro",
     label: "Choose Pro",
     featured: true,
   },
@@ -52,7 +52,7 @@ const defaultPlans: PricingContourPlan[] = [
       "Shared design library",
       "Dedicated support",
     ],
-    href: "/signup?plan=studio",
+    href: "/blocks/signup?plan=studio",
     label: "Choose Studio",
   },
 ];
@@ -73,51 +73,28 @@ export const PricingContour = memo(function PricingContour({
         {plans.map((plan) => (
           <Card
             key={plan.name}
-            className="relative isolate min-h-[29rem] max-w-none! gap-0 overflow-hidden rounded-3xl border border-neutral-800 p-6 text-white [background:#080808] shadow-none @md:p-8"
+            className="relative isolate min-h-116 max-w-none! gap-0 overflow-hidden rounded-3xl border border-border p-6 text-card-foreground shadow-none [background:var(--card)] @md:p-8"
           >
-            <div
-              aria-hidden="true"
-              className={
-                plan.featured
-                  ? "pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-violet-500/60"
-                  : "relative -mx-6 -mt-6 mb-6 h-28 shrink-0 overflow-hidden bg-[radial-gradient(ellipse_at_top_right,#293448,#080808_75%)] [mask-image:linear-gradient(to_bottom,black_70%,transparent)] @md:-mx-8 @md:-mt-8"
-              }
-            >
-              <TopographicContourMap
-                colorScheme={plan.featured ? "violet" : "teal"}
-                scale={plan.featured ? 3 : 1.4}
-                density={plan.featured ? 15 : 9}
-                lineWidth={plan.featured ? 2 : 0.65}
-                backgroundColor={plan.featured ? [0.12, 0.045, 0.22] : undefined}
-                showLabels={false}
-                fadeLeft={false}
-                mouseInfluence={false}
-                speed={plan.featured ? 0.08 : 0}
-                className="absolute! inset-0 h-full! min-h-0! border-0!"
-              />
-              {plan.featured && (
-                <div className="absolute inset-[8px] rounded-[calc(1.5rem-8px)] bg-[linear-gradient(to_bottom,transparent_4.8rem,#080808_7rem)]" />
-              )}
-            </div>
-            {plan.featured && (
+            <PlanArtwork featured={Boolean(plan.featured)} />
+            {plan.featured ? (
               <div aria-hidden="true" className="-mt-6 mb-6 h-28 shrink-0 @md:-mt-8" />
-            )}
+            ) : null}
             <header>
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="typography-section-title text-white!">{plan.name}</h3>
-                {plan.featured && (
-                  <span className="rounded-full border border-white/40 px-3 py-1 text-xs font-medium">
+                <h3 className="typography-section-title">{plan.name}</h3>
+                {plan.featured ? (
+                  <span className="rounded-full border border-border px-3 py-1 text-xs font-medium">
                     Popular
                   </span>
-                )}
+                ) : null}
               </div>
-              <p className="typography-body mt-2 text-neutral-300!">{plan.description}</p>
+              <p className="mt-2 typography-body">{plan.description}</p>
             </header>
             <p className="mt-8 flex flex-wrap items-baseline gap-2">
               <span className="text-5xl font-semibold tracking-tight">{plan.price}</span>
-              <span className="text-sm text-neutral-300">{plan.period}</span>
+              <span className="text-sm text-muted-foreground">{plan.period}</span>
             </p>
-            <ul className="mt-8 space-y-4 text-sm leading-6">
+            <ul className="mt-8 space-y-4 text-sm/6">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex items-start gap-3">
                   <Check className="mt-1 size-4 shrink-0" aria-hidden="true" />
@@ -128,13 +105,8 @@ export const PricingContour = memo(function PricingContour({
             <footer className="mt-auto pt-8">
               <Button
                 href={plan.href}
-                variant="ghost"
-                className={cn(
-                  "w-full rounded-full! py-3",
-                  plan.featured
-                    ? "bg-white! text-black! hover:bg-neutral-100!"
-                    : "bg-neutral-800! text-white! hover:bg-neutral-700!",
-                )}
+                variant={plan.featured ? "primary" : "secondary"}
+                className="w-full rounded-full! py-3"
               >
                 {plan.label}
               </Button>
@@ -143,5 +115,34 @@ export const PricingContour = memo(function PricingContour({
         ))}
       </div>
     </section>
+  );
+});
+
+const PlanArtwork = memo(function PlanArtwork({ featured }: { featured: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={
+        featured
+          ? "pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-primary/60"
+          : "relative -mx-6 -mt-6 mb-6 h-28 shrink-0 overflow-hidden bg-[radial-gradient(ellipse_at_top_right,var(--muted),var(--card)_75%)] mask-[linear-gradient(to_bottom,black_70%,transparent)] @md:-mx-8 @md:-mt-8"
+      }
+    >
+      <TopographicContourMap
+        colorScheme={featured ? "violet" : "teal"}
+        scale={featured ? 3 : 1.4}
+        density={featured ? 15 : 9}
+        lineWidth={featured ? 2 : 0.65}
+        backgroundColor={featured ? [0.12, 0.045, 0.22] : undefined}
+        showLabels={false}
+        fadeLeft={false}
+        mouseInfluence={false}
+        speed={featured ? 0.08 : 0}
+        className="absolute! inset-0 h-full! min-h-0! border-0!"
+      />
+      {featured ? (
+        <div className="absolute inset-[8px] rounded-[calc(var(--radius-3xl)-8px)] bg-[linear-gradient(to_bottom,transparent_4.8rem,var(--card)_7rem)]" />
+      ) : null}
+    </div>
   );
 });

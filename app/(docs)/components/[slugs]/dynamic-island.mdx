@@ -1,0 +1,43 @@
+import { DynamicIsland } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="dynamic-island" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-sm gap-3">
+      <DynamicIsland
+        summary="Train on time"
+        detail="The 08:45 service to Brighton leaves from platform 6."
+      />
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Expand a compact activity indicator to read details.
+
+## Installation
+
+<InstallationMenu name="dynamic-island" />
+
+## How to use
+
+Use `summary` for the collapsed state. The disclosure button remains in place as the panel expands.
+
+```tsx
+import { DynamicIsland } from "@/components/hangry-ui/components/dynamic-island";
+
+<DynamicIsland
+  summary="Train on time"
+  detail="The 08:45 service to Brighton leaves from platform 6."
+/>;
+```
+
+<DocsDependencies name="dynamic-island" />
+
+</DocsReveal>

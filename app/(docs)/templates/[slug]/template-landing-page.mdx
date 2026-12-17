@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { LandingPage } from "@/hangry/templates/template-landing-page";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="template-landing-page" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <LandingPage />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A product landing page with feature navigation, customer quotes, FAQs and signup links.
+
+## Installation
+
+<InstallationMenu name="template-landing-page" />
+
+## How to use
+
+
+
+Optional props include `brand`, `signupHref`.
+
+```tsx
+import { LandingPage } from "@/components/hangry-ui/templates/template-landing-page";
+
+<LandingPage brand="Studio" signupHref="/signup" />;
+```
+
+<DocsDependencies name="template-landing-page" />
+
+</DocsReveal>

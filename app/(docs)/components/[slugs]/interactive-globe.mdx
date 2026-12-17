@@ -1,0 +1,51 @@
+import { InteractiveGlobe } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="interactive-globe" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-sm gap-3">
+      <InteractiveGlobe
+        cities={[
+          { name: "London", lat: 51.5, lon: 0 },
+          { name: "Cairo", lat: 30, lon: 31 },
+          { name: "Tokyo", lat: 35.7, lon: 139.7 },
+          { name: "Lagos", lat: 6.5, lon: 3.4 },
+        ]}
+      />
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Rotate a projected globe to explore city locations.
+
+## Installation
+
+<InstallationMenu name="interactive-globe" />
+
+## How to use
+
+Drag horizontally or use the arrow keys to rotate. Choose a city to center its longitude. Coordinates are in degrees.
+
+```tsx
+import { InteractiveGlobe } from "@/components/hangry-ui/components/interactive-globe";
+
+<InteractiveGlobe
+  cities={[
+    { name: "London", lat: 51.5, lon: 0 },
+    { name: "Cairo", lat: 30, lon: 31 },
+    { name: "Tokyo", lat: 35.7, lon: 139.7 },
+    { name: "Lagos", lat: 6.5, lon: 3.4 },
+  ]}
+/>;
+```
+
+<DocsDependencies name="interactive-globe" />
+
+</DocsReveal>

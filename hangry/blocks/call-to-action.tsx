@@ -29,11 +29,9 @@ export const CallToAction = memo(function CallToAction({
         </div>
         <div className="flex flex-wrap gap-3">
           <Button href={primaryAction.href}>{primaryAction.label}</Button>
-          {secondaryAction && (
-            <Button variant="outline" href={secondaryAction.href}>
+          {secondaryAction ? <Button variant="outline" href={secondaryAction.href}>
               {secondaryAction.label}
-            </Button>
-          )}
+            </Button> : null}
         </div>
       </div>
     </section>

@@ -19,7 +19,7 @@ fn studio(reflection: vec3f, blur: f32) -> vec3f {
   let key = softbox(p, vec2f(-0.25, 0.42), vec2f(0.3, 0.12), soft);
   let side = softbox(p, vec2f(0.48, 0.12), vec2f(0.06, 0.3), soft);
   let ground = softbox(p, vec2f(-0.1, -0.55), vec2f(0.45, 0.06), soft);
-  let rim = exp(-pow((radius - 1.0) / (0.05 + blur * 1.5), 2.0));
+  let rim = exp(-pow(abs(radius - 1.0) / (0.05 + blur * 1.5), 2.0));
   let wall = smoothstep(1.2, 1.7, radius) * (0.45 + 0.2 * sin(atan2(p.y, p.x) * 3.0));
   if (theme.mode.x > 0.5) {
     let studioWall = mix(lightSurface(), lightCyan(), 0.12);

@@ -14,17 +14,33 @@ const managers = [
   { name: "pnpm", prefix: "pnpm dlx", icon: PnpmDark },
 ];
 
-const InstallationMenu = memo(function InstallationMenu({ name }: { name: string }) {
-  const [selected, setSelected] = useState("prompt");
+const InstallationMenu = memo(function InstallationMenu({
+  name,
+  sound = false,
+}: Readonly<{ name: string; sound?: boolean }>) {
+  const [selected, setSelected] = useState(sound ? "bun" : "prompt");
+  const url = `https://ui.razeev.com/r/${sound ? "sound/" : ""}${name}.json`;
   const reducedMotion = useReducedMotion();
   const animation = {
     initial: reducedMotion ? (false as const) : { opacity: 0, y: 6 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: reducedMotion ? 0 : 0.2 },
   };
+  const buttonReview =
+    name === "theme-switcher"
+      ? "Preview the diff with --dry-run and preserve any customized Button."
+      : "";
+  const review =
+    name === "horizon-background"
+      ? "Check the installed Motion major first. This item requests Motion 14.14.0 or a later 14.x release. Stop and review any major version change before installation."
+      : buttonReview;
+  const soundInstruction = name.startsWith("pack-")
+    ? "Import playSound from the installed sound modules you need and call it in the relevant event handlers."
+    : "Import playSound from the installed module and call it in the button click handler, keeping its existing behavior.";
+  const reviewNote = review ? review + "\n\n" : "";
   return (
     <Tabs value={selected} onValueChange={setSelected} className="relative">
-      <TabsList aria-label="Installation package manager">
+      <TabsList aria-label="Installation package manager" className="max-w-full flex-wrap">
         <TabsTrigger value="prompt">
           <Sparkles className="size-4 shrink-0" aria-hidden="true" />
           Prompt
@@ -40,26 +56,27 @@ const InstallationMenu = memo(function InstallationMenu({ name }: { name: string
         <TabsContent key={manager} value={manager}>
           {selected === manager && (
             <motion.div key={manager} {...animation}>
-              <CodeBlock
-                language="bash"
-                code={`${prefix} shadcn@latest add https://ui.razeev.com/r/${name}.json`}
-              />
+              <CodeBlock language="bash" code={`${prefix} shadcn@latest add ${url}`} />
             </motion.div>
           )}
         </TabsContent>
       ))}
       <TabsContent value="prompt">
         {selected === "prompt" && (
-          <motion.div key="prompt" {...animation}>
+          <motion.div key="prompt" {...animation} initial={false}>
             <CodeBlock
               language="text"
-              code={`Add the ${name} component from Hangry UI to this project.
+              code={
+                sound
+                  ? `Run shadcn@latest add ${url} using the project package manager. ${soundInstruction}`
+                  : `Add the ${name} component from Hangry UI to this project.
 
-Use the project's package manager to run:
-shadcn@latest add https://ui.razeev.com/r/${name}.json
+${reviewNote}Use the project's package manager to run:
+shadcn@latest add ${url}
 
 Integrate the component with the existing layout and styling.
-Keep its interactions and reduced-motion support intact.`}
+Keep its interactions and reduced-motion support intact.`
+              }
             />
           </motion.div>
         )}

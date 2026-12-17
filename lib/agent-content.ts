@@ -52,7 +52,7 @@ export function markdownPage(pathname: string): string | undefined {
       "",
       ...Object.keys(informationPages).map(
         (slug) =>
-          `- ${link(informationPages[slug as keyof typeof informationPages].title, `/${slug}`)}`,
+          `- ${link(informationPages[slug as keyof typeof informationPages].title, "/" + slug)}`,
       ),
       `- ${link("Agent guidance", "/llms.txt")}`,
       `- ${link("GitHub source", "https://github.com/ascx-studio/ui")}`,
@@ -87,7 +87,8 @@ export function markdownPage(pathname: string): string | undefined {
     ].join("\n");
   }
   const [, category, name, ...extra] = path.split("/");
-  if (!["components", "blocks", "shader"].includes(category) || extra.length) return undefined;
+  if (!["components", "blocks", "templates", "shader"].includes(category) || extra.length)
+    return undefined;
   const items: RegistryItem[] = registry.items.filter((item) => item.meta?.category === category);
   if (!name) {
     return [
@@ -95,10 +96,11 @@ export function markdownPage(pathname: string): string | undefined {
       "",
       "Live previews, installation instructions, and documented source code.",
       "",
-      ...items.map(
-        (item) =>
-          `- ${link(item.title, `/${category}/${item.meta?.documentationPage ?? item.name}${item.meta?.documentationPage ? `#${item.name}` : ""}`)}: ${item.description}`,
-      ),
+      ...items.map((item) => {
+        const page = item.meta?.documentationPage;
+        const path = page ? page + "#" + item.name : item.name;
+        return `- ${link(item.title, "/" + category + "/" + path)}: ${item.description}`;
+      }),
       "",
     ].join("\n");
   }
@@ -120,7 +122,7 @@ export function markdownPage(pathname: string): string | undefined {
       "",
       ...item.files.map(
         (file) =>
-          `- ${link(file.path, `https://github.com/ascx-studio/ui/blob/main/${file.path}`)}`,
+          `- ${link(file.path, "https://github.com/ascx-studio/ui/blob/main/" + file.path)}`,
       ),
       "",
     ]),

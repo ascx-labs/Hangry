@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type ComponentProps, type ReactNode } from "react";
+import { memo, useId, useState, type ComponentProps, type ReactNode } from "react";
 import Image from "next/image";
 import { Eye, EyeOff } from "lucide-react";
 import { Google, GitHubDark } from "@ridemountainpig/svgl-react";
@@ -26,7 +26,7 @@ interface LoginProps extends Omit<ComponentProps<"form">, "title" | "action"> {
   privacyHref?: string;
 }
 
-export function LoginMinimal({
+export const LoginMinimal = memo(function LoginMinimal({
   title = "Welcome back",
   description = "Sign in to pick up where you left off.",
   brand = "Studio",
@@ -37,7 +37,7 @@ export function LoginMinimal({
   loading = false,
   error,
   forgotPasswordHref = "/forgot-password",
-  signupHref = "/signup",
+  signupHref = "/blocks/signup",
   helpHref = "/help",
   termsHref = "/terms",
   privacyHref = "/privacy",
@@ -54,12 +54,12 @@ export function LoginMinimal({
           description=""
           className={cn(
             "mx-auto max-w-md! gap-0!",
-            "rounded-md! border-0! [background:transparent]! p-4! @xs:p-6! @sm:p-10! text-foreground shadow-none!",
+            "rounded-md! border-0! p-4! text-foreground shadow-none! [background:transparent]! @xs:p-6! @sm:p-10!",
           )}
         >
-          {logo && <div className="mb-6">{logo}</div>}
-          {title && <h2 className={"typography-section-title"}>{title}</h2>}
-          {description && <p className={`mt-2 typography-body`}>{description}</p>}
+          {logo ? <div className="mb-6">{logo}</div> : null}
+          {title ? <h2 className="typography-section-title">{title}</h2> : null}
+          {description ? <p className="mt-2 typography-body">{description}</p> : null}
           <div className="mt-8">
             <LoginForm
               {...props}
@@ -77,11 +77,11 @@ export function LoginMinimal({
               {children}
             </LoginForm>
           </div>
-          {(helpHref || termsHref || privacyHref) && (
+          {helpHref || termsHref || privacyHref ? (
             <footer className="mt-8">
               <nav
                 aria-label="Login resources"
-                className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs leading-6 text-muted-foreground"
+                className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs/6 text-muted-foreground"
               >
                 {[
                   ["Help", helpHref],
@@ -102,11 +102,15 @@ export function LoginMinimal({
                   ))}
               </nav>
             </footer>
-          )}
+          ) : null}
         </Card>
       </div>
     </div>
   );
+});
+function submitLabel(emailFirst = false, loading = false) {
+  if (emailFirst) return loading ? "Continuing…" : "Continue with email";
+  return loading ? "Signing in…" : "Sign in";
 }
 function LoginForm({
   title,
@@ -133,14 +137,14 @@ function LoginForm({
         onSubmit?.(event);
       }}
     >
-      {error && (
+      {error ? (
         <div role="alert">
           <Banner variant="error" dismissible={false} message={error} />
         </div>
-      )}
-      {showSocial && (
+      ) : null}
+      {showSocial ? (
         <div>
-          <div className={emailFirst ? "grid" : "grid gap-3 @min-[16rem]:grid-cols-2"}>
+          <div className={emailFirst ? "grid" : "grid gap-3 @3xs:grid-cols-2"}>
             <Button
               variant="outline"
               className="px-2! font-medium! @xs:px-4!"
@@ -173,7 +177,7 @@ function LoginForm({
             <span className="h-px flex-1 bg-border" />
           </div>
         </div>
-      )}
+      ) : null}
       <div className="space-y-2">
         <label htmlFor={`${id}-email`} className="block text-sm font-medium">
           Email
@@ -199,16 +203,10 @@ function LoginForm({
         disabled={loading || !onSubmit}
         aria-busy={loading}
       >
-        {emailFirst
-          ? loading
-            ? "Continuing…"
-            : "Continue with email"
-          : loading
-            ? "Signing in…"
-            : "Sign in"}
+        {submitLabel(emailFirst, loading)}
       </Button>
-      {signupHref && (
-        <p className="text-center text-sm leading-6 text-muted-foreground">
+      {signupHref ? (
+        <p className="text-center text-sm/6 text-muted-foreground">
           New here?{" "}
           <a
             href={signupHref}
@@ -217,7 +215,7 @@ function LoginForm({
             Create an account
           </a>
         </p>
-      )}
+      ) : null}
     </form>
   );
 }
@@ -237,14 +235,14 @@ function PasswordField({
         <label htmlFor={`${id}-password`} className="text-sm font-medium">
           Password
         </label>
-        {forgotPasswordHref && (
+        {forgotPasswordHref ? (
           <a
             href={forgotPasswordHref}
             className="text-xs text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
           >
             Forgot password?
           </a>
-        )}
+        ) : null}
       </div>
       <div className="flex items-center rounded-md border border-border bg-background focus-within:outline-2 focus-within:outline-ring">
         <input

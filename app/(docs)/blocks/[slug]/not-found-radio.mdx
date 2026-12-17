@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { OffAir404 } from "@/hangry/blocks/not-found-radio";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="not-found-radio" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <OffAir404 />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Tune a radio dial to recover a destination from a missing page.
+
+## Installation
+
+<InstallationMenu name="not-found-radio" />
+
+## How to use
+
+The dial is a visual navigation control. Set the station links to recovery destinations on your site.
+
+Optional props include `homeHref`.
+
+```tsx
+import { OffAir404 } from "@/components/hangry-ui/blocks/not-found-radio";
+
+<OffAir404 />;
+```
+
+<DocsDependencies name="not-found-radio" />
+
+</DocsReveal>

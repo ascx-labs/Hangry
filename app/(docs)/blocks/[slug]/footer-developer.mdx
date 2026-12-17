@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { DeveloperFooter } from "@/hangry/blocks/footer-developer";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="footer-developer" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <DeveloperFooter />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Show a release number, service health and source links.
+
+## Installation
+
+<InstallationMenu name="footer-developer" />
+
+## How to use
+
+The default brand uses the included Hangry UI wordmark. Set `brand` to display another name as text.
+
+Optional props include `brand`, `version`, `healthy`, `repo`.
+
+```tsx
+import { DeveloperFooter } from "@/components/hangry-ui/blocks/footer-developer";
+
+<DeveloperFooter />;
+```
+
+<DocsDependencies name="footer-developer" />
+
+</DocsReveal>

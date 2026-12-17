@@ -30,10 +30,10 @@ export type TooltipProps = {
 };
 
 const positions = {
-  top: "bottom-full left-1/2 -translate-x-1/2 pb-[var(--tooltip-offset)]",
-  right: "left-full top-1/2 -translate-y-1/2 pl-[var(--tooltip-offset)]",
-  bottom: "top-full left-1/2 -translate-x-1/2 pt-[var(--tooltip-offset)]",
-  left: "right-full top-1/2 -translate-y-1/2 pr-[var(--tooltip-offset)]",
+  top: "bottom-full left-1/2 -translate-x-1/2 pb-(--tooltip-offset)",
+  right: "left-full top-1/2 -translate-y-1/2 pl-(--tooltip-offset)",
+  bottom: "top-full left-1/2 -translate-x-1/2 pt-(--tooltip-offset)",
+  left: "right-full top-1/2 -translate-y-1/2 pr-(--tooltip-offset)",
 };
 
 export const Tooltip = memo(function Tooltip({
@@ -56,15 +56,7 @@ export const Tooltip = memo(function Tooltip({
   const id = useId();
   const [open, setOpen] = useState(false);
   const reducedMotion = useReducedMotion();
-  const offset =
-    side === "top"
-      ? { y: 4 }
-      : side === "bottom"
-        ? { y: -4 }
-        : side === "left"
-          ? { x: 4 }
-          : { x: -4 };
-
+  const offset = { top: { y: 4 }, bottom: { y: -4 }, left: { x: 4 }, right: { x: -4 } }[side];
   useEffect(() => {
     if (!open) return;
     const dismiss = (event: KeyboardEvent) => {
@@ -78,8 +70,8 @@ export const Tooltip = memo(function Tooltip({
     <LazyMotion features={domAnimation} strict>
       <div
         className="relative inline-flex"
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={(event) => {
+        onPointerEnter={() => setOpen(true)}
+        onPointerLeave={(event) => {
           if (!event.currentTarget.querySelector(":focus-visible")) setOpen(false);
         }}
         onFocusCapture={(event) => {
@@ -112,7 +104,7 @@ export const Tooltip = memo(function Tooltip({
           className={cn("absolute z-50 w-max max-w-[min(20rem,calc(100vw-2rem))]", positions[side])}
         >
           <AnimatePresence initial={false}>
-            {open && (
+            {open ? (
               <m.div
                 key="tooltip-panel"
                 initial={reducedMotion ? false : { opacity: 0, scale: 0.98, ...offset }}
@@ -120,54 +112,61 @@ export const Tooltip = memo(function Tooltip({
                 exit={reducedMotion ? undefined : { opacity: 0, scale: 0.98, ...offset }}
                 transition={{ duration: reducedMotion ? 0 : 0.16, ease: "easeOut" }}
               >
-                <Card
-                  title=""
-                  description=""
-                  className={cn(
-                    "w-max max-w-full",
-                    title || description
-                      ? "w-64 p-3! text-base"
-                      : "px-3! py-1.5! text-base leading-7",
-                    className,
-                  )}
-                >
-                  <div className="flex items-start gap-3">
-                    {icon && (
-                      <span
-                        aria-hidden="true"
-                        className="flex size-8 shrink-0 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-secondary dark:text-primary"
-                      >
-                        {icon}
-                      </span>
-                    )}
-                    <div className="min-w-0 text-left">
-                      {title && (
-                        <p className="text-base font-medium leading-6 text-foreground">
-                          {title}
-                        </p>
-                      )}
-                      {description && (
-                        <p className={cn("typography-caption", title && "mt-1.5")}>{description}</p>
-                      )}
-                      {content && (
-                        <div className={cn("text-base leading-6", (title || description) && "mt-2")}>
-                          {content}
-                        </div>
-                      )}
-                      {!title &&
-                        !description &&
-                        !content &&
-                        <span className="text-base leading-6">
-                          A little extra context, right when you need it.
-                        </span>}
-                    </div>
-                  </div>
-                </Card>
+                <TooltipCard
+                  title={title}
+                  description={description}
+                  content={content}
+                  icon={icon}
+                  className={className}
+                />
               </m.div>
-            )}
+            ) : null}
           </AnimatePresence>
         </div>
       </div>
     </LazyMotion>
+  );
+});
+
+const TooltipCard = memo(function TooltipCard({
+  title,
+  description,
+  content,
+  icon,
+  className,
+}: TooltipProps) {
+  return (
+    <Card
+      title=""
+      description=""
+      className={cn(
+        "w-max max-w-full",
+        title || description ? "w-64 p-3! text-base" : "px-3! py-1.5! text-base/7",
+        className,
+      )}
+    >
+      <div className="flex items-start gap-3">
+        {icon ? (
+          <span
+            aria-hidden="true"
+            className="flex size-8 shrink-0 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary"
+          >
+            {icon}
+          </span>
+        ) : null}
+        <div className="min-w-0 text-left">
+          {title ? <p className="text-base/6 font-medium text-foreground">{title}</p> : null}
+          {description ? (
+            <p className={cn("typography-caption", title && "mt-1.5")}>{description}</p>
+          ) : null}
+          {content ? (
+            <div className={cn("text-base/6", (title || description) && "mt-2")}>{content}</div>
+          ) : null}
+          {!title && !description && !content && (
+            <span className="text-base/6">A little extra context, right when you need it.</span>
+          )}
+        </div>
+      </div>
+    </Card>
   );
 });

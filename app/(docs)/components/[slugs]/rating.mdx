@@ -1,0 +1,39 @@
+import { Rating } from "@/hangry/components/rating";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="rating" />
+
+<ComponentPreview>
+  <form>
+    <Rating name="experience" label="How was your experience?" defaultValue={4} />
+  </form>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Collect a rating from one to five stars. Select a star or use the arrow keys to change the score.
+
+## Installation
+
+<InstallationMenu name="rating" />
+
+## How to use
+
+Choose a unique `name` for each rating in a form. Omit `defaultValue` to start without a selection. Use `required` to prevent submission until the visitor chooses a score.
+
+```tsx
+import { Rating } from "@/components/hangry-ui/components/rating";
+
+<Rating label="Rate this guide" name="score" required />;
+```
+
+## Reading the score
+
+Read `Number(formData.get("score"))` after form validation. For a controlled field, pass a numeric `value` and update it from `Number(event.currentTarget.value)` in `onChange`.
+
+<DocsDependencies name="rating" />
+
+</DocsReveal>

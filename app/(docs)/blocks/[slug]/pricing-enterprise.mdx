@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { EnterprisePricing } from "@/hangry/blocks/pricing-enterprise";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="pricing-enterprise" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <EnterprisePricing />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Request a tailored quote with team size, contact email and deployment needs.
+
+## Installation
+
+<InstallationMenu name="pricing-enterprise" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `requestQuote`.
+
+```tsx
+import { EnterprisePricing } from "@/components/hangry-ui/blocks/pricing-enterprise";
+
+<EnterprisePricing />;
+```
+
+<DocsDependencies name="pricing-enterprise" />
+
+</DocsReveal>

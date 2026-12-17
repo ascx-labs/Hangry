@@ -1,0 +1,47 @@
+import { HoverCard } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="hover-card" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-sm gap-3">
+      <HoverCard
+        href="/components"
+        label="Hangry UI"
+        description="Explore accessible React components with live previews."
+      />
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Preview a link before opening it.
+
+## Installation
+
+<InstallationMenu name="hover-card" />
+
+Import `@ui-sdk/core/layer.css` before Tailwind in your global stylesheet.
+
+## How to use
+
+Pass a destination and a short summary. Keep essential information on the linked page as well.
+
+```tsx
+import { HoverCard } from "@/components/hangry-ui/components/hover-card";
+
+<HoverCard
+  href="/components"
+  label="Hangry UI"
+  description="Explore accessible React components with live previews."
+/>;
+```
+
+<DocsDependencies name="hover-card" />
+
+</DocsReveal>

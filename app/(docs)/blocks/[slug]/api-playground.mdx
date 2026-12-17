@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { APIPlayground } from "@/hangry/blocks/api-playground";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="api-playground" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <APIPlayground />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Inspect JSON requests and responses using a local example endpoint.
+
+## Installation
+
+<InstallationMenu name="api-playground" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Optional props include `request`.
+
+```tsx
+import { APIPlayground } from "@/components/hangry-ui/blocks/api-playground";
+
+<APIPlayground />;
+```
+
+<DocsDependencies name="api-playground" />
+
+</DocsReveal>

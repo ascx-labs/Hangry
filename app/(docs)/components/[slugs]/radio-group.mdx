@@ -1,0 +1,52 @@
+import { RadioGroup } from "@/hangry/components/radio-group";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+
+<DocsHeader name="radio-group" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <RadioGroup
+      className="w-fit"
+      name="frequency"
+      legend="Email frequency"
+      defaultValue="weekly"
+      options={[
+        { value: "daily", label: "Daily digest" },
+        { value: "weekly", label: "Weekly summary" },
+        { value: "monthly", label: "Monthly highlights" },
+      ]}
+    />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+A labeled set of mutually exclusive choices with native arrow-key navigation.
+
+## Installation
+
+<InstallationMenu name="radio-group" />
+
+## How to use
+
+Use a unique `name` per group in a form and a distinct value per option. Tab into the group and use the arrow keys to change the selection. Pass `value` and `onChange` for controlled use.
+
+```tsx
+import { RadioGroup } from "@/components/hangry-ui/components/radio-group";
+
+<RadioGroup
+  className="w-full max-w-xs"
+  name="frequency"
+  legend="Email frequency"
+  defaultValue="weekly"
+  options={[
+    { value: "daily", label: "Daily digest" },
+    { value: "weekly", label: "Weekly summary" },
+    { value: "monthly", label: "Monthly highlights" },
+  ]}
+/>;
+```
+
+</DocsReveal>

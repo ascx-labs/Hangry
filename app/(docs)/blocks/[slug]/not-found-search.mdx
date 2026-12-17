@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { Search404 } from "@/hangry/blocks/not-found-search";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="not-found-search" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <Search404 />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Filter suggested destinations while recovering from a missing link.
+
+## Installation
+
+<InstallationMenu name="not-found-search" />
+
+## How to use
+
+Render this block in `app/not-found.tsx` and set `homeHref` to your recovery route.
+
+Optional props include `homeHref`.
+
+```tsx
+import { Search404 } from "@/components/hangry-ui/blocks/not-found-search";
+
+<Search404 />;
+```
+
+<DocsDependencies name="not-found-search" />
+
+</DocsReveal>

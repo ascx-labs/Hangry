@@ -1,0 +1,33 @@
+import { ShaderPlayground } from "@/components/registry/shader-playground";
+import { BlackHoleBackground } from "@/hangry/shader/black-hole-background";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="black-hole-background" />
+
+<ShaderPlayground name="black-hole-background" componentName="BlackHoleBackground" effect={BlackHoleBackground} />
+
+<DocsReveal stagger>
+
+A hot accretion disk curves around a dark gravitational lens.
+
+## Installation
+
+<InstallationMenu name="black-hole-background" />
+
+## How to use
+
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input. Set `tint` to a six-digit hex color to customize the palette.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { BlackHoleBackground } from "@/components/hangry-ui/shader/black-hole-background";
+
+<BlackHoleBackground speed={0.8} className="min-h-96" />;
+```
+
+<DocsDependencies name="black-hole-background" />
+
+</DocsReveal>

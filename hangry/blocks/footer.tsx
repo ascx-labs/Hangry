@@ -48,8 +48,7 @@ export const Footer = memo(function Footer({
       data-layout="columns"
       className={cn("w-full border border-border bg-background text-foreground", className)}
     >
-      {callout && (
-        <div className="border-b border-border p-6 sm:p-8">
+      {callout ? <div className="border-b border-border p-6 sm:p-8">
           <Card
             title={callout.title}
             description={callout.description}
@@ -66,8 +65,7 @@ export const Footer = memo(function Footer({
               )
             }
           />
-        </div>
-      )}
+        </div> : null}
       <div className={cn("gap-10 p-6 sm:p-8", "grid md:grid-cols-[1.5fr_2fr]")}>
         <div>
           <a
@@ -76,18 +74,16 @@ export const Footer = memo(function Footer({
           >
             {brand}
           </a>
-          {<p className={`mt-3 max-w-sm typography-body`}>{description}</p>}
-          {
-            <div className="mt-4">
+          <p className="mt-3 max-w-sm typography-body">{description}</p>
+          <div className="mt-4">
               <Badge variant="success">Open source</Badge>
             </div>
-          }
           {children}
         </div>
         <div className="grid grid-cols-2 gap-8">
           {groups.map((group) => (
             <nav key={group.title} aria-label={group.title}>
-              {<h3 className={`mb-4 typography-subsection-title`}>{group.title}</h3>}
+              <h3 className="mb-4 typography-subsection-title">{group.title}</h3>
               <ul className="space-y-3">
                 {group.links.map((link) => (
                   <li key={link.href}>
@@ -106,15 +102,18 @@ export const Footer = memo(function Footer({
       </div>
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border px-6 py-4 text-xs text-muted-foreground sm:px-8">
         <span>{copyright}</span>
-        {githubHref && (
-          <a
+        {githubHref ? <a
             href={githubHref}
             className="inline-flex min-h-9 items-center gap-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
           >
-            <GitHubDark className="invert dark:invert-0" width={16} height={16} aria-hidden="true" />
+            <GitHubDark
+              className="invert dark:invert-0"
+              width={16}
+              height={16}
+              aria-hidden="true"
+            />
             GitHub
-          </a>
-        )}
+          </a> : null}
       </div>
     </footer>
   );

@@ -45,22 +45,22 @@ const statuses = {
 };
 
 const styles = {
-  pending: "bg-orange-500/10 text-orange-700 dark:text-orange-400",
-  "in-progress": "bg-sky-500/10 text-sky-700 dark:text-sky-400",
-  submitted: "bg-violet-500/10 text-violet-700 dark:text-violet-400",
-  "in-review": "bg-yellow-500/10 text-yellow-700 dark:text-yellow-400",
-  success: "bg-green-500/10 text-green-700 dark:text-green-400",
-  failed: "bg-red-500/10 text-red-700 dark:text-red-400",
-  expired: "bg-neutral-500/10 text-neutral-700 dark:text-neutral-400",
-  neutral: "bg-neutral-500/10 text-neutral-700 dark:text-neutral-400",
-  info: "bg-sky-500/10 text-sky-700 dark:text-sky-400",
-  warning: "bg-amber-500/10 text-amber-700 dark:text-amber-400",
-  error: "bg-red-500/10 text-red-700 dark:text-red-400",
-  blue: "bg-blue-500/10 text-blue-700 dark:text-blue-400",
-  purple: "bg-purple-500/10 text-purple-700 dark:text-purple-400",
-  pink: "bg-pink-500/10 text-pink-700 dark:text-pink-400",
-  teal: "bg-teal-500/10 text-teal-700 dark:text-teal-400",
-  orange: "bg-orange-500/10 text-orange-700 dark:text-orange-400",
+  pending: "bg-tone-orange/10 text-tone-orange",
+  "in-progress": "bg-info/10 text-info",
+  submitted: "bg-tone-violet/10 text-tone-violet",
+  "in-review": "bg-tone-yellow/10 text-tone-yellow",
+  success: "bg-success/10 text-success",
+  failed: "bg-destructive/10 text-destructive",
+  expired: "bg-muted text-foreground",
+  neutral: "bg-muted text-foreground",
+  info: "bg-info/10 text-info",
+  warning: "bg-warning/10 text-warning",
+  error: "bg-destructive/10 text-destructive",
+  blue: "bg-tone-blue/10 text-tone-blue",
+  purple: "bg-tone-purple/10 text-tone-purple",
+  pink: "bg-tone-pink/10 text-tone-pink",
+  teal: "bg-tone-teal/10 text-tone-teal",
+  orange: "bg-tone-orange/10 text-tone-orange",
 };
 
 export const Badge = memo(function Badge({
@@ -80,10 +80,10 @@ export const Badge = memo(function Badge({
       viewport={{ once: true, amount: 0.5 }}
       whileHover={reducedMotion ? undefined : { y: -2, scale: 1.03 }}
       transition={{ duration: reducedMotion ? 0 : 0.35, ease: "easeOut" }}
-      className={`inline-flex items-center gap-2 rounded-lg surface-raised surface-status px-3 py-2 typography-label ${styles[variant]} ${className}`}
+      className={`inline-flex items-center gap-2 rounded-lg surface-raised px-3 py-2 typography-label surface-status ${styles[variant]} ${className}`}
       {...props}
     >
-      {Icon && <Icon aria-hidden="true" className="size-[1.15em] shrink-0" strokeWidth={2.25} />}
+      {Icon ? <Icon aria-hidden="true" className="size-[1.15em] shrink-0" strokeWidth={2.25} /> : null}
       {children ?? status?.label ?? "New release"}
     </motion.span>
   );

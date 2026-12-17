@@ -67,12 +67,118 @@ export const Outline = memo(function Outline({
   className = "",
   ...props
 }: OutlineProps) {
+  const {
+    activeId,
+    indicatorId,
+    links,
+    reducedMotion,
+    pathname,
+    activeIndex,
+    tabStop,
+    handleKeyDown,
+    activate,
+  } = useOutlineNavigation(items, onNavigate);
+  const trackProgress = (activeIndex + 1) / Math.max(items.length, 1);
+  const isSidebar = variant === "sidebar";
+  const focusStyle = isSidebar
+    ? "focus-visible:outline-sidebar-ring"
+    : "focus-visible:outline-ring";
+  const activeStyle = isSidebar
+    ? "font-medium text-sidebar-foreground"
+    : "font-medium text-foreground";
+  const inactiveStyle = isSidebar
+    ? "text-muted-foreground hover:text-sidebar-foreground"
+    : "text-muted-foreground hover:text-foreground";
+  return (
+    <LazyMotion features={domMax} strict>
+      <nav aria-label={title} className={`w-56 ${className}`} {...props}>
+        <h2
+          className={`mb-3 typography-label ${variant === "sidebar" ? "text-muted-foreground/80" : ""}`}
+        >
+          {title}
+        </h2>
+        <div className="relative">
+          {track === "trail" && (
+            <Trail items={items} trackProgress={trackProgress} reducedMotion={reducedMotion} />
+          )}
+          <m.ul
+            initial={variant === "sidebar" && !reducedMotion ? "hidden" : false}
+            animate={variant === "sidebar" ? "visible" : undefined}
+            variants={{
+              hidden: { opacity: 0 },
+              visible: { opacity: 1, transition: { staggerChildren: reducedMotion ? 0 : 0.035 } },
+            }}
+            className={`relative space-y-1 ${track === "trail" || variant === "sidebar" ? "" : "before:absolute before:inset-y-0 before:left-0 before:w-px before:bg-border before:content-['']"}`}
+          >
+            {items.map((item, index) => {
+              const { current, indent, active } = getItemState(item, pathname, activeId);
+              return (
+                <m.li
+                  key={item.id}
+                  variants={{
+                    hidden: { opacity: 0, y: reducedMotion ? 0 : 4 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: reducedMotion ? 0 : 0.14 },
+                    },
+                  }}
+                  className={`relative min-h-8 ${track === "trail" ? indent : "pl-4"}`}
+                >
+                  {active && track !== "trail" ? (
+                    <m.span
+                      layoutId={`outline-indicator-${indicatorId}`}
+                      aria-hidden="true"
+                      transition={{ duration: reducedMotion ? 0 : 0.22, ease: "easeOut" }}
+                      className="absolute inset-y-0 left-0 z-10 w-0.5 bg-primary"
+                    />
+                  ) : null}
+                  <Link
+                    ref={(element) => {
+                      links.current[index] = element;
+                    }}
+                    href={item.href ?? `#${encodeURIComponent(item.id)}`}
+                    aria-current={active ? current : undefined}
+                    tabIndex={tabStop === item.id ? 0 : -1}
+                    onClick={(event) => {
+                      if (item.href) {
+                        if (
+                          !event.defaultPrevented &&
+                          !event.metaKey &&
+                          !event.ctrlKey &&
+                          !event.altKey &&
+                          !event.shiftKey
+                        )
+                          onNavigate?.();
+                        return;
+                      }
+                      event.preventDefault();
+                      activate(item);
+                    }}
+                    onKeyDown={(event) => handleKeyDown(event, index)}
+                    className={`flex min-h-8 items-center text-sm/6 focus-visible:outline-2 focus-visible:outline-offset-2 ${focusStyle} ${active ? activeStyle : inactiveStyle}`}
+                  >
+                    {item.label}
+                  </Link>
+                </m.li>
+              );
+            })}
+          </m.ul>
+        </div>
+      </nav>
+    </LazyMotion>
+  );
+});
+
+function useOutlineNavigation(items: OutlineItem[], onNavigate: OutlineProps["onNavigate"]) {
   const [activeId, setActiveId] = useState(items[0]?.id ?? "");
-  const [focusedId, setFocusedId] = useState<string | null>(null);
+  const [focus, setFocus] = useState<{ path: string; id: string }>();
+  const pathname = usePathname();
+  const focusedId = focus?.path === pathname ? focus.id : undefined;
   const links = useRef<Array<HTMLAnchorElement | null>>([]);
   const indicatorId = useId();
   const reducedMotion = useReducedMotion();
-  const pathname = usePathname();
+
   const router = useRouter();
   const routeNavigation = items.some((item) => item.href);
   const routeIndex = items.findIndex(
@@ -82,15 +188,6 @@ export const Outline = memo(function Outline({
     0,
     routeIndex >= 0 ? routeIndex : items.findIndex((item) => item.id === activeId),
   );
-  const trackProgress = (activeIndex + 1) / Math.max(items.length, 1);
-  const {
-    path: outlineTrailPath,
-    totalHeight: outlineTrailHeight,
-    endX: outlineTrailEndX,
-    endY: outlineTrailEndY,
-  } = getOutlineTrailPath(items);
-
-  useEffect(() => setFocusedId(null), [pathname]);
 
   useEffect(() => {
     if (routeNavigation) return;
@@ -113,7 +210,7 @@ export const Outline = memo(function Outline({
       frame = requestAnimationFrame(updateActive);
     };
 
-    updateActive();
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
@@ -139,7 +236,7 @@ export const Outline = memo(function Outline({
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLAnchorElement>, index: number) {
-    let nextIndex = index;
+    let nextIndex: number;
     if (event.key === "ArrowDown") nextIndex = Math.min(items.length - 1, index + 1);
     else if (event.key === "ArrowUp") nextIndex = Math.max(0, index - 1);
     else if (event.key === "Home") nextIndex = 0;
@@ -152,135 +249,82 @@ export const Outline = memo(function Outline({
 
     event.preventDefault();
     setActiveId(items[nextIndex].id);
-    setFocusedId(items[nextIndex].id);
+    setFocus({ path: pathname, id: items[nextIndex].id });
     links.current[nextIndex]?.focus();
   }
 
+  const tabStop = routeNavigation ? (focusedId ?? items[activeIndex]?.id) : activeId;
+  return {
+    activeId,
+    indicatorId,
+    links,
+    reducedMotion,
+    pathname,
+    activeIndex,
+    tabStop,
+    handleKeyDown,
+    activate,
+  };
+}
+
+const Trail = memo(function Trail({
+  items,
+  trackProgress,
+  reducedMotion,
+}: {
+  items: OutlineItem[];
+  trackProgress: number;
+  reducedMotion: boolean | null;
+}) {
+  const {
+    path: outlineTrailPath,
+    totalHeight: outlineTrailHeight,
+    endX: outlineTrailEndX,
+    endY: outlineTrailEndY,
+  } = getOutlineTrailPath(items);
+
   return (
-    <LazyMotion features={domMax} strict>
-      <nav aria-label={title} className={`w-56 ${className}`} {...props}>
-        <h2
-          className={`mb-3 typography-label ${variant === "sidebar" ? "text-muted-foreground/80" : ""}`}
-        >
-          {title}
-        </h2>
-        <div className="relative">
-          {track === "trail" && (
-            <>
-              <svg
-                aria-hidden="true"
-                viewBox={`0 0 ${outlineTrailWidth} ${outlineTrailHeight}`}
-                preserveAspectRatio="none"
-                className="pointer-events-none absolute inset-y-0 left-0 h-full w-[24.5px] overflow-visible"
-              >
-                <path d={outlineTrailPath} className="stroke-border" strokeWidth="1" fill="none" />
-                <circle cx="8.5" cy="4" r="4" className="fill-foreground" />
-                <circle
-                  cx={outlineTrailEndX}
-                  cy={outlineTrailEndY}
-                  r="4"
-                  className="fill-foreground"
-                />
-              </svg>
-              <m.svg
-                aria-hidden="true"
-                viewBox={`0 0 ${outlineTrailWidth} ${outlineTrailHeight}`}
-                preserveAspectRatio="none"
-                className="pointer-events-none absolute inset-y-0 left-0 h-full w-[24.5px] overflow-visible"
-                initial={false}
-                transition={{ duration: reducedMotion ? 0 : 0.22, ease: "easeOut" }}
-              >
-                <m.path
-                  d={outlineTrailPath}
-                  className="stroke-foreground"
-                  strokeWidth="1"
-                  fill="none"
-                  pathLength="1"
-                  strokeDasharray={`${trackProgress} 1`}
-                  initial={false}
-                  animate={{ strokeDasharray: `${trackProgress} 1` }}
-                  transition={{ duration: reducedMotion ? 0 : 0.22, ease: "easeOut" }}
-                />
-              </m.svg>
-            </>
-          )}
-          <m.ul
-            initial={variant === "sidebar" && !reducedMotion ? "hidden" : false}
-            animate={variant === "sidebar" ? "visible" : undefined}
-            variants={{
-              hidden: { opacity: 0 },
-              visible: { opacity: 1, transition: { staggerChildren: reducedMotion ? 0 : 0.035 } },
-            }}
-            className={`relative space-y-1 ${track === "trail" || variant === "sidebar" ? "" : "before:absolute before:inset-y-0 before:left-0 before:w-px before:bg-border before:content-['']"}`}
-          >
-            {items.map((item, index) => {
-              const active = item.href
-                ? pathname === item.href || pathname.startsWith(`${item.href}/`)
-                : item.id === activeId;
-              return (
-                <m.li
-                  key={item.id}
-                  variants={{
-                    hidden: { opacity: 0, y: reducedMotion ? 0 : 4 },
-                    visible: {
-                      opacity: 1,
-                      y: 0,
-                      transition: { duration: reducedMotion ? 0 : 0.14 },
-                    },
-                  }}
-                  className={`relative min-h-8 ${track === "trail" ? (item.indent ? "pl-14" : "pl-8") : "pl-4"}`}
-                >
-                  {active && track !== "trail" && (
-                    <m.span
-                      layoutId={`outline-indicator-${indicatorId}`}
-                      aria-hidden="true"
-                      transition={{ duration: reducedMotion ? 0 : 0.22, ease: "easeOut" }}
-                      className="absolute inset-y-0 left-0 z-10 w-0.5 bg-primary"
-                    />
-                  )}
-                  <Link
-                    ref={(element) => {
-                      links.current[index] = element;
-                    }}
-                    href={item.href ?? `#${encodeURIComponent(item.id)}`}
-                    aria-current={active ? (item.href ? "page" : "location") : undefined}
-                    tabIndex={
-                      (routeNavigation
-                        ? (focusedId ??
-                          items.find(
-                            (entry) =>
-                              entry.href === pathname || pathname.startsWith(`${entry.href}/`),
-                          )?.id)
-                        : activeId) === item.id
-                        ? 0
-                        : -1
-                    }
-                    onClick={(event) => {
-                      if (item.href) {
-                        if (
-                          !event.defaultPrevented &&
-                          !event.metaKey &&
-                          !event.ctrlKey &&
-                          !event.altKey &&
-                          !event.shiftKey
-                        )
-                          onNavigate?.();
-                        return;
-                      }
-                      event.preventDefault();
-                      activate(item);
-                    }}
-                    onKeyDown={(event) => handleKeyDown(event, index)}
-                    className={`flex min-h-8 items-center text-sm leading-6 focus-visible:outline-2 focus-visible:outline-offset-2 ${variant === "sidebar" ? "focus-visible:outline-sidebar-ring" : "focus-visible:outline-ring"} ${active ? `font-medium ${variant === "sidebar" ? "text-sidebar-foreground" : "text-foreground"}` : `text-muted-foreground ${variant === "sidebar" ? "hover:text-sidebar-foreground" : "hover:text-foreground"}`}`}
-                  >
-                    {item.label}
-                  </Link>
-                </m.li>
-              );
-            })}
-          </m.ul>
-        </div>
-      </nav>
-    </LazyMotion>
+    <>
+      <svg
+        aria-hidden="true"
+        viewBox={`0 0 ${outlineTrailWidth} ${outlineTrailHeight}`}
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-y-0 left-0 h-full w-[24.5px] overflow-visible"
+      >
+        <path d={outlineTrailPath} className="stroke-border" strokeWidth="1" fill="none" />
+        <circle cx="8.5" cy="4" r="4" className="fill-foreground" />
+        <circle cx={outlineTrailEndX} cy={outlineTrailEndY} r="4" className="fill-foreground" />
+      </svg>
+      <m.svg
+        aria-hidden="true"
+        viewBox={`0 0 ${outlineTrailWidth} ${outlineTrailHeight}`}
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-y-0 left-0 h-full w-[24.5px] overflow-visible"
+        initial={false}
+        transition={{ duration: reducedMotion ? 0 : 0.22, ease: "easeOut" }}
+      >
+        <m.path
+          d={outlineTrailPath}
+          className="stroke-foreground"
+          strokeWidth="1"
+          fill="none"
+          pathLength="1"
+          strokeDasharray={`${trackProgress} 1`}
+          initial={false}
+          animate={{ strokeDasharray: `${trackProgress} 1` }}
+          transition={{ duration: reducedMotion ? 0 : 0.22, ease: "easeOut" }}
+        />
+      </m.svg>
+    </>
   );
 });
+
+function getItemState(item: OutlineItem, pathname: string, activeId: string) {
+  return {
+    current: item.href ? ("page" as const) : ("location" as const),
+    indent: item.indent ? "pl-14" : "pl-8",
+    active: item.href
+      ? pathname === item.href || pathname.startsWith(`${item.href}/`)
+      : item.id === activeId,
+  };
+}

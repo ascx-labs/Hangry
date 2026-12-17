@@ -24,9 +24,11 @@ A sweeping blue-white light ray with a soft glow and fading trail.
 import { RayFieldBackground } from "@/components/hangry-ui/shader/ray-field-background";
 
 <RayFieldBackground className="grid place-items-center p-12">
-  <h2 className="typography-section-title text-white">Follow the light.</h2>
+  <h2 className="typography-section-title text-on-media">Follow the light.</h2>
 </RayFieldBackground>;
 ```
+
+Set `intensity` from 0 to 2 to control the beam and trail. The default is 1. At 0 only the background remains. Set `speed={0}` for a still frame or `interactive={false}` to disable pointer tracking.
 
 <DocsDependencies name="ray-field-background" />
 

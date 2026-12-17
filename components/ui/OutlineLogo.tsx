@@ -1,7 +1,7 @@
 import type { SVGProps } from "react";
 import { cn } from "@/lib/cn";
 
-export default function OutlineLogo({ className, ...props }: SVGProps<SVGSVGElement>) {
+export default function OutlineLogo({ className, ...props }: Readonly<SVGProps<SVGSVGElement>>) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -10,7 +10,6 @@ export default function OutlineLogo({ className, ...props }: SVGProps<SVGSVGElem
       stroke="currentColor"
       strokeWidth={1}
       strokeLinejoin="round"
-      role="img"
       aria-label="Hangry UI mascot"
       className={cn("text-border transition-colors duration-300 hover:text-primary", className)}
       {...props}

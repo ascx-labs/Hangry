@@ -1,0 +1,33 @@
+import { ShaderPlayground } from "@/components/registry/shader-playground";
+import { GlassWordmark } from "@/hangry/shader/glass-wordmark";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="glass-wordmark" />
+
+<ShaderPlayground images={1} name="glass-wordmark" componentName="GlassWordmark" effect={GlassWordmark} />
+
+<DocsReveal stagger>
+
+Beveled edges catch a moving reflection across the logo.
+
+## Installation
+
+<InstallationMenu name="glass-wordmark" />
+
+## How to use
+
+Pass a transparent wordmark URL with `src` and use `alt` for its accessible name. Set `tint` to a six-digit hex color to customize the palette. Use `speed` and `intensity` to adjust timing and brightness.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { GlassWordmark } from "@/components/hangry-ui/shader/glass-wordmark";
+
+<GlassWordmark />;
+```
+
+<DocsDependencies name="glass-wordmark" />
+
+</DocsReveal>

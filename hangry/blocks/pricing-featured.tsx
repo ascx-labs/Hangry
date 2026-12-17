@@ -30,7 +30,7 @@ export const PricingFeatured = memo(function PricingFeatured({
       description: "For trying the essentials.",
       price: "$0",
       features: ["Core components", "One project", "Community support"],
-      href: "/signup",
+      href: "/blocks/signup",
       label: "Start free",
     },
     {
@@ -38,7 +38,7 @@ export const PricingFeatured = memo(function PricingFeatured({
       description: "For teams ready to move faster.",
       price: "$24",
       features: ["Everything in Free", "Unlimited projects", "Priority support"],
-      href: "/signup?plan=pro",
+      href: "/blocks/signup?plan=pro",
       label: "Choose Pro",
       featured: true,
     },
@@ -79,7 +79,7 @@ export const PricingFeatured = memo(function PricingFeatured({
               <div>
                 <div className="flex items-center gap-3">
                   <h3 className="typography-subsection-title">{plan.name}</h3>
-                  {plan.featured && <Badge variant="info">Recommended</Badge>}
+                  {plan.featured ? <Badge variant="info">Recommended</Badge> : null}
                 </div>
                 <p className="mt-2 typography-body">{plan.description}</p>
                 <p className="mt-5">
@@ -90,7 +90,7 @@ export const PricingFeatured = memo(function PricingFeatured({
               <ul className="space-y-3 text-sm">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2">
-                    <Check size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-secondary dark:text-primary" />
+                    <Check size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-primary" />
                     {feature}
                   </li>
                 ))}

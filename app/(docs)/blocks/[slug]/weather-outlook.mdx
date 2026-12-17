@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { WeatherOutlook } from "@/hangry/blocks/weather-outlook";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="weather-outlook" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <WeatherOutlook />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Inspect an hourly forecast and change temperature units.
+
+## Installation
+
+<InstallationMenu name="weather-outlook" />
+
+## How to use
+
+The example forecast is fictional. Pass hourly data in Celsius with precipitation probability as a percentage.
+
+Optional props include `city`, `forecast`.
+
+```tsx
+import { WeatherOutlook } from "@/components/hangry-ui/blocks/weather-outlook";
+
+<WeatherOutlook />;
+```
+
+<DocsDependencies name="weather-outlook" />
+
+</DocsReveal>

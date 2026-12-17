@@ -38,8 +38,7 @@ const CommandDemo = memo(function CommandDemo() {
       <Button
         ref={triggerRef}
         variant="ghost"
-        className="gap-2 px-2 focus:outline-none! focus-visible:outline-none! focus-visible:ring-0 focus-visible:brightness-125"
-        aria-label="Open command menu"
+        className="gap-2 px-2"
         aria-haspopup="dialog"
         aria-controls={id}
         aria-keyshortcuts="Meta+K Control+K"
@@ -48,12 +47,12 @@ const CommandDemo = memo(function CommandDemo() {
           setOpen(true);
         }}
       >
-        <Kbd label="⌘" aria-hidden="true" className="min-h-10 min-w-10 text-base" />
-        <Kbd label="+" aria-hidden="true" className="min-h-10 min-w-10 text-base" />
-        <Kbd label="K" aria-hidden="true" className="min-h-10 min-w-10 text-base" />
+        <span className="sr-only">Open command menu</span>
+        <Kbd label="⌘" className="min-h-10 min-w-10 text-base" />
+        <Kbd label="+" className="min-h-10 min-w-10 text-base" />
+        <Kbd label="K" className="min-h-10 min-w-10 text-base" />
       </Button>
-      {loaded && (
-        <Suspense fallback={<output className="sr-only">Loading command menu…</output>}>
+      {loaded ? <Suspense fallback={<output className="sr-only">Loading command menu…</output>}>
           <CommandDialog
             id={id}
             open={open}
@@ -61,13 +60,10 @@ const CommandDemo = memo(function CommandDemo() {
             onClosed={() => triggerRef.current?.focus()}
             onSelect={(item) => setSelected(item.label)}
           />
-        </Suspense>
-      )}
-      {selected && (
-        <output className="block text-center text-sm text-muted-foreground">
+        </Suspense> : null}
+      {selected ? <output className="block text-center text-sm text-muted-foreground">
           Selected: {selected}
-        </output>
-      )}
+        </output> : null}
     </div>
   );
 });

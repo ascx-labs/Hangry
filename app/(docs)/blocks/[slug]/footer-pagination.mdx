@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { ChapterFooter } from "@/hangry/blocks/footer-pagination";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="footer-pagination" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <ChapterFooter />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Navigate to adjacent chapters and see progress through a guide.
+
+## Installation
+
+<InstallationMenu name="footer-pagination" />
+
+## How to use
+
+Set the zero-based chapter index. The first and last chapters omit the unavailable direction.
+
+Optional props include `brand`, `chapters`, `index`.
+
+```tsx
+import { ChapterFooter } from "@/components/hangry-ui/blocks/footer-pagination";
+
+<ChapterFooter />;
+```
+
+<DocsDependencies name="footer-pagination" />
+
+</DocsReveal>

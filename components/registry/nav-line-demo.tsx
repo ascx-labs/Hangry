@@ -31,16 +31,20 @@ export default function NavLineDemo() {
   return (
     <div className="relative h-96 w-full max-w-2xl border border-border bg-background">
       <NavLine items={items} variant="contained" scrollRootRef={root} />
-      <div ref={root} className="h-full overflow-y-auto overscroll-contain">
+      <div
+        ref={root}
+        tabIndex={0}
+        className="h-full overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+      >
         {sections.map((section, index) => (
           <section
             key={section.label}
             id={items[index].id}
-            className="flex min-h-80 flex-col justify-center gap-4 border-b border-border py-10 pl-24 pr-6 last:border-0"
+            className="flex min-h-80 flex-col justify-center gap-4 border-b border-border py-10 pr-6 pl-24 last:border-0"
           >
             <span className="text-xs text-muted-foreground">0{index + 1}</span>
-            <h2 className={"typography-section-title"}>{section.label}</h2>
-            <p className={`max-w-sm typography-body`}>{section.description}</p>
+            <h2 className="typography-section-title">{section.label}</h2>
+            <p className="max-w-sm typography-body">{section.description}</p>
           </section>
         ))}
       </div>

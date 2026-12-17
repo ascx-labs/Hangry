@@ -18,12 +18,10 @@ const DocsHeader = memo(function DocsHeader({
   const title = titleOverride ?? item.title;
   return (
     <header className="max-w-7xl!">
-      {showActions && (
-        <div data-preview-actions className="flex justify-end">
+      {showActions ? <div data-preview-actions className="flex justify-end">
           <InstallActions name={name} />
-        </div>
-      )}
-      {showTitleDescription && <h1 className="mb-8 typography-page-title text-4xl">{title}</h1>}
+        </div> : null}
+      {showTitleDescription ? <h1 className="mb-8 typography-page-title text-4xl">{title}</h1> : null}
     </header>
   );
 });

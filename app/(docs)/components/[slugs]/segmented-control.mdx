@@ -1,0 +1,52 @@
+import { SegmentedControl } from "@/hangry/components/segmented-control";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="segmented-control" />
+
+<ComponentPreview>
+  <form>
+    <SegmentedControl
+      label="Reporting period"
+      name="period"
+      defaultValue="week"
+      options={[
+        { value: "day", label: "Day" },
+        { value: "week", label: "Week" },
+        { value: "month", label: "Month" },
+      ]}
+    />
+  </form>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Choose one setting from a short list. Tab into the group and use arrow keys to move between available choices.
+
+## Installation
+
+<InstallationMenu name="segmented-control" />
+
+## How to use
+
+Give each option a unique `value` and a visible `label`. Use `defaultValue` for a native form or combine `value` and `onChange` for a controlled selection.
+
+```tsx
+import { SegmentedControl } from "@/components/hangry-ui/components/segmented-control";
+
+<SegmentedControl
+  label="Billing cycle"
+  name="billing"
+  defaultValue="monthly"
+  options={[
+    { value: "monthly", label: "Monthly" },
+    { value: "yearly", label: "Yearly" },
+  ]}
+/>;
+```
+
+<DocsDependencies name="segmented-control" />
+
+</DocsReveal>

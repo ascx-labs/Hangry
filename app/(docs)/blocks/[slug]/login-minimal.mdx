@@ -16,7 +16,7 @@ import DocsDependencies from "@/components/registry/docs-dependencies";
 <DocsHeader name="login-minimal" />
 
 <ComponentPreview id="login-minimal" className="h-full w-full">
-  <LoginMinimal showSocial={false} />
+  <LoginMinimal termsHref="" helpHref="" forgotPasswordHref="/blocks/forgot-password" showSocial={false} />
 </ComponentPreview>
 
 <DocsReveal stagger>
@@ -48,7 +48,7 @@ export function SignIn(
 
 ## Props
 
-<Table className="min-w-[40rem]">
+<Table className="min-w-160">
   <TableHeader>
     <TableRow>
       <TableHead>Prop</TableHead>

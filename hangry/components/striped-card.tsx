@@ -23,25 +23,25 @@ export const StripedCard = memo(function StripedCard({
   return (
     <div
       data-slot="striped-card"
-      className={cn("relative mx-auto min-w-0 w-72 max-w-full", className)}
+      className={cn("relative mx-auto w-72 max-w-full min-w-0", className)}
       {...props}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div
           style={stripes}
-          className="absolute inset-y-[-30%] -left-10 w-8 mask-t-from-90% mask-b-from-90%"
+          className="absolute inset-y-[-30%] -left-10 w-8 mask-y-from-90%"
         />
         <div
           style={stripes}
-          className="absolute inset-y-[-30%] -right-10 w-8 mask-t-from-90% mask-b-from-90%"
+          className="absolute inset-y-[-30%] -right-10 w-8 mask-y-from-90%"
         />
         <div
           style={stripes}
-          className="absolute inset-x-[-30%] -top-10 h-8 mask-r-from-90% mask-l-from-90%"
+          className="absolute inset-x-[-min(30%,2.5rem)] -top-10 h-8 mask-x-from-90%"
         />
         <div
           style={stripes}
-          className="absolute inset-x-[-30%] -bottom-10 h-8 mask-r-from-90% mask-l-from-90%"
+          className="absolute inset-x-[-min(30%,2.5rem)] -bottom-10 h-8 mask-x-from-90%"
         />
       </div>
       <Card title="" description="" className="relative w-full! max-w-none! overflow-hidden p-0!">
@@ -56,7 +56,7 @@ export const StripedCard = memo(function StripedCard({
               height={320}
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover"
+              className="size-full object-cover"
             />
           )}
         </AspectRatio>

@@ -1,0 +1,33 @@
+import { ShaderPlayground } from "@/components/registry/shader-playground";
+import { LaserScanWordmark } from "@/hangry/shader/laser-scan-wordmark";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="laser-scan-wordmark" />
+
+<ShaderPlayground images={1} name="laser-scan-wordmark" componentName="LaserScanWordmark" effect={LaserScanWordmark} />
+
+<DocsReveal stagger>
+
+A narrow beam sweeps across the logo and lights the contours.
+
+## Installation
+
+<InstallationMenu name="laser-scan-wordmark" />
+
+## How to use
+
+Pass a transparent wordmark URL with `src` and use `alt` for its accessible name. Set `tint` to a six-digit hex color to customize the palette. Use `speed` and `intensity` to adjust timing and brightness.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { LaserScanWordmark } from "@/components/hangry-ui/shader/laser-scan-wordmark";
+
+<LaserScanWordmark />;
+```
+
+<DocsDependencies name="laser-scan-wordmark" />
+
+</DocsReveal>

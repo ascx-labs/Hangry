@@ -1,0 +1,37 @@
+import { ShaderPlayground } from "@/components/registry/shader-playground";
+import { GravitySandbox } from "@/hangry/shader/gravity-sandbox";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="gravity-sandbox" />
+
+<ShaderPlayground name="gravity-sandbox" componentName="GravitySandbox" effect={GravitySandbox} />
+
+<DocsReveal stagger>
+
+Click to add a satellite with tangential velocity. The central mass bends each orbit. The oldest satellite is replaced after twelve launches.
+
+## Installation
+
+<InstallationMenu name="gravity-sandbox" />
+
+## How to use
+
+Adjust `speed` (default 1) or `intensity` (0–2, default 1). Set `speed={0}` to pause time and `interactive={false}` to disable pointer input. Set `tint` to a six-digit hex color to customize the palette.
+
+Use `zoom` to adjust scale and `grain` (0–1) to add film texture.
+
+The simulation keeps its state while you resize. Reload to start from the initial seed.
+
+The WebGPU effect uses a still frame for reduced motion and a static fallback when WebGPU is unavailable.
+
+```tsx
+import { GravitySandbox } from "@/components/hangry-ui/shader/gravity-sandbox";
+
+<GravitySandbox speed={0.8} className="min-h-96" />;
+```
+
+<DocsDependencies name="gravity-sandbox" />
+
+</DocsReveal>

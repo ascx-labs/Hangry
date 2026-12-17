@@ -1,0 +1,37 @@
+import ComponentPreview from "@/components/registry/component-preview";
+import { PersonalBlog } from "@/hangry/templates/template-personal-blog";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="template-personal-blog" />
+
+<ComponentPreview className="grid-cols-1">
+  <div className="grid w-full min-w-0 grid-cols-1 place-items-center">
+    <PersonalBlog />
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Browse essays, read a featured article and join the newsletter.
+
+## Installation
+
+<InstallationMenu name="template-personal-blog" />
+
+## How to use
+
+The preview uses local sample data. State resets when you reload the page.
+
+Use `brand` to change the journal title. Pass an async `subscribe` callback from a client component to receive the form data. The demo sends no email.
+
+```tsx
+import { PersonalBlog } from "@/components/hangry-ui/templates/template-personal-blog";
+
+<PersonalBlog />;
+```
+
+<DocsDependencies name="template-personal-blog" />
+
+</DocsReveal>

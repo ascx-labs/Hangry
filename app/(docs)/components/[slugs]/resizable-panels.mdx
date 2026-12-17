@@ -1,0 +1,39 @@
+import { ResizablePanels } from "@/components/registry/catalog-previews";
+import ComponentPreview from "@/components/registry/component-preview";
+import DocsHeader from "@/components/registry/docs-header";
+import InstallationMenu from "@/components/registry/installation-menu";
+import DocsDependencies from "@/components/registry/docs-dependencies";
+
+<DocsHeader name="resizable-panels" />
+
+<ComponentPreview>
+  <div className="grid w-full place-items-center">
+    <div className="grid w-full max-w-xl gap-3">
+      <ResizablePanels label="Resize sidebar" start="Files" end="Document preview" />
+    </div>
+  </div>
+</ComponentPreview>
+
+<DocsReveal stagger>
+
+Adjust the space between two panes with the pointer or arrow keys.
+
+## Installation
+
+<InstallationMenu name="resizable-panels" />
+
+Import `@ui-sdk/core/layer.css` before Tailwind in your global stylesheet.
+
+## How to use
+
+Pass content to `start` and `end`. Each pane keeps at least 20 percent of the available width.
+
+```tsx
+import { ResizablePanels } from "@/components/hangry-ui/components/resizable-panels";
+
+<ResizablePanels label="Resize sidebar" start="Files" end="Document preview" />;
+```
+
+<DocsDependencies name="resizable-panels" />
+
+</DocsReveal>
