@@ -92,7 +92,7 @@ export const Lightbox = memo(function Lightbox({
         aria-describedby={caption ? captionId : undefined}
         {...({ closedby: "any" } as { closedby: "any" })}
         onClose={() => setOpen(false)}
-        className="m-auto h-[90dvh] w-[min(92vw,80rem)] max-h-[90dvh] max-w-none overscroll-contain overflow-visible border-0 bg-transparent p-0 text-foreground backdrop:bg-scrim/80 [&::backdrop]:overflow-hidden [&::backdrop]:overscroll-contain"
+        className="m-auto h-[90dvh] w-[min(92vw,80rem)] max-h-[90dvh] max-w-none overscroll-contain overflow-visible border-0 bg-transparent p-0 text-foreground backdrop:bg-scrim/80 backdrop:overflow-hidden backdrop:overscroll-contain"
       >
         <button
           type="button"

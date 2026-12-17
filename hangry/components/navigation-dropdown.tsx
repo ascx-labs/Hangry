@@ -33,7 +33,7 @@ export const NavigationDropdown = memo(function NavigationDropdown({
         <li key={href}>
           <a
             href={href}
-            className="block rounded-md p-3 break-words hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+            className="block rounded-md p-3 wrap-break-word hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
             onClick={() => panel.current?.hidePopover()}
             onKeyDown={(event) => {
               if (!usePopover) return;

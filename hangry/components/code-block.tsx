@@ -273,11 +273,11 @@ const CodeBlockRenderer = memo(function CodeBlockRenderer({
             ? `${packageManager} installation command`
             : `${language || "Plain text"} code`
       }
-      className="flex max-w-full gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden p-4 font-[family-name:var(--font-geist-mono)] text-sm leading-6 focus-visible:outline-2 focus-visible:outline-ring"
+      className="flex max-w-full gap-4 overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden p-4 font-(family-name:--font-geist-mono) text-sm leading-6 focus-visible:outline-2 focus-visible:outline-ring"
     >
       <Highlight prism={Prism} code={code} language={languageId} theme={prismTheme}>
         {({ tokens, getLineProps, getTokenProps }) => (
-          <code className="min-w-max font-[family-name:var(--font-geist-mono)]">
+          <code className="min-w-max font-(family-name:--font-geist-mono)">
             {tokens.map((line, index) => (
               <div key={index} {...getLineProps({ line })} className="flex min-w-full">
                 {showLineNumbers && (
@@ -338,7 +338,7 @@ const CodeLanguageLabel = memo(function CodeLanguageLabel({
   const LanguageIcon = languageIcons[language.toLowerCase()] ?? FileCode;
   return (
     <span
-      className="flex min-w-0 items-center gap-2 font-[family-name:var(--font-geist-mono)] text-sm leading-6"
+      className="flex min-w-0 items-center gap-2 font-(family-name:--font-geist-mono) text-sm leading-6"
       style={commentStyle}
     >
       <span aria-hidden="true">{"//"}</span>

@@ -55,7 +55,7 @@ export const Select = memo(function Select({
               key={option.value}
               value={option.value}
               disabled={option.disabled}
-              className="flex min-h-10 cursor-pointer items-center justify-between gap-2 rounded-md px-3 py-2 text-sm break-words outline-none data-highlighted:bg-muted data-highlighted:text-foreground data-selected:font-medium data-disabled:cursor-not-allowed data-disabled:opacity-50"
+              className="flex min-h-10 cursor-pointer items-center justify-between gap-2 rounded-md px-3 py-2 text-sm wrap-break-word outline-none data-highlighted:bg-muted data-highlighted:text-foreground data-selected:font-medium data-disabled:cursor-not-allowed data-disabled:opacity-50"
             >
               {option.label}
               <SelectItemIndicator>

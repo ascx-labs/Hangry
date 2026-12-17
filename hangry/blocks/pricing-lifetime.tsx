@@ -75,7 +75,7 @@ export const PricingLifetime = memo(function PricingLifetime({
       className={cn("@container w-full", className)}
     >
       <div className="grid gap-4 @2xl:grid-cols-2">
-        <Card className="min-h-[32rem] max-w-none! gap-0 rounded-4xl border border-border p-6 text-card-foreground [background:var(--card)] shadow-none @md:p-8">
+        <Card className="min-h-128 max-w-none! gap-0 rounded-4xl border border-border p-6 text-card-foreground [background:var(--card)] shadow-none @md:p-8">
           <header className="flex flex-wrap items-center justify-between gap-4">
             <div
               role="group"
@@ -136,14 +136,14 @@ export const PricingLifetime = memo(function PricingLifetime({
             </Button>
           )}
         </Card>
-        <Card className="relative isolate min-h-[32rem] max-w-none! gap-0 overflow-hidden rounded-4xl border-0 p-6 text-card-foreground shadow-none @md:p-8 pricing-featured-surface">
+        <Card className="relative isolate min-h-128 max-w-none! gap-0 overflow-hidden rounded-4xl border-0 p-6 text-card-foreground shadow-none @md:p-8 pricing-featured-surface">
           <LinearGradientBackground
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10 min-h-0 border-0 bg-pricing-lifetime!"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle,var(--border)_1px,transparent_1.5px)] bg-size-[12px_12px] [mask-image:linear-gradient(to_bottom,black,transparent_48%)]"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle,var(--border)_1px,transparent_1.5px)] bg-size-[12px_12px] mask-[linear-gradient(to_bottom,black,transparent_48%)]"
           />
           <header className="flex flex-wrap items-center gap-3">
             <h3 className="typography-section-title">Forever</h3>

@@ -30,10 +30,10 @@ export type TooltipProps = {
 };
 
 const positions = {
-  top: "bottom-full left-1/2 -translate-x-1/2 pb-[var(--tooltip-offset)]",
-  right: "left-full top-1/2 -translate-y-1/2 pl-[var(--tooltip-offset)]",
-  bottom: "top-full left-1/2 -translate-x-1/2 pt-[var(--tooltip-offset)]",
-  left: "right-full top-1/2 -translate-y-1/2 pr-[var(--tooltip-offset)]",
+  top: "bottom-full left-1/2 -translate-x-1/2 pb-(--tooltip-offset)",
+  right: "left-full top-1/2 -translate-y-1/2 pl-(--tooltip-offset)",
+  bottom: "top-full left-1/2 -translate-x-1/2 pt-(--tooltip-offset)",
+  left: "right-full top-1/2 -translate-y-1/2 pr-(--tooltip-offset)",
 };
 
 export const Tooltip = memo(function Tooltip({

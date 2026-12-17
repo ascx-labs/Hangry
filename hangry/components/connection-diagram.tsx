@@ -104,7 +104,7 @@ const Branch = memo(function Branch({
         {selected && (
           <span
             role="tooltip"
-            className="absolute left-1/2 top-1/2 z-10 w-max max-w-full -translate-x-1/2 -translate-y-1/2 rounded-md border border-border bg-popover px-2 py-1 text-popover-foreground text-base font-medium break-words"
+            className="absolute left-1/2 top-1/2 z-10 w-max max-w-full -translate-x-1/2 -translate-y-1/2 rounded-md border border-border bg-popover px-2 py-1 text-popover-foreground text-base font-medium wrap-break-word"
           >
             {selected}
           </span>

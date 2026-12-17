@@ -82,7 +82,7 @@ export const CardStack = memo(function CardStack({
                 variant="ghost"
                 aria-pressed={depth === 0}
                 onClick={() => setSelectedId(item.id)}
-                className="absolute inset-x-0 top-0 z-10 h-6! min-h-0! w-full p-0! hover:bg-muted focus-visible:outline-offset-[-2px]"
+                className="absolute inset-x-0 top-0 z-10 h-6! min-h-0! w-full p-0! hover:bg-muted focus-visible:-outline-offset-2"
               >
                 <span className="sr-only">Show {item.title}</span>
               </Button>
@@ -111,7 +111,7 @@ export const CardStack = memo(function CardStack({
                         height={320}
                         loading="lazy"
                         decoding="async"
-                        className="mt-6 aspect-[2/1] w-full object-cover"
+                        className="mt-6 aspect-2/1 w-full object-cover"
                       />
                     ))}
                 </motion.div>

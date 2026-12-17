@@ -118,7 +118,7 @@ export const Command = memo(function Command({
         onSelect?.(item);
       }}
       variant="ghost"
-      className="relative min-h-11! w-full! justify-start! gap-3! rounded-lg! px-2.5! py-0! text-left! text-base! font-normal! focus-visible:outline-offset-[-2px]"
+      className="relative min-h-11! w-full! justify-start! gap-3! rounded-lg! px-2.5! py-0! text-left! text-base! font-normal! focus-visible:-outline-offset-2"
     >
       {item.id === active?.id && (
         <motion.span
@@ -213,7 +213,7 @@ export const Command = memo(function Command({
                     }
                   }}
                   variant="ghost"
-                  className="min-h-11! w-full! justify-between! gap-3! rounded-lg! bg-card! px-2.5! py-0! text-left! text-base! font-normal! text-foreground! hover:bg-muted! focus-visible:outline-offset-[-2px]"
+                  className="min-h-11! w-full! justify-between! gap-3! rounded-lg! bg-card! px-2.5! py-0! text-left! text-base! font-normal! text-foreground! hover:bg-muted! focus-visible:-outline-offset-2"
                 >
                   <span className="min-w-0 flex-1 truncate">
                     {scope || categories[0] || "Select page"}
@@ -263,7 +263,7 @@ export const Command = memo(function Command({
                           categoryTriggerRef.current?.focus();
                         }}
                         variant="ghost"
-                        className="min-h-11! w-full! justify-start! rounded-lg! px-2.5! py-0! text-left! text-base! font-normal! focus-visible:outline-offset-[-2px]"
+                        className="min-h-11! w-full! justify-start! rounded-lg! px-2.5! py-0! text-left! text-base! font-normal! focus-visible:-outline-offset-2"
                       >
                         {value}
                       </Button>

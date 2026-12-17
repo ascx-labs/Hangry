@@ -73,14 +73,14 @@ export const PricingContour = memo(function PricingContour({
         {plans.map((plan) => (
           <Card
             key={plan.name}
-            className="relative isolate min-h-[29rem] max-w-none! gap-0 overflow-hidden rounded-3xl border border-border p-6 text-card-foreground [background:var(--card)] shadow-none @md:p-8"
+            className="relative isolate min-h-116 max-w-none! gap-0 overflow-hidden rounded-3xl border border-border p-6 text-card-foreground [background:var(--card)] shadow-none @md:p-8"
           >
             <div
               aria-hidden="true"
               className={
                 plan.featured
                   ? "pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-primary/60"
-                  : "relative -mx-6 -mt-6 mb-6 h-28 shrink-0 overflow-hidden bg-[radial-gradient(ellipse_at_top_right,var(--muted),var(--card)_75%)] [mask-image:linear-gradient(to_bottom,black_70%,transparent)] @md:-mx-8 @md:-mt-8"
+                  : "relative -mx-6 -mt-6 mb-6 h-28 shrink-0 overflow-hidden bg-[radial-gradient(ellipse_at_top_right,var(--muted),var(--card)_75%)] mask-[linear-gradient(to_bottom,black_70%,transparent)] @md:-mx-8 @md:-mt-8"
               }
             >
               <TopographicContourMap

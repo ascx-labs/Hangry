@@ -83,7 +83,7 @@ export const WordmarkShader = memo(function WordmarkShader({
         role={alt ? "img" : undefined}
         aria-label={alt || undefined}
         aria-hidden={alt ? undefined : true}
-        className="isolate aspect-[1337/336] w-[88%] bg-(image:--wordmark-light) dark:bg-(image:--wordmark-dark)"
+        className="isolate aspect-1337/336 w-[88%] bg-(image:--wordmark-light) dark:bg-(image:--wordmark-dark)"
         style={
           {
             "--wordmark-light": lightImage,

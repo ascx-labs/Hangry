@@ -58,7 +58,7 @@ const FaqEntry = memo(function FaqEntry({
 }) {
   const content = (
     <details name={name} open={defaultOpen || undefined} className="group/faq">
-      <summary className="cursor-pointer list-none px-5 py-5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+      <summary className="cursor-pointer list-none px-5 py-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
         <h3 className={cn("typography-subsection-title", "flex items-start justify-between gap-5")}>
           <span>{item.question}</span>
           <Plus

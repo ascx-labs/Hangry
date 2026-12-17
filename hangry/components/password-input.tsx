@@ -30,7 +30,7 @@ export const PasswordInput = memo(function PasswordInput({
         <PasswordInputControl {...inputProps} className={cn(fieldStyles, "min-h-11 pe-12")} />
         <PasswordInputToggle
           aria-label="Show password"
-          className="absolute inset-y-0 end-0 grid w-11 place-items-center rounded-lg text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50"
+          className="absolute inset-y-0 inset-e-0 grid w-11 place-items-center rounded-lg text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50"
         >
           {({ visible }) =>
             visible ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />

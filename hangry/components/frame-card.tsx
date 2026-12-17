@@ -10,9 +10,9 @@ const FrameCorners = memo(function FrameCorners() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-20 grid grid-cols-2 place-content-between"
     >
-      <span className={`${dot} -ml-[2.5px]`} />
+      <span className={`${dot} ml-[-2.5px]`} />
       <span className={`${dot} -mr-0.5 place-self-end`} />
-      <span className={`${dot} -ml-[2.5px]`} />
+      <span className={`${dot} ml-[-2.5px]`} />
       <span className={`${dot} -mr-0.5 place-self-end`} />
     </div>
   );

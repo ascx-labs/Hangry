@@ -27,7 +27,7 @@ export default function HomeHero() {
         width={1337}
         height={336}
         alt="Hangry UI"
-        className="aspect-[1337/336] h-auto! w-full! max-w-6xl"
+        className="aspect-1337/336 h-auto! w-full! max-w-6xl"
         logo={
           <Logo
             variant="wordmark"
