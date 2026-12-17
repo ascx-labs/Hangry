@@ -1,3 +1,4 @@
+import { FeatureGrid } from "@/components/registry/effect-demos";
 import {
   Table,
   TableHeader,
@@ -130,6 +131,23 @@ import {
     </TableRow>
   </TableBody>
 </Table>
+
+## Shared dividers
+
+The flush size fills its grid cell without padding, shadow or rounded edges. A one-pixel gap exposes the grid background between adjacent cards.
+
+<FeatureGrid />
+
+```tsx
+<div className="grid gap-px border border-border bg-border md:grid-cols-6">
+  {features.map(({ title, media }, index) => (
+    <Card key={title} size="flush" className={index < 3 ? "md:col-span-2" : "md:col-span-3"}>
+      {media}
+      <CardContent className="p-5"><CardTitle>{title}</CardTitle></CardContent>
+    </Card>
+  ))}
+</div>
+```
 
 <DocsDependencies name="card" />
 

@@ -3,6 +3,7 @@ import { cn } from "cn";
 
 // Legacy content props remain supported for existing consumers.
 const cardSizes = {
+  flush: "bg-card",
   sm: "gap-4 px-4 py-4",
   md: "gap-6 px-6 py-6",
 } as const;
@@ -28,9 +29,10 @@ const Card = memo(function Card({
 }: CardProps) {
   const hasLegacyContent = Boolean(title || description || footer);
   const classes = cn(
-    "group/card flex w-full max-w-sm flex-col rounded-lg surface-raised text-base leading-7",
+    "group/card flex w-full flex-col text-base leading-7",
     "outline-ring focus-visible:outline-[length:var(--focus-ring-width,2px)] focus-visible:outline-offset-[var(--focus-ring-offset,2px)]",
     "[a&]:transition-colors [a&]:duration-[var(--duration-fast,150ms)] [a&]:ease-out [a&]:hover:[--surface-bottom:var(--muted)] motion-reduce:transition-none",
+    size !== "flush" && "max-w-sm rounded-lg surface-raised",
     cardSizes[size],
     className,
   );

@@ -145,6 +145,18 @@ import { Button } from "@/components/hangry-ui/components/button";
   </TableBody>
 </Table>
 
+## Links and sizing
+
+Use a compact link in a navbar. The adapter renders a single anchor. The primary variant uses your primary and primary-foreground tokens.
+
+```tsx
+import Link from "next/link";
+import { Button } from "@/components/hangry-ui/components/button";
+
+<Button href="/products" linkComponent={Link} prefetch={false} size="compact">Products</Button>
+<Button size="icon" aria-label="Add">+</Button>
+```
+
 <DocsDependencies name="button" />
 
 </DocsReveal>

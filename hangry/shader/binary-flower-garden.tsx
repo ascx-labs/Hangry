@@ -4,7 +4,7 @@ import * as motion from "motion/react-client";
 import { animate, useReducedMotion } from "motion/react";
 
 import React, { memo, useEffect, useMemo, useRef, useCallback, type ComponentProps } from "react";
-import { cn } from "@/lib/cn";
+import { cn } from "cn";
 import binaryFlowerShader from "@/hangry/shader/binary-flower-garden.wgsl";
 import { Canvas } from "@/hangry/shader/canvas";
 import { sampler, texture, type Texture } from "vgpu";

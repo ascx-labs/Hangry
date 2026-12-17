@@ -10,6 +10,8 @@
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test:installs": "node scripts/test-installs.mjs",
+    "test:effects": "node scripts/test-effects.mjs",
     "shader:check": "bun scripts/check-shaders.mjs",
     "registry:check": "bun scripts/update-registry.mjs --check && bun scripts/check-registry.mjs",
     "registry:update": "bun scripts/update-registry.mjs"

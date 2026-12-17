@@ -208,6 +208,18 @@
           "group": "Navigation"
         },
         {
+          "label": "Connection Diagram",
+          "slug": "connection-diagram",
+          "description": "Connect icons to a central logo with responsive paths.",
+          "group": "Navigation & Layout"
+        },
+        {
+          "label": "Navigation Dropdown",
+          "slug": "navigation-dropdown",
+          "description": "A responsive group of navigation links with optional descriptions.",
+          "group": "Navigation"
+        },
+        {
           "label": "Theme Switcher",
           "slug": "theme-switcher",
           "description": "A compact control that switches between light and dark themes and remembers the selection.",

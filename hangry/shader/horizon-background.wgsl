@@ -28,6 +28,12 @@ SOFTWARE.
 struct Config {
   size: vec2f,
   time: f32,
+  focalX: f32,
+  a: vec4f,
+  b: vec4f,
+  c: vec4f,
+  d: vec4f,
+  e: vec4f,
 }
 
 @group(0) @binding(0) var<uniform> cfg: Config;
@@ -60,6 +66,10 @@ fn ramp(t: f32) -> vec3f {
   );
   let position = clamp(t, 0.0, 1.0) * 4.0;
   let index = u32(min(floor(position), 3.0));
+  if (cfg.a.w > 0.5) {
+    let colors = array<vec3f, 5>(cfg.a.rgb, cfg.b.rgb, cfg.c.rgb, cfg.d.rgb, cfg.e.rgb);
+    return mix(colors[index], colors[index + 1u], position - f32(index));
+  }
   let lab = mix(stops[index], stops[index + 1u], position - f32(index));
   let lms = vec3f(
     dot(lab, vec3f(1.0, 0.3963377774, 0.2158037573)),
@@ -78,7 +88,7 @@ fn ramp(t: f32) -> vec3f {
 @fragment fn fs_main(@location(0) uv: vec2f, @builtin(position) pixel: vec4f) -> @location(0) vec4f {
   let point = uv * cfg.size;
   let height = cfg.size.y;
-  let centerX = point.x - cfg.size.x * 0.5;
+  let centerX = point.x - cfg.size.x * cfg.focalX;
   let spread = centerX / (max(cfg.size.x * 0.5, 520.0) * 1.05);
   let glow = exp(-spread * spread * 1.6) * exp(-(height - point.y) / (height * 0.26))
     * (0.93 + 0.07 * sin(cfg.time * 0.25));

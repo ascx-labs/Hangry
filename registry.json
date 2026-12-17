@@ -627,7 +627,7 @@
           "target": "@components/hangry-ui/components/button.tsx"
         }
       ],
-      "dependencies": ["motion@^14.3.0", "lucide-react@^1.48.0"],
+      "dependencies": ["motion@^14.3.0", "lucide-react@^1.48.0", "cn@^0.2.6"],
       "meta": {
         "category": "components"
       },
@@ -715,7 +715,7 @@
           "target": "public/1.webp"
         }
       ],
-      "dependencies": ["motion@^14.3.0"],
+      "dependencies": ["motion@^14.3.0", "cn@^0.2.6"],
       "meta": {
         "category": "components"
       },
@@ -1219,7 +1219,7 @@
           "target": "@components/hangry-ui/components/card.tsx"
         }
       ],
-      "dependencies": ["lucide-react@^1.48.0", "motion@^14.3.0"],
+      "dependencies": ["lucide-react@^1.48.0", "motion@^14.3.0", "cn@^0.2.6"],
       "meta": {
         "category": "components"
       },
@@ -1308,7 +1308,7 @@
       "name": "card",
       "type": "registry:component",
       "title": "Card",
-      "description": "A flexible content card with primary, secondary, ghost, and destructive variants, plus a body and footer.",
+      "description": "A flexible content card with a header, body, footer, and optional flush layout.",
       "files": [
         {
           "path": "hangry/components/card.tsx",
@@ -1316,7 +1316,7 @@
           "target": "@components/hangry-ui/components/card.tsx"
         }
       ],
-      "dependencies": [],
+      "dependencies": ["cn@^0.2.6"],
       "meta": {
         "category": "components"
       },
@@ -1477,7 +1477,8 @@
         "cn@^0.2.6",
         "lucide-react@^1.48.0",
         "prism-react-renderer@^2.4.1",
-        "prismjs@^1.30.0"
+        "prismjs@^1.30.0",
+        "motion@^14.14.0"
       ],
       "meta": {
         "category": "components"
@@ -1559,7 +1560,12 @@
       "meta": {
         "category": "blocks"
       },
-      "dependencies": ["@ridemountainpig/svgl-react@^1.0.18", "cn@^0.2.6", "lucide-react@^1.48.0"],
+      "dependencies": [
+        "@ridemountainpig/svgl-react@^1.0.18",
+        "cn@^0.2.6",
+        "lucide-react@^1.48.0",
+        "motion@^14.14.0"
+      ],
       "css": {
         "@utility surface-raised": {
           "border-width": "1px",
@@ -1715,7 +1721,12 @@
       "meta": {
         "category": "blocks"
       },
-      "dependencies": ["@ridemountainpig/svgl-react@^1.0.18", "cn@^0.2.6", "lucide-react@^1.48.0"],
+      "dependencies": [
+        "@ridemountainpig/svgl-react@^1.0.18",
+        "cn@^0.2.6",
+        "lucide-react@^1.48.0",
+        "motion@^14.14.0"
+      ],
       "css": {
         "@utility surface-raised": {
           "border-width": "1px",
@@ -1805,7 +1816,7 @@
           "target": "@components/hangry-ui/components/lightbox.tsx"
         }
       ],
-      "dependencies": ["lucide-react@^1.48.0", "motion@^14.3.0"],
+      "dependencies": ["lucide-react@^1.48.0", "motion@^14.3.0", "cn@^0.2.6"],
       "meta": {
         "category": "components"
       },
@@ -1890,7 +1901,12 @@
       "meta": {
         "category": "blocks"
       },
-      "dependencies": ["@ridemountainpig/svgl-react@^1.0.18", "cn@^0.2.6", "lucide-react@^1.48.0"],
+      "dependencies": [
+        "@ridemountainpig/svgl-react@^1.0.18",
+        "cn@^0.2.6",
+        "lucide-react@^1.48.0",
+        "motion@^14.14.0"
+      ],
       "css": {
         "@utility surface-raised": {
           "border-width": "1px",
@@ -1978,6 +1994,21 @@
           "path": "public/logo.svg",
           "type": "registry:file",
           "target": "public/logo.svg"
+        },
+        {
+          "path": "components/ui/Logo.tsx",
+          "type": "registry:component",
+          "target": "@components/ui/Logo.tsx"
+        },
+        {
+          "path": "public/wordmark.svg",
+          "type": "registry:file",
+          "target": "public/wordmark.svg"
+        },
+        {
+          "path": "public/wordmark-light.svg",
+          "type": "registry:file",
+          "target": "public/wordmark-light.svg"
         }
       ],
       "meta": {
@@ -1986,7 +2017,8 @@
       "dependencies": [
         "@ridemountainpig/svgl-react@^1.0.18",
         "cn@^0.2.6",
-        "lucide-react@^1.48.0"
+        "lucide-react@^1.48.0",
+        "motion@^14.14.0"
       ],
       "css": {
         "@utility surface-raised": {
@@ -2075,7 +2107,12 @@
       "meta": {
         "category": "blocks"
       },
-      "dependencies": ["@ridemountainpig/svgl-react@^1.0.18", "cn@^0.2.6", "lucide-react@^1.48.0"],
+      "dependencies": [
+        "@ridemountainpig/svgl-react@^1.0.18",
+        "cn@^0.2.6",
+        "lucide-react@^1.48.0",
+        "motion@^14.14.0"
+      ],
       "css": {
         "@utility surface-raised": {
           "border-width": "1px",
@@ -2173,7 +2210,12 @@
       "meta": {
         "category": "blocks"
       },
-      "dependencies": ["@ridemountainpig/svgl-react@^1.0.18", "cn@^0.2.6", "lucide-react@^1.48.0"],
+      "dependencies": [
+        "@ridemountainpig/svgl-react@^1.0.18",
+        "cn@^0.2.6",
+        "lucide-react@^1.48.0",
+        "motion@^14.14.0"
+      ],
       "css": {
         "@utility surface-raised": {
           "border-width": "1px",
@@ -2543,7 +2585,12 @@
       "meta": {
         "category": "blocks"
       },
-      "dependencies": ["@ridemountainpig/svgl-react@^1.0.18", "cn@^0.2.6", "lucide-react@^1.48.0"],
+      "dependencies": [
+        "@ridemountainpig/svgl-react@^1.0.18",
+        "cn@^0.2.6",
+        "lucide-react@^1.48.0",
+        "motion@^14.14.0"
+      ],
       "css": {
         "@utility surface-raised": {
           "border-width": "1px",
@@ -2636,7 +2683,12 @@
       "meta": {
         "category": "blocks"
       },
-      "dependencies": ["@ridemountainpig/svgl-react@^1.0.18", "cn@^0.2.6", "lucide-react@^1.48.0"],
+      "dependencies": [
+        "@ridemountainpig/svgl-react@^1.0.18",
+        "cn@^0.2.6",
+        "lucide-react@^1.48.0",
+        "motion@^14.14.0"
+      ],
       "css": {
         "@utility surface-raised": {
           "border-width": "1px",
@@ -2729,7 +2781,12 @@
       "meta": {
         "category": "blocks"
       },
-      "dependencies": ["@ridemountainpig/svgl-react@^1.0.18", "cn@^0.2.6", "lucide-react@^1.48.0"],
+      "dependencies": [
+        "@ridemountainpig/svgl-react@^1.0.18",
+        "cn@^0.2.6",
+        "lucide-react@^1.48.0",
+        "motion@^14.14.0"
+      ],
       "css": {
         "@utility surface-raised": {
           "border-width": "1px",
@@ -2812,11 +2869,7 @@
       "meta": {
         "category": "blocks"
       },
-      "dependencies": [
-        "cn@^0.2.6",
-        "lucide-react@^1.48.0",
-        "motion@^14.3.0"
-      ],
+      "dependencies": ["cn@^0.2.6", "lucide-react@^1.48.0", "motion@^14.3.0"],
       "css": {
         "@utility surface-raised": {
           "border-width": "1px",
@@ -3029,7 +3082,7 @@
       "meta": {
         "category": "blocks"
       },
-      "dependencies": ["cn@^0.2.6", "lucide-react@^1.48.0"],
+      "dependencies": ["cn@^0.2.6", "lucide-react@^1.48.0", "motion@^14.14.0"],
       "css": {
         "@utility surface-raised": {
           "border-width": "1px",
@@ -3157,12 +3210,63 @@
           "path": "hangry/components/button.tsx",
           "type": "registry:component",
           "target": "@components/hangry-ui/components/button.tsx"
+        },
+        {
+          "path": "hangry/components/card.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/card.tsx"
         }
       ],
       "meta": {
         "category": "blocks"
       },
-      "dependencies": ["cn@^0.2.6", "lucide-react@^1.48.0"]
+      "dependencies": ["cn@^0.2.6", "lucide-react@^1.48.0"],
+      "css": {
+        "@utility surface-raised": {
+          "border-width": "1px",
+          "border-color": "transparent",
+          "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
+          "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
+        },
+        "@utility typography-page-title": {
+          "font-size": "2.25rem",
+          "line-height": "2.5rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)",
+          "@media (width >= 40rem)": {
+            "font-size": "3rem",
+            "line-height": "1"
+          }
+        },
+        "@utility typography-section-title": {
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "font-weight": "600",
+          "letter-spacing": "-0.025em",
+          "color": "var(--foreground)"
+        },
+        "@utility typography-subsection-title": {
+          "font-size": "1.25rem",
+          "line-height": "1.75rem",
+          "font-weight": "600"
+        },
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility typography-label": {
+          "font-size": "0.875rem",
+          "line-height": "1.25rem",
+          "font-weight": "500"
+        },
+        "@utility typography-caption": {
+          "font-size": "0.875rem",
+          "line-height": "1.5rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
     },
     {
       "name": "pricing-compact",
@@ -3611,7 +3715,7 @@
       "meta": {
         "category": "components"
       },
-      "dependencies": ["cn@^0.2.6"],
+      "dependencies": ["cn@^0.2.6", "motion@^14.14.0"],
       "css": {
         "@utility surface-raised": {
           "border-width": "1px",
@@ -3693,9 +3797,7 @@
           "color": "var(--muted-foreground)"
         }
       },
-      "dependencies": [
-        "lucide-react@^1.87.0"
-      ]
+      "dependencies": ["lucide-react@^1.87.0"]
     },
     {
       "name": "call-to-action",
@@ -3812,9 +3914,7 @@
           "font-weight": "600"
         }
       },
-      "dependencies": [
-        "cn@^0.2.6"
-      ]
+      "dependencies": ["cn@^0.2.6"]
     },
     {
       "name": "stats",
@@ -4697,7 +4797,7 @@
           "target": "@components/hangry-ui/shader/light-palette.shared.wgsl"
         }
       ],
-      "dependencies": ["cn@^0.2.6", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "dependencies": ["cn@^0.2.6", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0", "motion@^14.14.0"],
       "meta": {
         "category": "shader"
       }
@@ -4729,12 +4829,7 @@
           "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
         }
       ],
-      "dependencies": [
-        "cn@^0.2.6",
-        "vgpu@0.6.0",
-        "@vgpu/wgsl@0.6.0",
-        "motion@^14.14.0"
-      ],
+      "dependencies": ["cn@^0.2.6", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0", "motion@^14.14.0"],
       "meta": {
         "category": "shader"
       }
@@ -4766,12 +4861,7 @@
           "target": "@components/hangry-ui/shader/shader-renderer.shared.ts"
         }
       ],
-      "dependencies": [
-        "cn@^0.2.6",
-        "vgpu@0.6.0",
-        "@vgpu/wgsl@0.6.0",
-        "motion@^14.14.0"
-      ],
+      "dependencies": ["cn@^0.2.6", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0", "motion@^14.14.0"],
       "meta": {
         "category": "shader"
       }
@@ -4808,12 +4898,7 @@
           "target": "public/previews/astral-abyss.png"
         }
       ],
-      "dependencies": [
-        "cn@^0.2.6",
-        "vgpu@0.6.0",
-        "@vgpu/wgsl@0.6.0",
-        "motion@^14.14.0"
-      ],
+      "dependencies": ["cn@^0.2.6", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0", "motion@^14.14.0"],
       "meta": {
         "category": "shader"
       }
@@ -4850,12 +4935,7 @@
           "target": "public/previews/horizon-background.png"
         }
       ],
-      "dependencies": [
-        "cn@^0.2.6",
-        "vgpu@0.6.0",
-        "@vgpu/wgsl@0.6.0",
-        "motion@^14.14.0"
-      ],
+      "dependencies": ["cn@^0.2.6", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0", "motion@^14.14.0"],
       "meta": {
         "category": "shader"
       }
@@ -5021,7 +5101,7 @@
           "target": "@components/hangry-ui/shader/light-palette.shared.wgsl"
         }
       ],
-      "dependencies": ["cn@^0.2.6", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0"],
+      "dependencies": ["cn@^0.2.6", "vgpu@0.6.0", "@vgpu/wgsl@0.6.0", "motion@^14.14.0"],
       "meta": {
         "category": "shader"
       }
@@ -5256,7 +5336,7 @@
       "type": "registry:component",
       "title": "Binary Flower Garden",
       "description": "Interactive WebGPU WGSL floral field simulation with real-time binary matrix glyph sampling and petal physics.",
-      "dependencies": ["vgpu", "@vgpu/wgsl", "motion"],
+      "dependencies": ["vgpu", "@vgpu/wgsl", "motion", "cn@^0.2.6"],
       "files": [
         {
           "path": "hangry/shader/canvas.tsx",
@@ -5293,22 +5373,32 @@
         {
           "path": "hangry/components/command.tsx",
           "type": "registry:component",
-          "target": "@components/hangary-ui/components/command.tsx"
+          "target": "@components/hangry-ui/components/command.tsx"
         },
         {
           "path": "hangry/components/kbd.tsx",
           "type": "registry:component",
-          "target": "@components/hangary-ui/components/kbd.tsx"
+          "target": "@components/hangry-ui/components/kbd.tsx"
         },
         {
           "path": "hangry/components/theme-switcher.tsx",
           "type": "registry:component",
-          "target": "@components/hangary-ui/components/theme-switcher.tsx"
+          "target": "@components/hangry-ui/components/theme-switcher.tsx"
         },
         {
           "path": "hangry/components/button.tsx",
           "type": "registry:component",
-          "target": "@components/hangary-ui/components/button.tsx"
+          "target": "@components/hangry-ui/components/button.tsx"
+        },
+        {
+          "path": "components/ui/Logo.tsx",
+          "type": "registry:component",
+          "target": "@components/ui/Logo.tsx"
+        },
+        {
+          "path": "public/logo.svg",
+          "type": "registry:file",
+          "target": "public/logo.svg"
         }
       ],
       "meta": {
@@ -5321,6 +5411,47 @@
           "background": "linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box",
           "box-shadow": "0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25)"
         }
+      }
+    },
+    {
+      "name": "navigation-dropdown",
+      "title": "Navigation Dropdown",
+      "description": "A responsive group of navigation links with optional descriptions.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/components/navigation-dropdown.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/navigation-dropdown.tsx"
+        }
+      ],
+      "dependencies": [],
+      "meta": {
+        "category": "components"
+      },
+      "css": {
+        "@utility typography-body": {
+          "font-size": "1rem",
+          "line-height": "1.75rem",
+          "color": "var(--muted-foreground)"
+        }
+      }
+    },
+    {
+      "name": "connection-diagram",
+      "title": "Connection Diagram",
+      "description": "Connect icons to a central logo with responsive paths.",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "hangry/components/connection-diagram.tsx",
+          "type": "registry:component",
+          "target": "@components/hangry-ui/components/connection-diagram.tsx"
+        }
+      ],
+      "dependencies": ["lucide-react@^1.87.0", "motion@^14.14.0"],
+      "meta": {
+        "category": "components"
       }
     }
   ]
